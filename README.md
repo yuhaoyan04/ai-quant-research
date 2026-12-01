@@ -7,8 +7,7 @@
 | 项目 | 研究文档 | 开发与复现 |
 |---|---|---|
 | A 股截面选股 | [研究报告](A-Share/PROJECT.md) | [开发入口](A-Share/README.md) |
-| 宽基指数复现 | [复现报告](Index-Build/PROJECT.md) | [开发入口](Index-Build/README.md) |
-| 指数增强 | [研究报告](Index-Enhance/PROJECT.md) | [开发入口](Index-Enhance/README.md) · [策略清单](Index-Enhance/STRATEGY_CATALOG.md) |
+| 指数研究 | [研究报告](Index/PROJECT.md) | [开发入口](Index/README.md) · [策略清单](Index/STRATEGY_CATALOG.md) |
 
 仓库只分发代码、配置、文档与报告展示图表，不包含本地行情、训练数据、模型权重、预测或账户账本。自动化测试使用临时与合成样本，可以在没有历史数据的克隆中运行；完整历史研究需要先采集和构建相应本地数据。
 
