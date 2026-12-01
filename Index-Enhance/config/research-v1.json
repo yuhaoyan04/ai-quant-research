@@ -1,0 +1,96 @@
+{
+  "version": "research-v1",
+  "primary_index": "000852",
+  "primary_total_return_index": "H00852",
+  "transfer_indices": {"000300": "H00300", "000688": "000688CNY01"},
+  "benchmark_maintenance_start": {"000300": "2005-04-08", "000852": "2014-10-31"},
+  "date_range": {
+    "training": ["2021-01-01", "2023-12-31"],
+    "validation": ["2024-01-01", "2024-12-31"],
+    "out_of_sample": ["2025-01-01", "2026-11-25"],
+    "date_basis": "signal_date",
+    "purge_cross_boundary_labels": true
+  },
+  "rebalance": {
+    "signal": "last_exchange_session_of_calendar_month_after_close",
+    "execution": "next_exchange_session_open",
+    "benchmark_weights": "exact_signal_date_close",
+    "require_published_weights_before_order": true,
+    "require_verified_execution_membership": true
+  },
+  "execution": {
+    "initial_capital_cny": 100000000,
+    "cost_bp_per_traded_side": 10,
+    "sensitivity_cost_bp_per_traded_side": [5, 20],
+    "max_trade_fraction_of_prior_adv_20": 0.05,
+    "suspended_or_locked_at_limit": "defer_order_keep_actual_holdings_and_cash",
+    "cost_status": "synthetic_all_in_assumption"
+  },
+  "signals": {
+    "factors": {
+      "value": "point_in_time_net_profit_ttm_divided_by_market_cap",
+      "quality": "point_in_time_roe_ttm",
+      "momentum": "proportionally_adjusted_close_252_to_21_sessions_before_signal"
+    },
+    "alignment": "point_in_time",
+    "cross_section": {
+      "winsor_quantiles": [0.01, 0.99],
+      "rank_range": [-1, 1],
+      "ties": "average_rank",
+      "missing_rank": 0,
+      "required_valid_fraction_per_factor": 0.8
+    },
+    "fixed_factor_mix": [0.3333333333333333, 0.3333333333333333, 0.3333333333333333],
+    "forecast_horizon_sessions": 20,
+    "forecast_target": "corporate_action_adjusted_open_to_open_stock_return_from_execution_open_over_20_sessions",
+    "neutralize_scores_on": ["industry", "market_beta", "log_market_cap"]
+  },
+  "construction": {
+    "score_tilt_strength": 0.25,
+    "score_expected_return_scale_per_horizon": 0.01,
+    "risk_penalty": 5,
+    "risk_lookback_sessions": 120,
+    "risk_covariance_diagonal_shrinkage": 0.5,
+    "equity_constraints": {
+      "long_only": true,
+      "single_name_abs_weight_cap_floor_at_benchmark": 0.01,
+      "single_name_active_weight_limit": 0.005,
+      "industry_active_weight_limit": 0.02,
+      "market_beta_active_limit": 0.05,
+      "annualized_tracking_error_limit": 0.04,
+      "one_way_turnover_limit": 0.15
+    },
+    "infeasible": "retain_actual_holdings_record_constraints_and_unfilled_volume",
+    "initial_establishment_turnover_separate": true,
+    "forced_exits_turnover_separate": true
+  },
+  "strategies": [
+    {"id": "B0", "family": "passive_control", "signal": null, "construction": "raw_benchmark_weights"},
+    {"id": "F1", "family": "rule_based", "signal": "fixed_factor_mix", "construction": "benchmark_proportional_tilt_then_nearest_feasible"},
+    {"id": "O1", "family": "optimization", "signal": "fixed_factor_mix", "construction": "active_return_risk_and_cost_optimization"},
+    {"id": "O2", "family": "optimization", "signal": "cross_sectionally_neutralized_fixed_factor_mix", "construction": "active_return_risk_and_cost_optimization"},
+    {
+      "id": "M1",
+      "family": "model_based",
+      "signal": "ridge_regression_rank",
+      "construction": "active_return_risk_and_cost_optimization",
+      "ridge_l2_candidates": [0.1, 1.0, 10.0],
+      "selection": "highest_validation_mean_rank_ic_break_ties_with_larger_l2"
+    },
+    {
+      "id": "M2",
+      "family": "model_based",
+      "signal": "histogram_gradient_boosting_rank",
+      "construction": "active_return_risk_and_cost_optimization",
+      "parameters": {"max_iter": 120, "max_leaf_nodes": 7, "learning_rate": 0.05, "l2_regularization": 1.0, "early_stopping": false, "random_state": 42}
+    }
+  ],
+  "metrics": {
+    "core": ["net_geometric_annualized_active_return", "annualized_tracking_error", "information_ratio"],
+    "absolute": ["portfolio_sharpe_ratio", "portfolio_maximum_drawdown", "portfolio_calmar_ratio"],
+    "risk_free_rate": "prior_available_chinabond_3_month_government_yield",
+    "trading_sessions_per_year": 252,
+    "denominator_zero_result": null,
+    "drawdown_series": ["portfolio_net_wealth", "portfolio_wealth_divided_by_benchmark_wealth"]
+  }
+}

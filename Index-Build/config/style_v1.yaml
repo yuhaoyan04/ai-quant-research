@@ -1,0 +1,17 @@
+start: '2019-01-02'
+end: '2026-11-25'
+comparison_start: '2023-01-01'
+universe_rank_min: 801
+universe_rank_max: 2400
+liquidity_fraction: 0.80
+members: 200
+momentum_weight: 0.70
+blend_size_weight: 0.50
+risk_sessions: 126
+min_risk_coverage: 0.90
+covariance_shrinkage: 0.40
+max_weight: 0.02
+equal_weight_penalty: 0.15
+turnover_penalty: 0.20
+cost_bps: 15
+stress_cost_bps: 30

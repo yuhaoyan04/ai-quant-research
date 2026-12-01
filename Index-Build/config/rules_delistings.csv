@@ -1,0 +1,5 @@
+instrument_id,known_date,effective_date,terminal_price,source
+sh.600175,2020-08-14,2020-08-17,,https://static.sse.com.cn/disclosure/listedinfo/announcement/c/2020-08-14/600175_20200814_2.pdf
+sh.601258,2023-06-22,2023-07-03,,https://static.cninfo.com.cn/finalpage/2023-06-22/1217116389.PDF
+sz.000982,2024-08-12,2024-08-13,0.00001,https://disc.static.szse.cn/download/disc/disk03/finalpage/2024-08-12/c552bbd6-8940-49ef-bbd0-c2c83a3ece6d.PDF
+sh.600297,2024-08-21,2024-08-29,0.00001,https://www.sse.com.cn/disclosure/announcement/listing/stock/c/c_20240821_10760899.shtml

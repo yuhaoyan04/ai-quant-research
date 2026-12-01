@@ -1,0 +1,3 @@
+instrument_id,holder_group,name_pattern,source
+sh.601857,cnpc,^中国石油集团$,https://static.cninfo.com.cn/finalpage/2014-10-30/1200354164.PDF
+sh.601398,huijin,^中央汇金投资有限公司$,https://www.icbc-ltd.com/SiteCollectionDocuments/ICBC/Resources/ICBCLTD/download/2014/reportOS20141029.pdf

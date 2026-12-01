@@ -1,0 +1,12 @@
+instrument_id,known_date,effective_date,terminal_price,source
+sh.600277,2024-07-12,2024-07-19,0.00001,https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=600277
+sz.002610,2024-08-12,2024-08-13,0.00001,https://static.cninfo.com.cn/finalpage/2024-08-12/1220835141.PDF
+sz.002280,2024-08-16,2024-08-19,0.00001,https://static.cninfo.com.cn/finalpage/2024-08-16/1220882867.PDF
+sz.002505,2024-08-30,2024-09-02,0.00001,https://disc.static.szse.cn/disc/disk03/finalpage/2024-08-30/c983a041-2be4-48cc-aa93-a91db8411e06.PDF
+sz.000413,2024-10-11,2024-10-14,0.00001,https://static.cninfo.com.cn/finalpage/2024-10-11/1221359894.PDF
+sh.600225,2025-02-28,2025-03-07,,https://static.cninfo.com.cn/finalpage/2025-02-28/1222662254.PDF
+sh.600811,2025-04-29,2025-05-06,0.00001,https://static.cninfo.com.cn/finalpage/2025-04-29/1223375842.PDF
+sz.300630,2025-05-21,2025-05-22,,https://disc.static.szse.cn/download/disc/disk03/finalpage/2025-05-21/478740cd-737d-4699-9a27-fe7c47b25c3a.PDF
+sh.601028,2025-05-21,2025-05-27,,https://static.cninfo.com.cn/finalpage/2025-05-21/1223607424.PDF
+sz.000627,2025-09-29,2025-09-30,,https://disc.static.szse.cn/disc/disk03/finalpage/2025-09-29/b1d495f5-5e9b-44e5-972e-a092bfda19bf.PDF
+sh.603056,2026-03-26,2026-03-31,,https://static.cninfo.com.cn/finalpage/2026-03-26/1225030503.PDF

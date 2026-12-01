@@ -1,0 +1,4 @@
+instrument_id,holder_group,name_pattern,source
+sh.600018,cmport,^亚吉投资有限公司$,https://static.cninfo.com.cn/finalpage/2016-09-09/1202687873.PDF
+sh.601727,shanghai,^上海电气\(集团\)(总公司|有限公司)$,https://static.cninfo.com.cn/finalpage/2015-12-08/1201812232.PDF
+sh.601766,group,^(中国北方机车车辆工业集团公司|中国南车集团投资管理公司|北京北车投资有限责任公司)$,https://static.cninfo.com.cn/finalpage/2015-08-29/1201519103.PDF
