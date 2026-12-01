@@ -52,6 +52,7 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q
 | 93 列因子、预处理、模型与持仓对照 | `config/feature_platform_v28.yaml` | `python scripts/run_platform_research.py --phase all` |
 | 261 列原始因子库、公式审计与训练期筛选 | `config/rich_factor_library_v29.yaml` | `python scripts/run_factor_library.py --phase all` |
 | 61/93/261/220 列的匹配比较 | `config/rich_factor_study_v30.yaml` | `python scripts/run_rich_factor_research.py` |
+| 市场仓位校准、平滑与纯模型分数倾斜（90 组） | `config/market_allocation_v33.yaml` + `config/market_allocation_v33_controls.yaml` | 下方 v33 分步命令 |
 | 模型容量、因子分支与换手归因 | `config/model_attribution_v31.yaml` | 下方分步命令 |
 
 ```bash
@@ -100,3 +101,14 @@ python scripts/export_public_project.py --destination /tmp/a-share-code-export
 ```
 
 导出器只遍历代码、配置和文档的明确目录，将报告引用的展示图表复制至文档目录；不会遍历或复制整个数据目录。仍应在提交前检查暂存文件，确认没有本地数据、模型和凭据。
+
+市场头/股票配权专项（沿用五组股票模型，不打开 2025/2026）：
+
+```bash
+python scripts/research_market_allocation.py
+python scripts/research_market_recent_control.py
+python scripts/analyze_market_allocation.py
+python scripts/publish_market_allocation.py --font /path/to/NotoSansCJKsc-Regular.otf
+```
+
+原基准与候选分开登记；OOF 校准的 Sharpe 改善伴随现金增加和 CAGR 下降，不自动替换原策略。

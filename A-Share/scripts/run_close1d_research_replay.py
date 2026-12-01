@@ -352,12 +352,19 @@ def rolling_targets(book, r, refresh, ranked, policy, weights, today, previous, 
                 invested = float(sum(weights))
                 mode = "positive" if policy.weighting == "positive_raw" else "softmax"
                 weights = tuple(dec(weight * invested) for weight in direct_weights(alpha, mode))
+            elif policy.weighting in {"rank_alpha_tilt", "zscore_alpha_tilt"}:
+                pass  # Apply a bounded pure-prediction tilt after the usual risk weights.
             else:
                 weights = sleeve_optimized_weights(book, refresh, r, sleeve.members, today, status,
                                                     budget, nav, history, signal, scores, policy, liquidity_history)
         if policy.volatility_weight_power:
             from quant_research.close5d_optimizer import inverse_volatility_weights
             weights = tuple(dec(w) for w in inverse_volatility_weights(history, signal, sleeve.members, policy.volatility_weight_power, float(sum(weights))))
+        if policy.weighting in {"rank_alpha_tilt", "zscore_alpha_tilt"}:
+            from quant_research.market_allocation import score_tilt_weights
+            alpha = scores.select(sleeve.members, "raw", policy.transformed_score_bps)
+            mode = "rank" if policy.weighting == "rank_alpha_tilt" else "zscore"
+            weights = tuple(dec(w) for w in score_tilt_weights(weights, alpha, mode))
         if diagnostics is not None:
             diagnostics.update(sleeve_target_names=len(sleeve.members), expected_attainment=expected)
         targets = {}
@@ -829,7 +836,8 @@ def run(source: Path, output: Path, workers: int, events: Path | None = None, st
         m = pd.read_parquet(source / "market.parquet")
         declared = set(receipt.get("strategies", []))
         portfolios = read_portfolios(portfolio_config, declared, receipt["candidate_depth"]) if portfolio_config and declared else {}
-        chosen_sources = {p.source for name, p in portfolios.items() if strategy is None or name == strategy}
+        chosen_sources = {source for name, p in portfolios.items() if strategy is None or name == strategy
+                          for source in (p.source, p.weight_score_source) if source is not None}
         ranks = pd.read_parquet(source / "targets.parquet",
                                 filters=[("strategy", "in", sorted(chosen_sources))] if chosen_sources else None)
         m["trade_date"] = m["trade_date"].dt.date
@@ -861,7 +869,7 @@ def run(source: Path, output: Path, workers: int, events: Path | None = None, st
             raise ValueError("Portfolio clock and staged minute window differ")
         if any(name not in (portfolios or targets) for name in choices):
             raise ValueError("Replay candidate is not configured")
-        optimizers = {name: portfolios[name].source for name in choices
+        optimizers = {name: (portfolios[name].weight_score_source or portfolios[name].source) for name in choices
                       if name in portfolios and portfolios[name].output_transform is not None}
         by_source = {}
         if optimizers:

@@ -31,3 +31,7 @@ historical_studies:
 - config/model_attribution_v31.yaml
 selection: Reference fixed before the new five-fold run; do not select a different
   model for each test interval.
+market_allocation_study: config/market_allocation_v33.yaml
+market_allocation_results: data/processed/a_share_market_allocation_v33
+market_allocation_promotion: Not automatically promoted; matched historical evidence
+  in report section 7.2.

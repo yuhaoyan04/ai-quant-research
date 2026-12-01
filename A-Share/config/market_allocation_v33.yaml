@@ -1,0 +1,17 @@
+protocol: market_allocation_v33
+parent: data/processed/a_share_final_multifold_v32
+output: data/processed/a_share_market_allocation_v33
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+folds: [2020, 2021, 2022, 2023, 2024]
+models: [xgb_final, ridge]
+variants: [reference, ridge_smooth, ridge_oof, ridge_oof_smooth, huber_oof, rank_tilt, zscore_tilt, oof_smooth_rank_tilt]
+oof_years: 4
+exposure_floor: 0.2
+exposure_ceiling: 1.0
+exposure_smoothing_span: 5
+score_tilt_strength: 0.5
+stock_head: Frozen v32 models and forecasts, no stock model refitting or test-specific factor selection.
+controls: Every case keeps the same risk-based candidate ordering, five sleeves, buffers, inverse volatility, half-tick spread and actual 5 percent fill ceiling. Allocation tilts alone read the pure stock model prediction.
+calibration: Market prediction quartiles fitted on purged annual expanding OOF predictions strictly inside each outer training window, never on outer test returns. OOF is internal historical calibration, not independent validation.
+selection: Compare all fixed variants and paired fold differences; no guarantee of improvement and no automatic per-fold winner substitution.

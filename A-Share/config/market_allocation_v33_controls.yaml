@@ -1,0 +1,10 @@
+protocol: market_allocation_v33_recent_window_control
+parent: config/market_allocation_v33.yaml
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+variant: ridge_recent
+calibration_window: Exactly the same matured last-four-training-year dates used by the OOF calibration.
+calibration_predictions: Full outer-training Ridge fitted predictions on those same dates.
+purpose: Separate a calibration-window change from the change between fitted and OOF forecasts; no test-period thresholds or parameter search.
+models: [xgb_final, ridge]
+folds: [2020, 2021, 2022, 2023, 2024]

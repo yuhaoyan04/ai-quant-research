@@ -534,6 +534,10 @@ def publish(font=None):
         MAIN_CALMAR=interval(main.calmar),
     ).items():
         report = report.replace("@@" + key + "@@", value)
+    if (ROOT / "data/processed/a_share_market_allocation_v33/audit.json").exists():
+        from publish_market_allocation import enrich_report
+
+        report = enrich_report(report)
     assert "@@" not in report
     (ROOT / "PROJECT.md").write_text(report, encoding="utf-8")
     files = [

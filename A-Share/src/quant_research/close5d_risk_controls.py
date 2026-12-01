@@ -115,7 +115,7 @@ def external_exposures(root: Path, last: date) -> tuple[dict, dict]:
     frame=pd.read_parquet(path)
     frame.trade_date=pd.to_datetime(frame.trade_date)
     modes=[c for c in frame if c!="trade_date"]
-    allowed={"external_ridge","external_boost","external_consensus","external_guarded","external_constant"}
+    allowed={"external_ridge","external_boost","external_consensus","external_guarded","external_constant","external_ridge_smooth","external_oof","external_oof_smooth","external_huber_oof"}
     if not set(modes)<=allowed or not modes or frame.trade_date.duplicated().any() or frame.trade_date.max()>=pd.Timestamp("2025-01-01"):
         raise ValueError("Invalid external exposure dates or modes")
     if not np.isfinite(frame[modes]).all().all() or not ((frame[modes]>=0)&(frame[modes]<=1)).all().all():
