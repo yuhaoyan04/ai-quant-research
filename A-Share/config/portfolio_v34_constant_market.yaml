@@ -1,0 +1,11 @@
+protocol: portfolio_v34_constant_market_prior
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+parent: config/portfolio_execution_v34.yaml
+output: data/processed/a_share_portfolio_execution_v34/constant_market
+models: [xgb_final, ridge]
+folds: [2020, 2021, 2022, 2023, 2024]
+market_prior: Mean of daily cross-sectional mean five-day returns from each outer training window, using only labels mature before the cutoff.
+execution: volume_impact
+purpose: Distinguish market-level return compensation from useful time-varying market forecasts. Stock alpha, covariance, cash/capacity constraints and penalties stay fixed.
+qualification: Candidate breadth still uses the original market-exposure planning rule, as in the parent experiment.

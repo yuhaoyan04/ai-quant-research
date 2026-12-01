@@ -35,3 +35,17 @@ market_allocation_study: config/market_allocation_v33.yaml
 market_allocation_results: data/processed/a_share_market_allocation_v33
 market_allocation_promotion: Not automatically promoted; matched historical evidence
   in report section 7.2.
+portfolio_execution_study: config/portfolio_execution_v34.yaml
+portfolio_execution_results: data/processed/a_share_portfolio_execution_v34
+portfolio_execution_promotion: Joint cash QP is the latest candidate; unchanged frozen
+  baseline and sealed 2025/2026. Multiwindow API tested, not used in the historical
+  120-case matrix.
+portfolio_execution_entry: scripts/research_portfolio_platform_v34.py
+portfolio_candidate:
+  allocation: joint_cash
+  execution: volume_impact
+  capital_cny: 100000000
+  stock_models:
+  - xgb_final
+  - ridge
+  holdout_approved: false

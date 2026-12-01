@@ -128,6 +128,11 @@ def audit_case(row):
     continuous = float(policy.get("smooth_impact_bps", 0)) * (2 / 3) * np.sqrt(
         f.filled_shares.to_numpy() / f.window_market_shares.to_numpy()
     )
+    if policy.get("volatility_impact_coefficient", 0):
+        assert f.historical_daily_volatility.gt(0).all() and f.historical_daily_adv.gt(0).all()
+        continuous += (10000 * float(policy["volatility_impact_coefficient"]) * (2 / 3)
+                       * f.historical_daily_volatility.to_numpy()
+                       * np.sqrt(f.filled_shares.to_numpy() * f.window_vwap.to_numpy() / f.historical_daily_adv.to_numpy()))
     np.testing.assert_allclose(f.market_impact_bps, continuous, atol=1e-10, rtol=1e-12)
     assert (
         (events.cumulative_filled_shares + events.remaining_shares)

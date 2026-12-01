@@ -17,6 +17,7 @@ dependencies = [
   "joblib>=1.4",
   "tzdata>=2024.1",
   "scipy>=1.13",
+  "osqp==1.0.5",
   "tabulate>=0.9",
   "reportlab>=4.2",
   "requests>=2.32",

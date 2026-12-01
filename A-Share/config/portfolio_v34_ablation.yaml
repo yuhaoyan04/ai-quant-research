@@ -1,0 +1,11 @@
+protocol: portfolio_v34_expected_return_ablation
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+parent: config/portfolio_execution_v34.yaml
+output: data/processed/a_share_portfolio_execution_v34/ablation
+models: [xgb_final, ridge]
+folds: [2020, 2021, 2022, 2023, 2024]
+cases: [alpha_only, market_only]
+execution: volume_impact
+purpose: Attribute the joint-cash optimizer to the relative stock forecast and common market-return forecast, changing one expected-return component to zero. Ranking, risk, penalties, capacity, cash and execution stay fixed.
+qualification: Legacy market exposure still plans candidate breadth in every case; these are return-vector ablations, not removal of all market information.

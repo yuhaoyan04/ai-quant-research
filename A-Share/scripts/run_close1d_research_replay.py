@@ -292,7 +292,8 @@ def planned_members(eligible, sleeve, policy, book, refresh, budget, r, today, s
 
 def rolling_targets(book, r, refresh, ranked, policy, weights, today, previous, status, liquid,
                     *, history=None, signal=None, scores=None, nav=ZERO, liquidity_history=None,
-                    target_exposure=Decimal(1), sectors=None, retention_liquid=None, diagnostics=None):
+                    target_exposure=Decimal(1), sectors=None, retention_liquid=None, diagnostics=None,
+                    portfolio_risk=None, market_views=None):
     """Calculate each sleeve's intent using only prices known at submission."""
     risky = status.no_buy | status.closed | {
         sid for sid in r.positions if sid in previous and previous[sid].is_st == 1
@@ -328,6 +329,7 @@ def rolling_targets(book, r, refresh, ranked, policy, weights, today, previous, 
             allowed = liquid | (retention_liquid & sleeve.positions.keys())
         eligible = select_portfolio(ranked, today, previous, policy.depth, risky, allowed,
                                     allow_shortfall=retention_liquid is not None or liquid is not None)
+        full_sleeve_budget = budget
         budget *= target_exposure
         expected = None
         if policy.sector_limit is None:
@@ -342,6 +344,8 @@ def rolling_targets(book, r, refresh, ranked, policy, weights, today, previous, 
             sleeve.members = retain_diversified(eligible, sleeve.positions, policy.top_k, sectors, policy.sector_limit)
             # Preserve the per-slot weight. Positions blocked by sector caps leave cash.
             weights = weights[:len(sleeve.members)]
+        if policy.weighting == "joint_cash_qp":
+            budget = full_sleeve_budget
         if scores is not None:
             if policy.weighting == "score_tilt":
                 alpha = scores.select(sleeve.members, policy.output_transform, policy.transformed_score_bps)
@@ -352,6 +356,12 @@ def rolling_targets(book, r, refresh, ranked, policy, weights, today, previous, 
                 invested = float(sum(weights))
                 mode = "positive" if policy.weighting == "positive_raw" else "softmax"
                 weights = tuple(dec(weight * invested) for weight in direct_weights(alpha, mode))
+            elif policy.weighting in {"stock_cash_qp", "joint_cash_qp"}:
+                from quant_research.portfolio_allocation_v34 import allocation
+                weights, qp_audit = allocation(book, refresh, r, sleeve.members, today, nav, budget,
+                    history, signal, scores, policy, liquidity_history, portfolio_risk, market_views, reference, status.closed)
+                if diagnostics is not None:
+                    diagnostics.update(qp_audit)
             elif policy.weighting in {"rank_alpha_tilt", "zscore_alpha_tilt"}:
                 pass  # Apply a bounded pure-prediction tilt after the usual risk weights.
             else:
@@ -422,6 +432,8 @@ def run_one(strategy: str) -> tuple[str, dict]:
         settings = replace(settings, average_fill_price=policy.average_fill_price, fee_scope=policy.fee_scope,
                            half_spread_tick_floor=dec(policy.half_spread_tick_floor),
                            smooth_impact_bps=ZERO if policy.without_costs else dec(policy.smooth_impact_bps),
+                           volatility_impact_coefficient=ZERO if policy.without_costs else dec(policy.volatility_impact_coefficient),
+                           touched_limit_capacity_fraction=dec(policy.touched_limit_capacity_fraction),
                            reuse_sell_cash=settings.reuse_sell_cash if policy.execution_cash_mode == "legacy" else policy.execution_cash_mode == "sell_first")
     minimum_age = ctx.get("minimum_listing_age_days", 0)
     session_ordinals = ctx.get("session_ordinals")
@@ -527,7 +539,11 @@ def run_one(strategy: str) -> tuple[str, dict]:
                 target_exposure=dec(target_exposure), sectors=ctx.get("sectors", {}).get(signal, {}),
                 retention_liquid=keep_liquid,
                 diagnostics=allocation_diagnostics,
+                portfolio_risk=ctx.get("portfolio_risk"), market_views=ctx.get("market_return_views"),
             )
+            if policy.weighting == "joint_cash_qp":
+                allocation_diagnostics["planning_market_exposure"] = target_exposure
+                target_exposure = allocation_diagnostics.get("qp_exposure", target_exposure)
             chosen = list(dict.fromkeys(sid for s in sleeve_book.sleeves for sid in s.members))
             priority = (sleeve_book.sleeves[refreshed].members if refreshed is not None else [])
             ordered = dict.fromkeys([*priority, *sorted(targets_total.keys() | pre_positions.keys())])
@@ -601,6 +617,10 @@ def run_one(strategy: str) -> tuple[str, dict]:
             today.get(o.security_id), previous.get(o.security_id), settings.window_end, halted=o.security_id in day_halts,
             session_ordinals=session_ordinals,
         )) is not None}
+        if settings.volatility_impact_coefficient and bars:
+            estimates = ctx["portfolio_risk"].at(signal, list(bars))
+            for j, sid in enumerate(bars):
+                bars[sid] = replace(bars[sid], daily_volatility=estimates["sigma"][j], average_daily_amount=estimates["adv"][j])
         fills = r.execute(bars.values())
         execution_events = tuple(r.events[start:])
         residual_shares = sum(r.pending.values())
@@ -627,6 +647,8 @@ def run_one(strategy: str) -> tuple[str, dict]:
                            "transfer_fee": float(f.fees.transfer), "fixed_fee": float(f.fees.fixed),
                            "handling_in_commission": float(f.fees.handling_in_commission),
                            "regulatory_in_commission": float(f.fees.regulatory_in_commission),
+                           "historical_daily_volatility": bars[f.security_id].daily_volatility,
+                           "historical_daily_adv": bars[f.security_id].average_daily_amount,
                            "market_move": float(f.market_move), "modeled_slippage": float(f.execution_slippage)})
         if r.positions != {s: q for s, q in expected.items() if q}:
             raise ValueError("Position reconciliation failed")
@@ -807,7 +829,7 @@ def run(source: Path, output: Path, workers: int, events: Path | None = None, st
         delisted_valuation: str | None = None, slippage: str | None = None,
         st_exit_discount_bps: float | None = None, portfolio_config: Path | None = None,
         external_exposure: Path | None = None, replay_config: Path | None = None,
-        planning_market: Path | None = None) -> None:
+        planning_market: Path | None = None, portfolio_inputs: Path | None = None) -> None:
     manifest_path = source / "manifest.json"
     receipt = load_json(manifest_path)
     valuation = delisted_valuation or ("zero" if "listing_notices_sha256" in receipt else "carry_last")
@@ -923,6 +945,28 @@ def run(source: Path, output: Path, workers: int, events: Path | None = None, st
             if sha256_file(gate_root / "manifest.json") != stock_gate_source["manifest_sha256"]:
                 raise ValueError("Changed original stock-gate source")
             stock_gates = read_stock_gates(gate_root, load_json(gate_root / "manifest.json"), first, last)
+        portfolio_risk, market_return_views, portfolio_provenance = None, {}, None
+        if portfolio_inputs is not None:
+            from quant_research.portfolio_risk_inputs import read_risk_inputs
+            portfolio_provenance = load_json(portfolio_inputs / "manifest.json")
+            if (portfolio_provenance["holdout_accessed"] or portfolio_provenance["last_label_known"] >= portfolio_provenance["training_cutoff_exclusive"]):
+                raise ValueError("Portfolio forecasts have immature training labels")
+            risk_path = ROOT / portfolio_provenance["risk_cache"]["path"]
+            view_path = portfolio_inputs / portfolio_provenance["market_views"]["path"]
+            if sha256_file(risk_path) != portfolio_provenance["risk_cache"]["sha256"] or sha256_file(view_path) != portfolio_provenance["market_views"]["sha256"]:
+                raise ValueError("Changed portfolio risk or market forecasts")
+            portfolio_risk = read_risk_inputs(risk_path)
+            if portfolio_risk.dates.max() >= np.datetime64("2025-01-01"):
+                raise ValueError("Portfolio inputs crossed the sealed boundary")
+            views = pd.read_parquet(view_path)
+            views.trade_date = pd.to_datetime(views.trade_date)
+            if views.trade_date.duplicated().any() or views.trade_date.max() >= pd.Timestamp("2025-01-01") or not np.isfinite(views.market_mean5d).all():
+                raise ValueError("Invalid causal market-return views")
+            if views.trade_date.min() < pd.Timestamp(portfolio_provenance["training_cutoff_exclusive"]):
+                raise ValueError("Portfolio view used before model training cutoff")
+            market_return_views = dict(zip(views.trade_date.dt.date, views.market_mean5d, strict=True))
+        if any(portfolios[name].volatility_impact_coefficient or portfolios[name].weighting in {"stock_cash_qp", "joint_cash_qp"} for name in choices if name in portfolios) and portfolio_risk is None:
+            raise ValueError("Stock-aware impact and QP require causal risk inputs")
         notices = read_listing_notices(events, last)
         listing_digest = sha256_file(events) if events else None
         if ("listing_notices_sha256" in receipt and listing_digest != receipt["listing_notices_sha256"]
@@ -952,6 +996,7 @@ def run(source: Path, output: Path, workers: int, events: Path | None = None, st
                        minimum_listing_age_days=minimum_age, session_ordinals=ordinals,
                        portfolios=portfolios, liquidity=liquidity,
                        optimization_scores=optimization_scores, return_history=risk_history,
+                       portfolio_risk=portfolio_risk, market_return_views=market_return_views,
                        liquidity_history=liquidity_history, sectors=sector_data, exposures=exposures, stock_gates=stock_gates)
         with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context("fork")) as pool:
             completed = dict(pool.map(run_one, choices))
@@ -974,7 +1019,7 @@ def run(source: Path, output: Path, workers: int, events: Path | None = None, st
                     "minimum_listing_age_days": minimum_age,
                     "daily_status_manifest_sha256": receipt["daily_manifest_sha256"] if overflow_mode or minimum_age else None,
                     "external_exposure_source": external_provenance,
-                    "stock_gate_source": stock_gate_source,
+                    "stock_gate_source": stock_gate_source, "portfolio_inputs": portfolio_provenance,
                     "exposure_source_sha256": sha256_file(exposure_path) if exposures else None,
                     "plot_version": version("matplotlib"), "results": completed,
                     "files": {str(p.relative_to(output)): sha256_file(p) for p in files}}

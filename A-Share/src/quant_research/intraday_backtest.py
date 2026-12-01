@@ -161,6 +161,8 @@ class ReplaySettings:
     fee_scope: str = "parent"
     half_spread_tick_floor: Decimal = ZERO
     smooth_impact_bps: Decimal = ZERO
+    volatility_impact_coefficient: Decimal = ZERO
+    touched_limit_capacity_fraction: Decimal = Decimal(1)
 
 
 def load_settings(path: Path = CONFIG, *, participation: float | None = None,
@@ -236,6 +238,8 @@ class Bar:
     upper_limit: float | None = None
     halted: bool = False
     is_st: bool = False
+    daily_volatility: float | None = None
+    average_daily_amount: float | None = None
 
 
 @dataclass(frozen=True)
@@ -336,6 +340,9 @@ class Replay:
             raise ValueError("Invalid spread-floor scenario")
         if not settings.smooth_impact_bps.is_finite() or not 0 <= settings.smooth_impact_bps <= 1000:
             raise ValueError("Invalid continuous participation-impact scenario")
+        if (not settings.volatility_impact_coefficient.is_finite() or not 0 <= settings.volatility_impact_coefficient <= 3
+                or not 0 < settings.touched_limit_capacity_fraction <= 1):
+            raise ValueError("Invalid volatility-impact or queue-capacity scenario")
         self.initial_cash = money(dec(settings.initial_cash if initial_cash is None else initial_cash))
         self.cash = self.initial_cash
         positions = dict(initial_positions or {})
@@ -427,7 +434,8 @@ class Replay:
         self.events.append(OrderEvent(self.day, order.order_id, "submitted", "", 0, order.shares))
 
     def _price(self, side: str, quantity: int, base_cap: int, used: int,
-               vwap: Decimal, st_discount: Decimal, market_shares: int | None = None) -> tuple[Decimal, Decimal, int]:
+               vwap: Decimal, st_discount: Decimal, market_shares: int | None = None,
+               daily_volatility: float | None = None, average_daily_amount: float | None = None) -> tuple[Decimal, Decimal, int]:
         overflow = 0
         if self.settings.max_participation is None:
             impact = self.settings.impact_bps_at_cap * dec(sqrt(quantity / base_cap))
@@ -450,6 +458,14 @@ class Replay:
                 ((used + quantity) ** 1.5 - used ** 1.5)
                 / (quantity * sqrt(market_shares))
             ) * 2 / 3
+        if self.settings.volatility_impact_coefficient:
+            if (daily_volatility is None or average_daily_amount is None
+                    or not isfinite(daily_volatility) or not isfinite(average_daily_amount)
+                    or daily_volatility <= 0 or average_daily_amount <= 0):
+                raise ValueError("Historical volatility/ADV required for impact")
+            integrated = ((used + quantity) ** 1.5 - used ** 1.5) / quantity * (2 / 3)
+            impact += (BPS * self.settings.volatility_impact_coefficient * dec(daily_volatility)
+                       * dec(integrated * sqrt(float(vwap) / average_daily_amount)))
         modeled = self._spread(vwap) + impact + st_discount
         if not modeled:
             return vwap, impact, overflow
@@ -511,11 +527,20 @@ class Replay:
                 reason = "instrument_changed"
             if not reason and o.side == "buy" and bar.is_st:
                 reason = "st_no_buy"
+            if not reason and self.settings.volatility_impact_coefficient and (
+                    bar.daily_volatility is None or bar.average_daily_amount is None
+                    or not isfinite(bar.daily_volatility) or not isfinite(bar.average_daily_amount)
+                    or bar.daily_volatility <= 0 or bar.average_daily_amount <= 0):
+                reason = "missing_impact_inputs"
             if not reason:
                 side = o.side
                 is_buy = side == "buy"
                 base_cap = int(self.settings.participation * int(bar.shares))
                 cap = int((self.settings.max_participation or self.settings.participation) * int(bar.shares))
+                touched = ((is_buy and bar.upper_limit is not None and dec(bar.high) >= dec(bar.upper_limit))
+                           or (not is_buy and bar.lower_limit is not None and dec(bar.low) <= dec(bar.lower_limit)))
+                if touched:
+                    cap = int(cap * self.settings.touched_limit_capacity_fraction)
                 holding = positions.get(code, 0)
                 inventory = available.get(code, 0)
                 liquidity = max(0, cap - volume_used[code])
@@ -539,7 +564,8 @@ class Replay:
                             if self.settings.fee_scope == "child":
                                 q = child_size(o.instrument_id, side, q, holding, parent=parent) or min(
                                     lot_rules(o.instrument_id)[0], quantity)
-                            price, _, _ = self._price(side, q, base_cap, used, vwap, st_discount, int(bar.shares))
+                            price, _, _ = self._price(side, q, base_cap, used, vwap, st_discount, int(bar.shares),
+                                                      bar.daily_volatility, bar.average_daily_amount)
                             if (price <= 0 or bar.lower_limit is not None and price < dec(bar.lower_limit)
                                     or bar.upper_limit is not None and price > dec(bar.upper_limit)):
                                 return False, "price_band"
@@ -565,7 +591,8 @@ class Replay:
                                     hi = mid - 1
                             quantity = child_size(o.instrument_id, side, lo, holding, parent=parent)
                         if quantity:
-                            price, impact, overflow = self._price(side, quantity, base_cap, used, vwap, st_discount, int(bar.shares))
+                            price, impact, overflow = self._price(side, quantity, base_cap, used, vwap, st_discount, int(bar.shares),
+                                                      bar.daily_volatility, bar.average_daily_amount)
                             fees, children = self._fees(o, quantity, price, holding)
                             spread = self._spread(vwap)
                             candidate = Fill(self.day, oid, code, o.instrument_id, side, quantity, price, vwap,

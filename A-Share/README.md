@@ -52,6 +52,7 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q
 | 93 列因子、预处理、模型与持仓对照 | `config/feature_platform_v28.yaml` | `python scripts/run_platform_research.py --phase all` |
 | 261 列原始因子库、公式审计与训练期筛选 | `config/rich_factor_library_v29.yaml` | `python scripts/run_factor_library.py --phase all` |
 | 61/93/261/220 列的匹配比较 | `config/rich_factor_study_v30.yaml` | `python scripts/run_rich_factor_research.py` |
+| 最新持仓/执行研究：联合现金 QP、冲击、150 组对照 | `config/portfolio_execution_v34.yaml` | `python scripts/research_portfolio_platform_v34.py` |
 | 市场仓位校准、平滑与纯模型分数倾斜（90 组） | `config/market_allocation_v33.yaml` + `config/market_allocation_v33_controls.yaml` | 下方 v33 分步命令 |
 | 模型容量、因子分支与换手归因 | `config/model_attribution_v31.yaml` | 下方分步命令 |
 
@@ -112,3 +113,7 @@ python scripts/publish_market_allocation.py --font /path/to/NotoSansCJKsc-Regula
 ```
 
 原基准与候选分开登记；OOF 校准的 Sharpe 改善伴随现金增加和 CAGR 下降，不自动替换原策略。
+
+联合持仓优化与执行研究（v34）沿用已经冻结的股票模型：先构建截至信号日的风险/成交额缓存，再回放 120 组主情景、30 组收益向量消融，最后审计并更新唯一报告。QP 使用 OSQP 1.0.5，版本已加入依赖和研究锁文件。
+
+`quant_research.multiwindow_execution.MultiWindowReplay` 是单独测试的多窗口事件接口：显式子单、跨柱现金、累计最低佣金和限价约束。v34 的全历史主矩阵仍使用单个 14:50–14:55 窗口，不把接口测试写成完成了全历史多窗口回放。

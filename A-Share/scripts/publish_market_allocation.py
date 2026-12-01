@@ -239,6 +239,13 @@ $$
     report = re.sub(r"\| 本轮专项 \|[^\n]*\n", "", report)
     if overview not in report:
         report = report.replace("| 留出边界 |", overview + "| 留出边界 |", 1)
+    if (
+        ROOT
+        / "data/processed/a_share_portfolio_execution_v34/constant_market/audit.json"
+    ).exists():
+        from publish_portfolio_execution_v34 import enrich_report as enrich_portfolio
+
+        report = enrich_portfolio(report)
     return report
 
 

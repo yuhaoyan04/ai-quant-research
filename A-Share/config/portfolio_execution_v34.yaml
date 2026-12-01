@@ -1,0 +1,29 @@
+protocol: portfolio_execution_v34
+output: data/processed/a_share_portfolio_execution_v34
+parent: data/processed/a_share_final_multifold_v32
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+folds: [2020, 2021, 2022, 2023, 2024]
+models: [xgb_final, ridge]
+allocations: [reference, stock_qp, joint_cash, joint_sticky]
+execution_scenarios:
+  reference: {volatility_impact_coefficient: 0.0, touched_limit_capacity_fraction: 1.0}
+  volume_impact: {volatility_impact_coefficient: 0.5, touched_limit_capacity_fraction: 1.0}
+  cautious: {volatility_impact_coefficient: 1.0, touched_limit_capacity_fraction: 0.5}
+optimizer:
+  risk_aversion: 4.0
+  turnover_penalty_bps: 15.0
+  sticky_turnover_penalty_bps: 30.0
+  alpha_shrinkage: 0.25
+  market_shrinkage: 0.5
+  market_forecast_clip: 0.02
+  factor_risk_lookback: 60
+  daily_adv_lookback: 20
+  participation_forecast_fallback: 0.01
+  capacity: Past 20 execution-window median * 5 percent. Before 10 window observations use 1 percent of trailing daily ADV as a conservative window proxy.
+  joint_cash: Optimize the refreshed sleeve against passive account exposure, cash and capacity; no shorting/leverage. Cash can be 100 percent of a sleeve.
+  stock_qp: Keep original market budget and buffers; optimize fully invested capped stock budget with turnover and liquidity penalties.
+  joint_sticky: Same as joint_cash, only turnover penalty doubled; no per-fold tuning.
+execution: Same 14:45 reference, 14:49 order, 14:50-14:55 actual VWAP and 5 percent participation ceiling. Child commissions, T+1, ST/delist and expired residual orders retained.
+impact: Continuous integrated square-root daily-volatility / historical daily-amount model; parameters are declared scenarios, not order-book calibration.
+statistical_policy: Five overlapping folds descriptive; pair deltas, median/min/max, risk-return/cash/fill-rate tradeoffs. No winner substitution by fold and no holdout opening.

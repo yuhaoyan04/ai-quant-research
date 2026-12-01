@@ -538,6 +538,13 @@ def publish(font=None):
         from publish_market_allocation import enrich_report
 
         report = enrich_report(report)
+    if (
+        ROOT
+        / "data/processed/a_share_portfolio_execution_v34/constant_market/audit.json"
+    ).exists():
+        from publish_portfolio_execution_v34 import enrich_report as enrich_portfolio
+
+        report = enrich_portfolio(report)
     assert "@@" not in report
     (ROOT / "PROJECT.md").write_text(report, encoding="utf-8")
     files = [

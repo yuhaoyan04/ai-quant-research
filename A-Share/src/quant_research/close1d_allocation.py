@@ -57,6 +57,12 @@ class PortfolioPolicy:
     half_spread_tick_floor: float = 0.0
     smooth_impact_bps: float = 0.0
     max_account_name_weight: float | None = None
+    volatility_impact_coefficient: float = 0.0
+    touched_limit_capacity_fraction: float = 1.0
+    optimizer_risk_aversion: float = 4.0
+    optimizer_turnover_bps: float = 15.0
+    qp_alpha_shrinkage: float = 0.25
+    qp_market_shrinkage: float = 0.5
 
     @property
     def depth(self) -> int:
@@ -71,15 +77,16 @@ def read_portfolios(path: Path, sources: set[str], depth: int) -> dict[str, Port
         flexible = p.entry_gate is not None or p.retain_amount_20d is not None or p.adaptive_min is not None or p.overlap_rank_bonus or p.tail_rank_bonus
         if (not re.fullmatch(r"[a-z0-9][a-z0-9_]*", key) or p.source not in sources
                 or not 1 <= p.top_k <= p.depth <= depth or not 0 <= p.rebalance_offset < p.rebalance_every
-                or not 0 <= p.weight_band < 1 or p.weighting not in {"equal", "rank", "score_tilt", "positive_raw", "softmax_raw", "rank_alpha_tilt", "zscore_alpha_tilt"}
-                or p.weight_score_source is not None and (p.weight_score_source not in sources or p.weighting not in {"rank_alpha_tilt", "zscore_alpha_tilt"})
-                or p.weighting in {"rank_alpha_tilt", "zscore_alpha_tilt"} and (p.output_transform != "raw" or p.weight_score_source is None or p.capacity_penalty_bps)
+                or not 0 <= p.weight_band < 1 or p.weighting not in {"equal", "rank", "score_tilt", "positive_raw", "softmax_raw", "rank_alpha_tilt", "zscore_alpha_tilt", "stock_cash_qp", "joint_cash_qp"}
+                or p.weight_score_source is not None and (p.weight_score_source not in sources or p.weighting not in {"rank_alpha_tilt", "zscore_alpha_tilt", "stock_cash_qp", "joint_cash_qp"})
+                or p.weighting in {"rank_alpha_tilt", "zscore_alpha_tilt", "stock_cash_qp", "joint_cash_qp"} and (p.output_transform != "raw" or p.weight_score_source is None or p.capacity_penalty_bps)
                 or p.initial_cash_cny is not None and p.initial_cash_cny <= 0
                 or p.sleeves < 1 or p.sleeves > 1 and (p.rebalance_every != 1 or p.rebalance_offset != 0)
                 or p.output_transform not in {None, "raw", "zscore", "rank"}
                 or p.output_transform is not None and p.sleeves < 2
                 or p.weighting == "score_tilt" and (p.output_transform is None or p.capacity_penalty_bps)
                 or p.weighting in {"positive_raw", "softmax_raw"} and (p.output_transform != "raw" or p.capacity_penalty_bps or p.volatility_weight_power)
+                or p.weighting in {"stock_cash_qp", "joint_cash_qp"} and p.volatility_weight_power
                 or (p.hard_exit_rank is None) != (p.max_replacements is None)
                 or p.hard_exit_rank is not None and (p.sleeves < 2 or p.exit_rank is None
                     or not p.top_k <= p.exit_rank <= p.hard_exit_rank
@@ -111,8 +118,8 @@ def read_portfolios(path: Path, sources: set[str], depth: int) -> dict[str, Port
                 or p.max_account_name_weight is not None and (p.sleeves < 2 or not 0 < p.max_account_name_weight <= 1)
                 or type(p.average_fill_price) is not bool or type(p.expire_window_orders) is not bool
                 or not 0 < p.transformed_score_bps < float("inf")
-                or flexible and (p.sleeves < 2 or p.weighting not in {"equal", "positive_raw", "softmax_raw", "rank_alpha_tilt", "zscore_alpha_tilt"}
-                                 or p.output_transform is not None and p.weighting not in {"positive_raw", "softmax_raw", "rank_alpha_tilt", "zscore_alpha_tilt"}
+                or flexible and (p.sleeves < 2 or p.weighting not in {"equal", "positive_raw", "softmax_raw", "rank_alpha_tilt", "zscore_alpha_tilt", "stock_cash_qp", "joint_cash_qp"}
+                                 or p.output_transform is not None and p.weighting not in {"positive_raw", "softmax_raw", "rank_alpha_tilt", "zscore_alpha_tilt", "stock_cash_qp", "joint_cash_qp"}
                                  or p.sector_limit is not None)
                 or p.retain_amount_20d is not None and not 0 < p.retain_amount_20d <= p.minimum_amount_20d
                 or type(p.overlap_rank_bonus) is not int or p.overlap_rank_bonus < 0
@@ -121,7 +128,10 @@ def read_portfolios(path: Path, sources: set[str], depth: int) -> dict[str, Port
                     or not 1 <= p.adaptive_min <= p.top_k or type(p.adaptive_step) is not int
                     or p.adaptive_step < 1 or not 0 < p.adaptive_coverage <= 1
                     or not 0 < p.planning_participation <= .25)
-                or p.minimum_amount_20d < 0 or p.max_participation is not None and not 0 < p.max_participation <= 1):
+                or p.minimum_amount_20d < 0 or p.max_participation is not None and not 0 < p.max_participation <= 1
+                or not 0 <= p.volatility_impact_coefficient <= 3 or not 0 < p.touched_limit_capacity_fraction <= 1
+                or not 0 <= p.qp_alpha_shrinkage <= 1 or not 0 <= p.qp_market_shrinkage <= 1
+                or not 0 < p.optimizer_risk_aversion < 100 or not 0 <= p.optimizer_turnover_bps <= 1000):
             raise ValueError(f"Invalid portfolio configuration for {key}")
     if not policies:
         raise ValueError("Expected at least one portfolio")
@@ -181,7 +191,7 @@ def choose_breadth(choices: list[tuple[int, list[str]]], attainable: dict[str, f
 
 def target_weights(top_k: int, weighting: str) -> tuple[Decimal, ...]:
     equal = Decimal(1) / top_k
-    if weighting in {"equal", "score_tilt", "positive_raw", "softmax_raw", "rank_alpha_tilt", "zscore_alpha_tilt"} or top_k == 1:
+    if weighting in {"equal", "score_tilt", "positive_raw", "softmax_raw", "rank_alpha_tilt", "zscore_alpha_tilt", "stock_cash_qp", "joint_cash_qp"} or top_k == 1:
         return (equal,) * top_k
     return tuple(equal * (Decimal("1.5") - Decimal(i) / (top_k - 1)) for i in range(top_k))
 
