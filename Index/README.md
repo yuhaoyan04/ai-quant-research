@@ -16,7 +16,7 @@
 cd Index
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.lock
-.venv/bin/python -m pip install --no-build-isolation --no-deps -e .
+SETUPTOOLS_USE_DISTUTILS=local .venv/bin/python -m pip install --no-build-isolation --no-deps -e .
 .venv/bin/python -m pytest -q
 .venv/bin/python enhancement/scripts/study_calibrated_alpha.py --help
 ~~~
