@@ -36,6 +36,8 @@ def permitted(relative: Path) -> bool:
         return False
     if len(relative.parts) == 1:
         return relative.name in TOP_FILES
+    if relative == Path("config/factor_catalog_v32.json"):
+        return True
     return (
         relative.parts[0] in SUFFIXES and relative.suffix in SUFFIXES[relative.parts[0]]
     )

@@ -1,0 +1,4788 @@
+{
+  "computed": [
+    {
+      "name": "float_mcap_est",
+      "family": "size",
+      "formula": "原始收盘价 × `S",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "point_in_time_no_rolling_window"
+    },
+    {
+      "name": "log_float_mcap",
+      "family": "size",
+      "formula": "ln(float_mcap_est)",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "point_in_time_no_rolling_window"
+    },
+    {
+      "name": "log_float_shares",
+      "family": "size",
+      "formula": "ln(S)",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "point_in_time_no_rolling_window"
+    },
+    {
+      "name": "float_mcap_change_20d",
+      "family": "size",
+      "formula": "当前估算流通市值 ÷ 20 日前估算流通市值 − 1",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "momentum_5d",
+      "family": "momentum",
+      "formula": "C/C₋₅−1",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "momentum_20d",
+      "family": "momentum",
+      "formula": "C/C₋₂₀−1",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "momentum_60d",
+      "family": "momentum",
+      "formula": "C/C₋₆₀−1",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "momentum_120d",
+      "family": "momentum",
+      "formula": "C/C₋₁₂₀−1",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "momentum_252d_skip21d",
+      "family": "momentum",
+      "formula": "C₋₂₁/C₋₂₅₂−1",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "momentum_240d",
+      "family": "momentum",
+      "formula": "C/C₋₂₄₀−1",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "momentum_126d_skip21d",
+      "family": "momentum",
+      "formula": "C₋₂₁/C₋₁₂₆−1",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "momentum_accel_20_60d",
+      "family": "momentum",
+      "formula": "20 日动量 − 60 日动量",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "trend_slope_60d",
+      "family": "momentum",
+      "formula": "最近 60 个 `ln(C)` 对 `x=0…59` 线性回归的斜率 `Cov(x,ln(C))/Var(x)",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "trend_r2_60d",
+      "family": "momentum",
+      "formula": "同一回归的 `Corr(x,ln(C))²`，价格方差为零时留空",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "up_day_ratio_60d",
+      "family": "momentum",
+      "formula": "60 日内原始收盘价高于当日昨收参考价的天数 ÷ 60",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "market_relative_momentum_20d",
+      "family": "market_relation",
+      "formula": "20 日个股动量 − `∏₂₀(1+b)−1` 所得的指数收益",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "volatility_20d",
+      "family": "risk",
+      "formula": "最近 20 日 `r` 的标准差",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "volatility_60d",
+      "family": "risk",
+      "formula": "最近 60 日 `r` 的标准差",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "downside_volatility_60d",
+      "family": "risk",
+      "formula": "sqrt(MA₆₀(min(r,0)²))",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "amplitude_20d",
+      "family": "risk",
+      "formula": "MA₂₀((H−L)/C₋₁)",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "parkinson_volatility_20d",
+      "family": "risk",
+      "formula": "sqrt(MA₂₀(ln(H/L)²)/(4ln(2)))",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "volatility_120d",
+      "family": "risk",
+      "formula": "最近 120 日 `r` 的标准差",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "volatility_ratio_20_60d",
+      "family": "risk",
+      "formula": "20 日波动率 ÷ 60 日波动率",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "max_drawdown_60d",
+      "family": "risk",
+      "formula": "60 条收盘价内 `max(1−Cⱼ/Cᵢ)`，峰值日 `i` 早于或等于谷值日 `j",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "garman_klass_volatility_20d",
+      "family": "risk",
+      "formula": "sqrt(MA₂₀(0.5ln(H/L)²−(2ln(2)−1)ln(C/O)²))",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "max_return_20d",
+      "family": "risk",
+      "formula": "最近 20 日最大的 `r",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "market_beta_60d",
+      "family": "market_relation",
+      "formula": "最近 60 日 `Cov(r,b)/Var(b)",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "market_residual_vol_60d",
+      "family": "market_relation",
+      "formula": "sqrt(Var(r)−Cov(r,b)²/Var(b))`，使用 60 日窗口",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "ma_gap_20d",
+      "family": "technical",
+      "formula": "C/MA₂₀(C)−1",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "ma_gap_60d",
+      "family": "technical",
+      "formula": "C/MA₆₀(C)−1",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "rsi_14d",
+      "family": "technical",
+      "formula": "100×G/(G+Lₛ)`，`G` 和 `Lₛ` 分别是上涨额、下跌绝对额的 Wilder 均值",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "macd_12_26_pct",
+      "family": "technical",
+      "formula": "D/C`，`D = EMA₁₂(C)−EMA₂₆(C)",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "macd_signal_9_pct",
+      "family": "technical",
+      "formula": "EMA₉(D)/C",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "macd_hist_pct",
+      "family": "technical",
+      "formula": "(D−EMA₉(D))/C",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "bollinger_pct_b_20d",
+      "family": "technical",
+      "formula": "(C−下轨)/(上轨−下轨)`，上下轨为 `MA₂₀(C)±2×总体标准差",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "atr_14d_pct",
+      "family": "technical",
+      "formula": "Wilder₁₄(TR)/C`，`TR=max(H−L,abs(H−C₋₁),abs(L−C₋₁))",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "amount_mean_20d",
+      "family": "liquidity",
+      "formula": "MA₂₀(成交额)",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "turnover_mean_20d",
+      "family": "liquidity",
+      "formula": "MA₂₀(T)",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "amihud_20d",
+      "family": "liquidity",
+      "formula": "10⁸ × MA₂₀(abs(r)/成交额)",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "volume_ratio_5_20d",
+      "family": "liquidity",
+      "formula": "MA₅(成交股数)/MA₂₀(成交股数)",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "amount_mean_60d",
+      "family": "liquidity",
+      "formula": "MA₆₀(成交额)",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "turnover_std_20d",
+      "family": "liquidity",
+      "formula": "最近 20 日 `T` 的标准差",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "turnover_surprise_20d",
+      "family": "liquidity",
+      "formula": "当日 `T` ÷ 前 20 日平均 `T` − 1",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "volume_surprise_20d",
+      "family": "liquidity",
+      "formula": "当日成交股数 ÷ 前 20 日平均成交股数 − 1",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "zero_return_share_20d",
+      "family": "liquidity",
+      "formula": "最近 20 日原始收盘价等于当日昨收参考价的天数 ÷ 20",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "reversal_1d",
+      "family": "reversal",
+      "formula": "−r",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "reversal_5d",
+      "family": "reversal",
+      "formula": "−(C/C₋₅−1)",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "reversal_10d",
+      "family": "reversal",
+      "formula": "−(C/C₋₁₀−1)",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "reversal_20d",
+      "family": "reversal",
+      "formula": "−(C/C₋₂₀−1)",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "reversal_overnight_1d",
+      "family": "reversal",
+      "formula": "−(O/C₋₁−1)",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "reversal_intraday_1d",
+      "family": "reversal",
+      "formula": "−(C/O−1)",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "up_volume_share_20d",
+      "family": "liquidity",
+      "formula": "最近 20 日原始收盘价高于当日昨收参考价的成交股数之和 ÷ 同期总成交股数",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "momentum_quality_60d",
+      "family": "momentum",
+      "formula": "60 日动量 × `trend_r2_60d",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "legacy_consecutive_exchange_sessions_reset_on_gap_or_qfq_break"
+    },
+    {
+      "name": "earnings_yield_ttm",
+      "family": "value",
+      "formula": "1/PE",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Financial ratios remain vendor-availability assumptions",
+      "window_clock": "point_in_time_no_rolling_window"
+    },
+    {
+      "name": "book_to_price_mrq",
+      "family": "value",
+      "formula": "1/PB`，要求 `PB>0",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Financial ratios remain vendor-availability assumptions",
+      "window_clock": "point_in_time_no_rolling_window"
+    },
+    {
+      "name": "sales_yield_ttm",
+      "family": "value",
+      "formula": "1/PS`，要求 `PS>0",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Financial ratios remain vendor-availability assumptions",
+      "window_clock": "point_in_time_no_rolling_window"
+    },
+    {
+      "name": "net_cashflow_yield_ttm",
+      "family": "value",
+      "formula": "1/PCF`，PCF 基于现金及等价物净增加额",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Financial ratios remain vendor-availability assumptions",
+      "window_clock": "point_in_time_no_rolling_window"
+    },
+    {
+      "name": "roe_proxy",
+      "family": "quality_proxy",
+      "formula": "PB/PE`，要求 `PB>0",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Financial ratios remain vendor-availability assumptions",
+      "window_clock": "point_in_time_no_rolling_window"
+    },
+    {
+      "name": "net_margin_proxy",
+      "family": "quality_proxy",
+      "formula": "PS/PE`，要求 `PS>0",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Financial ratios remain vendor-availability assumptions",
+      "window_clock": "point_in_time_no_rolling_window"
+    },
+    {
+      "name": "net_cashflow_margin_proxy",
+      "family": "quality_proxy",
+      "formula": "PS/PCF`，要求 `PS>0",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Financial ratios remain vendor-availability assumptions",
+      "window_clock": "point_in_time_no_rolling_window"
+    },
+    {
+      "name": "net_cashflow_to_earnings_proxy",
+      "family": "quality_proxy",
+      "formula": "PE/PCF`，要求 `PE>0",
+      "lookback_observations": null,
+      "required_fields": [
+        "frozen_v24_daily"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Financial ratios remain vendor-availability assumptions",
+      "window_clock": "point_in_time_no_rolling_window"
+    },
+    {
+      "name": "high_gap_20d",
+      "family": "technical",
+      "formula": "Cₜ / max(H, 20) − 1",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "high_gap_60d",
+      "family": "technical",
+      "formula": "Cₜ / max(H, 60) − 1",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "low_gap_20d",
+      "family": "technical",
+      "formula": "Cₜ / min(L, 20) − 1",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "low_gap_60d",
+      "family": "technical",
+      "formula": "Cₜ / min(L, 60) − 1",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "channel_position_20d",
+      "family": "technical",
+      "formula": "(Cₜ − min(L, 20)) / (max(H, 20) − min(L, 20))",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "channel_position_60d",
+      "family": "technical",
+      "formula": "(Cₜ − min(L, 60)) / (max(H, 60) − min(L, 60))",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "path_efficiency_20d",
+      "family": "technical",
+      "formula": "abs(log(Cₜ/Cₜ₋20)) / Σ20 abs(log(1+r))",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "path_efficiency_60d",
+      "family": "technical",
+      "formula": "abs(log(Cₜ/Cₜ₋60)) / Σ60 abs(log(1+r))",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "skew_20d",
+      "family": "risk",
+      "formula": "m₃ / m₂^(3/2)，窗口 20",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "skew_60d",
+      "family": "risk",
+      "formula": "m₃ / m₂^(3/2)，窗口 60",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "excess_kurtosis_20d",
+      "family": "risk",
+      "formula": "m₄ / m₂² − 3，窗口 20",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "excess_kurtosis_60d",
+      "family": "risk",
+      "formula": "m₄ / m₂² − 3，窗口 60",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "lower_tail_mean_20d",
+      "family": "risk",
+      "formula": "20 个收益中最小 4 个的平均值",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "lower_tail_mean_60d",
+      "family": "risk",
+      "formula": "60 个收益中最小 12 个的平均值",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "return_q10_20d",
+      "family": "risk",
+      "formula": "20 个收益的 10% 分位数，线性插值",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "return_q10_60d",
+      "family": "risk",
+      "formula": "60 个收益的 10% 分位数，线性插值",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "return_amount_corr_20d",
+      "family": "liquidity",
+      "formula": "corr20(r, log(A))",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "return_amount_corr_60d",
+      "family": "liquidity",
+      "formula": "corr60(r, log(A))",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "return_amount_change_corr_20d",
+      "family": "liquidity",
+      "formula": "corr20(r, Δlog(A))",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "return_amount_change_corr_60d",
+      "family": "liquidity",
+      "formula": "corr60(r, Δlog(A))",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "signed_amount_balance_20d",
+      "family": "liquidity",
+      "formula": "Σ20(sign(r) × A) / Σ20 A",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "signed_amount_balance_60d",
+      "family": "liquidity",
+      "formula": "Σ60(sign(r) × A) / Σ60 A",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "amount_close_location_20d",
+      "family": "liquidity",
+      "formula": "Σ20(((2C−H−L)/(H−L)) × A) / Σ20 A",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "amount_close_location_60d",
+      "family": "liquidity",
+      "formula": "Σ60(((2C−H−L)/(H−L)) × A) / Σ60 A",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "body_share_20d",
+      "family": "technical",
+      "formula": "mean20((C−O)/(H−L))",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "body_share_60d",
+      "family": "technical",
+      "formula": "mean60((C−O)/(H−L))",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "wick_imbalance_20d",
+      "family": "technical",
+      "formula": "mean20(((H−max(O,C))−(min(O,C)−L))/(H−L))",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "wick_imbalance_60d",
+      "family": "technical",
+      "formula": "mean60(((H−max(O,C))−(min(O,C)−L))/(H−L))",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "gap_intraday_corr_20d",
+      "family": "technical",
+      "formula": "corr20(O/pre_close−1, C/O−1)",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "gap_intraday_corr_60d",
+      "family": "technical",
+      "formula": "corr60(O/pre_close−1, C/O−1)",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "return_autocorr_20d",
+      "family": "technical",
+      "formula": "corr20(rₜ, rₜ₋₁)",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "return_autocorr_60d",
+      "family": "technical",
+      "formula": "corr60(rₜ, rₜ₋₁)",
+      "lookback_observations": null,
+      "required_fields": [
+        "v28_raw_chunks"
+      ],
+      "bounds": null,
+      "status": "computed",
+      "availability": "signal close; usable next exchange session",
+      "origin": "existing_93",
+      "interpretation": "Inherited frozen definition; original formula and audits retained",
+      "window_clock": "valid_trade_observations_within_qfq_segment"
+    },
+    {
+      "name": "log_momentum_10d",
+      "family": "momentum",
+      "formula": "log(C_t/C_(t-10))",
+      "lookback_observations": 11,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "log_momentum_40d",
+      "family": "momentum",
+      "formula": "log(C_t/C_(t-40))",
+      "lookback_observations": 41,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "log_momentum_126d",
+      "family": "momentum",
+      "formula": "log(C_t/C_(t-126))",
+      "lookback_observations": 127,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "log_momentum_252d",
+      "family": "momentum",
+      "formula": "log(C_t/C_(t-252))",
+      "lookback_observations": 253,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "skipped_momentum_20d_skip5",
+      "family": "momentum",
+      "formula": "C_(t-5)/C_(t-25)-1",
+      "lookback_observations": 26,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "skipped_momentum_60d_skip5",
+      "family": "momentum",
+      "formula": "C_(t-5)/C_(t-65)-1",
+      "lookback_observations": 66,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "skipped_momentum_120d_skip20",
+      "family": "momentum",
+      "formula": "C_(t-20)/C_(t-140)-1",
+      "lookback_observations": 141,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "skipped_momentum_252d_skip20",
+      "family": "momentum",
+      "formula": "C_(t-20)/C_(t-272)-1",
+      "lookback_observations": 273,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "risk_adjusted_momentum_20d",
+      "family": "momentum",
+      "formula": "sum_20(log(1+r))/(sample_std_20(log(1+r))*sqrt(20))",
+      "lookback_observations": 21,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "risk_adjusted_momentum_60d",
+      "family": "momentum",
+      "formula": "sum_60(log(1+r))/(sample_std_60(log(1+r))*sqrt(60))",
+      "lookback_observations": 61,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "risk_adjusted_momentum_120d",
+      "family": "momentum",
+      "formula": "sum_120(log(1+r))/(sample_std_120(log(1+r))*sqrt(120))",
+      "lookback_observations": 121,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "risk_adjusted_momentum_252d",
+      "family": "momentum",
+      "formula": "sum_252(log(1+r))/(sample_std_252(log(1+r))*sqrt(252))",
+      "lookback_observations": 253,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "overnight_momentum_20d",
+      "family": "momentum",
+      "formula": "exp(sum_20(log(O_t/C_(t-1))))-1",
+      "lookback_observations": 21,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "intraday_momentum_20d",
+      "family": "momentum",
+      "formula": "exp(sum_20(log(C/O)))-1",
+      "lookback_observations": 20,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "overnight_momentum_60d",
+      "family": "momentum",
+      "formula": "exp(sum_60(log(O_t/C_(t-1))))-1",
+      "lookback_observations": 61,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "intraday_momentum_60d",
+      "family": "momentum",
+      "formula": "exp(sum_60(log(C/O)))-1",
+      "lookback_observations": 60,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "overnight_momentum_120d",
+      "family": "momentum",
+      "formula": "exp(sum_120(log(O_t/C_(t-1))))-1",
+      "lookback_observations": 121,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "intraday_momentum_120d",
+      "family": "momentum",
+      "formula": "exp(sum_120(log(C/O)))-1",
+      "lookback_observations": 120,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "price_trend_slope_20d",
+      "family": "momentum",
+      "formula": "OLS slope of trailing 20 log(C) against observation index",
+      "lookback_observations": 20,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "price_trend_r2_20d",
+      "family": "momentum",
+      "formula": "OLS trend R^2, 20 observations",
+      "lookback_observations": 20,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "price_trend_slope_120d",
+      "family": "momentum",
+      "formula": "OLS slope of trailing 120 log(C) against observation index",
+      "lookback_observations": 120,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "price_trend_r2_120d",
+      "family": "momentum",
+      "formula": "OLS trend R^2, 120 observations",
+      "lookback_observations": 120,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "sign_persistence_20d",
+      "family": "momentum",
+      "formula": "mean_20(sign(r_t)==sign(r_(t-1)))",
+      "lookback_observations": 22,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "sign_persistence_60d",
+      "family": "momentum",
+      "formula": "mean_60(sign(r_t)==sign(r_(t-1)))",
+      "lookback_observations": 62,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "reversal_fast_3d",
+      "family": "reversal",
+      "formula": "-(C_t/C_(t-3)-1)",
+      "lookback_observations": 4,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "reversal_short_long_5_20",
+      "family": "reversal",
+      "formula": "(mean_last5(logret)-mean_previous20(logret))/std_20(logret)",
+      "lookback_observations": 26,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "reversal_short_long_5_60",
+      "family": "reversal",
+      "formula": "(mean_last5(logret)-mean_previous60(logret))/std_60(logret)",
+      "lookback_observations": 66,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "reversal_short_long_20_120",
+      "family": "reversal",
+      "formula": "(mean_last20(logret)-mean_previous120(logret))/std_120(logret)",
+      "lookback_observations": 141,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "overnight_intraday_divergence_5d",
+      "family": "reversal",
+      "formula": "mean_5(log(O/C_previous)-log(C/O))",
+      "lookback_observations": 6,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "amount_weighted_reversal_5d",
+      "family": "reversal",
+      "formula": "-sum_5(r*amount)/sum_5(amount)",
+      "lookback_observations": 6,
+      "required_fields": [
+        "OHLC",
+        "QFQ",
+        "amount"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "overnight_intraday_divergence_20d",
+      "family": "reversal",
+      "formula": "mean_20(log(O/C_previous)-log(C/O))",
+      "lookback_observations": 21,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "amount_weighted_reversal_20d",
+      "family": "reversal",
+      "formula": "-sum_20(r*amount)/sum_20(amount)",
+      "lookback_observations": 21,
+      "required_fields": [
+        "OHLC",
+        "QFQ",
+        "amount"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "overnight_intraday_divergence_60d",
+      "family": "reversal",
+      "formula": "mean_60(log(O/C_previous)-log(C/O))",
+      "lookback_observations": 61,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "amount_weighted_reversal_60d",
+      "family": "reversal",
+      "formula": "-sum_60(r*amount)/sum_60(amount)",
+      "lookback_observations": 61,
+      "required_fields": [
+        "OHLC",
+        "QFQ",
+        "amount"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "standardized_reversal_20d",
+      "family": "reversal",
+      "formula": "-r_t/sample_std_20(r)",
+      "lookback_observations": 21,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "standardized_gap_reversal_20d",
+      "family": "reversal",
+      "formula": "-log(O_t/C_previous)/sample_std_20(log(O/C_previous))",
+      "lookback_observations": 21,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "standardized_reversal_60d",
+      "family": "reversal",
+      "formula": "-r_t/sample_std_60(r)",
+      "lookback_observations": 61,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "standardized_gap_reversal_60d",
+      "family": "reversal",
+      "formula": "-log(O_t/C_previous)/sample_std_60(log(O/C_previous))",
+      "lookback_observations": 61,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "annual_volatility_10d",
+      "family": "risk",
+      "formula": "sample_std_10(r)*sqrt(252)",
+      "lookback_observations": 11,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "annual_volatility_40d",
+      "family": "risk",
+      "formula": "sample_std_40(r)*sqrt(252)",
+      "lookback_observations": 41,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "annual_volatility_252d",
+      "family": "risk",
+      "formula": "sample_std_252(r)*sqrt(252)",
+      "lookback_observations": 253,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "upside_semivol_20d",
+      "family": "risk",
+      "formula": "sqrt(252*mean_20(max(r,0)^2))",
+      "lookback_observations": 21,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "semivol_asymmetry_20d",
+      "family": "risk",
+      "formula": "(upside_semivol_20-downside_semivol_20)/(sum of the two)",
+      "lookback_observations": 21,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        -1,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "upside_semivol_60d",
+      "family": "risk",
+      "formula": "sqrt(252*mean_60(max(r,0)^2))",
+      "lookback_observations": 61,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "semivol_asymmetry_60d",
+      "family": "risk",
+      "formula": "(upside_semivol_60-downside_semivol_60)/(sum of the two)",
+      "lookback_observations": 61,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        -1,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "upside_semivol_120d",
+      "family": "risk",
+      "formula": "sqrt(252*mean_120(max(r,0)^2))",
+      "lookback_observations": 121,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "semivol_asymmetry_120d",
+      "family": "risk",
+      "formula": "(upside_semivol_120-downside_semivol_120)/(sum of the two)",
+      "lookback_observations": 121,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        -1,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "rogers_satchell_vol_20d",
+      "family": "risk",
+      "formula": "sqrt(252*mean_20(log(H/O)*log(H/C)+log(L/O)*log(L/C)))",
+      "lookback_observations": 20,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "yang_zhang_vol_20d",
+      "family": "risk",
+      "formula": "sqrt(252*(var_sample(gap)+k*var_sample(intraday)+(1-k)*mean(RS))), n=20, k=0.139044339217",
+      "lookback_observations": 21,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "return_var05_20d",
+      "family": "risk",
+      "formula": "linear 5% quantile of 20 arithmetic returns",
+      "lookback_observations": 21,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "return_es05_20d",
+      "family": "risk",
+      "formula": "mean of worst 1 returns in 20-observation window",
+      "lookback_observations": 21,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "overnight_variance_share_20d",
+      "family": "risk",
+      "formula": "sum_20(gap^2)/sum_20(gap^2+intraday^2)",
+      "lookback_observations": 21,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "daily_jump_variation_proxy_20d",
+      "family": "risk",
+      "formula": "max(sum(r^2)-pi/2*sum(abs(r_t*r_previous)),0)/sum(r^2), n=20",
+      "lookback_observations": 22,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "interpretation": "Daily approximation; not intraday realized jump variation",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "rogers_satchell_vol_60d",
+      "family": "risk",
+      "formula": "sqrt(252*mean_60(log(H/O)*log(H/C)+log(L/O)*log(L/C)))",
+      "lookback_observations": 60,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "yang_zhang_vol_60d",
+      "family": "risk",
+      "formula": "sqrt(252*(var_sample(gap)+k*var_sample(intraday)+(1-k)*mean(RS))), n=60, k=0.143224332429",
+      "lookback_observations": 61,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "return_var05_60d",
+      "family": "risk",
+      "formula": "linear 5% quantile of 60 arithmetic returns",
+      "lookback_observations": 61,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "return_es05_60d",
+      "family": "risk",
+      "formula": "mean of worst 3 returns in 60-observation window",
+      "lookback_observations": 61,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "overnight_variance_share_60d",
+      "family": "risk",
+      "formula": "sum_60(gap^2)/sum_60(gap^2+intraday^2)",
+      "lookback_observations": 61,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "daily_jump_variation_proxy_60d",
+      "family": "risk",
+      "formula": "max(sum(r^2)-pi/2*sum(abs(r_t*r_previous)),0)/sum(r^2), n=60",
+      "lookback_observations": 62,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "interpretation": "Daily approximation; not intraday realized jump variation",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "ulcer_index_20d",
+      "family": "risk",
+      "formula": "sqrt(mean_20((C/within-window-running-peak-1)^2))",
+      "lookback_observations": 20,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "drawdown_time_share_20d",
+      "family": "risk",
+      "formula": "fraction below within-window historical peak, n=20",
+      "lookback_observations": 20,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "ulcer_index_60d",
+      "family": "risk",
+      "formula": "sqrt(mean_60((C/within-window-running-peak-1)^2))",
+      "lookback_observations": 60,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "drawdown_time_share_60d",
+      "family": "risk",
+      "formula": "fraction below within-window historical peak, n=60",
+      "lookback_observations": 60,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "ulcer_index_120d",
+      "family": "risk",
+      "formula": "sqrt(mean_120((C/within-window-running-peak-1)^2))",
+      "lookback_observations": 120,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "drawdown_time_share_120d",
+      "family": "risk",
+      "formula": "fraction below within-window historical peak, n=120",
+      "lookback_observations": 120,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "volatility_of_volatility_20_60d",
+      "family": "risk",
+      "formula": "sample_std_60(sample_std_20(r))",
+      "lookback_observations": 80,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "rsi_wilder_6d",
+      "family": "technical",
+      "formula": "100*WilderMean_6(positive price change)/WilderMean_6(absolute price change)",
+      "lookback_observations": 7,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        100
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "rsi_wilder_28d",
+      "family": "technical",
+      "formula": "100*WilderMean_28(positive price change)/WilderMean_28(absolute price change)",
+      "lookback_observations": 29,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        100
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "stochastic_k_14d",
+      "family": "technical",
+      "formula": "100*(C-min14(L))/(max14(H)-min14(L))",
+      "lookback_observations": 14,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        100
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "stochastic_d_14_3d",
+      "family": "technical",
+      "formula": "SMA3(stochastic K14)",
+      "lookback_observations": 16,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        100
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "stochastic_j_14_3d",
+      "family": "technical",
+      "formula": "3*K14-2*D14, deliberately not clipped",
+      "lookback_observations": 16,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "cci_14d",
+      "family": "technical",
+      "formula": "(TP-mean_14(TP))/(0.015*mean(abs(TP_window-current_window_mean)))",
+      "lookback_observations": 14,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "mfi_14d",
+      "family": "technical",
+      "formula": "100*sum_14(rawTP*rawV on adjusted TP up days)/sum_14(rawTP*rawV on adjusted TP changed days)",
+      "lookback_observations": 15,
+      "required_fields": [
+        "OHLC",
+        "QFQ",
+        "volume"
+      ],
+      "bounds": [
+        0,
+        100
+      ],
+      "interpretation": "Adjusted-price direction, raw-notional weights; no inferred active buyer flow",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "cci_28d",
+      "family": "technical",
+      "formula": "(TP-mean_28(TP))/(0.015*mean(abs(TP_window-current_window_mean)))",
+      "lookback_observations": 28,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "mfi_28d",
+      "family": "technical",
+      "formula": "100*sum_28(rawTP*rawV on adjusted TP up days)/sum_28(rawTP*rawV on adjusted TP changed days)",
+      "lookback_observations": 29,
+      "required_fields": [
+        "OHLC",
+        "QFQ",
+        "volume"
+      ],
+      "bounds": [
+        0,
+        100
+      ],
+      "interpretation": "Adjusted-price direction, raw-notional weights; no inferred active buyer flow",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "bollinger_width_20d",
+      "family": "technical",
+      "formula": "4*sample_std_20(C)/mean_20(C)",
+      "lookback_observations": 20,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "bollinger_width_60d",
+      "family": "technical",
+      "formula": "4*sample_std_60(C)/mean_60(C)",
+      "lookback_observations": 60,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "ema_gap_10d",
+      "family": "technical",
+      "formula": "C/EMA_10(C)-1; arithmetic seed, alpha=2/(n+1)",
+      "lookback_observations": 10,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "ema_gap_40d",
+      "family": "technical",
+      "formula": "C/EMA_40(C)-1; arithmetic seed, alpha=2/(n+1)",
+      "lookback_observations": 40,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "ema_gap_120d",
+      "family": "technical",
+      "formula": "C/EMA_120(C)-1; arithmetic seed, alpha=2/(n+1)",
+      "lookback_observations": 120,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "dmi_plus_14d",
+      "family": "technical",
+      "formula": "100*Wilder14(positive DM)/Wilder14(TR)",
+      "lookback_observations": 15,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        100
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "dmi_minus_14d",
+      "family": "technical",
+      "formula": "100*Wilder14(negative DM)/Wilder14(TR)",
+      "lookback_observations": 15,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        100
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "adx_wilder_14d",
+      "family": "technical",
+      "formula": "Wilder14(100*abs(DIplus-DIminus)/(DIplus+DIminus))",
+      "lookback_observations": 28,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        100
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "atr_pct_28d",
+      "family": "technical",
+      "formula": "Wilder28(TR)/C",
+      "lookback_observations": 29,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "aroon_oscillator_20d",
+      "family": "technical",
+      "formula": "100*(index_most_recent_high-index_most_recent_low)/(20-1)",
+      "lookback_observations": 20,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        -100,
+        100
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "aroon_oscillator_60d",
+      "family": "technical",
+      "formula": "100*(index_most_recent_high-index_most_recent_low)/(60-1)",
+      "lookback_observations": 60,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        -100,
+        100
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "tsi_13_25",
+      "family": "technical",
+      "formula": "100*EMA13(EMA25(deltaC))/EMA13(EMA25(abs(deltaC)))",
+      "lookback_observations": 38,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        -100,
+        100
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "choppiness_14d",
+      "family": "technical",
+      "formula": "100*log10(sum14(TR)/(max14(H)-min14(L)))/log10(14)",
+      "lookback_observations": 15,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": null,
+      "interpretation": "Can exceed conventional 0..100 near large gaps; not clipped",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "turnover_average_5d",
+      "family": "liquidity",
+      "formula": "mean_5(turnover_ratio)",
+      "lookback_observations": 5,
+      "required_fields": [
+        "turnover_ratio"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "turnover_average_60d",
+      "family": "liquidity",
+      "formula": "mean_60(turnover_ratio)",
+      "lookback_observations": 60,
+      "required_fields": [
+        "turnover_ratio"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "turnover_average_120d",
+      "family": "liquidity",
+      "formula": "mean_120(turnover_ratio)",
+      "lookback_observations": 120,
+      "required_fields": [
+        "turnover_ratio"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "amount_median_20d",
+      "family": "liquidity",
+      "formula": "median_20(amount)",
+      "lookback_observations": 20,
+      "required_fields": [
+        "amount"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "amount_cv_20d",
+      "family": "liquidity",
+      "formula": "sample_std_20(amount)/mean_20(amount)",
+      "lookback_observations": 20,
+      "required_fields": [
+        "amount"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "turnover_cv_20d",
+      "family": "liquidity",
+      "formula": "sample_std_20(turnover)/mean_20(turnover)",
+      "lookback_observations": 20,
+      "required_fields": [
+        "turnover_ratio"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "return_turnover_corr_20d",
+      "family": "liquidity",
+      "formula": "corr_20(r,turnover_ratio)",
+      "lookback_observations": 21,
+      "required_fields": [
+        "OHLC",
+        "QFQ",
+        "turnover_ratio"
+      ],
+      "bounds": [
+        -1,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "amivest_proxy_20d",
+      "family": "liquidity",
+      "formula": "sum_20(amount)/sum_20(abs(r))",
+      "lookback_observations": 21,
+      "required_fields": [
+        "OHLC",
+        "QFQ",
+        "amount"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "roll_spread_proxy_20d",
+      "family": "liquidity",
+      "formula": "2*sqrt(max(-cov_20(deltaC_t,deltaC_previous),0))/C_t",
+      "lookback_observations": 22,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "Daily Roll estimator proxy, not observed bid/ask spread",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "down_day_amount_share_20d",
+      "family": "liquidity",
+      "formula": "sum_20(amount on negative-return days)/sum_20(amount)",
+      "lookback_observations": 21,
+      "required_fields": [
+        "OHLC",
+        "QFQ",
+        "amount"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "amount_concentration_20d",
+      "family": "liquidity",
+      "formula": "sum_20(amount^2)/sum_20(amount)^2",
+      "lookback_observations": 20,
+      "required_fields": [
+        "amount"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "amount_entropy_20d",
+      "family": "liquidity",
+      "formula": "-sum(p_i*log(p_i))/log(20), p_i=amount_i/window_sum",
+      "lookback_observations": 20,
+      "required_fields": [
+        "amount"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "signed_amihud_20d",
+      "family": "liquidity",
+      "formula": "1e8*mean_20(r/amount)",
+      "lookback_observations": 21,
+      "required_fields": [
+        "OHLC",
+        "QFQ",
+        "amount"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "amount_median_60d",
+      "family": "liquidity",
+      "formula": "median_60(amount)",
+      "lookback_observations": 60,
+      "required_fields": [
+        "amount"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "amount_cv_60d",
+      "family": "liquidity",
+      "formula": "sample_std_60(amount)/mean_60(amount)",
+      "lookback_observations": 60,
+      "required_fields": [
+        "amount"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "turnover_cv_60d",
+      "family": "liquidity",
+      "formula": "sample_std_60(turnover)/mean_60(turnover)",
+      "lookback_observations": 60,
+      "required_fields": [
+        "turnover_ratio"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "return_turnover_corr_60d",
+      "family": "liquidity",
+      "formula": "corr_60(r,turnover_ratio)",
+      "lookback_observations": 61,
+      "required_fields": [
+        "OHLC",
+        "QFQ",
+        "turnover_ratio"
+      ],
+      "bounds": [
+        -1,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "amivest_proxy_60d",
+      "family": "liquidity",
+      "formula": "sum_60(amount)/sum_60(abs(r))",
+      "lookback_observations": 61,
+      "required_fields": [
+        "OHLC",
+        "QFQ",
+        "amount"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "roll_spread_proxy_60d",
+      "family": "liquidity",
+      "formula": "2*sqrt(max(-cov_60(deltaC_t,deltaC_previous),0))/C_t",
+      "lookback_observations": 62,
+      "required_fields": [
+        "OHLC",
+        "QFQ"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "Daily Roll estimator proxy, not observed bid/ask spread",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "down_day_amount_share_60d",
+      "family": "liquidity",
+      "formula": "sum_60(amount on negative-return days)/sum_60(amount)",
+      "lookback_observations": 61,
+      "required_fields": [
+        "OHLC",
+        "QFQ",
+        "amount"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "amount_concentration_60d",
+      "family": "liquidity",
+      "formula": "sum_60(amount^2)/sum_60(amount)^2",
+      "lookback_observations": 60,
+      "required_fields": [
+        "amount"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "amount_entropy_60d",
+      "family": "liquidity",
+      "formula": "-sum(p_i*log(p_i))/log(60), p_i=amount_i/window_sum",
+      "lookback_observations": 60,
+      "required_fields": [
+        "amount"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "signed_amihud_60d",
+      "family": "liquidity",
+      "formula": "1e8*mean_60(r/amount)",
+      "lookback_observations": 61,
+      "required_fields": [
+        "OHLC",
+        "QFQ",
+        "amount"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "liquidity_trend_5_60d",
+      "family": "liquidity",
+      "formula": "mean5(amount)/mean60(amount)-1",
+      "lookback_observations": 60,
+      "required_fields": [
+        "amount"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "daily_close_vwap_gap",
+      "family": "liquidity",
+      "formula": "raw_close/(raw_amount/raw_volume)-1",
+      "lookback_observations": 1,
+      "required_fields": [
+        "close",
+        "amount",
+        "volume"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "daily_close_vwap_gap_mean_20d",
+      "family": "liquidity",
+      "formula": "mean_20(raw_close/(amount/volume)-1)",
+      "lookback_observations": 20,
+      "required_fields": [
+        "close",
+        "amount",
+        "volume"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "daily_close_vwap_gap_mean_60d",
+      "family": "liquidity",
+      "formula": "mean_60(raw_close/(amount/volume)-1)",
+      "lookback_observations": 60,
+      "required_fields": [
+        "close",
+        "amount",
+        "volume"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "earnings_yield_history_rank_252d",
+      "family": "value",
+      "formula": "(count(prior 251 yields < current)+0.5*count(prior ties))/251, yield=1/pe_ttm",
+      "lookback_observations": 252,
+      "required_fields": [
+        "pe_ttm"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "earnings_yield_history_z_252d",
+      "family": "value",
+      "formula": "(1/pe_ttm-mean252(1/pe_ttm))/population_std252(1/pe_ttm)",
+      "lookback_observations": 252,
+      "required_fields": [
+        "pe_ttm"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "earnings_yield_change_63d",
+      "family": "value",
+      "formula": "1/pe_ttm_t-1/pe_ttm_(t-63)",
+      "lookback_observations": 64,
+      "required_fields": [
+        "pe_ttm"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "book_yield_history_rank_252d",
+      "family": "value",
+      "formula": "(count(prior 251 yields < current)+0.5*count(prior ties))/251, yield=1/pb_mrq",
+      "lookback_observations": 252,
+      "required_fields": [
+        "pb_mrq"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "book_yield_history_z_252d",
+      "family": "value",
+      "formula": "(1/pb_mrq-mean252(1/pb_mrq))/population_std252(1/pb_mrq)",
+      "lookback_observations": 252,
+      "required_fields": [
+        "pb_mrq"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "book_yield_change_63d",
+      "family": "value",
+      "formula": "1/pb_mrq_t-1/pb_mrq_(t-63)",
+      "lookback_observations": 64,
+      "required_fields": [
+        "pb_mrq"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "sales_yield_history_rank_252d",
+      "family": "value",
+      "formula": "(count(prior 251 yields < current)+0.5*count(prior ties))/251, yield=1/ps_ttm",
+      "lookback_observations": 252,
+      "required_fields": [
+        "ps_ttm"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "sales_yield_history_z_252d",
+      "family": "value",
+      "formula": "(1/ps_ttm-mean252(1/ps_ttm))/population_std252(1/ps_ttm)",
+      "lookback_observations": 252,
+      "required_fields": [
+        "ps_ttm"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "sales_yield_change_63d",
+      "family": "value",
+      "formula": "1/ps_ttm_t-1/ps_ttm_(t-63)",
+      "lookback_observations": 64,
+      "required_fields": [
+        "ps_ttm"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "netcash_yield_history_rank_252d",
+      "family": "value",
+      "formula": "(count(prior 251 yields < current)+0.5*count(prior ties))/251, yield=1/pcf_ncf_ttm",
+      "lookback_observations": 252,
+      "required_fields": [
+        "pcf_ncf_ttm"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "netcash_yield_history_z_252d",
+      "family": "value",
+      "formula": "(1/pcf_ncf_ttm-mean252(1/pcf_ncf_ttm))/population_std252(1/pcf_ncf_ttm)",
+      "lookback_observations": 252,
+      "required_fields": [
+        "pcf_ncf_ttm"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "netcash_yield_change_63d",
+      "family": "value",
+      "formula": "1/pcf_ncf_ttm_t-1/pcf_ncf_ttm_(t-63)",
+      "lookback_observations": 64,
+      "required_fields": [
+        "pcf_ncf_ttm"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "roe_proxy_change_63d",
+      "family": "quality_proxy",
+      "formula": "(PB/PE)_t-(PB/PE)_(t-63)",
+      "lookback_observations": 64,
+      "required_fields": [
+        "pe_ttm",
+        "pb_mrq",
+        "ps_ttm",
+        "pcf_ncf_ttm"
+      ],
+      "bounds": null,
+      "interpretation": "Valuation-implied proxy change; not financial-report YoY growth",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "roe_proxy_stability_252d",
+      "family": "quality_proxy",
+      "formula": "-sample_std252(PB/PE)",
+      "lookback_observations": 252,
+      "required_fields": [
+        "pe_ttm",
+        "pb_mrq",
+        "ps_ttm",
+        "pcf_ncf_ttm"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "roe_proxy_trend_126d",
+      "family": "quality_proxy",
+      "formula": "126*OLS slope126(PB/PE)",
+      "lookback_observations": 126,
+      "required_fields": [
+        "pe_ttm",
+        "pb_mrq",
+        "ps_ttm",
+        "pcf_ncf_ttm"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "net_margin_proxy_change_63d",
+      "family": "quality_proxy",
+      "formula": "(PS/PE)_t-(PS/PE)_(t-63)",
+      "lookback_observations": 64,
+      "required_fields": [
+        "pe_ttm",
+        "pb_mrq",
+        "ps_ttm",
+        "pcf_ncf_ttm"
+      ],
+      "bounds": null,
+      "interpretation": "Valuation-implied proxy change; not financial-report YoY growth",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "net_margin_proxy_stability_252d",
+      "family": "quality_proxy",
+      "formula": "-sample_std252(PS/PE)",
+      "lookback_observations": 252,
+      "required_fields": [
+        "pe_ttm",
+        "pb_mrq",
+        "ps_ttm",
+        "pcf_ncf_ttm"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "net_margin_proxy_trend_126d",
+      "family": "quality_proxy",
+      "formula": "126*OLS slope126(PS/PE)",
+      "lookback_observations": 126,
+      "required_fields": [
+        "pe_ttm",
+        "pb_mrq",
+        "ps_ttm",
+        "pcf_ncf_ttm"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "netcash_margin_proxy_change_63d",
+      "family": "quality_proxy",
+      "formula": "(PS/PCF)_t-(PS/PCF)_(t-63)",
+      "lookback_observations": 64,
+      "required_fields": [
+        "pe_ttm",
+        "pb_mrq",
+        "ps_ttm",
+        "pcf_ncf_ttm"
+      ],
+      "bounds": null,
+      "interpretation": "Valuation-implied proxy change; not financial-report YoY growth",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "netcash_margin_proxy_stability_252d",
+      "family": "quality_proxy",
+      "formula": "-sample_std252(PS/PCF)",
+      "lookback_observations": 252,
+      "required_fields": [
+        "pe_ttm",
+        "pb_mrq",
+        "ps_ttm",
+        "pcf_ncf_ttm"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "netcash_margin_proxy_trend_126d",
+      "family": "quality_proxy",
+      "formula": "126*OLS slope126(PS/PCF)",
+      "lookback_observations": 126,
+      "required_fields": [
+        "pe_ttm",
+        "pb_mrq",
+        "ps_ttm",
+        "pcf_ncf_ttm"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "netcash_earnings_proxy_change_63d",
+      "family": "quality_proxy",
+      "formula": "(positive_PE/PCF)_t-(positive_PE/PCF)_(t-63)",
+      "lookback_observations": 64,
+      "required_fields": [
+        "pe_ttm",
+        "pb_mrq",
+        "ps_ttm",
+        "pcf_ncf_ttm"
+      ],
+      "bounds": null,
+      "interpretation": "Valuation-implied proxy change; not financial-report YoY growth",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "netcash_earnings_proxy_stability_252d",
+      "family": "quality_proxy",
+      "formula": "-sample_std252(positive_PE/PCF)",
+      "lookback_observations": 252,
+      "required_fields": [
+        "pe_ttm",
+        "pb_mrq",
+        "ps_ttm",
+        "pcf_ncf_ttm"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "netcash_earnings_proxy_trend_126d",
+      "family": "quality_proxy",
+      "formula": "126*OLS slope126(positive_PE/PCF)",
+      "lookback_observations": 126,
+      "required_fields": [
+        "pe_ttm",
+        "pb_mrq",
+        "ps_ttm",
+        "pcf_ncf_ttm"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "float_share_change_proxy_63d",
+      "family": "size",
+      "formula": "(volume/turnover)_t/(volume/turnover)_(t-63)-1",
+      "lookback_observations": 64,
+      "required_fields": [
+        "volume",
+        "turnover_ratio"
+      ],
+      "bounds": null,
+      "interpretation": "Includes share splits and float changes; not a pure issuance measure",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "float_share_change_proxy_252d",
+      "family": "size",
+      "formula": "(volume/turnover)_t/(volume/turnover)_(t-252)-1",
+      "lookback_observations": 253,
+      "required_fields": [
+        "volume",
+        "turnover_ratio"
+      ],
+      "bounds": null,
+      "interpretation": "Includes share splits and float changes; not a pure issuance measure",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "amount_to_float_cap_20d",
+      "family": "size",
+      "formula": "mean_20(amount)/(raw_close*volume/turnover)",
+      "lookback_observations": 20,
+      "required_fields": [
+        "amount",
+        "close",
+        "volume",
+        "turnover_ratio"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "amount_to_float_cap_60d",
+      "family": "size",
+      "formula": "mean_60(amount)/(raw_close*volume/turnover)",
+      "lookback_observations": 60,
+      "required_fields": [
+        "amount",
+        "close",
+        "volume",
+        "turnover_ratio"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "calendar_aligned_beta_20d",
+      "family": "market_relation",
+      "formula": "cov_20(stock return,CSI300 return)/var_20(CSI300 return); each stock link must be one session",
+      "lookback_observations": 21,
+      "required_fields": [
+        "OHLC",
+        "QFQ",
+        "session_id",
+        "CSI300"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "stock_observation_window_requires_all_return_links_single_exchange_session",
+      "origin": "new"
+    },
+    {
+      "name": "annual_idiosyncratic_vol_20d",
+      "family": "market_relation",
+      "formula": "sqrt(252*(var_20(r)-beta_20*cov_20(r,m)))",
+      "lookback_observations": 21,
+      "required_fields": [
+        "OHLC",
+        "QFQ",
+        "session_id",
+        "CSI300"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "stock_observation_window_requires_all_return_links_single_exchange_session",
+      "origin": "new"
+    },
+    {
+      "name": "calendar_aligned_beta_120d",
+      "family": "market_relation",
+      "formula": "cov_120(stock return,CSI300 return)/var_120(CSI300 return); each stock link must be one session",
+      "lookback_observations": 121,
+      "required_fields": [
+        "OHLC",
+        "QFQ",
+        "session_id",
+        "CSI300"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "stock_observation_window_requires_all_return_links_single_exchange_session",
+      "origin": "new"
+    },
+    {
+      "name": "annual_idiosyncratic_vol_120d",
+      "family": "market_relation",
+      "formula": "sqrt(252*(var_120(r)-beta_120*cov_120(r,m)))",
+      "lookback_observations": 121,
+      "required_fields": [
+        "OHLC",
+        "QFQ",
+        "session_id",
+        "CSI300"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "stock_observation_window_requires_all_return_links_single_exchange_session",
+      "origin": "new"
+    },
+    {
+      "name": "down_market_beta_60d",
+      "family": "market_relation",
+      "formula": "conditional beta on market down days within 60 observations, min 10 pairs; gaps excluded",
+      "lookback_observations": 61,
+      "required_fields": [
+        "OHLC",
+        "QFQ",
+        "session_id",
+        "CSI300"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "stock_observation_window_min10_single_session_conditional_pairs",
+      "origin": "new"
+    },
+    {
+      "name": "up_market_beta_60d",
+      "family": "market_relation",
+      "formula": "conditional beta on market up days within 60 observations, min 10 pairs; gaps excluded",
+      "lookback_observations": 61,
+      "required_fields": [
+        "OHLC",
+        "QFQ",
+        "session_id",
+        "CSI300"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "stock_observation_window_min10_single_session_conditional_pairs",
+      "origin": "new"
+    },
+    {
+      "name": "market_correlation_60d",
+      "family": "market_relation",
+      "formula": "corr_60(stock r,CSI300 r), consecutive-session pairs",
+      "lookback_observations": 61,
+      "required_fields": [
+        "OHLC",
+        "QFQ",
+        "session_id",
+        "CSI300"
+      ],
+      "bounds": [
+        -1,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "stock_observation_window_requires_all_return_links_single_exchange_session",
+      "origin": "new"
+    },
+    {
+      "name": "market_coskewness_60d",
+      "family": "market_relation",
+      "formula": "mean_60((r-mean(r))*(m-mean(m))^2)/(std0(r)*var0(m))",
+      "lookback_observations": 61,
+      "required_fields": [
+        "OHLC",
+        "QFQ",
+        "session_id",
+        "CSI300"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "stock_observation_window_requires_all_return_links_single_exchange_session",
+      "origin": "new"
+    },
+    {
+      "name": "market_relative_momentum_60d",
+      "family": "market_relation",
+      "formula": "stock return across 60 trade observations minus CSI300 return across exactly the same calendar endpoints",
+      "lookback_observations": 61,
+      "required_fields": [
+        "OHLC",
+        "QFQ",
+        "session_id",
+        "CSI300"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "stock_observation_endpoints_with_matched_market_calendar_endpoints",
+      "origin": "new"
+    },
+    {
+      "name": "down_market_beta_120d",
+      "family": "market_relation",
+      "formula": "conditional beta on market down days within 120 observations, min 10 pairs; gaps excluded",
+      "lookback_observations": 121,
+      "required_fields": [
+        "OHLC",
+        "QFQ",
+        "session_id",
+        "CSI300"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "stock_observation_window_min10_single_session_conditional_pairs",
+      "origin": "new"
+    },
+    {
+      "name": "up_market_beta_120d",
+      "family": "market_relation",
+      "formula": "conditional beta on market up days within 120 observations, min 10 pairs; gaps excluded",
+      "lookback_observations": 121,
+      "required_fields": [
+        "OHLC",
+        "QFQ",
+        "session_id",
+        "CSI300"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "stock_observation_window_min10_single_session_conditional_pairs",
+      "origin": "new"
+    },
+    {
+      "name": "market_correlation_120d",
+      "family": "market_relation",
+      "formula": "corr_120(stock r,CSI300 r), consecutive-session pairs",
+      "lookback_observations": 121,
+      "required_fields": [
+        "OHLC",
+        "QFQ",
+        "session_id",
+        "CSI300"
+      ],
+      "bounds": [
+        -1,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "stock_observation_window_requires_all_return_links_single_exchange_session",
+      "origin": "new"
+    },
+    {
+      "name": "market_coskewness_120d",
+      "family": "market_relation",
+      "formula": "mean_120((r-mean(r))*(m-mean(m))^2)/(std0(r)*var0(m))",
+      "lookback_observations": 121,
+      "required_fields": [
+        "OHLC",
+        "QFQ",
+        "session_id",
+        "CSI300"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "stock_observation_window_requires_all_return_links_single_exchange_session",
+      "origin": "new"
+    },
+    {
+      "name": "market_relative_momentum_120d",
+      "family": "market_relation",
+      "formula": "stock return across 120 trade observations minus CSI300 return across exactly the same calendar endpoints",
+      "lookback_observations": 121,
+      "required_fields": [
+        "OHLC",
+        "QFQ",
+        "session_id",
+        "CSI300"
+      ],
+      "bounds": null,
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "stock_observation_endpoints_with_matched_market_calendar_endpoints",
+      "origin": "new"
+    },
+    {
+      "name": "lagged_market_correlation_60d",
+      "family": "market_relation",
+      "formula": "corr60(stock r_t,CSI300 r_previous_stock_observation), each paired stock link consecutive",
+      "lookback_observations": 62,
+      "required_fields": [
+        "OHLC",
+        "QFQ",
+        "session_id",
+        "CSI300"
+      ],
+      "bounds": [
+        -1,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "stock_observation_window_requires_current_and_previous_links_single_session",
+      "origin": "new"
+    },
+    {
+      "name": "observation_gap_fraction_20d",
+      "family": "trading_activity",
+      "formula": "(session_id_t-session_id_(t-19))/(20-1)-1",
+      "lookback_observations": 20,
+      "required_fields": [
+        "session_id"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "one_price_bar_share_20d",
+      "family": "trading_activity",
+      "formula": "mean_20(raw_high==raw_low); not a legal limit-up detector",
+      "lookback_observations": 20,
+      "required_fields": [
+        "high",
+        "low"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "observation_gap_fraction_60d",
+      "family": "trading_activity",
+      "formula": "(session_id_t-session_id_(t-59))/(60-1)-1",
+      "lookback_observations": 60,
+      "required_fields": [
+        "session_id"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "one_price_bar_share_60d",
+      "family": "trading_activity",
+      "formula": "mean_60(raw_high==raw_low); not a legal limit-up detector",
+      "lookback_observations": 60,
+      "required_fields": [
+        "high",
+        "low"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "interpretation": "",
+      "status": "computed",
+      "availability": "signal-close values, usable next exchange session",
+      "window_clock": "valid_trade_observations_within_qfq_segment",
+      "origin": "new"
+    },
+    {
+      "name": "nonlinear_size_residual",
+      "family": "size",
+      "formula": "OLS residual of z(log_float_cap)^3 against [1,z(log_float_cap)] in current eligible cross section",
+      "required_fields": [
+        "log_float_mcap"
+      ],
+      "lookback_observations": 1,
+      "bounds": null,
+      "status": "computed",
+      "availability": "next session",
+      "origin": "new",
+      "interpretation": "Cross-sectional nonlinear size, not a new underlying data source",
+      "window_clock": "same_signal_date_known_research_eligible_cross_section"
+    },
+    {
+      "name": "value_momentum_interaction",
+      "family": "interactions",
+      "formula": "RankAvailable(earnings_yield_ttm)*RankAvailable(momentum_120d) within known eligible cross section; missing components stay missing",
+      "required_fields": [
+        "earnings_yield_ttm",
+        "momentum_120d"
+      ],
+      "lookback_observations": 1,
+      "bounds": [
+        -1,
+        1
+      ],
+      "status": "computed",
+      "availability": "next session",
+      "origin": "new",
+      "interpretation": "Multiplicative interaction; not independent information",
+      "window_clock": "same_signal_date_known_research_eligible_cross_section"
+    },
+    {
+      "name": "quality_value_interaction",
+      "family": "interactions",
+      "formula": "RankAvailable(roe_proxy)*RankAvailable(book_to_price_mrq) within known eligible cross section; missing components stay missing",
+      "required_fields": [
+        "roe_proxy",
+        "book_to_price_mrq"
+      ],
+      "lookback_observations": 1,
+      "bounds": [
+        -1,
+        1
+      ],
+      "status": "computed",
+      "availability": "next session",
+      "origin": "new",
+      "interpretation": "Multiplicative interaction; not independent information",
+      "window_clock": "same_signal_date_known_research_eligible_cross_section"
+    },
+    {
+      "name": "quality_momentum_interaction",
+      "family": "interactions",
+      "formula": "RankAvailable(roe_proxy)*RankAvailable(momentum_60d) within known eligible cross section; missing components stay missing",
+      "required_fields": [
+        "roe_proxy",
+        "momentum_60d"
+      ],
+      "lookback_observations": 1,
+      "bounds": [
+        -1,
+        1
+      ],
+      "status": "computed",
+      "availability": "next session",
+      "origin": "new",
+      "interpretation": "Multiplicative interaction; not independent information",
+      "window_clock": "same_signal_date_known_research_eligible_cross_section"
+    },
+    {
+      "name": "size_liquidity_interaction",
+      "family": "interactions",
+      "formula": "RankAvailable(log_float_mcap)*RankAvailable(turnover_mean_20d) within known eligible cross section; missing components stay missing",
+      "required_fields": [
+        "log_float_mcap",
+        "turnover_mean_20d"
+      ],
+      "lookback_observations": 1,
+      "bounds": [
+        -1,
+        1
+      ],
+      "status": "computed",
+      "availability": "next session",
+      "origin": "new",
+      "interpretation": "Multiplicative interaction; not independent information",
+      "window_clock": "same_signal_date_known_research_eligible_cross_section"
+    },
+    {
+      "name": "value_illiquidity_interaction",
+      "family": "interactions",
+      "formula": "RankAvailable(earnings_yield_ttm)*RankAvailable(amihud_20d) within known eligible cross section; missing components stay missing",
+      "required_fields": [
+        "earnings_yield_ttm",
+        "amihud_20d"
+      ],
+      "lookback_observations": 1,
+      "bounds": [
+        -1,
+        1
+      ],
+      "status": "computed",
+      "availability": "next session",
+      "origin": "new",
+      "interpretation": "Multiplicative interaction; not independent information",
+      "window_clock": "same_signal_date_known_research_eligible_cross_section"
+    }
+  ],
+  "pending_financial": [
+    {
+      "name": "roe_statement",
+      "family": "profitability",
+      "formula": "TTM net profit / average equity",
+      "status": "awaiting_statement_source",
+      "required_fields": [
+        "announcement_date",
+        "report_period",
+        "revision",
+        "statement_line_items"
+      ],
+      "availability": "next exchange session after actual announcement of each vintage; latest eligible report period",
+      "interpretation": "Not materialized, not zero-filled, not counted as a usable factor"
+    },
+    {
+      "name": "roa_statement",
+      "family": "profitability",
+      "formula": "TTM net profit / average assets",
+      "status": "awaiting_statement_source",
+      "required_fields": [
+        "announcement_date",
+        "report_period",
+        "revision",
+        "statement_line_items"
+      ],
+      "availability": "next exchange session after actual announcement of each vintage; latest eligible report period",
+      "interpretation": "Not materialized, not zero-filled, not counted as a usable factor"
+    },
+    {
+      "name": "roic_statement",
+      "family": "profitability",
+      "formula": "NOPAT / average invested capital",
+      "status": "awaiting_statement_source",
+      "required_fields": [
+        "announcement_date",
+        "report_period",
+        "revision",
+        "statement_line_items"
+      ],
+      "availability": "next exchange session after actual announcement of each vintage; latest eligible report period",
+      "interpretation": "Not materialized, not zero-filled, not counted as a usable factor"
+    },
+    {
+      "name": "gross_margin_statement",
+      "family": "profitability",
+      "formula": "TTM gross profit / TTM revenue",
+      "status": "awaiting_statement_source",
+      "required_fields": [
+        "announcement_date",
+        "report_period",
+        "revision",
+        "statement_line_items"
+      ],
+      "availability": "next exchange session after actual announcement of each vintage; latest eligible report period",
+      "interpretation": "Not materialized, not zero-filled, not counted as a usable factor"
+    },
+    {
+      "name": "operating_margin_statement",
+      "family": "profitability",
+      "formula": "TTM operating profit / TTM revenue",
+      "status": "awaiting_statement_source",
+      "required_fields": [
+        "announcement_date",
+        "report_period",
+        "revision",
+        "statement_line_items"
+      ],
+      "availability": "next exchange session after actual announcement of each vintage; latest eligible report period",
+      "interpretation": "Not materialized, not zero-filled, not counted as a usable factor"
+    },
+    {
+      "name": "cfo_to_profit_statement",
+      "family": "cash_quality",
+      "formula": "TTM CFO / TTM net profit",
+      "status": "awaiting_statement_source",
+      "required_fields": [
+        "announcement_date",
+        "report_period",
+        "revision",
+        "statement_line_items"
+      ],
+      "availability": "next exchange session after actual announcement of each vintage; latest eligible report period",
+      "interpretation": "Not materialized, not zero-filled, not counted as a usable factor"
+    },
+    {
+      "name": "accrual_to_assets_statement",
+      "family": "cash_quality",
+      "formula": "(TTM net profit-TTM CFO)/average assets",
+      "status": "awaiting_statement_source",
+      "required_fields": [
+        "announcement_date",
+        "report_period",
+        "revision",
+        "statement_line_items"
+      ],
+      "availability": "next exchange session after actual announcement of each vintage; latest eligible report period",
+      "interpretation": "Not materialized, not zero-filled, not counted as a usable factor"
+    },
+    {
+      "name": "fcf_to_assets_statement",
+      "family": "cash_quality",
+      "formula": "(TTM CFO-TTM capex)/average assets",
+      "status": "awaiting_statement_source",
+      "required_fields": [
+        "announcement_date",
+        "report_period",
+        "revision",
+        "statement_line_items"
+      ],
+      "availability": "next exchange session after actual announcement of each vintage; latest eligible report period",
+      "interpretation": "Not materialized, not zero-filled, not counted as a usable factor"
+    },
+    {
+      "name": "cfo_to_revenue_statement",
+      "family": "cash_quality",
+      "formula": "TTM CFO / TTM revenue",
+      "status": "awaiting_statement_source",
+      "required_fields": [
+        "announcement_date",
+        "report_period",
+        "revision",
+        "statement_line_items"
+      ],
+      "availability": "next exchange session after actual announcement of each vintage; latest eligible report period",
+      "interpretation": "Not materialized, not zero-filled, not counted as a usable factor"
+    },
+    {
+      "name": "cash_to_debt_statement",
+      "family": "cash_quality",
+      "formula": "cash / interest-bearing debt",
+      "status": "awaiting_statement_source",
+      "required_fields": [
+        "announcement_date",
+        "report_period",
+        "revision",
+        "statement_line_items"
+      ],
+      "availability": "next exchange session after actual announcement of each vintage; latest eligible report period",
+      "interpretation": "Not materialized, not zero-filled, not counted as a usable factor"
+    },
+    {
+      "name": "debt_to_assets_statement",
+      "family": "financial_health",
+      "formula": "total liabilities / total assets",
+      "status": "awaiting_statement_source",
+      "required_fields": [
+        "announcement_date",
+        "report_period",
+        "revision",
+        "statement_line_items"
+      ],
+      "availability": "next exchange session after actual announcement of each vintage; latest eligible report period",
+      "interpretation": "Not materialized, not zero-filled, not counted as a usable factor"
+    },
+    {
+      "name": "current_ratio_statement",
+      "family": "financial_health",
+      "formula": "current assets / current liabilities",
+      "status": "awaiting_statement_source",
+      "required_fields": [
+        "announcement_date",
+        "report_period",
+        "revision",
+        "statement_line_items"
+      ],
+      "availability": "next exchange session after actual announcement of each vintage; latest eligible report period",
+      "interpretation": "Not materialized, not zero-filled, not counted as a usable factor"
+    },
+    {
+      "name": "quick_ratio_statement",
+      "family": "financial_health",
+      "formula": "(current assets-inventory)/current liabilities",
+      "status": "awaiting_statement_source",
+      "required_fields": [
+        "announcement_date",
+        "report_period",
+        "revision",
+        "statement_line_items"
+      ],
+      "availability": "next exchange session after actual announcement of each vintage; latest eligible report period",
+      "interpretation": "Not materialized, not zero-filled, not counted as a usable factor"
+    },
+    {
+      "name": "interest_coverage_statement",
+      "family": "financial_health",
+      "formula": "TTM EBIT / TTM interest expense",
+      "status": "awaiting_statement_source",
+      "required_fields": [
+        "announcement_date",
+        "report_period",
+        "revision",
+        "statement_line_items"
+      ],
+      "availability": "next exchange session after actual announcement of each vintage; latest eligible report period",
+      "interpretation": "Not materialized, not zero-filled, not counted as a usable factor"
+    },
+    {
+      "name": "equity_multiplier_statement",
+      "family": "financial_health",
+      "formula": "assets / equity",
+      "status": "awaiting_statement_source",
+      "required_fields": [
+        "announcement_date",
+        "report_period",
+        "revision",
+        "statement_line_items"
+      ],
+      "availability": "next exchange session after actual announcement of each vintage; latest eligible report period",
+      "interpretation": "Not materialized, not zero-filled, not counted as a usable factor"
+    },
+    {
+      "name": "revenue_growth_yoy_statement",
+      "family": "growth_statement",
+      "formula": "TTM revenue / same-period TTM revenue one year earlier-1",
+      "status": "awaiting_statement_source",
+      "required_fields": [
+        "announcement_date",
+        "report_period",
+        "revision",
+        "statement_line_items"
+      ],
+      "availability": "next exchange session after actual announcement of each vintage; latest eligible report period",
+      "interpretation": "Not materialized, not zero-filled, not counted as a usable factor"
+    },
+    {
+      "name": "profit_growth_yoy_statement",
+      "family": "growth_statement",
+      "formula": "(TTM net profit-prior-year TTM net profit)/abs(prior-year TTM net profit)",
+      "status": "awaiting_statement_source",
+      "required_fields": [
+        "announcement_date",
+        "report_period",
+        "revision",
+        "statement_line_items"
+      ],
+      "availability": "next exchange session after actual announcement of each vintage; latest eligible report period",
+      "interpretation": "Not materialized, not zero-filled, not counted as a usable factor"
+    },
+    {
+      "name": "cfo_growth_yoy_statement",
+      "family": "growth_statement",
+      "formula": "(TTM CFO-prior-year TTM CFO)/abs(prior-year TTM CFO)",
+      "status": "awaiting_statement_source",
+      "required_fields": [
+        "announcement_date",
+        "report_period",
+        "revision",
+        "statement_line_items"
+      ],
+      "availability": "next exchange session after actual announcement of each vintage; latest eligible report period",
+      "interpretation": "Not materialized, not zero-filled, not counted as a usable factor"
+    },
+    {
+      "name": "asset_growth_yoy_statement",
+      "family": "growth_statement",
+      "formula": "assets / prior-year same-quarter assets-1",
+      "status": "awaiting_statement_source",
+      "required_fields": [
+        "announcement_date",
+        "report_period",
+        "revision",
+        "statement_line_items"
+      ],
+      "availability": "next exchange session after actual announcement of each vintage; latest eligible report period",
+      "interpretation": "Not materialized, not zero-filled, not counted as a usable factor"
+    },
+    {
+      "name": "roe_change_yoy_statement",
+      "family": "growth_statement",
+      "formula": "current statement ROE-prior-year same-quarter ROE",
+      "status": "awaiting_statement_source",
+      "required_fields": [
+        "announcement_date",
+        "report_period",
+        "revision",
+        "statement_line_items"
+      ],
+      "availability": "next exchange session after actual announcement of each vintage; latest eligible report period",
+      "interpretation": "Not materialized, not zero-filled, not counted as a usable factor"
+    },
+    {
+      "name": "asset_turnover_statement",
+      "family": "efficiency_statement",
+      "formula": "TTM revenue / average assets",
+      "status": "awaiting_statement_source",
+      "required_fields": [
+        "announcement_date",
+        "report_period",
+        "revision",
+        "statement_line_items"
+      ],
+      "availability": "next exchange session after actual announcement of each vintage; latest eligible report period",
+      "interpretation": "Not materialized, not zero-filled, not counted as a usable factor"
+    },
+    {
+      "name": "receivable_turnover_statement",
+      "family": "efficiency_statement",
+      "formula": "TTM revenue / average receivables",
+      "status": "awaiting_statement_source",
+      "required_fields": [
+        "announcement_date",
+        "report_period",
+        "revision",
+        "statement_line_items"
+      ],
+      "availability": "next exchange session after actual announcement of each vintage; latest eligible report period",
+      "interpretation": "Not materialized, not zero-filled, not counted as a usable factor"
+    },
+    {
+      "name": "inventory_turnover_statement",
+      "family": "efficiency_statement",
+      "formula": "TTM cost of goods sold / average inventory",
+      "status": "awaiting_statement_source",
+      "required_fields": [
+        "announcement_date",
+        "report_period",
+        "revision",
+        "statement_line_items"
+      ],
+      "availability": "next exchange session after actual announcement of each vintage; latest eligible report period",
+      "interpretation": "Not materialized, not zero-filled, not counted as a usable factor"
+    },
+    {
+      "name": "cash_conversion_cycle_statement",
+      "family": "efficiency_statement",
+      "formula": "receivable days+inventory days-payable days",
+      "status": "awaiting_statement_source",
+      "required_fields": [
+        "announcement_date",
+        "report_period",
+        "revision",
+        "statement_line_items"
+      ],
+      "availability": "next exchange session after actual announcement of each vintage; latest eligible report period",
+      "interpretation": "Not materialized, not zero-filled, not counted as a usable factor"
+    },
+    {
+      "name": "ebit_to_ev_statement",
+      "family": "enterprise_value",
+      "formula": "TTM EBIT / (total market cap+net debt)",
+      "status": "awaiting_statement_source",
+      "required_fields": [
+        "announcement_date",
+        "report_period",
+        "revision",
+        "statement_line_items"
+      ],
+      "availability": "next exchange session after actual announcement of each vintage; latest eligible report period",
+      "interpretation": "Not materialized, not zero-filled, not counted as a usable factor"
+    },
+    {
+      "name": "ebitda_to_ev_statement",
+      "family": "enterprise_value",
+      "formula": "TTM EBITDA / (total market cap+net debt)",
+      "status": "awaiting_statement_source",
+      "required_fields": [
+        "announcement_date",
+        "report_period",
+        "revision",
+        "statement_line_items"
+      ],
+      "availability": "next exchange session after actual announcement of each vintage; latest eligible report period",
+      "interpretation": "Not materialized, not zero-filled, not counted as a usable factor"
+    },
+    {
+      "name": "fcf_yield_statement",
+      "family": "enterprise_value",
+      "formula": "TTM free cash flow / total market cap",
+      "status": "awaiting_statement_source",
+      "required_fields": [
+        "announcement_date",
+        "report_period",
+        "revision",
+        "statement_line_items"
+      ],
+      "availability": "next exchange session after actual announcement of each vintage; latest eligible report period",
+      "interpretation": "Not materialized, not zero-filled, not counted as a usable factor"
+    }
+  ],
+  "source_notes": {
+    "BaoStock_profit": "https://baostock.com/mainContent?file=seasonProfit.md",
+    "CCI": "https://tulipindicators.org/cci",
+    "MFI": "https://tulipindicators.org/mfi"
+  },
+  "financial_policy": "Existing 4 daily valuation inputs inherit vendor availability assumption. Quarterly statement fields absent; no proxy is relabeled as true statement data.",
+  "clock_annotation_version": "v1",
+  "initial_source_probe": {
+    "www.baostock.com:10030": "connection timed out on 2026-12-01; no financial statement rows downloaded"
+  },
+  "fundamental_source_probe": {
+    "endpoint": "public-api.baostock.com:10030",
+    "status": "login_and_2019_profit_query_succeeded",
+    "sample_rows": 1,
+    "sample_path": "data/a_share_full/financial_source_probe_v29/profit_sh600519_2019q3.parquet",
+    "sample_sha256": "a94282e89f37a3e7a33e852272b6bbfc7ceb12bad351084cc4055be33e5044a0",
+    "sample_announcement": "2019-10-16",
+    "sample_earliest_use": "2019-10-17",
+    "included_in_training_pool": false,
+    "reason": "Single-company source/schema probe is not full-market historical statement coverage; no report-vintage backfill has been performed.",
+    "holdout_accessed": false,
+    "latest_requested_report_period": "2019-09-30",
+    "unit_policy": "Preserve raw provider units; validate before deriving monetary statement factors."
+  }
+}

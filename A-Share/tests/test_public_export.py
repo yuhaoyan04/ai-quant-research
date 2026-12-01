@@ -30,6 +30,8 @@ def source(tmp_path, monkeypatch):
         "src/__pycache__/cache.py": b"cached",
         "src/package.egg-info/PKG-INFO": b"installed metadata",
         "config/research.yaml": b"seed: 42\n",
+        "config/factor_catalog_v32.json": b'{"computed":[]}',
+        "config/unlisted_payload.json": b'{"private":"excluded"}',
         ".env": b"LOCAL_CREDENTIAL=example-only\n",
     }.items():
         p = root / name
@@ -44,6 +46,8 @@ def test_export_excludes_local_payloads_and_keeps_only_report_figures(source, tm
     out = tmp_path / "public"
     receipt = module.export(out)
     assert (out / "src/code.py").exists() and (out / "config/research.yaml").exists()
+    assert (out / "config/factor_catalog_v32.json").exists()
+    assert not (out / "config/unlisted_payload.json").exists()
     assert not (out / "data").exists() and not (out / ".env").exists()
     assert (
         not (out / "src/model.joblib").exists()

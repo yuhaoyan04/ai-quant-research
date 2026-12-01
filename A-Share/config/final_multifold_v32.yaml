@@ -1,0 +1,27 @@
+protocol: final_multifold_v32
+output: data/processed/a_share_final_multifold_v32
+prepared: data/processed/a_share_seasoned_inputs_repaired_v24
+labels: data/processed/a_share_platform_labels_v28
+daily: data/processed/a_share_repaired_research_v24
+market_context: data/processed/a_share_market_exposure_scores_repaired_v24
+reuse_market: data/processed/a_share_platform_study_v28/backtest_full_v2/batch_00/market
+reference: config/close5d_framework_transfer_repaired_v24.yaml
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+folds: [2020, 2021, 2022, 2023, 2024]
+training_start: '2010-01-01'
+label: vwap5d
+common_cohort: Valid 1d/5d endpoints; both label-known dates strictly precede each cutoff. Five-day maturity is binding; no 10d purge.
+factors: Original 61 columns from prepared manifest, fixed identically for all folds; 261 remains a candidate library.
+methods: [direction_equal, ic_weight, ols, ridge, lasso, elasticnet, rf, extratrees, xgb_ref, xgb_final, xgb_zscore, xgb_1d]
+final_model: {n_estimators: 300, max_depth: 5, learning_rate: 0.035, min_child_weight: 256, subsample: 0.75, colsample_bytree: 0.8, reg_lambda: 100, tree_method: hist, max_bin: 128, random_state: 42}
+preprocessing: {primary: rankx, alternative: zscore, zscore_clip: 3, median_fill: contemporaneous, all_missing: 0}
+training_target: Subtract the full matured training-day median, never the research-period median for fitting.
+market_head: Ridge alpha=0.01*training_days; training-only imputation, scaling, prediction quartiles and mean exposure.
+portfolio_variants: [framework, no_market, constant_market, pure_equal, positive_raw, softmax_raw, pure_equal_market, positive_raw_market]
+portfolio_primary: framework
+execution: 100m CNY, long only, five sleeves, original buffers, historical fees, half-tick spread, 5 percent volume cap, actual cash and partial fills.
+walkforward: Annual refit scores stitched by signal year; continuous account, no capital reset, primary/no_market/positive_raw.
+factor_diagnostics: Training-IC-only decile assignment; signed IC raw groups and absolute IC direction-aligned groups, plus stock factor-decile labels. Forward 5d label averages never compounded into NAV.
+statistics: Median/min/max across five overlapping test periods are descriptive, not five independent validations; include annual nonoverlapping slices and continuous walkforward.
+selection: Primary candidate fixed before this study; no hyperparameter search and no holdout opening.

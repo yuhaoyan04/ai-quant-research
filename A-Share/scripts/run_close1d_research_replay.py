@@ -346,6 +346,12 @@ def rolling_targets(book, r, refresh, ranked, policy, weights, today, previous, 
             if policy.weighting == "score_tilt":
                 alpha = scores.select(sleeve.members, policy.output_transform, policy.transformed_score_bps)
                 weights = tuple(dec(weight) for weight in score_tilt(alpha))
+            elif policy.weighting in {"positive_raw", "softmax_raw"}:
+                from quant_research.multifold_protocol import direct_weights
+                alpha = scores.select(sleeve.members, "raw", policy.transformed_score_bps)
+                invested = float(sum(weights))
+                mode = "positive" if policy.weighting == "positive_raw" else "softmax"
+                weights = tuple(dec(weight * invested) for weight in direct_weights(alpha, mode))
             else:
                 weights = sleeve_optimized_weights(book, refresh, r, sleeve.members, today, status,
                                                     budget, nav, history, signal, scores, policy, liquidity_history)
@@ -766,7 +772,7 @@ def plot_curves(curves: pd.DataFrame, summary: pd.DataFrame, path: Path) -> None
         values = sub.nav / sub.nav.iloc[0]
         rankx = transform == "rankx"
         color, linestyle = colors.get(method, palette[i % len(palette)]), "-" if rankx else "--"
-        transform_label = {"rankx": "RankX", "zscore": "z-score", "raw": "Raw X"}[transform]
+        transform_label = {"rankx": "RankX", "zscore": "z-score", "raw": "Raw X"}.get(transform, transform)
         label = f"{transform_label} {aliases.get(method, method.replace('_', ' '))}"
         top.plot(sub.trade_date, values, label=label,
                  color=color, linestyle=linestyle, linewidth=1.65 if method == "direction_equal" else 1.15, alpha=.9)
@@ -774,7 +780,7 @@ def plot_curves(curves: pd.DataFrame, summary: pd.DataFrame, path: Path) -> None
             bottom.plot(sub.trade_date, (values / values.cummax() - 1) * 100, color=color, linestyle=linestyle,
                         label=label)
     top.axhline(1, linewidth=.7, color="#9ca3af")
-    fig.suptitle("A-share signals | 2020–2024 research replay")
+    fig.suptitle(f"A-share signals | {curves.trade_date.min():%Y-%m-%d} to {curves.trade_date.max():%Y-%m-%d}")
     top.set(ylabel="NAV (initial = 1)")
     bottom.set(ylabel="Drawdown (%)", xlabel="Research test period")
     top.legend(ncol=4, loc="lower left", bbox_to_anchor=(0, 1.015, 1, 0.1), mode="expand",
@@ -793,11 +799,13 @@ def plot_curves(curves: pd.DataFrame, summary: pd.DataFrame, path: Path) -> None
 def run(source: Path, output: Path, workers: int, events: Path | None = None, strategy: str | None = None,
         delisted_valuation: str | None = None, slippage: str | None = None,
         st_exit_discount_bps: float | None = None, portfolio_config: Path | None = None,
-        external_exposure: Path | None = None) -> None:
+        external_exposure: Path | None = None, replay_config: Path | None = None,
+        planning_market: Path | None = None) -> None:
     manifest_path = source / "manifest.json"
     receipt = load_json(manifest_path)
     valuation = delisted_valuation or ("zero" if "listing_notices_sha256" in receipt else "carry_last")
-    config = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
+    effective_config = replay_config or CONFIG
+    config = yaml.safe_load(effective_config.read_text(encoding="utf-8"))
     if slippage:
         config["execution"]["slippage"] = slippage
     minimum_age = receipt.get("minimum_listing_age_days", 0)
@@ -811,7 +819,7 @@ def run(source: Path, output: Path, workers: int, events: Path | None = None, st
     first, last = config["first_mark"], config["last_mark"]
     if (receipt["holdout_accessed"] or receipt["first_session"] != str(first) or receipt["last_session"] != str(last)
             or last >= date(2025, 1, 1)):
-        raise ValueError("Replay requires the sealed 2020–2024 staging range")
+        raise ValueError("Replay requires matching research-only staging dates ending before 2025")
     for f, expected in receipt["files"].items():
         if sha256_file(source / f) != expected:
             raise ValueError(f"Staging content changed: {f}")
@@ -873,7 +881,16 @@ def run(source: Path, output: Path, workers: int, events: Path | None = None, st
             raise ValueError("Capacity penalties require the tiered participation model")
         need_planning = any(portfolios[name].adaptive_min is not None or portfolios[name].tail_rank_bonus
                             for name in choices if name in portfolios)
-        liquidity_history = window_liquidity(m) if need_capacity or need_planning else None
+        planning_source = None
+        if planning_market is not None:
+            warm = pd.read_parquet(planning_market, filters=[("trade_date", "<=", pd.Timestamp(last))])
+            if warm.trade_date.max() >= pd.Timestamp("2025-01-01"):
+                raise ValueError("Planning history crossed the sealed boundary")
+            planning_source = sha256_file(planning_market)
+        else:
+            warm = m
+        liquidity_history = window_liquidity(warm) if need_capacity or need_planning else None
+        del warm
         del m, ranks
         need_risk = any(portfolios[name].weighting != "score_tilt" for name in optimization_scores) or any(portfolios[name].volatility_weight_power for name in choices if name in portfolios)
         risk_history = read_return_history(DAILY, load_json(DAILY / "manifest.json"), last) if need_risk else None
@@ -940,7 +957,7 @@ def run(source: Path, output: Path, workers: int, events: Path | None = None, st
         files = [p for p in output.rglob("*") if p.is_file() and p.suffix in {".csv", ".png", ".parquet"}]
         manifest = {"protocol": config["protocol"], "holdout_accessed": False, "sessions": len(sessions),
                     "first_mark": str(first), "last_mark": str(last), "strategy_count": len(completed),
-                    "replay_config_sha256": sha256_file(CONFIG), "execution_config_sha256": sha256_file(EXECUTION_CONFIG),
+                    "replay_config_sha256": sha256_file(effective_config), "planning_market_sha256": planning_source, "execution_config_sha256": sha256_file(EXECUTION_CONFIG),
                     "market_sha256": sha256_file(manifest_path), "runner_sha256": sha256_file(Path(__file__)),
                     "listing_notices_sha256": listing_digest, "delisted_valuation": valuation,
                     "execution": config["execution"],

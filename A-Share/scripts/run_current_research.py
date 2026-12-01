@@ -31,6 +31,36 @@ def main():
     p.add_argument("--workers", type=int, default=48)
     a = p.parse_args()
     current = yaml.safe_load((ROOT / "config/current_research.yaml").read_text())
+    if current["version"] == "final_multifold_v32":
+        phases = {
+            "all": [("research_final_multifold.py", [])],
+            "fit": [("fit_final_multifold.py", ["--phase", "fit", "--workers", "6"])],
+            "prepare": [("fit_final_multifold.py", ["--phase", "prepare"])],
+            "execution": [
+                ("complete_final_multifold.py", ["--workers", "12"]),
+                ("run_final_walkforward.py", []),
+            ],
+            "analysis": [
+                ("analyze_final_factors.py", []),
+                ("analyze_final_multifold.py", []),
+                ("publish_final_multifold.py", []),
+            ],
+            "audit": [("analyze_final_multifold.py", [])],
+        }
+        if a.phase not in phases:
+            p.error(
+                "This historical phase belongs to v24; active v32 supports all/prepare/fit/execution/analysis/audit"
+            )
+        require_sealed_research_policy(
+            yaml.safe_load((ROOT / current["framework_config"]).read_text())
+        )
+        for script, arguments in phases[a.phase]:
+            subprocess.run(
+                [sys.executable, str(ROOT / "scripts" / script), *arguments],
+                cwd=ROOT,
+                check=True,
+            )
+        return
     config = ROOT / current["framework_config"]
     cfg = yaml.safe_load(config.read_text())
     require_sealed_research_policy(cfg)

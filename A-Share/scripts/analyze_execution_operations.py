@@ -69,7 +69,7 @@ def audit_case(row):
     f = pd.read_parquet(path / "fills.parquet")
     o = pd.read_parquet(path / "orders.parquet")
     events = pd.read_parquet(path / "order_events.parquet")
-    assert len(n) == 1212 and pd.to_datetime(n.trade_date).max() < pd.Timestamp(
+    assert len(n) == row.get("expected_sessions", 1212) and pd.to_datetime(n.trade_date).max() < pd.Timestamp(
         "2025-01-01"
     )
     assert (

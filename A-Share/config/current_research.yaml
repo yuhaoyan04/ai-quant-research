@@ -1,36 +1,33 @@
-version: repaired_research_v24
-status: active_repaired_training_v24_execution_v27
+version: final_multifold_v32
+status: active_historical_research_not_holdout_approved
 access_policy: config/research_access_policy.yaml
-preprocessing_config: config/close1d_repaired_v24.yaml
-framework_config: config/close5d_framework_transfer_repaired_v24.yaml
+framework_config: config/final_multifold_v32.yaml
+entry: scripts/research_final_multifold.py
 daily: data/processed/a_share_repaired_research_v24
 five_minute: data/processed/a_share_repaired_research_v24/five_minute
 prepared: data/processed/a_share_seasoned_inputs_repaired_v24
-labels: data/processed/a_share_execution_window_labels_repaired_v24
-stock_scores: data/processed/a_share_framework_transfer_scores_repaired_v24
-market_scores: data/processed/a_share_market_exposure_scores_repaired_v24
-results: data/processed/a_share_framework_transfer_repaired_v24
+labels: data/processed/a_share_platform_labels_v28
+factor_columns: config/final_factor_columns_v32.yaml
+factor_count: 61
+stock_model: xgb_final
+stock_scores: data/processed/a_share_final_multifold_v32/fold_{year}/scores
+market_scores: data/processed/a_share_final_multifold_v32/fold_{year}/controller
+results: data/processed/a_share_final_multifold_v32
 holdout:
   state: SEALED
   start_inclusive: '2025-01-01'
   outcome_evaluation_enabled: false
   final_protocol_confirmation_required: true
-legacy_versions: Reproduction and paired controls only; current research must use
-  this pointer.
-execution_config: config/complete_decisions_v27.yaml
 execution_variant: half_tick
-execution_results: data/processed/a_share_complete_decisions_v27
-candidate_study_config: config/feature_platform_v28.yaml
-candidate_study_results: data/processed/a_share_platform_study_v28
-candidate_promotion: Not promoted; preserve the v27 reference until an explicit protocol
-  decision.
+execution: Same historical v27 contract; dated fold configs and policies generated
+  under each fold/backtest.
+legacy_reference:
+  training: config/close5d_framework_transfer_repaired_v24.yaml
+  execution: config/complete_decisions_v27.yaml
 candidate_factor_library: data/processed/a_share_factor_library_v29
-candidate_factor_selection: data/processed/a_share_factor_library_v29/selections/train_pruned_rankx.yaml
-candidate_factor_policy: Raw candidates only; existing model/execution reference unchanged.
-  Selection uses pre-2020 X, never test outcomes.
-candidate_rich_factor_study: data/processed/a_share_rich_factor_study_v30
-candidate_rich_factor_promotion: Not promoted; paired historical research only; 2025/2026
-  remain SEALED.
-candidate_model_attribution: data/processed/a_share_model_attribution_v31
-candidate_model_attribution_promotion: Not promoted; all historical recipes retained;
-  holdout remains SEALED.
+historical_studies:
+- config/feature_platform_v28.yaml
+- config/rich_factor_study_v30.yaml
+- config/model_attribution_v31.yaml
+selection: Reference fixed before the new five-fold run; do not select a different
+  model for each test interval.

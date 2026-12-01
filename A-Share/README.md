@@ -6,9 +6,9 @@
 
 ## 研究边界
 
-- 研究训练主要使用 2010–2019 年已成熟标签，回放为 2020–2024 年；2006–2009 年用于历史预热。
+- 研究采用 2020、2021、2022、2023、2024 五个切分点；训练从 2010 年扩展，测试均截至 2024 年。2006–2009 年用于历史预热。
 - 2025、2026 年保持封存，不参与当前拟合、选型或新增收益评估。旧项目曾查看部分历史结果，当前隔离不等于从未查看的独立验证。
-- 正式参考与候选实验分开登记：[当前入口](config/current_research.yaml)。261 列因子库及参数研究没有自动替换正式参考。
+- 当前五组研究入口：[固定协议](config/final_multifold_v32.yaml)；[当前入口](config/current_research.yaml) 与报告均使用 61 列 RankX / VWAP5d 固定参考。261 列保持候选库，旧研究归档不覆盖。
 - 财务可用日期采用已约定的供应商假设；企业行动仍有比例代理；五分钟行情不能还原盘口队列。结果属于历史模拟。
 
 ## 仓库包含什么
@@ -48,7 +48,7 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q
 
 | 工作 | 固定设置 | 入口 |
 |---|---|---|
-| 修订后的正式研究链 | `config/current_research.yaml` | `python scripts/run_current_research.py --phase all` |
+| 五组切分、purge、模型/市场头对照、连续回放与报告 | `config/final_multifold_v32.yaml` | `python scripts/research_final_multifold.py` |
 | 93 列因子、预处理、模型与持仓对照 | `config/feature_platform_v28.yaml` | `python scripts/run_platform_research.py --phase all` |
 | 261 列原始因子库、公式审计与训练期筛选 | `config/rich_factor_library_v29.yaml` | `python scripts/run_factor_library.py --phase all` |
 | 61/93/261/220 列的匹配比较 | `config/rich_factor_study_v30.yaml` | `python scripts/run_rich_factor_research.py` |
@@ -63,7 +63,7 @@ python scripts/publish_model_attribution.py
 
 v31 的信号与拟合诊断位于 `scripts/diagnose_model_attribution.py`，实际树容量位于 `scripts/inspect_model_attribution_trees.py`。上述命令不提供留出期自动评估选项。
 
-冻结结果通过模型、输入、源码和账本的散列登记；更改数据或设置应建立新版本，避免覆盖既有归档。详细前置步骤及各版本区别见报告的“文件入口与复跑”。
+冻结结果通过模型、输入、源码和账本的散列登记；更改数据或设置应建立新版本，避免覆盖既有归档。v32 按 fit → post-fit → 回放 → 因子诊断 → 账本检查 → 报告顺序执行，避免同一分数文件出现并行写入。中文图可用 `python scripts/publish_final_multifold.py --font /path/to/NotoSansCJKsc-Regular.otf` 生成。
 
 ## 本地数据布局
 
@@ -75,7 +75,8 @@ data/
     ├── a_share_seasoned_inputs_repaired_v24/  # 合格截面、预处理和标签键
     ├── a_share_factor_library_v29/            # 261 列原始因子
     ├── a_share_rich_factor_study_v30/         # 因子池配对研究
-    └── a_share_model_attribution_v31/         # 参数、分支与持仓归因
+    ├── a_share_model_attribution_v31/         # 参数、分支与持仓归因
+    └── a_share_final_multifold_v32/           # 五组拟合、95 回放、连续账户和审计
 ```
 
 分钟数据的不可变基档与修订层通过 `quant_research.repaired_data.read_five_minute` 读取。因子库原值读取示例：

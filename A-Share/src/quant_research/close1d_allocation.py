@@ -70,12 +70,13 @@ def read_portfolios(path: Path, sources: set[str], depth: int) -> dict[str, Port
         flexible = p.entry_gate is not None or p.retain_amount_20d is not None or p.adaptive_min is not None or p.overlap_rank_bonus or p.tail_rank_bonus
         if (not re.fullmatch(r"[a-z0-9][a-z0-9_]*", key) or p.source not in sources
                 or not 1 <= p.top_k <= p.depth <= depth or not 0 <= p.rebalance_offset < p.rebalance_every
-                or not 0 <= p.weight_band < 1 or p.weighting not in {"equal", "rank", "score_tilt"}
+                or not 0 <= p.weight_band < 1 or p.weighting not in {"equal", "rank", "score_tilt", "positive_raw", "softmax_raw"}
                 or p.initial_cash_cny is not None and p.initial_cash_cny <= 0
                 or p.sleeves < 1 or p.sleeves > 1 and (p.rebalance_every != 1 or p.rebalance_offset != 0)
                 or p.output_transform not in {None, "raw", "zscore", "rank"}
                 or p.output_transform is not None and p.sleeves < 2
                 or p.weighting == "score_tilt" and (p.output_transform is None or p.capacity_penalty_bps)
+                or p.weighting in {"positive_raw", "softmax_raw"} and (p.output_transform != "raw" or p.capacity_penalty_bps or p.volatility_weight_power)
                 or (p.hard_exit_rank is None) != (p.max_replacements is None)
                 or p.hard_exit_rank is not None and (p.sleeves < 2 or p.exit_rank is None
                     or not p.top_k <= p.exit_rank <= p.hard_exit_rank
@@ -107,7 +108,8 @@ def read_portfolios(path: Path, sources: set[str], depth: int) -> dict[str, Port
                 or p.max_account_name_weight is not None and (p.sleeves < 2 or not 0 < p.max_account_name_weight <= 1)
                 or type(p.average_fill_price) is not bool or type(p.expire_window_orders) is not bool
                 or not 0 < p.transformed_score_bps < float("inf")
-                or flexible and (p.sleeves < 2 or p.weighting != "equal" or p.output_transform is not None
+                or flexible and (p.sleeves < 2 or p.weighting not in {"equal", "positive_raw", "softmax_raw"}
+                                 or p.output_transform is not None and p.weighting not in {"positive_raw", "softmax_raw"}
                                  or p.sector_limit is not None)
                 or p.retain_amount_20d is not None and not 0 < p.retain_amount_20d <= p.minimum_amount_20d
                 or type(p.overlap_rank_bonus) is not int or p.overlap_rank_bonus < 0
@@ -176,7 +178,7 @@ def choose_breadth(choices: list[tuple[int, list[str]]], attainable: dict[str, f
 
 def target_weights(top_k: int, weighting: str) -> tuple[Decimal, ...]:
     equal = Decimal(1) / top_k
-    if weighting in {"equal", "score_tilt"} or top_k == 1:
+    if weighting in {"equal", "score_tilt", "positive_raw", "softmax_raw"} or top_k == 1:
         return (equal,) * top_k
     return tuple(equal * (Decimal("1.5") - Decimal(i) / (top_k - 1)) for i in range(top_k))
 

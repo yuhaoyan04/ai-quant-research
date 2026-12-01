@@ -120,6 +120,17 @@ def external_exposures(root: Path, last: date) -> tuple[dict, dict]:
         raise ValueError("Invalid external exposure dates or modes")
     if not np.isfinite(frame[modes]).all().all() or not ((frame[modes]>=0)&(frame[modes]<=1)).all().all():
         raise ValueError("External exposure must remain finite and long only")
+    if "training_segments" in receipt:
+        covered = np.zeros(len(frame), dtype=int)
+        for segment in receipt["training_segments"]:
+            start = pd.Timestamp(segment["signal_start"])
+            end = pd.Timestamp(segment["signal_end_exclusive"])
+            cutoff = pd.Timestamp(segment["training_cutoff_exclusive"])
+            if not pd.Timestamp(segment["last_label_known"]) < cutoff <= start < end:
+                raise ValueError("Stitched exposure used an immature or future training label")
+            covered += (frame.trade_date.ge(start) & frame.trade_date.lt(end)).to_numpy()
+        if not (covered == 1).all():
+            raise ValueError("Stitched exposure segments must cover every signal once")
     frame=frame.loc[frame.trade_date.le(pd.Timestamp(last))]
     frame.trade_date=frame.trade_date.dt.date
     values={mode:dict(zip(frame.trade_date,frame[mode],strict=True)) for mode in modes}

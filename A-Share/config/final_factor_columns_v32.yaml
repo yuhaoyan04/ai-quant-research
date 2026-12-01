@@ -1,0 +1,75 @@
+protocol: final_multifold_v32
+factor_count: 61
+factor_columns:
+- float_mcap_est
+- log_float_mcap
+- log_float_shares
+- float_mcap_change_20d
+- momentum_5d
+- momentum_20d
+- momentum_60d
+- momentum_120d
+- momentum_252d_skip21d
+- momentum_240d
+- momentum_126d_skip21d
+- momentum_accel_20_60d
+- trend_slope_60d
+- trend_r2_60d
+- up_day_ratio_60d
+- market_relative_momentum_20d
+- volatility_20d
+- volatility_60d
+- downside_volatility_60d
+- amplitude_20d
+- parkinson_volatility_20d
+- volatility_120d
+- volatility_ratio_20_60d
+- max_drawdown_60d
+- garman_klass_volatility_20d
+- max_return_20d
+- market_beta_60d
+- market_residual_vol_60d
+- ma_gap_20d
+- ma_gap_60d
+- rsi_14d
+- macd_12_26_pct
+- macd_signal_9_pct
+- macd_hist_pct
+- bollinger_pct_b_20d
+- atr_14d_pct
+- amount_mean_20d
+- turnover_mean_20d
+- amihud_20d
+- volume_ratio_5_20d
+- amount_mean_60d
+- turnover_std_20d
+- turnover_surprise_20d
+- volume_surprise_20d
+- zero_return_share_20d
+- reversal_1d
+- reversal_5d
+- reversal_10d
+- reversal_20d
+- reversal_overnight_1d
+- reversal_intraday_1d
+- up_volume_share_20d
+- momentum_quality_60d
+- earnings_yield_ttm
+- book_to_price_mrq
+- sales_yield_ttm
+- net_cashflow_yield_ttm
+- roe_proxy
+- net_margin_proxy
+- net_cashflow_margin_proxy
+- net_cashflow_to_earnings_proxy
+families:
+  size: 4
+  momentum: 12
+  market_relation: 3
+  risk: 10
+  technical: 8
+  liquidity: 10
+  reversal: 6
+  value: 4
+  quality_proxy: 4
+selection: fixed before five-fold evaluation, not reselected by fold test returns
