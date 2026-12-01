@@ -1,0 +1,19 @@
+protocol: close1d_test_portfolio_replay_v1
+fold: "2020"
+first_mark: 2020-01-02
+last_mark: 2024-12-31
+allocation:
+  top_k: 100
+  target_weight: 0.01
+  price_protection_bps: 100
+  pending_policy: cancel_then_rebalance_from_actual_positions
+  reference_fallback: market_open_reference_pre_close
+execution:
+  participation: 0.05
+  fees: historical
+  slippage: adverse
+historical_proxies:
+  corporate_action: pre_close_reference_reinvestment
+  venue_limit: regular_board_and_30_calendar_day_listing_age
+  pretrade_st: previous_session_status
+  stale_mark: carry_last_mark

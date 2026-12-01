@@ -1,0 +1,36 @@
+protocol: a_share_market_exposure_aligned_v21
+output: data/processed/a_share_market_exposure_aligned_v21
+sources:
+  aligned: data/processed/a_share_execution_window_scores_v8
+execution:
+  reuse_market: data/processed/a_share_market_exposure_v21/timing_market
+  listing_notices: data/a_share_full/delisting_notices_research_v2/listing_notices.csv
+  benchmarks: data/processed/a_share_framework_benchmarks_v1/daily.parquet
+  candidate_depth: 2400
+  portfolio_candidate_depth: 2400
+base:
+  initial_cash_cny: 100000000
+  sleeves: 5
+  top_k: 200
+  exit_rank: 1300
+  weight_band: 0.4
+  overlap_rank_bonus: 120
+  exposure_mode: dual_hysteresis
+  adaptive_min: 40
+  adaptive_step: 20
+  max_participation: 0.05
+  volatility_weight_power: 1
+variants:
+  cap05_hysteresis: {}
+  cap05_ridge:
+    exposure_mode: external_ridge
+  cap03_ridge:
+    max_participation: 0.03
+    exposure_mode: external_ridge
+  cap05_ridge_cost200:
+    slippage_multiplier: 2
+    exposure_mode: external_ridge
+signals:
+  aligned:
+  - rankx_aligned_new_defensive_vwap5d
+external_exposure: data/processed/a_share_market_exposure_scores_v21

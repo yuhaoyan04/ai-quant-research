@@ -1,0 +1,81 @@
+protocol: a_share_liquidity_v5
+result_root: data/processed/a_share_liquidity_v5
+execution:
+  reuse_market: data/processed/a_share_sharpe_v4/controls_market
+  listing_notices: data/a_share_full/delisting_notices_research_v2/listing_notices.csv
+  benchmarks: data/processed/a_share_framework_benchmarks_v1/daily.parquet
+  candidate_depth: 2400
+  portfolio_candidate_depth: 2400
+  slippage: vwap_with_impact
+  st_exit_discount_bps: 50
+base: {initial_cash_cny: 100000000, sleeves: 5, top_k: 250, exit_rank: 900, weight_band: 0.40}
+families:
+  boost:
+    source: rankx_boost_lowvol_vwap5d
+    scores: data/processed/a_share_sharpe_scores_v4/boost_extension
+    exposure_mode: dual_trend
+    reference: rankx_boost_lowvol_vwap5d__k450_ref
+  quality:
+    source: rankx_defensive_quality_vwap5d
+    scores: data/processed/a_share_sharpe_scores_v4/defensive_extension
+    exposure_mode: dual_hysteresis
+    reference: rankx_defensive_quality_vwap5d__k450_ref
+hard_variants:
+  enter30: {minimum_amount_20d: 30000000, retain_amount_20d: 20000000}
+  enter60: {minimum_amount_20d: 60000000, retain_amount_20d: 40000000}
+  enter100: {minimum_amount_20d: 100000000, retain_amount_20d: 70000000}
+  k350_enter60: {top_k: 350, exit_rank: 1150, minimum_amount_20d: 60000000, retain_amount_20d: 40000000}
+  k350_enter100: {top_k: 350, exit_rank: 1150, minimum_amount_20d: 100000000, retain_amount_20d: 70000000}
+  overlap60: {overlap_rank_bonus: 60}
+  overlap120: {overlap_rank_bonus: 120}
+  k350_overlap120: {top_k: 350, exit_rank: 1150, overlap_rank_bonus: 120}
+  overlap_enter60: {overlap_rank_bonus: 120, minimum_amount_20d: 60000000, retain_amount_20d: 40000000}
+  adaptive: {top_k: 350, exit_rank: 1150, adaptive_min: 150}
+  adaptive_enter60: {top_k: 350, exit_rank: 1150, adaptive_min: 150, minimum_amount_20d: 60000000, retain_amount_20d: 40000000}
+  adaptive_overlap: {top_k: 350, exit_rank: 1150, adaptive_min: 150, overlap_rank_bonus: 120}
+soft_scores: data/processed/a_share_liquidity_scores_v5
+soft_variants:
+  k250: {}
+  k350: {top_k: 350, exit_rank: 1150}
+  k300_overlap: {top_k: 300, exit_rank: 1000, overlap_rank_bonus: 120}
+refine_variants:
+  long_exit: {exit_rank: 1150}
+  near_liquid60: {exit_rank: 1150, tail_rank_bonus: 60}
+  near_liquid120: {exit_rank: 1150, tail_rank_bonus: 120}
+  near_liquid60_shared: {exit_rank: 1150, tail_rank_bonus: 60, overlap_rank_bonus: 60}
+  k300_near_liquid120: {top_k: 300, exit_rank: 1300, tail_rank_bonus: 120}
+  k300_near_liquid60_shared: {top_k: 300, exit_rank: 1300, tail_rank_bonus: 60, overlap_rank_bonus: 60}
+  k300_hysteresis_liquid60: {top_k: 300, exit_rank: 1300, tail_rank_bonus: 60, overlap_rank_bonus: 60, exposure_mode: dual_hysteresis}
+capacity_variants:
+  adaptive_tail40: &adaptive {top_k: 350, exit_rank: 1150, adaptive_min: 150, overlap_rank_bonus: 120, tail_rank_bonus: 40}
+  adaptive_tail80: {<<: *adaptive, tail_rank_bonus: 80}
+  adaptive_tail160: {<<: *adaptive, tail_rank_bonus: 160}
+  adaptive_tail80_edge: {<<: *adaptive, tail_rank_bonus: 80, trade_to_band_edge: true}
+  adaptive_tail80_hysteresis: {<<: *adaptive, tail_rank_bonus: 80, exposure_mode: dual_hysteresis}
+  adaptive_tail80_min120: {<<: *adaptive, tail_rank_bonus: 80, adaptive_min: 120}
+  adaptive_tail80_plan10: {<<: *adaptive, tail_rank_bonus: 80, planning_participation: 0.10}
+combination_signals: [rankx_boost_smooth_vwap5d, rankx_boost_mixed_vwap5d]
+combination_variants:
+  liquid_adaptive: &liquid_adaptive {top_k: 350, exit_rank: 1150, adaptive_min: 150, overlap_rank_bonus: 120}
+  liquid_adaptive_wide: {<<: *liquid_adaptive, exit_rank: 1450}
+  liquid_adaptive_hysteresis: {<<: *liquid_adaptive, exposure_mode: dual_hysteresis}
+  liquid350_wide: {top_k: 350, exit_rank: 1550}
+  liquid350_hysteresis: {top_k: 350, exit_rank: 1350, exposure_mode: dual_hysteresis}
+  liquid300_wide_hysteresis: {top_k: 300, exit_rank: 1450, overlap_rank_bonus: 120, exposure_mode: dual_hysteresis}
+low_floors_variants:
+  k300_floor15: &light_floor {top_k: 300, exit_rank: 1300, tail_rank_bonus: 60, overlap_rank_bonus: 60, exposure_mode: dual_hysteresis, minimum_amount_20d: 15000000, retain_amount_20d: 10000000}
+  k300_floor20: {<<: *light_floor, minimum_amount_20d: 20000000, retain_amount_20d: 12000000}
+  adaptive_floor15: &adaptive_floor {top_k: 350, exit_rank: 1150, adaptive_min: 150, overlap_rank_bonus: 120, minimum_amount_20d: 15000000, retain_amount_20d: 10000000}
+  adaptive_floor20: {<<: *adaptive_floor, minimum_amount_20d: 20000000, retain_amount_20d: 12000000}
+final_band_signals: [rankx_boost_smooth_vwap5d]
+final_band_variants:
+  liquid300_band45: &final_band {top_k: 300, exit_rank: 1450, overlap_rank_bonus: 120, exposure_mode: dual_hysteresis, weight_band: 0.45}
+  liquid300_band50: {<<: *final_band, weight_band: 0.50}
+  liquid300_exit1700: &balance {<<: *final_band, exit_rank: 1700, weight_band: 0.40}
+final_stress_signals: [rankx_boost_smooth_vwap5d]
+final_stress_variants:
+  liquid300_exit1700_cap15: {<<: *balance, max_participation: 0.15}
+selection:
+  min_sharpe: 1.0
+  max_cagr_shortfall: 0.01
+  max_incremental_drawdown: 0.015

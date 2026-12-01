@@ -1,0 +1,8 @@
+protocol: close1d_baselines_v2
+original_run: data/processed/a_share_close1d_baselines_v1
+output: data/processed/a_share_close1d_baselines_v2
+composites: [direction_equal, ic_weight]
+fitted: [ols, ridge, rf, xgboost]
+reference: rankx_direction_equal
+holdout_entries: [selected_research_candidate, rankx_direction_equal]
+evidence: research_revision_after_observing_original_baselines

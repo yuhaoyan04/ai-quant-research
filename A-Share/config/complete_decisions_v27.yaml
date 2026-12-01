@@ -1,0 +1,22 @@
+protocol: complete_decision_replay_v27
+output: data/processed/a_share_complete_decisions_v27
+framework_config: config/close5d_framework_transfer_repaired_v24.yaml
+daily: data/processed/a_share_repaired_research_v24
+market: data/processed/a_share_complete_decisions_v27/market
+controller: data/processed/a_share_framework_transfer_repaired_v24/controller
+listing_notices: data/a_share_full/delisting_notices_research_v2/listing_notices.csv
+evaluation:
+  first: '2020-01-02'
+  last: '2024-12-31'
+  holdout_start_exclusive: '2025-01-01'
+variants:
+  half_tick:
+    fee_scope: child
+    expire_window_orders: true
+    execution_cash_mode: window_start
+    average_fill_price: true
+    half_spread_tick_floor: 0.5
+recommended_default: half_tick
+selection_reason: Execute every available past-day score within the research period,
+  independently of future-label scoring eligibility; never load 2025/2026 outcomes.
+complete_decisions: true

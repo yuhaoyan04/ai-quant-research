@@ -1,0 +1,34 @@
+# Same eligible universe, starting-cash grid and portfolio rules for both forecasts.
+rankx_rf_1d_daily_100k: &one_daily {source: rankx_rf, exit_rank: 200, weight_band: 0.25, initial_cash_cny: 100000}
+rankx_rf_1d_daily_1m: {<<: *one_daily, initial_cash_cny: 1000000}
+rankx_rf_1d_daily_10m: {<<: *one_daily, initial_cash_cny: 10000000}
+rankx_rf_1d_daily_100m: {<<: *one_daily, initial_cash_cny: 100000000}
+rankx_rf_1d_daily_1bn: {<<: *one_daily, initial_cash_cny: 1000000000}
+
+rankx_rf_1d_rolling_100k: &one_rolling {<<: *one_daily, sleeves: 5}
+rankx_rf_1d_rolling_1m: {<<: *one_rolling, initial_cash_cny: 1000000}
+rankx_rf_1d_rolling_10m: {<<: *one_rolling, initial_cash_cny: 10000000}
+rankx_rf_1d_rolling_100m: {<<: *one_rolling, initial_cash_cny: 100000000}
+rankx_rf_1d_rolling_1bn: {<<: *one_rolling, initial_cash_cny: 1000000000}
+
+rankx_rf_5d_daily_100k: &five_daily {<<: *one_daily, source: rankx_rf_5d}
+rankx_rf_5d_daily_1m: {<<: *five_daily, initial_cash_cny: 1000000}
+rankx_rf_5d_daily_10m: {<<: *five_daily, initial_cash_cny: 10000000}
+rankx_rf_5d_daily_100m: {<<: *five_daily, initial_cash_cny: 100000000}
+rankx_rf_5d_daily_1bn: {<<: *five_daily, initial_cash_cny: 1000000000}
+
+rankx_rf_5d_block_100k: &five_block {<<: *five_daily, rebalance_every: 5}
+rankx_rf_5d_block_1m: {<<: *five_block, initial_cash_cny: 1000000}
+rankx_rf_5d_block_10m: {<<: *five_block, initial_cash_cny: 10000000}
+rankx_rf_5d_block_100m: {<<: *five_block, initial_cash_cny: 100000000}
+rankx_rf_5d_block_1bn: {<<: *five_block, initial_cash_cny: 1000000000}
+
+rankx_rf_5d_rolling_100k: &five_rolling {<<: *five_daily, sleeves: 5}
+rankx_rf_5d_rolling_1m: {<<: *five_rolling, initial_cash_cny: 1000000}
+rankx_rf_5d_rolling_10m: {<<: *five_rolling, initial_cash_cny: 10000000}
+rankx_rf_5d_rolling_100m: {<<: *five_rolling, initial_cash_cny: 100000000}
+rankx_rf_5d_rolling_1bn: {<<: *five_rolling, initial_cash_cny: 1000000000}
+
+# Smaller universes at the two lowest capital levels test minimum lot and cash drag.
+rankx_rf_5d_rolling_top20_100k: {<<: *five_rolling, top_k: 20, exit_rank: 40}
+rankx_rf_5d_rolling_top30_1m: {<<: *five_rolling, top_k: 30, exit_rank: 60, initial_cash_cny: 1000000}

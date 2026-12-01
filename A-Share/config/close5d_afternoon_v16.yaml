@@ -1,0 +1,41 @@
+protocol: a_share_afternoon_v16
+output: data/processed/a_share_afternoon_v16
+sources:
+  afternoon: data/processed/a_share_pretrade_afternoon_scores_v16
+execution:
+  reuse_market: data/processed/a_share_broad_v7/market
+  listing_notices: data/a_share_full/delisting_notices_research_v2/listing_notices.csv
+  benchmarks: data/processed/a_share_framework_benchmarks_v1/daily.parquet
+  candidate_depth: 2400
+  portfolio_candidate_depth: 2400
+base:
+  initial_cash_cny: 100000000
+  sleeves: 5
+  top_k: 300
+  exit_rank: 1700
+  weight_band: 0.4
+  overlap_rank_bonus: 120
+  exposure_mode: dual_hysteresis
+variants:
+  reference: {}
+  k200:
+    top_k: 200
+    exit_rank: 1300
+  adaptive_cap05:
+    top_k: 200
+    exit_rank: 1300
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.05
+  adaptive_cap03:
+    top_k: 200
+    exit_rank: 1300
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.03
+  adaptive_cap01:
+    top_k: 200
+    exit_rank: 1300
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.01

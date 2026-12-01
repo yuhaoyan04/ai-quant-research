@@ -1,0 +1,24 @@
+protocol: rich_factor_library_v29
+research_end_exclusive: '2025-01-01'
+preheat_start: '2006-01-01'
+materialized_start: '2010-01-01'
+factor_library: data/processed/a_share_factor_library_v29
+default_model_promotion: false
+raw_missing_values: preserve
+raw_existing_infinities: preserve
+pending_statement_columns: exclude_from_materialization
+selection:
+  end_exclusive: '2020-01-01'
+  uses_labels: false
+  minimum_training_coverage: 0.80
+  maximum_absolute_training_rankx_correlation: 0.98
+  max_stocks_sampled_per_day: 128
+  random_seed: 42
+  rationale: Coverage and RankX redundancy only; no test IC or returns used to select features.
+presets:
+  momentum_technical: [momentum, reversal, technical]
+  value_quality: [value, quality_proxy, size]
+  liquidity_risk: [liquidity, risk, market_relation, trading_activity]
+  all_families: null
+holdout_accessed: false
+financial_policy: Existing daily valuation fields retain the user-approved vendor availability assumption; source probe statements stay isolated until full-market historical coverage and units/vintages are checked.

@@ -1,0 +1,4 @@
+inputs: config/close1d_seasoned.yaml
+output: data/processed/a_share_ranking_scores_v7
+parameters: {n_estimators: 350, max_depth: 5, learning_rate: 0.035, min_child_weight: 256, subsample: 0.75, colsample_bytree: 0.8, reg_lambda: 20, tree_method: hist, max_bin: 128, random_state: 42, lambdarank_pair_method: topk, lambdarank_num_pair_per_sample: 64}
+objectives: [rank:pairwise, rank:ndcg]

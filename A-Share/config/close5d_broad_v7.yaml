@@ -1,0 +1,96 @@
+protocol: a_share_broad_v7
+scores: data/processed/a_share_broad_scores_v7
+output: data/processed/a_share_broad_v7
+execution:
+  reuse_market: data/processed/a_share_pipeline_v6/market
+  listing_notices: data/a_share_full/delisting_notices_research_v2/listing_notices.csv
+  benchmarks: data/processed/a_share_framework_benchmarks_v1/daily.parquet
+  candidate_depth: 2400
+  portfolio_candidate_depth: 2400
+  slippage: vwap_with_impact
+  st_exit_discount_bps: 50
+base: {initial_cash_cny: 100000000, sleeves: 5, top_k: 300, exit_rank: 1700, weight_band: 0.40, overlap_rank_bonus: 120}
+regimes: [dual_hysteresis, dual_cash, dual_floor20, fast_cash, multi_cash, momentum_cash, dual_vol, drawdown_cash, consensus_cash]
+styles:
+  enhanced: {enhanced: 1.0}
+  liquid: {liquid: 1.0}
+  lowvol: {lowvol: 1.0}
+  reverse25: {enhanced: 1.0, reversal: 0.25}
+  reverse50: {enhanced: 1.0, reversal: 0.50}
+  reverse75: {enhanced: 1.0, reversal: 0.75}
+  defensive: {enhanced: 1.0, riskless: 0.40}
+  value_quality: {enhanced: 1.0, value: 0.20, quality: 0.20}
+  small_reverse: {enhanced: 1.0, size: -0.25, reversal: 0.25}
+  trend: {enhanced: 1.0, trend: 0.30}
+  liquid_defensive: {enhanced: 1.0, liquidity: 0.25, riskless: 0.20}
+  factor_defensive: {riskless: 1.0, reversal: 0.40, size: -0.20}
+  factor_balanced: {riskless: 0.50, reversal: 0.30, value: 0.20, quality: 0.20}
+  slow_momentum: {enhanced: 1.0, slow: 0.25, reversal: 0.25}
+overlay_signals: [enhanced, liquid, lowvol]
+overlay_regimes: [dual_hysteresis, dual_cash, dual_floor20, fast_cash, consensus_cash]
+overlay_sizes:
+  standard: {}
+  adaptive: {top_k: 350, adaptive_min: 150}
+concentration_signals: [enhanced, liquid, lowvol]
+concentration_variants:
+  k50: {top_k: 50, exit_rank: 350}
+  k100: {top_k: 100, exit_rank: 650}
+  k150: {top_k: 150, exit_rank: 950}
+  k200: {top_k: 200, exit_rank: 1300}
+  adaptive_small: {top_k: 200, adaptive_min: 40, adaptive_step: 20, exit_rank: 1300}
+  k150_wide: {top_k: 150, exit_rank: 1500, weight_band: 0.60}
+sparse_signals: [enhanced, liquid, lowvol]
+sparse_variants:
+  equal_no_overlap: {overlap_rank_bonus: 0}
+  sparse_alpha: &sparse {overlap_rank_bonus: 0, output_transform: rank, min_equal_multiple: 0, max_equal_multiple: 3, risk_aversion: 40, turnover_penalty_bps: 10, capacity_penalty_bps: 30}
+  sparse_risk120: {<<: *sparse, risk_aversion: 120}
+  sparse_risk300: {<<: *sparse, risk_aversion: 300}
+  sparse_alpha10: {<<: *sparse, risk_aversion: 120, transformed_score_bps: 10, turnover_penalty_bps: 5}
+  sparse_stable: {<<: *sparse, risk_aversion: 120, turnover_penalty_bps: 30}
+ranking_scores: data/processed/a_share_ranking_scores_v7
+ranking_variants:
+  reference: {}
+  k50: {top_k: 50, exit_rank: 350}
+  k100: {top_k: 100, exit_rank: 650}
+  k200: {top_k: 200, exit_rank: 1300}
+  adaptive_small: {top_k: 200, adaptive_min: 40, adaptive_step: 20, exit_rank: 1300}
+  sparse120: {overlap_rank_bonus: 0, output_transform: rank, min_equal_multiple: 0, max_equal_multiple: 3, risk_aversion: 120, turnover_penalty_bps: 10, capacity_penalty_bps: 30}
+tight_signals: [enhanced, liquid, trend]
+tight_variants:
+  k100_exit150: {top_k: 100, exit_rank: 150, weight_band: 0.20}
+  k200_exit250: {top_k: 200, exit_rank: 250, weight_band: 0.20}
+  k200_exit400: {top_k: 200, exit_rank: 400}
+  k200_exit650: {top_k: 200, exit_rank: 650}
+  k300_exit400: {top_k: 300, exit_rank: 400, weight_band: 0.20}
+  k300_exit900: {top_k: 300, exit_rank: 900}
+utility_scores: data/processed/a_share_portfolio_loss_scores_v7
+utility_variants:
+  reference: {}
+  k200: {top_k: 200, exit_rank: 1300}
+  adaptive_small: {top_k: 200, adaptive_min: 40, adaptive_step: 20, exit_rank: 1300}
+additional_runs: [data/processed/a_share_trend_v7/matrix]
+context_scores: data/processed/a_share_context_scores_v7
+context_variants:
+  reference: {}
+  k200: {top_k: 200, exit_rank: 1300}
+  adaptive_small: {top_k: 200, adaptive_min: 40, adaptive_step: 20, exit_rank: 1300}
+context_control_scores: data/processed/a_share_context_control_scores_v7
+stress_cases:
+  defensive: {source: rankx_context_demeaned_defensive_vwap5d}
+  adaptive: {source: rankx_context_mix_demeaned_vwap5d, top_k: 200, adaptive_min: 40, adaptive_step: 20, exit_rank: 1300}
+stress_variants:
+  cost200: {slippage_multiplier: 2.0}
+  cap15: {max_participation: 0.15}
+control_stress_cases:
+  control_adaptive: {source: rankx_context_control_demeaned_defensive_vwap5d, top_k: 200, adaptive_min: 40, adaptive_step: 20, exit_rank: 1300}
+participation_cases:
+  control_adaptive: {source: rankx_context_control_demeaned_defensive_vwap5d, top_k: 200, adaptive_min: 40, adaptive_step: 20, exit_rank: 1300}
+  control_fixed: {source: rankx_context_control_demeaned_defensive_vwap5d, top_k: 200, exit_rank: 1300}
+participation_variants:
+  cap05: {max_participation: 0.05}
+  cap08: {max_participation: 0.08}
+  cap10: {max_participation: 0.10}
+small_participation_variants:
+  cap01: {max_participation: 0.01}
+  cap02: {max_participation: 0.02}
+  cap03: {max_participation: 0.03}

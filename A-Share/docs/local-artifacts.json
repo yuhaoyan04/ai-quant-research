@@ -1,0 +1,495 @@
+{
+  "scope": "Path index only; no dataset records or model payloads are included.",
+  "artifacts": [
+    {
+      "document": "PROJECT.md",
+      "label": "拟合与训练审计",
+      "path": "data/processed/a_share_framework_transfer_scores_repaired_v24/manifest.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "市场头独立重算",
+      "path": "data/processed/a_share_market_exposure_scores_v21/reconstruction_audit.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "协议",
+      "path": "data/processed/a_share_framework_transfer_repaired_v24/protocol.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "216 组设计",
+      "path": "data/processed/a_share_framework_transfer_repaired_v24/design.csv"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "全部模块效应",
+      "path": "data/processed/a_share_framework_transfer_repaired_v24/component_effects.csv"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "剔除家族复核",
+      "path": "data/processed/a_share_framework_transfer_repaired_v24/leave_family_out.csv"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "输入差异",
+      "path": "data/processed/a_share_framework_transfer_repaired_v24/repair_input_changes.csv"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "216 组逐项差异",
+      "path": "data/processed/a_share_framework_transfer_repaired_v24/repair_replay_changes.csv"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "45 组执行对照",
+      "path": "data/processed/a_share_execution_operations_v25/comparison.csv"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "27 组价差情景",
+      "path": "data/processed/a_share_execution_spread_v26/comparison.csv"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "年末修订对照",
+      "path": "data/processed/a_share_complete_decisions_v27/boundary_effects.csv"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "完整决策验收",
+      "path": "data/processed/a_share_complete_decisions_v27/audit.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "执行对照审计",
+      "path": "data/processed/a_share_execution_operations_v25/audit.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "价差情景审计",
+      "path": "data/processed/a_share_execution_spread_v26/audit.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "当前版本发布记录",
+      "path": "data/processed/a_share_complete_decisions_v27/release.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "完整结果与失败项",
+      "path": "data/processed/a_share_platform_study_v28/comparison.csv"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "配对效应",
+      "path": "data/processed/a_share_platform_study_v28/factor_pool_pairs.csv"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "验收记录",
+      "path": "data/processed/a_share_platform_study_v28/audit.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "因子库目录",
+      "path": "data/processed/a_share_factor_library_v29/catalog.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "原始分区清单",
+      "path": "data/processed/a_share_factor_library_v29/manifest.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "全量审计",
+      "path": "data/processed/a_share_factor_library_v29/audit.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "训练期筛选结果",
+      "path": "data/processed/a_share_factor_library_v29/selections/train_pruned_rankx.yaml"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "训练内模型用因子情况",
+      "path": "data/processed/a_share_rich_factor_study_v30/fitted_feature_usage.csv"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "类别份额",
+      "path": "data/processed/a_share_rich_factor_study_v30/fitted_family_usage.csv"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "分数风格相关",
+      "path": "data/processed/a_share_rich_factor_study_v30/score_style_correlations.csv"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "固定实际持仓的成本诊断",
+      "path": "data/processed/a_share_rich_factor_study_v30/realized_cost_diagnostics.csv"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "完整结果",
+      "path": "data/processed/a_share_rich_factor_study_v30/comparison.csv"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "IC",
+      "path": "data/processed/a_share_rich_factor_study_v30/ic_summary.csv"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "配对变化",
+      "path": "data/processed/a_share_rich_factor_study_v30/factor_pool_pairs.csv"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "条件区间",
+      "path": "data/processed/a_share_rich_factor_study_v30/factor_pool_effect.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "独立验收",
+      "path": "data/processed/a_share_rich_factor_study_v30/audit.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "实际树容量",
+      "path": "data/processed/a_share_model_attribution_v31/tree_capacity.csv"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "完整结果",
+      "path": "data/processed/a_share_model_attribution_v31/comparison.csv"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "参数/配对区间",
+      "path": "data/processed/a_share_model_attribution_v31/paired_contrasts.csv"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "信号诊断",
+      "path": "data/processed/a_share_model_attribution_v31/signal_diagnostics.csv"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "拟合与研究诊断",
+      "path": "data/processed/a_share_model_attribution_v31/fit_generalization_diagnostics.csv"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "持仓变化",
+      "path": "data/processed/a_share_model_attribution_v31/holding_overlap.csv"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "费用分量",
+      "path": "data/processed/a_share_model_attribution_v31/realized_cost_diagnostics.csv"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "独立验收",
+      "path": "data/processed/a_share_model_attribution_v31/audit.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "早年清单",
+      "path": "data/a_share_full/minute_early_5m_v1/inventory.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "历史一分钟清单",
+      "path": "data/a_share_full/minute_open_archive_v1/inventory.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "近期逐笔清单",
+      "path": "data/a_share_full/trades_latest_2026_v1/inventory.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "微盛试用导出清单",
+      "path": "data/a_share_full/minute_wstock_early_v1/trial_exports.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "备用一分钟档案",
+      "path": "data/a_share_full/minute_yuanbosz_archive_v1/inventory.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "验收清单",
+      "path": "data/processed/a_share_research_20060104_20261125_v1/five_minute/acceptance.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "缺口明细",
+      "path": "data/processed/a_share_research_20060104_20261125_v1/five_minute/acceptance_backlog.parquet"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "成交额修订",
+      "path": "data/a_share_full/daily_amount_repairs_v1/manifest.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "北交所大宗对账",
+      "path": "data/a_share_full/bse_session_reference_v1/block_trades/manifest.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "五分钟索引清单",
+      "path": "data/processed/a_share_research_20060104_20261125_v1/five_minute/manifest.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "原始日线来源",
+      "path": "data/a_share_full/daily_manifest.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "复权清单",
+      "path": "data/processed/daily_qfq_amount_verified_v1/manifest.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "供应商因子清单",
+      "path": "data/a_share_full/adjustment_events_source.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "61 个因子清单",
+      "path": "data/processed/daily_factors_amount_verified_v1/manifest.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "当前因子清单",
+      "path": "data/processed/daily_factors_amount_verified_v1/manifest.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "样本分区",
+      "path": "data/processed/daily_factors_amount_verified_v1/daily/year=2026/data.parquet"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "封板日频表清单",
+      "path": "data/processed/a_share_daily_20100104_20261125_v1/manifest.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "填补版清单",
+      "path": "data/processed/a_share_daily_20100104_20261125_median_v2/manifest.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "独立复算",
+      "path": "data/processed/execution_label_audit_v3.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "竞价数据清单",
+      "path": "data/a_share_full/auction_sample_recent_v1/manifest.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "逐列覆盖与填补清单",
+      "path": "data/processed/a_share_daily_20100104_20261125_median_v2/manifest.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "778 组历史回放清单",
+      "path": "data/processed/a_share_sharpe15_research_v13/manifest.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "数据根基审计",
+      "path": "data/processed/a_share_data_foundation_audit_v1/preprocessing.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "日线修订与传播",
+      "path": "data/processed/a_share_verified_daily_repair_impact_v1/manifest.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "跨年读取边界",
+      "path": "data/processed/a_share_morning_execution_labels_v9/reference_audit.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "技术门槛原型作废记录",
+      "path": "data/processed/a_share_stock_gates_v17/invalidated.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "修订数据与审计",
+      "path": "data/processed/a_share_repaired_research_v24/audit.json"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "分钟替换规则",
+      "path": "data/processed/a_share_repaired_research_v24/five_minute/manifest.json"
+    },
+    {
+      "document": "docs/archive/research/alpha_evidence_matrix.md",
+      "label": "Phase 9 运行报告",
+      "path": "reports/alpha_evidence_matrix.md"
+    },
+    {
+      "document": "docs/archive/research/alpha_evidence_matrix.md",
+      "label": "候选矩阵",
+      "path": "reports/tables/alpha_evidence_candidate_matrix.csv"
+    },
+    {
+      "document": "docs/archive/research/end_to_end_tutorial.md",
+      "label": "`research_dashboard.html`",
+      "path": "reports/research_dashboard.html"
+    },
+    {
+      "document": "docs/archive/research/research_report.md",
+      "label": "最终研究报告",
+      "path": "reports/final_research_report.md"
+    },
+    {
+      "document": "docs/archive/research/research_report.md",
+      "label": "复现与冻结结论对照",
+      "path": "reports/reproduction_comparison_2026-09-30.md"
+    },
+    {
+      "document": "docs/archive/research/research_report.md",
+      "label": "复现与冻结结论对照",
+      "path": "reports/reproduction_comparison_2026-09-30.md"
+    },
+    {
+      "document": "docs/archive/research/research_report.md",
+      "label": "PIT 行业与规模中性化因子评价",
+      "path": "reports/factor_neutralization.md"
+    },
+    {
+      "document": "docs/archive/research/research_report.md",
+      "label": "PIT 单因子 Tear Sheet",
+      "path": "reports/factor_tear_sheet.md"
+    },
+    {
+      "document": "docs/archive/research/research_report.md",
+      "label": "模型与组合层面的 PIT 中性化",
+      "path": "reports/model_portfolio_neutralization.md"
+    },
+    {
+      "document": "docs/archive/research/research_report.md",
+      "label": "组合层行业/规模/换手约束",
+      "path": "reports/constrained_portfolio_neutralization.md"
+    },
+    {
+      "document": "docs/archive/research/research_report.md",
+      "label": "约束组合日频可成交审计",
+      "path": "reports/constrained_portfolio_daily_execution.md"
+    },
+    {
+      "document": "docs/archive/research/research_report.md",
+      "label": "PIT 多因子风险模型与收益归因",
+      "path": "reports/multi_factor_risk_attribution.md"
+    },
+    {
+      "document": "docs/archive/research/research_report.md",
+      "label": "事前多因子风险约束与目标波动实验",
+      "path": "reports/risk_aware_portfolio_optimization.md"
+    },
+    {
+      "document": "docs/archive/research/research_report.md",
+      "label": "日频 CAPM Alpha 与滚动 Beta",
+      "path": "reports/capm_attribution.md"
+    },
+    {
+      "document": "docs/archive/research/research_report.md",
+      "label": "PIT 自融资风格组合与多因子时间序列归因",
+      "path": "reports/style_factor_attribution.md"
+    },
+    {
+      "document": "docs/archive/research/unified_account_ledger.md",
+      "label": "统一账本报告",
+      "path": "reports/unified_account_ledger.md"
+    },
+    {
+      "document": "docs/archive/research/statistical_inference.md",
+      "label": "Phase 8 报告",
+      "path": "reports/statistical_inference.md"
+    },
+    {
+      "document": "docs/archive/research/portfolio_construction_comparison.md",
+      "label": "Phase 6 报告",
+      "path": "reports/portfolio_construction_comparison.md"
+    },
+    {
+      "document": "docs/archive/data_reference/a_share_daily_dataset.md",
+      "label": "日线版本清单",
+      "path": "data/a_share_full/daily_manifest.json"
+    },
+    {
+      "document": "docs/archive/data_reference/a_share_daily_dataset.md",
+      "label": "重叠期对账",
+      "path": "data/a_share_full/daily_overlap_audit.parquet"
+    },
+    {
+      "document": "docs/archive/data_reference/a_share_daily_dataset.md",
+      "label": "本地十档覆盖",
+      "path": "data/a_share_full/book_coverage.csv"
+    },
+    {
+      "document": "docs/archive/data_reference/a_share_daily_dataset.md",
+      "label": "五档来源清单",
+      "path": "data/a_share_full/latest_five_level/date=20261125/source.json"
+    },
+    {
+      "document": "docs/archive/data_reference/daily_pit_preprocessing.md",
+      "label": "原始清单",
+      "path": "data/a_share_full/daily_manifest.json"
+    },
+    {
+      "document": "docs/archive/data_reference/daily_pit_preprocessing.md",
+      "label": "预处理清单",
+      "path": "data/processed/daily_pit_v1/manifest.json"
+    },
+    {
+      "document": "docs/archive/data_reference/daily_pit_preprocessing.md",
+      "label": "分年及分市场核验",
+      "path": "data/processed/daily_pit_v1/manifest.json"
+    },
+    {
+      "document": "docs/archive/data_reference/intraday_pilot_audit.md",
+      "label": "本地覆盖表",
+      "path": "data/intraday_pilot/weekly_inventory_coverage.csv"
+    },
+    {
+      "document": "docs/archive/data_reference/intraday_pilot_audit.md",
+      "label": "分钟数据",
+      "path": "data/intraday_pilot/bars_1min_2024.parquet"
+    },
+    {
+      "document": "docs/archive/data_reference/intraday_pilot_audit.md",
+      "label": "量价对账",
+      "path": "data/intraday_pilot/daily_reconciliation_2024.parquet"
+    },
+    {
+      "document": "docs/archive/data_reference/intraday_pilot_audit.md",
+      "label": "来源清单",
+      "path": "data/intraday_pilot/minute_source_manifest_2024.csv"
+    },
+    {
+      "document": "docs/archive/data_reference/intraday_pilot_audit.md",
+      "label": "Level-2 样本及清单",
+      "path": "data/intraday_pilot/level2/sample_manifest.json"
+    },
+    {
+      "document": "docs/archive/data_reference/intraday_pilot_audit.md",
+      "label": "逐流证券覆盖表",
+      "path": "data/intraday_pilot/level2/20240102_stream_security_coverage.csv"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+protocol: a_share_framework_transfer_v23
+scores: data/processed/a_share_framework_transfer_scores_v23
+output: data/processed/a_share_framework_transfer_v23
+stock_models:
+- direction_equal
+- ic_weight
+- ols
+- ridge
+- lasso
+- elasticnet
+- rf
+- extratrees
+- xgboost
+families:
+  factor:
+  - direction_equal
+  - ic_weight
+  linear:
+  - ols
+  - ridge
+  - lasso
+  - elasticnet
+  bagging:
+  - rf
+  - extratrees
+  boosting:
+  - xgboost
+models:
+  rf:
+    n_estimators: 100
+    max_depth: 8
+    min_samples_leaf: 512
+    max_features: sqrt
+    bootstrap: true
+    max_samples: 0.25
+    oob_score: false
+    random_state: 42
+  xgboost:
+    n_estimators: 300
+    max_depth: 5
+    learning_rate: 0.035
+    min_child_weight: 256
+    subsample: 0.75
+    colsample_bytree: 0.8
+    reg_lambda: 20
+    tree_method: hist
+    max_bin: 128
+    random_state: 42
+  ols:
+    fit_intercept: true
+  ridge:
+    penalty_per_unit_fit_weight: 0.01
+  lasso:
+    alpha: 2.0e-05
+    max_iter: 3000
+    tol: 1.0e-06
+  elasticnet:
+    alpha: 4.0e-05
+    l1_ratio: 0.5
+    max_iter: 3000
+    tol: 1.0e-06
+execution:
+  reuse_market: data/processed/a_share_market_exposure_intraday_v22/path_market
+  listing_notices: data/a_share_full/delisting_notices_research_v2/listing_notices.csv
+  candidate_depth: 2400
+  portfolio_candidate_depth: 2400
+base:
+  initial_cash_cny: 100000000
+  sleeves: 5
+  top_k: 200
+  exit_rank: 200
+  weight_band: 0
+  overlap_rank_bonus: 0
+  adaptive_min: 40
+  adaptive_step: 20
+  max_participation: 0.05
+  exposure_mode: null
+  volatility_weight_power: 0
+buffer_on:
+  exit_rank: 1300
+  weight_band: 0.4
+  overlap_rank_bonus: 120
+external_exposure: data/processed/a_share_framework_transfer_v23/controller
+evaluation:
+  first: '2020-01-02'
+  last: '2024-12-31'
+  sessions: 1212
+  holdout_start_exclusive: '2025-01-01'
+design:
+  factorial:
+  - defensive_score
+  - buffer_package
+  - inverse_volatility
+  - ridge_market_exposure
+  controller_transfer:
+  - dual_hysteresis
+  - external_boost
+  - external_consensus
+  - external_constant
+  stress:
+  - cost200
+  - cap03
+  freeze: All recipes fixed before this round of cross-model replay; this remains
+    a reused research period, not independent validation.

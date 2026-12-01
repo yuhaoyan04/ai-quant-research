@@ -1,0 +1,36 @@
+protocol: a_share_market_exposure_intraday_v22
+output: data/processed/a_share_market_exposure_intraday_v22
+sources:
+  path: data/processed/a_share_pretrade_path_scores_v18
+  rank: data/processed/a_share_pretrade_path_rank_scores_v19
+execution:
+  reuse_market: data/processed/a_share_market_exposure_v21/timing_market
+  listing_notices: data/a_share_full/delisting_notices_research_v2/listing_notices.csv
+  benchmarks: data/processed/a_share_framework_benchmarks_v1/daily.parquet
+  candidate_depth: 2400
+  portfolio_candidate_depth: 2400
+base:
+  initial_cash_cny: 100000000
+  sleeves: 5
+  top_k: 200
+  exit_rank: 1300
+  weight_band: 0.4
+  overlap_rank_bonus: 120
+  exposure_mode: external_ridge
+  adaptive_min: 40
+  adaptive_step: 20
+  max_participation: 0.05
+  volatility_weight_power: 1
+variants:
+  cap05: {}
+  cap03:
+    max_participation: 0.03
+  cap05_cost200:
+    slippage_multiplier: 2
+signals:
+  path:
+  - rankx_path_risk_vwap5d
+  - rankx_path_mean_deeper_defensive_vwap5d
+  rank:
+  - rankx_pathrank_rank_deeper_defensive_vwap5d
+external_exposure: data/processed/a_share_market_exposure_scores_v21

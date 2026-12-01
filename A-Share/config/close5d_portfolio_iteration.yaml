@@ -1,0 +1,1 @@
+rankx_rf_5d_weekly_buffer: {source: rankx_rf_5d, rebalance_every: 5, exit_rank: 200, weight_band: 0.25}

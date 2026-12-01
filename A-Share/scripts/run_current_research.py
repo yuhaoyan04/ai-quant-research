@@ -1,0 +1,168 @@
+"""Run the active corrected chain. Held-out evaluation is deliberately not a phase."""
+
+import argparse
+from pathlib import Path
+import subprocess
+import sys
+import yaml
+from quant_research.ingest import ROOT
+from quant_research.research_boundary import require_sealed_research_policy
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument(
+        "--phase",
+        choices=[
+            "data",
+            "fit",
+            "prepare",
+            "factorial",
+            "controllers",
+            "stress",
+            "analysis",
+            "audit",
+            "execution",
+            "execution_analysis",
+            "all",
+        ],
+        default="all",
+    )
+    p.add_argument("--workers", type=int, default=48)
+    a = p.parse_args()
+    current = yaml.safe_load((ROOT / "config/current_research.yaml").read_text())
+    config = ROOT / current["framework_config"]
+    cfg = yaml.safe_load(config.read_text())
+    require_sealed_research_policy(cfg)
+
+    def run(script, *args):
+        subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / script), *map(str, args)],
+            cwd=ROOT,
+            check=True,
+        )
+
+    phases = (
+        [
+            "data",
+            "fit",
+            "prepare",
+            "factorial",
+            "controllers",
+            "stress",
+            "analysis",
+            "audit",
+            "execution",
+            "execution_analysis",
+        ]
+        if a.phase == "all"
+        else [a.phase]
+    )
+    for phase in phases:
+        archived = ROOT / current["results"]
+        if (
+            phase in {"prepare", "analysis", "audit"}
+            and (archived / "release.json").exists()
+        ):
+            import json
+            from quant_research.experiment_registry import sha256_file
+
+            receipt = json.loads((archived / "release.json").read_text())
+            assert (
+                sha256_file(config) == receipt["config_sha256"]
+            ), "Changed configuration requires a new output version"
+            for name, digest in receipt["artifacts"].items():
+                assert sha256_file(archived / name) == digest
+            print(
+                "Verified archived framework evidence; no overwrite:", phase, flush=True
+            )
+            continue
+        if phase == "data":
+            run("build_repaired_research.py")
+        elif phase == "fit":
+            run("fit_framework_transfer.py", "--config", config)
+            args = [
+                "--prepared",
+                current["prepared"],
+                "--labels",
+                current["labels"],
+                "--output",
+                current["market_scores"],
+            ]
+            run("fit_market_exposure.py", *args)
+            if not (
+                ROOT / current["market_scores"] / "reconstruction_audit.json"
+            ).exists():
+                run("fit_market_exposure.py", "--audit-only", *args)
+        elif phase in ["prepare", "factorial", "controllers", "stress"]:
+            run(
+                "run_framework_transfer.py",
+                "--phase",
+                phase,
+                "--workers",
+                a.workers,
+                "--config",
+                config,
+            )
+        elif phase == "analysis":
+            run("analyze_framework_transfer.py", "--config", config)
+            run("plot_framework_transfer.py", "--config", config)
+        elif phase == "execution":
+            run(
+                "run_execution_operations.py",
+                "--config",
+                "config/execution_operations_v25.yaml",
+                "--workers",
+                a.workers,
+            )
+            run(
+                "run_execution_operations.py",
+                "--config",
+                "config/execution_spread_v26.yaml",
+                "--workers",
+                a.workers,
+            )
+            run(
+                "run_execution_operations.py",
+                "--config",
+                current["execution_config"],
+                "--workers",
+                a.workers,
+            )
+        elif phase == "execution_analysis":
+            import json
+            from quant_research.experiment_registry import sha256_file
+
+            dest = ROOT / current["execution_results"]
+            if (dest / "release.json").exists():
+                receipt = json.loads((dest / "release.json").read_text())
+                assert (
+                    sha256_file(ROOT / current["execution_config"])
+                    == receipt["config_sha256"]
+                ), "Changed execution configuration requires a new output version"
+                for name, digest in receipt["artifacts"].items():
+                    assert sha256_file(dest / name) == digest
+                print("Verified archived execution evidence; no overwrite", flush=True)
+            else:
+                run("analyze_execution_operations.py")
+                run(
+                    "analyze_execution_operations.py",
+                    "--config",
+                    "config/execution_spread_v26.yaml",
+                )
+                run("analyze_complete_decisions.py")
+                run("plot_execution_spread.py")
+        else:
+            run("audit_repaired_research.py")
+            run(
+                "audit_close5d_pipeline.py",
+                current["results"],
+                "factorial",
+                "controllers",
+                "stress",
+            )
+            run("audit_framework_transfer_clocks.py", "--config", config)
+
+
+if __name__ == "__main__":
+    main()

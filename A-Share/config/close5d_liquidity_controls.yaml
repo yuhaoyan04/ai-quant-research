@@ -1,0 +1,19 @@
+rankx_boost_lowvol_vwap5d__k450_ref: &boost
+  source: rankx_boost_lowvol_vwap5d
+  initial_cash_cny: 100000000
+  sleeves: 5
+  top_k: 450
+  exit_rank: 1450
+  weight_band: 0.40
+  exposure_mode: dual_trend
+rankx_boost_lowvol_vwap5d__k120: {<<: *boost, top_k: 120, exit_rank: 420}
+rankx_boost_lowvol_vwap5d__k180: {<<: *boost, top_k: 180, exit_rank: 630}
+rankx_boost_lowvol_vwap5d__k250: {<<: *boost, top_k: 250, exit_rank: 900}
+rankx_boost_lowvol_vwap5d__k350: {<<: *boost, top_k: 350, exit_rank: 1150}
+rankx_boost_lowvol_vwap5d__k250_edge: {<<: *boost, top_k: 250, exit_rank: 900, trade_to_band_edge: true}
+rankx_boost_lowvol_vwap5d__k350_edge: {<<: *boost, top_k: 350, exit_rank: 1150, trade_to_band_edge: true}
+rankx_four_models_defensive_vwap5d__k450_ref: &blend {<<: *boost, source: rankx_four_models_defensive_vwap5d}
+rankx_four_models_defensive_vwap5d__k180: {<<: *blend, top_k: 180, exit_rank: 630}
+rankx_four_models_defensive_vwap5d__k250: {<<: *blend, top_k: 250, exit_rank: 900}
+rankx_four_models_defensive_vwap5d__k350: {<<: *blend, top_k: 350, exit_rank: 1150}
+rankx_four_models_defensive_vwap5d__k350_edge: {<<: *blend, top_k: 350, exit_rank: 1150, trade_to_band_edge: true}

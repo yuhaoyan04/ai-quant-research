@@ -1,0 +1,42 @@
+protocol: a_share_vwap_frontier_v3
+score_root: data/processed/a_share_vwap_frontier_scores_v3
+result_root: data/processed/a_share_vwap_frontier_v3
+features: config/close5d_frontier_features.yaml
+archived_anchors:
+  - data/processed/a_share_framework_matrix_scores_v2/vwap5d
+  - data/processed/a_share_framework_matrix_scores_v2/vwap5d_industry
+  - data/processed/a_share_framework_matrix_scores_v2/vwap5d_market_only
+base_inputs:
+  raw: config/close5d_framework_raw.yaml
+  zscore: config/close1d_seasoned.yaml
+execution:
+  reuse_market: data/processed/a_share_framework_matrix_v2/portfolio_market
+  listing_notices: data/a_share_full/delisting_notices_research_v2/listing_notices.csv
+  benchmarks: data/processed/a_share_framework_benchmarks_v1/daily.parquet
+  candidate_depth: 1024
+  portfolio_candidate_depth: 1024
+  slippage: vwap_with_impact
+  st_exit_discount_bps: 50
+base: {initial_cash_cny: 100000000, sleeves: 5, top_k: 150, exit_rank: 450, weight_band: 0.40}
+optimizer: {capacity_penalty_bps: 50}
+turnover_signals: [rankx_extratrees_vwap5d, rankx_rf_vwap5d, rankx_ridge_vwap5d]
+turnover_variants:
+  top_200: {top_k: 200, exit_rank: 600}
+  top_250: {top_k: 250, exit_rank: 750}
+  exit_300: {exit_rank: 300}
+  exit_650: {exit_rank: 650}
+  band_25: {weight_band: 0.25}
+  band_55: {weight_band: 0.55}
+  band_edge: {trade_to_band_edge: true}
+  cap_10: {exit_rank: 300, hard_exit_rank: 650, max_replacements: 10}
+  cap_20: {exit_rank: 300, hard_exit_rank: 650, max_replacements: 20}
+  cap_10_edge: {exit_rank: 300, hard_exit_rank: 650, max_replacements: 10, trade_to_band_edge: true}
+synthesis_variants:
+  top_250_exit_900: {top_k: 250, exit_rank: 900}
+  top_250_edge: {top_k: 250, exit_rank: 750, trade_to_band_edge: true}
+  top_250_exit_900_edge: {top_k: 250, exit_rank: 900, trade_to_band_edge: true}
+  top_250_opt_rank: {top_k: 250, exit_rank: 750, output_transform: rank, capacity_penalty_bps: 50}
+  top_250_opt_rank_edge: {top_k: 250, exit_rank: 750, output_transform: rank, capacity_penalty_bps: 50, trade_to_band_edge: true}
+sector_refinement:
+  source: rankx_extratrees_vwap5d_industry_sector
+  variants: [top_250_exit_900, top_250_exit_900_edge, top_250_opt_rank]

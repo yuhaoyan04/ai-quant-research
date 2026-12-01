@@ -1,0 +1,24 @@
+protocol: feature_platform_v28
+research_end_exclusive: '2025-01-01'
+training_cutoff_exclusive: '2020-01-01'
+holdout_accessed: false
+features: data/processed/a_share_feature_expansion_v28
+output: data/processed/a_share_platform_study_v28
+prepared: data/processed/a_share_seasoned_inputs_repaired_v24
+labels: data/processed/a_share_execution_window_labels_repaired_v24
+daily: data/processed/a_share_repaired_research_v24
+reference: config/complete_decisions_v27.yaml
+prespecified:
+  factor_families: [structure, distribution, price_amount, bar_shape]
+  windows: [20, 60]
+  raw_coverage_gate: 0.60
+  transforms: [rankx, zscore, madz, gaussian]
+  methods: [direction_equal, ic_weight, ols, ridge, lasso, elasticnet, rf, extratrees, xgboost]
+  comparison: Matched matured cohort, frozen market controller and execution; all failures retained.
+  portfolio_variants: [reference, band_edge, liquid100m, spread_stress]
+  # No fitting or choice using 2020-2024 outcomes. Evaluation is reused historical research.
+  ensemble: Equal daily ranks across fixed model families; no outcome-fitted mixing weights.
+  losses: [demeaned_mse, rank_mse, pseudo_huber]
+  horizons: [1, 5, 10]
+  deeper_forest: {n_estimators: 160, max_depth: 12, min_samples_leaf: 256, max_samples: 0.5}
+  deeper_boost: {n_estimators: 400, max_depth: 7, min_child_weight: 512, learning_rate: 0.025, reg_lambda: 40}

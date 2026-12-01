@@ -1,0 +1,112 @@
+protocol: a_share_stock_gates_v17_raw
+output: data/processed/a_share_stock_gates_v17_raw
+sources:
+  gates: data/processed/a_share_execution_window_scores_v8
+execution:
+  reuse_market: data/processed/a_share_stock_gates_v17/gates_market
+  listing_notices: data/a_share_full/delisting_notices_research_v2/listing_notices.csv
+  benchmarks: data/processed/a_share_framework_benchmarks_v1/daily.parquet
+  candidate_depth: 2400
+  portfolio_candidate_depth: 2400
+base:
+  initial_cash_cny: 100000000
+  sleeves: 5
+  top_k: 300
+  exit_rank: 1700
+  weight_band: 0.4
+  overlap_rank_bonus: 120
+  exposure_mode: dual_hysteresis
+variants:
+  cap03_base:
+    top_k: 200
+    exit_rank: 1300
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.03
+    volatility_weight_power: 1
+    entry_gate: null
+    retention_gate: null
+  cap03_ma20_60:
+    top_k: 200
+    exit_rank: 1300
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.03
+    volatility_weight_power: 1
+    entry_gate: above20
+    retention_gate: above60
+  cap03_ma60:
+    top_k: 200
+    exit_rank: 1300
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.03
+    volatility_weight_power: 1
+    entry_gate: above60
+    retention_gate: above60
+  cap03_dd10_20:
+    top_k: 200
+    exit_rank: 1300
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.03
+    volatility_weight_power: 1
+    entry_gate: dd10
+    retention_gate: dd20
+  cap03_price5_3:
+    top_k: 200
+    exit_rank: 1300
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.03
+    volatility_weight_power: 1
+    entry_gate: price5
+    retention_gate: price3
+  cap05_base:
+    top_k: 200
+    exit_rank: 1300
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.05
+    volatility_weight_power: 1
+    entry_gate: null
+    retention_gate: null
+  cap05_ma20_60:
+    top_k: 200
+    exit_rank: 1300
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.05
+    volatility_weight_power: 1
+    entry_gate: above20
+    retention_gate: above60
+  cap05_ma60:
+    top_k: 200
+    exit_rank: 1300
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.05
+    volatility_weight_power: 1
+    entry_gate: above60
+    retention_gate: above60
+  cap05_dd10_20:
+    top_k: 200
+    exit_rank: 1300
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.05
+    volatility_weight_power: 1
+    entry_gate: dd10
+    retention_gate: dd20
+  cap05_price5_3:
+    top_k: 200
+    exit_rank: 1300
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.05
+    volatility_weight_power: 1
+    entry_gate: price5
+    retention_gate: price3
+signals:
+  gates:
+  - rankx_aligned_old_defensive_vwap5d

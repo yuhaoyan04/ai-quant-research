@@ -1,0 +1,48 @@
+protocol: a_share_pipeline_v6
+inputs: config/close1d_seasoned.yaml
+output: data/processed/a_share_pipeline_v6
+scores: data/processed/a_share_pipeline_scores_v6
+seed: 42
+xgb: {n_estimators: 160, max_depth: 4, learning_rate: 0.035, min_child_weight: 256, subsample: 0.75, colsample_bytree: 0.8, reg_lambda: 10, tree_method: hist, max_bin: 128, random_state: 42}
+variants:
+  ridge_rank_raw: {x: rankx, y: raw, model: ridge}
+  ridge_rank_z: {x: rankx, y: zscore, model: ridge}
+  ridge_rank_winsor: {x: rankx, y: winsor, model: ridge}
+  ridge_rank_gaussian: {x: rankx, y: gaussian, model: ridge}
+  ridge_gaussian_raw: {x: gaussian, y: raw, model: ridge}
+  ridge_gaussian_z: {x: gaussian, y: zscore, model: ridge}
+  ridge_zclip_raw: {x: zclip, y: raw, model: ridge}
+  ridge_zclip_z: {x: zclip, y: zscore, model: ridge}
+  boost_rank_raw: {x: rankx, y: raw, model: boost}
+  boost_rank_z: {x: rankx, y: zscore, model: boost}
+  boost_rank_huber: {x: rankx, y: raw, model: huber}
+execution:
+  reuse_market: data/processed/a_share_liquidity_v5/soft_market
+  listing_notices: data/a_share_full/delisting_notices_research_v2/listing_notices.csv
+  benchmarks: data/processed/a_share_framework_benchmarks_v1/daily.parquet
+  candidate_depth: 2400
+  portfolio_candidate_depth: 2400
+  slippage: vwap_with_impact
+  st_exit_discount_bps: 50
+base: {initial_cash_cny: 100000000, sleeves: 5, top_k: 300, exit_rank: 1700, weight_band: 0.40, exposure_mode: dual_hysteresis, overlap_rank_bonus: 120}
+verification_source: rankx_mix_ridge_gaussian_raw_vwap5d
+verification:
+  cost200: {slippage_multiplier: 2.0}
+  cap15: {max_participation: 0.15}
+selection_controls:
+  no_overlap: {overlap_rank_bonus: 0}
+allocations:
+  reference: {}
+  entry15: {minimum_amount_20d: 15000000, retain_amount_20d: 10000000}
+  entry30: {minimum_amount_20d: 30000000, retain_amount_20d: 20000000}
+  capacity: {top_k: 350, adaptive_min: 150}
+  risk_rank: {overlap_rank_bonus: 0, weighting: rank}
+  band_edge: {trade_to_band_edge: true}
+  turnover_opt: {overlap_rank_bonus: 0, output_transform: rank, turnover_penalty_bps: 40, capacity_penalty_bps: 50}
+  risk_opt: {overlap_rank_bonus: 0, output_transform: rank, risk_aversion: 16, turnover_penalty_bps: 40, capacity_penalty_bps: 50}
+  sector20: {overlap_rank_bonus: 0, sector_limit: 0.20}
+  trend_off: {exposure_mode: null}
+  trend_dual: {exposure_mode: dual_trend}
+  trend_agreement: {exposure_mode: market_agreement}
+  cost150: {slippage_multiplier: 1.5}
+  cost200: {slippage_multiplier: 2.0}

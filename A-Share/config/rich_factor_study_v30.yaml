@@ -1,0 +1,25 @@
+protocol: rich_factor_study_v30
+research_end_exclusive: '2025-01-01'
+training_cutoff_exclusive: '2020-01-01'
+holdout_accessed: false
+prepared: data/processed/a_share_seasoned_inputs_repaired_v24
+features: data/processed/a_share_factor_library_v29
+labels: data/processed/a_share_platform_labels_v28
+daily: data/processed/a_share_repaired_research_v24
+output: data/processed/a_share_rich_factor_study_v30
+reference: config/close5d_framework_transfer_repaired_v24.yaml
+selection: data/processed/a_share_factor_library_v29/selections/train_pruned_rankx.yaml
+pools: {base: 61, pool: 93, full: 261, pruned: 220}
+methods: [direction_equal, ic_weight, ols, ridge, lasso, elasticnet, rf, extratrees, xgboost]
+transform: rankx
+label: vwap5d
+training_target: daily_median_demeaned
+cohort: Identical v28 intersection of matured 1/5/10d and original 10-minute 5d eligibility.
+weights: Equal total training weight per date; average row weight one.
+risk_overlay: Frozen 0.65 average negative original three risk RankX factors.
+controller: Frozen v24 market Ridge; not refitted.
+execution: v27 half_tick, 100m CNY, five sleeves, buffers, 5 percent volume cap, historical fees.
+ensembles: Equal ranks within linear and bagging, then equal weights to linear/bagging/boosting; not fitted to outcomes.
+reuse: Verify v28 receipts and identical input ranks, keys, cohort and labels before reusing base/pool predictions and reference ledgers.
+stress: Both full/pruned Ridge/RF/XGBoost with continuous impact coefficient 20; no research-return optimization.
+interpretation: Historical reused research, not independent validation; raw-factor rolling clocks differ as documented in v29.

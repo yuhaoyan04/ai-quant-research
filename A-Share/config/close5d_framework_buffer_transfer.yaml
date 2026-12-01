@@ -1,0 +1,7 @@
+rankx_rf_5d_industry_wider_buffer: &base
+  source: rankx_rf_5d_industry
+  exit_rank: 300
+  weight_band: 0.40
+  sleeves: 5
+  initial_cash_cny: 100000000
+rankx_extratrees_5d_wider_buffer: {<<: *base, source: rankx_extratrees_5d}

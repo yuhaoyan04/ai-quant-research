@@ -1,0 +1,135 @@
+split_on: trade_date
+panel: data/processed/a_share_daily_20100104_20261125_v1
+prepared_research: data/processed/a_share_sharpe_risk_inputs_v4
+split_status: specified
+signal_date_range:
+  first_signal_date: 2010-01-04
+  last_signal_date: 2026-11-25
+protocol: close1d_seasoned_v1
+calendar_timezone: Asia/Shanghai
+research:
+  start_inclusive: 2010-01-04
+  end_exclusive: 2025-01-01
+  train_test_boundaries:
+  - 2020-01-01
+  - 2021-01-01
+  - 2022-01-01
+  - 2023-01-01
+  - 2024-01-01
+  primary_test_start: 2020-01-01
+  shared_test_start: 2024-01-01
+  validation: false
+  hyperparameter_search: false
+holdout:
+  start_inclusive: 2025-01-01
+  end_exclusive: 2026-11-26
+  latest_label_known_date_inclusive: 2026-11-26
+  evidence: historical_replay
+  prior_project_review_through: 2026-09-30
+  access: after_model_and_portfolio_protocol_freeze
+  refit: once_before_holdout
+  entries:
+  - selected_research_candidate
+  - rankx_equal_weight
+timing:
+  target: close1d
+  feature_available_date: available_date
+  entry_date: entry_date
+  exit_date: exit1d_date
+  label_known_date: label1d_known_date
+  train_label_cutoff: strictly_before_test_start
+  research_test_label_cutoff: strictly_before_research_end
+  test_refit: false
+features:
+  columns: manifest.factor_columns
+  cross_section: known_non_st_and_no_listing_restriction
+  listing_notices: data/a_share_full/delisting_notices_research_v2/listing_notices.csv
+  retain_nontrading_rows: false
+  minimum_listing_age_days: 30
+  industry_relative_factors:
+  - momentum_20d
+  - reversal_5d
+  - log_float_mcap
+  - volatility_20d
+  - amihud_20d
+  listing_age_source: data/a_share_full/instrument_coverage.parquet
+  label_filter_stage: after_cross_section_transform
+  rankx:
+    scale: centered_minus_one_to_one
+    ties: average
+    singleton: 0.0
+  zscore:
+    ddof: 0
+    constant_finite_value: 0.0
+    infinity: beyond_finite_extrema
+  sector_context: true
+  risk_context: true
+scoring:
+  transforms:
+  - rankx
+  composites:
+  - equal_weight
+  - signed_train_mean_rank_ic
+  target_transform: raw_return
+  fit_row_weighting: equal_total_weight_per_signal_day
+  fit_row_weight_normalization: mean_one
+  primary_metric: daily_mean_spearman
+  minimum_stocks_per_ic: 30
+  bootstrap:
+    method: paired_circular_blocks
+    block_trading_days: 20
+    samples: 2000
+    seed: 42
+models:
+  ols:
+    fit_intercept: true
+  ridge:
+    fit_intercept: true
+    penalty_per_unit_fit_weight: 0.01
+  rf:
+    n_estimators: 100
+    max_depth: 8
+    min_samples_leaf: 512
+    max_features: sqrt
+    bootstrap: true
+    max_samples: 0.25
+    oob_score: false
+    random_state: 42
+  xgboost:
+    objective: reg:squarederror
+    n_estimators: 300
+    max_depth: 4
+    learning_rate: 0.05
+    min_child_weight: 256
+    subsample: 0.75
+    colsample_bytree: 0.8
+    reg_lambda: 10
+    tree_method: hist
+    max_bin: 128
+    random_state: 42
+backtest_baseline:
+  initial_cash_cny: 10000000
+  initial_holdings: cash_only
+  score_postprocessing: none
+  target: long_only_top_100_equal_weight
+  tie_breaker: security_id
+  unfilled_buy: keep_cash_without_replacement
+  blocked_sell: retain_and_retry
+  submission_before: '14:50:00'
+  pretrade_screen:
+    scope: new_buy_candidates
+    observation_cutoff: strictly_before_order_submission_and_deadline
+    suspension: exclude_when_confirmed_for_execution
+    st: exclude_st_and_unknown_before_scoring
+    no_trades: exclude_confirmed_zero_with_covered_intraday_prefix
+    missing_evidence: exclude_unknown_st_before_scoring
+    intraday_bars: locally_valid_completed_bars_strictly_before_cutoff
+  execution_window:
+  - '14:50:00'
+  - '14:55:00'
+  execution_price_reference: unadjusted_window_vwap
+  cost_calibration_scope: research_only
+portfolio_optimization:
+  comparison: top_100_equal_weight
+  decision_inputs: point_in_time_only
+  freeze_before_holdout: true

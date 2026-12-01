@@ -1,0 +1,14 @@
+archive_input: config/close5d_frontier_features.yaml
+sector_factors: data/processed/a_share_vwap_frontier_v3/factor_sets/sector.yaml
+base_input: config/close1d_seasoned.yaml
+models:
+  shallow: {method: extratrees, factor_set: sector, params: {max_depth: 6, min_samples_leaf: 1024, max_features: 0.22}}
+  richer: {method: extratrees, factor_set: sector, params: {max_depth: 11, min_samples_leaf: 256, max_features: 0.25}}
+  wider: {method: extratrees, factor_set: sector, params: {max_features: 0.35, max_samples: 0.40}}
+  rankloss: {method: extratrees, factor_set: sector, target_transform: rank}
+  relative: {method: extratrees, factor_set: sector, target_transform: demeaned}
+  recent: {method: extratrees, factor_set: sector, train_start: 2015-01-01}
+  ridge_l2_light: {method: ridge, factor_set: base, params: {penalty_per_unit_fit_weight: 0.003}}
+  ridge_l2_strong: {method: ridge, factor_set: base, params: {penalty_per_unit_fit_weight: 0.03}}
+  ridge_rankloss: {method: ridge, factor_set: base, target_transform: rank}
+  boost_relative: {method: xgboost, factor_set: sector, target_transform: demeaned, params: {n_estimators: 200, max_depth: 4, learning_rate: 0.035}}

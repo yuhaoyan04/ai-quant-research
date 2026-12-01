@@ -1,0 +1,4 @@
+train_end: 2018-12-31
+validation_end: 2022-12-31
+minimum_cross_section_size: 100
+mad_multiplier: 5.0

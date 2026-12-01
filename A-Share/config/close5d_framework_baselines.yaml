@@ -1,0 +1,12 @@
+rankx_direction_equal_5d: &base {source: rankx_direction_equal_5d, exit_rank: 200, weight_band: 0.25, sleeves: 5, initial_cash_cny: 100000000}
+rankx_ic_weight_5d: {<<: *base, source: rankx_ic_weight_5d}
+rankx_ols_5d: {<<: *base, source: rankx_ols_5d}
+rankx_ridge_5d: {<<: *base, source: rankx_ridge_5d}
+rankx_lasso_5d: {<<: *base, source: rankx_lasso_5d}
+rankx_elasticnet_5d: {<<: *base, source: rankx_elasticnet_5d}
+rankx_rf_5d: {<<: *base, source: rankx_rf_5d}
+rankx_extratrees_5d: {<<: *base, source: rankx_extratrees_5d}
+rankx_xgboost_5d: {<<: *base, source: rankx_xgboost_5d}
+raw_rf_5d: {<<: *base, source: raw_rf_5d}
+zscore_rf_5d: {<<: *base, source: zscore_rf_5d}
+rankx_rf_5d_industry: {<<: *base, source: rankx_rf_5d_industry}

@@ -1,0 +1,7 @@
+rankx_rf_5d_equal: &base {source: rankx_rf_5d, exit_rank: 200, weight_band: 0.25, sleeves: 5, initial_cash_cny: 100000000}
+rankx_rf_5d_opt_raw: {<<: *base, output_transform: raw}
+rankx_rf_5d_opt_zscore: {<<: *base, output_transform: zscore}
+rankx_rf_5d_opt_rank: {<<: *base, output_transform: rank}
+rankx_rf_5d_opt_rank_no_turnover: {<<: *base, output_transform: rank, turnover_penalty_bps: 0}
+rankx_rf_5d_opt_rank_no_risk: {<<: *base, output_transform: rank, risk_aversion: 0}
+rankx_rf_5d_wider_buffer: {<<: *base, exit_rank: 300, weight_band: 0.40}

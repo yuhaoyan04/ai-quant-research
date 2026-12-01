@@ -1,0 +1,17 @@
+rankx_rf_daily: {source: rankx_rf}
+rankx_rf_daily_no_cost: {source: rankx_rf, without_costs: true}
+rankx_rf_daily_capacity100: {source: rankx_rf, max_participation: 1.0}
+rankx_rf_daily_buffer: {source: rankx_rf, exit_rank: 200, weight_band: 0.25}
+rankx_rf_weekly: {source: rankx_rf, rebalance_every: 5}
+rankx_rf_weekly_buffer: {source: rankx_rf, rebalance_every: 5, exit_rank: 200, weight_band: 0.25}
+rankx_rf_weekly_rank: {source: rankx_rf, rebalance_every: 5, exit_rank: 200, weight_band: 0.25, weighting: rank}
+rankx_rf_weekly_liquid: {source: rankx_rf, rebalance_every: 5, exit_rank: 200, weight_band: 0.25, minimum_amount_20d: 30000000}
+rankx_rf_ten_day_buffer: {source: rankx_rf, rebalance_every: 10, exit_rank: 200, weight_band: 0.25}
+rankx_rf_ten_day_offset2: {source: rankx_rf, rebalance_every: 10, rebalance_offset: 2, exit_rank: 200, weight_band: 0.25}
+rankx_rf_ten_day_offset4: {source: rankx_rf, rebalance_every: 10, rebalance_offset: 4, exit_rank: 200, weight_band: 0.25}
+rankx_rf_ten_day_offset6: {source: rankx_rf, rebalance_every: 10, rebalance_offset: 6, exit_rank: 200, weight_band: 0.25}
+rankx_rf_ten_day_offset8: {source: rankx_rf, rebalance_every: 10, rebalance_offset: 8, exit_rank: 200, weight_band: 0.25}
+rankx_rf_depth5_weekly_buffer: {source: rankx_rf_depth5, rebalance_every: 5, exit_rank: 200, weight_band: 0.25}
+zscore_rf_weekly_buffer: {source: zscore_rf, rebalance_every: 5, exit_rank: 200, weight_band: 0.25}
+rankx_ridge_weekly_buffer: {source: rankx_ridge, rebalance_every: 5, exit_rank: 200, weight_band: 0.25}
+zscore_ridge_weekly_buffer: {source: zscore_ridge, rebalance_every: 5, exit_rank: 200, weight_band: 0.25}

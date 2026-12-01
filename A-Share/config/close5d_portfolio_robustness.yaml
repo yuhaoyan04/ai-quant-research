@@ -1,0 +1,10 @@
+rankx_rf_5d_weekly_buffer: {source: rankx_rf_5d, rebalance_every: 5, exit_rank: 200, weight_band: 0.25}
+rankx_rf_5d_offset1: {source: rankx_rf_5d, rebalance_every: 5, rebalance_offset: 1, exit_rank: 200, weight_band: 0.25}
+rankx_rf_5d_offset2: {source: rankx_rf_5d, rebalance_every: 5, rebalance_offset: 2, exit_rank: 200, weight_band: 0.25}
+rankx_rf_5d_offset3: {source: rankx_rf_5d, rebalance_every: 5, rebalance_offset: 3, exit_rank: 200, weight_band: 0.25}
+rankx_rf_5d_offset4: {source: rankx_rf_5d, rebalance_every: 5, rebalance_offset: 4, exit_rank: 200, weight_band: 0.25}
+rankx_rf_5d_weekly_liquid: {source: rankx_rf_5d, rebalance_every: 5, exit_rank: 200, weight_band: 0.25, minimum_amount_20d: 30000000}
+rankx_rf_5d_liquid_offset1: {source: rankx_rf_5d, rebalance_every: 5, rebalance_offset: 1, exit_rank: 200, weight_band: 0.25, minimum_amount_20d: 30000000}
+rankx_rf_5d_liquid_offset2: {source: rankx_rf_5d, rebalance_every: 5, rebalance_offset: 2, exit_rank: 200, weight_band: 0.25, minimum_amount_20d: 30000000}
+rankx_rf_5d_liquid_offset3: {source: rankx_rf_5d, rebalance_every: 5, rebalance_offset: 3, exit_rank: 200, weight_band: 0.25, minimum_amount_20d: 30000000}
+rankx_rf_5d_liquid_offset4: {source: rankx_rf_5d, rebalance_every: 5, rebalance_offset: 4, exit_rank: 200, weight_band: 0.25, minimum_amount_20d: 30000000}

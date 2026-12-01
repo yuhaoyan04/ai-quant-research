@@ -1,0 +1,10 @@
+name: market_only
+exclude:
+  - earnings_yield_ttm
+  - book_to_price_mrq
+  - sales_yield_ttm
+  - net_cashflow_yield_ttm
+  - roe_proxy
+  - net_margin_proxy
+  - net_cashflow_margin_proxy
+  - net_cashflow_to_earnings_proxy

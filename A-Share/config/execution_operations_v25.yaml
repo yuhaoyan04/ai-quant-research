@@ -1,0 +1,32 @@
+protocol: execution_operations_v25
+output: data/processed/a_share_execution_operations_v25
+framework_config: config/close5d_framework_transfer_repaired_v24.yaml
+daily: data/processed/a_share_repaired_research_v24
+market: data/processed/a_share_framework_transfer_repaired_v24/market
+controller: data/processed/a_share_framework_transfer_repaired_v24/controller
+listing_notices: data/a_share_full/delisting_notices_research_v2/listing_notices.csv
+evaluation:
+  first: '2020-01-02'
+  last: '2024-12-31'
+  holdout_start_exclusive: '2025-01-01'
+variants:
+  legacy: {}
+  lifecycle:
+    fee_scope: child
+    expire_window_orders: true
+  cash_start:
+    fee_scope: child
+    expire_window_orders: true
+    execution_cash_mode: window_start
+  average_only:
+    fee_scope: child
+    expire_window_orders: true
+    execution_cash_mode: sell_first
+    average_fill_price: true
+  operational:
+    fee_scope: child
+    expire_window_orders: true
+    execution_cash_mode: window_start
+    average_fill_price: true
+recommended_default: operational
+selection_reason: Aggregate fills use aggregate prices; reserve opening-window cash and expire unused instructions. This choice is made from execution semantics, not the highest research Sharpe.

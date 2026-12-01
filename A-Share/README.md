@@ -1,0 +1,101 @@
+# A 股截面选股研究
+
+日频因子产生信号，次日尾盘执行，通过五袖滚动持仓、排名与权重缓冲控制换手，并在股数级账户中模拟现金、部分成交和历史交易费用。
+
+**研究结论、公式、实验路径、图表与限制统一维护在 [PROJECT.md](PROJECT.md)。** 本文件只说明开发和复现入口。
+
+## 研究边界
+
+- 研究训练主要使用 2010–2019 年已成熟标签，回放为 2020–2024 年；2006–2009 年用于历史预热。
+- 2025、2026 年保持封存，不参与当前拟合、选型或新增收益评估。旧项目曾查看部分历史结果，当前隔离不等于从未查看的独立验证。
+- 正式参考与候选实验分开登记：[当前入口](config/current_research.yaml)。261 列因子库及参数研究没有自动替换正式参考。
+- 财务可用日期采用已约定的供应商假设；企业行动仍有比例代理；五分钟行情不能还原盘口队列。结果属于历史模拟。
+
+## 仓库包含什么
+
+```text
+A-Share/
+├── PROJECT.md                 # 唯一持续维护的研究报告
+├── factors.md                 # 因子设计参考
+├── config/                    # 数据、模型、持仓与回测设置
+├── src/quant_research/         # 数据处理、因子、时序与回测实现
+├── scripts/                   # 下载、构建、实验、诊断与审计入口
+├── tests/                     # 使用临时/合成样本的自动化测试
+└── docs/
+    ├── figures/               # 报告展示图表
+    └── archive/               # 历史资料，当前结论以 PROJECT.md 为准
+```
+
+**不随 Git 分发**：`data/`、`run_logs/`、虚拟环境、训练模型、预测、原始/处理后行情、标签表、逐笔账本及大型归档。公开文档保留汇总实验结论和展示图表；“本地归档”对应路径见报告 Markdown 注释及 `docs/local-artifacts.json`，该索引不包含数据记录。
+
+## 环境
+
+使用 Python 3.12。安装时启用股票模型及绘图依赖：
+
+```bash
+cd A-Share
+python3.12 -m venv .venv
+source .venv/bin/activate
+SETUPTOOLS_USE_DISTUTILS=local python -m pip install -c requirements-dev.lock -e '.[dev,market-data,close1d]'
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q
+```
+
+`requirements-dev.lock` 记录研究环境依赖约束；XGBoost 和 Matplotlib 版本由 `pyproject.toml` 的 `close1d` 依赖组固定。测试不要求下载本地历史行情，也不会运行全量下载或打开封存期。
+
+## 完整研究入口
+
+完整回放需要先按报告采集、对齐日线与五分钟数据，并构建相应版本清单。仅克隆代码不会得到历史数据或已经拟合的模型；以下命令用于具备前置数据后的执行，不是无数据的快速演示。
+
+| 工作 | 固定设置 | 入口 |
+|---|---|---|
+| 修订后的正式研究链 | `config/current_research.yaml` | `python scripts/run_current_research.py --phase all` |
+| 93 列因子、预处理、模型与持仓对照 | `config/feature_platform_v28.yaml` | `python scripts/run_platform_research.py --phase all` |
+| 261 列原始因子库、公式审计与训练期筛选 | `config/rich_factor_library_v29.yaml` | `python scripts/run_factor_library.py --phase all` |
+| 61/93/261/220 列的匹配比较 | `config/rich_factor_study_v30.yaml` | `python scripts/run_rich_factor_research.py` |
+| 模型容量、因子分支与换手归因 | `config/model_attribution_v31.yaml` | 下方分步命令 |
+
+```bash
+python scripts/fit_model_attribution.py --phase all --workers 3
+python scripts/run_model_attribution.py --workers 12
+python scripts/analyze_model_attribution.py
+python scripts/publish_model_attribution.py
+```
+
+v31 的信号与拟合诊断位于 `scripts/diagnose_model_attribution.py`，实际树容量位于 `scripts/inspect_model_attribution_trees.py`。上述命令不提供留出期自动评估选项。
+
+冻结结果通过模型、输入、源码和账本的散列登记；更改数据或设置应建立新版本，避免覆盖既有归档。详细前置步骤及各版本区别见报告的“文件入口与复跑”。
+
+## 本地数据布局
+
+```text
+data/
+├── a_share_full/                              # 公开源下载原档与参考记录
+└── processed/
+    ├── a_share_repaired_research_v24/         # 修订日频数据与分钟覆盖层
+    ├── a_share_seasoned_inputs_repaired_v24/  # 合格截面、预处理和标签键
+    ├── a_share_factor_library_v29/            # 261 列原始因子
+    ├── a_share_rich_factor_study_v30/         # 因子池配对研究
+    └── a_share_model_attribution_v31/         # 参数、分支与持仓归因
+```
+
+分钟数据的不可变基档与修订层通过 `quant_research.repaired_data.read_five_minute` 读取。因子库原值读取示例：
+
+```python
+from quant_research.factor_pool_selection import read_pool_year
+
+x = read_pool_year(
+    "data/processed/a_share_factor_library_v29",
+    2019,
+    ["cci_28d", "risk_adjusted_momentum_60d"],
+)
+```
+
+## 更新公开代码副本
+
+从具备完整本地资料的项目导出到独立空目录：
+
+```bash
+python scripts/export_public_project.py --destination /tmp/a-share-code-export
+```
+
+导出器只遍历代码、配置和文档的明确目录，将报告引用的展示图表复制至文档目录；不会遍历或复制整个数据目录。仍应在提交前检查暂存文件，确认没有本地数据、模型和凭据。

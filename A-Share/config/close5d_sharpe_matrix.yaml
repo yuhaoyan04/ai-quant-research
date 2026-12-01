@@ -1,0 +1,50 @@
+protocol: a_share_sharpe_v4
+result_root: data/processed/a_share_sharpe_v4
+score_root: data/processed/a_share_sharpe_scores_v4
+model_config: config/close5d_sharpe_models.yaml
+anchors:
+  - data/processed/a_share_vwap_frontier_scores_v3/sector_rankx
+  - data/processed/a_share_framework_matrix_scores_v2/vwap5d
+execution:
+  reuse_market: data/processed/a_share_vwap_frontier_v3/features_market
+  listing_notices: data/a_share_full/delisting_notices_research_v2/listing_notices.csv
+  benchmarks: data/processed/a_share_framework_benchmarks_v1/daily.parquet
+  candidate_depth: 1600
+  portfolio_candidate_depth: 1600
+  slippage: vwap_with_impact
+  st_exit_discount_bps: 50
+base: {initial_cash_cny: 100000000, sleeves: 5, top_k: 250, exit_rank: 900, weight_band: 0.40}
+optimizer: {exit_rank: 750, output_transform: rank, capacity_penalty_bps: 50}
+control_signals: [rankx_extratrees_vwap5d_industry_sector, rankx_ridge_vwap5d, rankx_rf_vwap5d, rankx_blend_vwap5d, rankx_defensive_vwap5d, rankx_lower_vol_vwap5d, rankx_smoothed_vwap5d]
+control_variants:
+  equity_350: {top_k: 350, exit_rank: 1150}
+  sector_15: {sector_limit: 0.15}
+  sector_10: {sector_limit: 0.10}
+  market_trend: {exposure_mode: trend_drawdown}
+  market_dual: {exposure_mode: dual_trend}
+  strict_risk: {exit_rank: 750, output_transform: rank, risk_aversion: 24, max_equal_multiple: 1.5, turnover_penalty_bps: 25, capacity_penalty_bps: 50}
+  low_turnover: {trade_to_band_edge: true}
+extensions: [vwap10d, vwap20d, corrected_rankx, corrected_zscore, walkforward]
+extension_variants:
+  equity_350: {top_k: 350, exit_rank: 1150}
+followup_signals: [rankx_defensive_vwap5d, rankx_lower_vol_vwap5d, rankx_lower_vol90_vwap5d, rankx_lower_vol110_vwap5d, rankx_defensive_smooth_vwap5d, rankx_sector_safe_vwap5d, rankx_defensive_quality_vwap5d]
+followup_variants:
+  k350_equal: {top_k: 350, exit_rank: 1150}
+  k350_guard: {top_k: 350, exit_rank: 1150, exposure_mode: trend_drawdown}
+  k350_dual: {top_k: 350, exit_rank: 1150, exposure_mode: dual_trend}
+  k450_equal: {top_k: 450, exit_rank: 1450}
+  k450_guard: {top_k: 450, exit_rank: 1450, exposure_mode: trend_drawdown}
+  k450_dual: {top_k: 450, exit_rank: 1450, exposure_mode: dual_trend}
+boost_variants: [k350_equal, k350_guard, k350_dual, k450_dual]
+regime_signals: [rankx_lower_vol_vwap5d, rankx_lower_vol90_vwap5d, rankx_defensive_smooth_vwap5d, rankx_defensive_quality_vwap5d]
+regime_variants:
+  k450_hysteresis: {top_k: 450, exit_rank: 1450, exposure_mode: dual_hysteresis}
+  k450_agreement: {top_k: 450, exit_rank: 1450, exposure_mode: market_agreement}
+  k450_tighter: {top_k: 450, exit_rank: 1450, exposure_mode: dual_trend, risk_off_band: 0.20}
+  k350_hysteresis: {top_k: 350, exit_rank: 1150, exposure_mode: dual_hysteresis}
+  k350_tighter: {top_k: 350, exit_rank: 1150, exposure_mode: dual_trend, risk_off_band: 0.20}
+long_controls_signals: [rankx_ridge_vwap10d_industry, rankx_ridge_vwap20d_industry]
+long_controls_variants:
+  long_k350_rank: {top_k: 350, exit_rank: 1050, output_transform: rank, capacity_penalty_bps: 50}
+  long_k350_strict: {top_k: 350, exit_rank: 1050, output_transform: rank, capacity_penalty_bps: 50, risk_aversion: 24, max_equal_multiple: 1.5}
+  long_k250_rank_dual: {exit_rank: 750, output_transform: rank, capacity_penalty_bps: 50, exposure_mode: dual_trend}

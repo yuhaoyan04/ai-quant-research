@@ -1,0 +1,34 @@
+protocol: execution_spread_scenarios_v26
+output: data/processed/a_share_execution_spread_v26
+framework_config: config/close5d_framework_transfer_repaired_v24.yaml
+daily: data/processed/a_share_repaired_research_v24
+market: data/processed/a_share_framework_transfer_repaired_v24/market
+controller: data/processed/a_share_framework_transfer_repaired_v24/controller
+listing_notices: data/a_share_full/delisting_notices_research_v2/listing_notices.csv
+evaluation:
+  first: '2020-01-02'
+  last: '2024-12-31'
+  holdout_start_exclusive: '2025-01-01'
+variants:
+  operational:
+    fee_scope: child
+    expire_window_orders: true
+    execution_cash_mode: window_start
+    average_fill_price: true
+    half_spread_tick_floor: 0
+  half_tick:
+    fee_scope: child
+    expire_window_orders: true
+    execution_cash_mode: window_start
+    average_fill_price: true
+    half_spread_tick_floor: 0.5
+  full_tick:
+    fee_scope: child
+    expire_window_orders: true
+    execution_cash_mode: window_start
+    average_fill_price: true
+    half_spread_tick_floor: 1
+recommended_default: half_tick
+selection_reason: Retain a half-tick spread floor as an explicit conservative scenario
+  in the absence of historical order books; do not choose the cheapest assumed cost
+  by research Sharpe.

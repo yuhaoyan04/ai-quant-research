@@ -1,0 +1,39 @@
+protocol: model_attribution_v31
+research_end_exclusive: '2025-01-01'
+training_cutoff_exclusive: '2020-01-01'
+holdout_accessed: false
+parent: data/processed/a_share_rich_factor_study_v30
+library: data/processed/a_share_factor_library_v29
+reference: config/close5d_framework_transfer_repaired_v24.yaml
+daily: data/processed/a_share_repaired_research_v24
+output: data/processed/a_share_model_attribution_v31
+cohort: Unchanged v30 matured 1/5/10d intersection, 5821641 rows and 2411 dates.
+fixed: Same RankX, daily-median-demeaned vwap5d, date-equal weights, market Ridge, 0.65 risk tilt, 100m CNY, five sleeves and v27 execution.
+paired_xgboost:
+  columns20: {colsample_bytree: 0.2}
+  l2_100: {reg_lambda: 100}
+  depth7: {max_depth: 7}
+full_only_xgboost:
+  depth3: {max_depth: 3}
+  child1024: {min_child_weight: 1024}
+  guarded: {max_depth: 3, min_child_weight: 1024, reg_lambda: 100, colsample_bytree: 0.4}
+new_factor_blocks:
+  price: [momentum, reversal, technical]
+  risk_liquidity: [risk, liquidity, market_relation, trading_activity]
+  valuation: [value, quality_proxy, size, interactions]
+balanced_selection: {minimum_coverage: 0.8, maximum_correlation: 0.95, max_per_family: 12}
+# Selection reads only v29 pre-2020 X diagnostics; never 2020-2024 IC or returns.
+balanced_models: [ridge, rf, xgboost]
+smoothing:
+  weights: [0.6, 0.3, 0.1]
+  apply_to: [base_ridge, full_ridge, base_rf, full_rf, base_xgboost, full_xgboost, full_guarded, balanced_xgboost]
+  formula: Average current/prior two session raw prediction ranks per security using available weights, re-rank today, then add unchanged risk tilt. No stale observations older than two sessions.
+ensemble: Equal daily ranks of full_xgboost, full_columns20 and full_guarded, without outcome-fitted weights.
+portfolio_band_edge: [base_xgboost, full_xgboost, full_guarded]
+stress_models: [full_guarded, balanced_xgboost, full_xgboost_smooth]
+stress_impact_bps: [20, 40]
+diagnostics:
+  sample_per_training_date: 64
+  random_seed: 314159
+  metrics: [raw_rank_ic, final_rank_ic, top200_label_spread, rank_stability, candidate_turnover, realized_holdings, fixed_fill_cost_addback, train_sample_mse_skill]
+interpretation: Bounded historical exploratory follow-up motivated by v30, not independent validation, no claim that recipes or coefficients are optimal, no automatic promotion.

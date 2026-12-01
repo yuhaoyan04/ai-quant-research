@@ -1,0 +1,20 @@
+version: repaired_research_v24
+research:
+  earliest_feature_history: '2006-01-01'
+  first_signal_date: '2010-01-04'
+  end_exclusive: '2025-01-01'
+  primary_training_cutoff_exclusive: '2020-01-01'
+holdout:
+  start_inclusive: '2025-01-01'
+  end_exclusive: '2027-01-01'
+  state: SEALED
+  outcome_evaluation_enabled: false
+  model_fitting_enabled: false
+  model_selection_enabled: false
+  unseal_rule: Only after final protocol confirmation and explicit user instruction; elapsed time is not approval.
+  operational_metadata_checks_allowed: true
+historical_disclosure:
+  legacy_record: config/research_governance.yaml
+  previously_inspected: '2021-01-01 through 2026-09-30'
+  pristine_independent_holdout_claim: false
+  statement: Current isolation does not erase previously viewed historical outcomes; evaluate as historical reserved-period verification when explicitly authorized.

@@ -1,0 +1,169 @@
+protocol: close5d_selected_sharpe15_research_v1
+status: research-selected; independent holdout not evaluated
+calendar_timezone: Asia/Shanghai
+model_artifacts:
+  root: data/processed/a_share_sharpe15_research_v13/models
+  manifest_sha256: 427acebd814c32ff901ca60854883f0df49b98ddf53cc6de0639a851c8c5820c
+  inference_audit_sha256: dc41ba50508fcb4df86b93bece77468437e2f2700d31b98725d2d094eb174c54
+research:
+  train: 2010-01-04 through matured labels known before 2020-01-01
+  evaluation: 2020-01-02 through 2024-12-31, all 1212 sessions
+  holdout_start: '2025-01-01'
+  holdout_used_for_fitting_selection_or_performance: false
+stock_model:
+  input: 61 same-day eligible-stock RankX factors after same-day median filling, all-empty=0,
+    signed infinities preserved before ranking
+  input_time: signal day close
+  prepared_input: data/processed/a_share_close1d_seasoned_inputs_v1
+  rank_numeric_precision: normalize ranks in float64 then cast to float32, risk penalty
+    in float64
+  label: adjusted 14:50-15:00 VWAP at t+6 / t+1 minus 1
+  label_known: t+7 conservative session
+  objective: squared error on same-training-day median-demeaned five-day returns
+  common_training_rows: 5938415
+  parameters:
+    n_estimators: 300
+    max_depth: 5
+    learning_rate: 0.035
+    min_child_weight: 256
+    subsample: 0.75
+    colsample_bytree: 0.8
+    reg_lambda: 20
+    tree_method: hist
+    max_bin: 128
+    random_state: 42
+  postprocess: Rank(prediction) - 0.65 * mean(Rank(vol60),Rank(downside_vol60),Rank(residual_vol60))
+  score_root: data/processed/a_share_execution_window_scores_v8
+  score_column: old_defensive_score
+  manifest_sha256: eed5beffe0a496610d0daf9cd07a0582d1118888b5564a8fdf576024c7640abf
+market_controller:
+  input_time: signal day close
+  features:
+  - breadth20
+  - breadth60
+  - return_mean
+  - return_dispersion
+  - momentum20
+  - momentum60
+  - vol20
+  - drawdown
+  - turnover
+  - amount
+  target: mean of valid execution-aligned gross vwap5d labels across the signal-date
+    eligible stock cohort; a market-return proxy
+  training_dates: 2420
+  last_label_known: '2019-12-31 00:00:00'
+  ridge_alpha: 24.2
+  preprocess: training median and training mean/std; clip z to [-8,8]
+  exposure: 0.2 + 0.8 * clip((forecast-train_prediction_q25)/(q75-q25),0,1)
+  calibration:
+    q25: -0.0023675031750968537
+    q75: 0.0066235339492854255
+  root: data/processed/a_share_market_exposure_scores_v21
+  manifest_sha256: d4b2e95a4b4260510fa592171d11d58e9712816151f4bdd0f98651c280bc9328
+  reconstruction_audit_sha256: 8f41ca97ca4a8ae02df8c7509879662c344bca0e10a7c61b716d290fb666f8d3
+portfolio:
+  source: rankx_aligned_old_defensive_vwap5d
+  top_k: 200
+  exit_rank: 1300
+  rebalance_every: 1
+  rebalance_offset: 0
+  weight_band: 0.4
+  weighting: equal
+  minimum_amount_20d: 0
+  max_participation: 0.05
+  without_costs: false
+  initial_cash_cny: 100000000
+  sleeves: 5
+  output_transform: null
+  risk_aversion: 8.0
+  turnover_penalty_bps: 15.0
+  transformed_score_bps: 50.0
+  capacity_penalty_bps: 0.0
+  hard_exit_rank: null
+  max_replacements: null
+  trade_to_band_edge: false
+  sector_limit: null
+  exposure_mode: external_ridge
+  risk_off_band: null
+  max_equal_multiple: 2.0
+  retain_amount_20d: null
+  overlap_rank_bonus: 120
+  tail_rank_bonus: 0
+  adaptive_min: 40
+  adaptive_step: 20
+  adaptive_coverage: 0.92
+  planning_participation: 0.15
+  slippage_multiplier: 1.0
+  daily_risk_overlay: false
+  min_equal_multiple: 0.25
+  morning_window: false
+  volatility_weight_power: 1
+  entry_gate: null
+  retention_gate: null
+execution:
+  reference: entry day 14:45
+  order_submission: entry day 14:49
+  window:
+  - '14:50'
+  - '14:55'
+  initial_cash_cny: 100000000
+  slippage: vwap_with_impact
+  fees: historical date and venue commission/stamp/transfer schedules
+  constraints: T+1, known ST/delisting/halt/IPO restrictions, locked limits, board
+    lots, positive actual window turnover, partial fills and real cash
+  source: data/processed/a_share_market_exposure_v21/timing_market
+  listing_notices: data/a_share_full/delisting_notices_research_v2/listing_notices.csv
+  st_exit_discount_bps: 50
+performance:
+  sharpe: 1.5343341085312143
+  calmar: 1.861249453921904
+  cagr: 0.17686458263301463
+  max_drawdown: 0.09502465253130743
+  strategy: rankx_aligned_old_defensive_vwap5d__cap05_external_ridge
+  start: '2020-01-02'
+  end: '2024-12-31'
+  initial_cash_cny: 100000000.0
+  sleeves: 5
+  end_nav: 225626661.42
+  mean_cash_weight: 0.4935310443067307
+  mean_holdings: 224.42904290429044
+  annual_gross_turnover: 6.4081075606270455
+  share_fill_fraction: 0.32615631134065204
+  full_order_fraction: 0.1468142977123352
+  mean_target_weight_realized: 0.5019239446768157
+  overflow_share_fraction: 0.0
+  fees_paid: 3652624.87
+  modeled_slippage_paid: 4217326.929807281
+  proxy_adjustments: 1054
+  max_stale_weight: 0.0
+  terminal_stale_positions: 0
+  terminal_delisted_positions: 0
+  terminal_delisted_value: 0.0
+  terminal_delisting_write_down: 0.0
+  st_exit_fills: 72
+  below_buy_lot: 25
+  orders: 129783
+  fills: 125401
+  unfilled_reasons:
+    volume_capacity: 108602
+    locked_limit: 639
+    order_limit: 960
+    no_trades: 107
+    invalid_bar: 169
+    price_band: 32
+    missing_bar: 220
+  exceptions:
+    below_buy_lot: 25
+    open_reference_mark_fallback: 253
+limitations:
+  training_and_execution_windows_differ: true
+  strict_five_minute_training_target_best_sharpe: 1.495
+  twice_slippage_coefficient_sharpe: 1.493
+  no_independent_holdout_claim: true
+  bootstrap_family_only: Current archived cases; earlier manual research is not fully
+    represented.
+evidence:
+  replay_manifest_sha256: f28ac6c336fd90ba5a67c9018b8624a8d4f01087a1556711394612d5811080a4
+  comparison_sha256: 283dc9b9e1f2e1be09d349c5fe6cbadc2eafe8bf57283eefb14ab9934e21358e
+  audit_sha256: 20ed82a0479588dd6f87e4ad6d7297c47c419ec16154bccd44268351ecca93c7

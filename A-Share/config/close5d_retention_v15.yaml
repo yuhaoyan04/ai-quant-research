@@ -1,0 +1,85 @@
+protocol: a_share_retention_v15
+output: data/processed/a_share_retention_v15
+sources:
+  mean: data/processed/a_share_execution_window_scores_v8
+  long: data/processed/a_share_long_execution_scores_v8
+execution:
+  reuse_market: data/processed/a_share_broad_v7/market
+  listing_notices: data/a_share_full/delisting_notices_research_v2/listing_notices.csv
+  benchmarks: data/processed/a_share_framework_benchmarks_v1/daily.parquet
+  candidate_depth: 2400
+  portfolio_candidate_depth: 2400
+base:
+  initial_cash_cny: 100000000
+  sleeves: 5
+  top_k: 300
+  exit_rank: 1700
+  weight_band: 0.4
+  overlap_rank_bonus: 120
+  exposure_mode: dual_hysteresis
+variants:
+  cap03_exit200:
+    top_k: 200
+    exit_rank: 200
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.03
+  cap03_exit350:
+    top_k: 200
+    exit_rank: 350
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.03
+  cap03_exit500:
+    top_k: 200
+    exit_rank: 500
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.03
+  cap03_exit800:
+    top_k: 200
+    exit_rank: 800
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.03
+  cap03_exit1300:
+    top_k: 200
+    exit_rank: 1300
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.03
+  cap05_exit200:
+    top_k: 200
+    exit_rank: 200
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.05
+  cap05_exit350:
+    top_k: 200
+    exit_rank: 350
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.05
+  cap05_exit500:
+    top_k: 200
+    exit_rank: 500
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.05
+  cap05_exit800:
+    top_k: 200
+    exit_rank: 800
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.05
+  cap05_exit1300:
+    top_k: 200
+    exit_rank: 1300
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.05
+signals:
+  mean:
+  - rankx_aligned_old_defensive_vwap5d
+  long:
+  - rankx_aligned20_mix_new_vwap20d

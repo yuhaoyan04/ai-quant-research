@@ -1,0 +1,12 @@
+rankx_rf_5d_market_only_rolling_10m:
+  source: rankx_rf_5d_market_only
+  exit_rank: 200
+  weight_band: 0.25
+  sleeves: 5
+  initial_cash_cny: 10000000
+rankx_rf_5d_market_only_block_10m:
+  source: rankx_rf_5d_market_only
+  exit_rank: 200
+  weight_band: 0.25
+  rebalance_every: 5
+  initial_cash_cny: 10000000

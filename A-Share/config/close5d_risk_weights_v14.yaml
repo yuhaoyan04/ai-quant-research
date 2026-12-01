@@ -1,0 +1,61 @@
+protocol: a_share_risk_weights_v14
+output: data/processed/a_share_risk_weights_v14
+sources:
+  weights: data/processed/a_share_execution_window_scores_v8
+execution:
+  reuse_market: data/processed/a_share_broad_v7/market
+  listing_notices: data/a_share_full/delisting_notices_research_v2/listing_notices.csv
+  benchmarks: data/processed/a_share_framework_benchmarks_v1/daily.parquet
+  candidate_depth: 2400
+  portfolio_candidate_depth: 2400
+base:
+  initial_cash_cny: 100000000
+  sleeves: 5
+  top_k: 300
+  exit_rank: 1700
+  weight_band: 0.4
+  overlap_rank_bonus: 120
+  exposure_mode: dual_hysteresis
+variants:
+  cap03_vol0:
+    top_k: 200
+    exit_rank: 1300
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.03
+    volatility_weight_power: 0
+  cap03_vol1:
+    top_k: 200
+    exit_rank: 1300
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.03
+    volatility_weight_power: 1
+  cap03_vol2:
+    top_k: 200
+    exit_rank: 1300
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.03
+    volatility_weight_power: 2
+  cap05_vol0:
+    top_k: 200
+    exit_rank: 1300
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.05
+    volatility_weight_power: 0
+  cap05_vol1:
+    top_k: 200
+    exit_rank: 1300
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.05
+    volatility_weight_power: 1
+  cap05_vol2:
+    top_k: 200
+    exit_rank: 1300
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.05
+    volatility_weight_power: 2

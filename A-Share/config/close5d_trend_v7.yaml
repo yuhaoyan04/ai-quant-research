@@ -1,0 +1,57 @@
+protocol: a_share_trend_v7
+scores: data/processed/a_share_trend_scores_v7
+output: data/processed/a_share_trend_v7
+execution:
+  reuse_market: data/processed/a_share_broad_v7/market
+  listing_notices: data/a_share_full/delisting_notices_research_v2/listing_notices.csv
+  benchmarks: data/processed/a_share_framework_benchmarks_v1/daily.parquet
+  candidate_depth: 2400
+  portfolio_candidate_depth: 2400
+  slippage: vwap_with_impact
+  st_exit_discount_bps: 50
+base:
+  initial_cash_cny: 100000000
+  sleeves: 5
+  top_k: 300
+  exit_rank: 1700
+  weight_band: 0.4
+  overlap_rank_bonus: 120
+regimes:
+- dual_hysteresis
+- dual_trend
+styles:
+  trend60:
+    enhanced: 1.0
+    trend: 0.6
+  trend90:
+    enhanced: 1.0
+    trend: 0.9
+  trend120:
+    enhanced: 1.0
+    trend: 1.2
+  quality60:
+    enhanced: 1.0
+    quality: 0.6
+    riskless: 0.2
+  momentum60:
+    enhanced: 1.0
+    slow: 0.6
+    trend: 0.3
+  lowvol_trend60:
+    lowvol: 1.0
+    trend: 0.6
+  liquid_trend60:
+    liquid: 1.0
+    trend: 0.6
+  pure_trend:
+    trend: 1.0
+    slow: 0.5
+    riskless: 0.5
+  trend_value:
+    enhanced: 1.0
+    trend: 0.6
+    value: 0.2
+  trend_liquid:
+    enhanced: 1.0
+    trend: 0.6
+    liquidity: 0.3

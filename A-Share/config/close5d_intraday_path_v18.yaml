@@ -1,0 +1,39 @@
+protocol: a_share_intraday_path_v18
+output: data/processed/a_share_intraday_path_v18
+sources:
+  path: data/processed/a_share_pretrade_path_scores_v18
+execution:
+  reuse_market: data/processed/a_share_broad_v7/market
+  listing_notices: data/a_share_full/delisting_notices_research_v2/listing_notices.csv
+  benchmarks: data/processed/a_share_framework_benchmarks_v1/daily.parquet
+  candidate_depth: 2400
+  portfolio_candidate_depth: 2400
+base:
+  initial_cash_cny: 100000000
+  sleeves: 5
+  top_k: 300
+  exit_rank: 1700
+  weight_band: 0.4
+  overlap_rank_bonus: 120
+  exposure_mode: dual_hysteresis
+variants:
+  cap05_equal:
+    top_k: 200
+    exit_rank: 1300
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.05
+  cap05_invvol:
+    top_k: 200
+    exit_rank: 1300
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.05
+    volatility_weight_power: 1
+  cap03_invvol:
+    top_k: 200
+    exit_rank: 1300
+    adaptive_min: 40
+    adaptive_step: 20
+    max_participation: 0.03
+    volatility_weight_power: 1

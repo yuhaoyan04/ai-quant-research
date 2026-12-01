@@ -1,0 +1,45 @@
+protocol: a_share_framework_matrix_v2
+score_root: data/processed/a_share_framework_matrix_scores_v2
+result_root: data/processed/a_share_framework_matrix_v2
+training:
+  methods: [ols, ridge, lasso, elasticnet, rf, extratrees, xgboost, direction_equal, ic_weight]
+  anchor_methods: [ridge, rf, extratrees]
+  inputs:
+    rankx: config/close1d_seasoned.yaml
+    zscore: config/close1d_seasoned.yaml
+    raw: config/close5d_framework_raw.yaml
+  closing_targets: [close1d, close5d]
+  alternate_targets: [open1d, open5d, vwap1d, vwap5d]
+  reused_rankx_close5d: data/processed/a_share_close5d_framework_scores_v1/rankx
+  industry: config/close5d_framework_industry.yaml
+  market_only: config/close5d_market_factor_selection.yaml
+  interaction_target: vwap5d
+  interaction_method: extratrees
+execution:
+  reuse_market: data/processed/a_share_close5d_framework_baseline_market_v1
+  listing_notices: data/a_share_full/delisting_notices_research_v2/listing_notices.csv
+  benchmarks: data/processed/a_share_framework_benchmarks_v1/daily.parquet
+  candidate_depth: 640
+  portfolio_candidate_depth: 4096
+  slippage: vwap_with_impact
+  st_exit_discount_bps: 50
+base:
+  initial_cash_cny: 100000000
+  sleeves: 5
+  top_k: 100
+  exit_rank: 200
+  weight_band: 0.25
+wide: {exit_rank: 300, weight_band: 0.40}
+portfolio_signals: [rankx_rf_5d, rankx_extratrees_5d, rankx_rf_5d_industry, rankx_rf, rankx_rf_vwap5d, rankx_extratrees_open5d]
+portfolio_followups: [rankx_extratrees_vwap5d, rankx_ridge_5d]
+portfolio_variants:
+  exit_300: {weight_band: 0.25}
+  band_40: {exit_rank: 200}
+  top_60: {top_k: 60, exit_rank: 180}
+  top_150: {top_k: 150, exit_rank: 450}
+  linear_rank: {weighting: rank}
+  opt_raw: {output_transform: raw}
+  opt_zscore: {output_transform: zscore}
+  opt_rank: {output_transform: rank}
+  opt_rank_capacity: {output_transform: rank, capacity_penalty_bps: 50}
+  liquid_30m: {minimum_amount_20d: 30000000}
