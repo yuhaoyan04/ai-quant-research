@@ -346,7 +346,7 @@ def allocation(
         raise ValueError("Future invested risk estimate")
     window = liquidity_history.amounts(signal, all_names)
     window = np.where(window > 0, window, 0.01 * estimate["adv"])
-    capacity = np.maximum(0, 0.05 * window)
+    capacity = np.maximum(0, 0.05 * window) * policy.intent_horizon_sessions
     ix = {sid: i for i, sid in enumerate(all_names)}
     remaining = {}
     exit_proceeds = 0.0
@@ -473,6 +473,8 @@ def allocation(
             )
         ),
     )
+    if policy.carry_target_intents:
+        audit["qp_capacity_planning_sessions"] = policy.intent_horizon_sessions
     return tuple(dec(v) for v in w), audit
 
 

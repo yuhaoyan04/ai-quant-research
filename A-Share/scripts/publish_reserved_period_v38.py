@@ -183,7 +183,7 @@ def enrich_report(report):
         count=1,
     )
     notice = "以下第 2–8.4 节保留解封前的研究协议和历史结果，其中封存表述属于对应轮次；最新授权评估及收益时序统一见第 8.5 节。"
-    report = report.replace(notice + "\n\n", "")
+    report = re.sub(r"以下第 2–8\.[^\n]*\n\n", "", report)
     report = report.replace(
         "## 2. 整体流程与固定协议", notice + "\n\n## 2. 整体流程与固定协议", 1
     )
@@ -192,9 +192,13 @@ def enrich_report(report):
         f"当前通过 {load(P/'tests.json')['tests']} 项测试。",
         report,
     )
-    return (
+    report = (
         re.sub(r"\n{3,}", "\n\n", report.rstrip() + "\n\n" + section()).rstrip() + "\n"
     )
+    from publish_invested_budget_v40 import enrich_report as budget_enrich
+    from publish_persistent_targets_v41 import enrich_report as intent_enrich
+
+    return intent_enrich(budget_enrich(report))
 
 
 def publish():

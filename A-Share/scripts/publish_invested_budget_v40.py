@@ -101,7 +101,8 @@ def section():
             )
     alphas = table(["模型", "方案", "CSI500 年化 alpha", "HAC 95% 区间", "t 值"], rows)
     a, b = load(PARENT / "audit.json"), load(P / "audit.json")
-    q = c.loc[c.variant.eq("stable_capacity_sell_first")]
+    minimal = c.loc[c.variant.eq("budget_sell_first")].set_index("model")
+    stable = c.loc[c.variant.eq("stable_capacity_sell_first")].set_index("model")
     return (
         r"""### 8.6 修复投资预算与低换手逻辑（v39–v40）
 
@@ -142,6 +143,10 @@ $$
 
 **结论需要分开。** 投资预算、现金原因和成交约束可以通过账本验收；选股策略有效性要另看收益与 alpha。不能为了维持旧 Sharpe 而退回高现金，也不能仅因新版本更接近满仓，就宣称模型更有效。容量筛选改变了实际可投资股票分布，保留老仓则改变信号更新速度；本轮完整显示这些代价，不根据单个高值重新挑选年份或配方。
 
+**v39–v40 阶段保留的最小修复候选为“预算优先/先卖后买”。** 它保持原模型排序、五袖与缓冲，去掉主动现金择时；选择依据是对原选股任务的忠实度，不是全表最高 Sharpe。预设的严格容量主比较及追加老仓版本均完整保留，但不因更满仓就升级为默认。最小修复的预热后股票比例为 XGB @@X_EQUITY@@、Ridge @@R_EQUITY@@，资金使用仍受预测容量、个股上限、现金周转和实际回放成交限制；没有证明市场真实可成交量就是该预测上限。
+
+老仓保护后，接近满仓版本仍有 XGB @@X_TURN@@、Ridge @@R_TURN@@ 的年双边换手，并未解决所有换手问题；其 alpha 区间仍含零。当前不能宣称“1 亿元、接近满仓、低换手、稳定正 alpha”已同时达标。后续应在研究段核验可投资股票池与训练分布、持仓缓冲及执行时段，而不是根据已查看的留出期继续追选参数。
+
 **验收证据。** 原 12 个现金参考账户的 7 类账本逐值一致；累计 @@ORDERS@@ 笔委托、@@FILLS@@ 笔成交完成独立对账。新增可达预算和真实卖出净款检查，独立线性规划验证预算上限；负预测、极大换手惩罚、无现金、低容量、不能卖出的股票及未来流动性反例均有测试。当前通过 @@TESTS@@ 项测试。现金分类为必要预留、预测可达性不足、无可支持的新买信号及实际未成交等，未把所有余额解释为主动择时。
 
 同一五分钟柱内先卖后买是执行时序近似，不能据此证明逐笔买卖一定都能依次完成；窗口初现金版本保留为保守对照。公司行动代理、财报点时性及冲击参数的既有假设仍在。本轮继续只做多，没有加入免费借券或未建模的空头收益。2025–2026 已被查看，修订后的结果不能再称首次留出验证。
@@ -154,6 +159,10 @@ $$
         .replace("@@ORDERS@@", f"{a['orders']+b['orders']:,}")
         .replace("@@FILLS@@", f"{a['fills']+b['fills']:,}")
         .replace("@@TESTS@@", str(load(P / "tests.json")["tests"]))
+        .replace("@@X_EQUITY@@", f"{minimal.loc['xgb','warm_mean_stock_weight']:.1%}")
+        .replace("@@R_EQUITY@@", f"{minimal.loc['ridge','warm_mean_stock_weight']:.1%}")
+        .replace("@@X_TURN@@", f"{stable.loc['xgb','annual_gross_turnover']:.2f}")
+        .replace("@@R_TURN@@", f"{stable.loc['ridge','annual_gross_turnover']:.2f}")
     )
 
 
@@ -263,6 +272,20 @@ def publish():
         market_head_controls_gross_exposure=False,
         shorting=False,
         performance_improvement_guaranteed=False,
+    )
+    m["active_portfolio_candidate"] = dict(
+        implementation="src/quant_research/invested_allocation.py",
+        variant="budget_sell_first",
+        allocation_adapter_required=True,
+        desired_stock_budget=0.99,
+        necessary_cash_reserve=0.01,
+        market_head_controls_stock_budget=False,
+        cash_shortfalls_logged=True,
+        keep_original_stock_ranking=True,
+        shorting=False,
+        selection_reason="Minimal objective/funding repair preserving the stock selection signal; not the highest historical Sharpe.",
+        close_to_full_investment_and_low_turnover_both_verified=False,
+        production_approved=False,
     )
     m["invested_budget_research"] = dict(
         protocols=[

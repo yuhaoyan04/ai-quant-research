@@ -31,6 +31,36 @@ def main():
     p.add_argument("--workers", type=int, default=48)
     a = p.parse_args()
     current = yaml.safe_load((ROOT / "config/current_research.yaml").read_text())
+    if current.get("active_research_protocol") == "config/persistent_targets_v41.yaml":
+        phases = {
+            "execution": ["research_persistent_targets_v41.py"],
+            "audit": ["analyze_persistent_targets_v41.py"],
+            "analysis": [
+                "analyze_persistent_targets_v41.py",
+                "publish_persistent_targets_v41.py",
+            ],
+            "execution_analysis": [
+                "analyze_persistent_targets_v41.py",
+                "publish_persistent_targets_v41.py",
+            ],
+            "all": [
+                "research_persistent_targets_v41.py",
+                "analyze_persistent_targets_v41.py",
+                "publish_persistent_targets_v41.py",
+            ],
+        }
+        if a.phase not in phases:
+            p.error(
+                "Active v41 uses frozen models; only all/execution/analysis/execution_analysis/audit are supported"
+            )
+        require_sealed_research_policy(
+            yaml.safe_load((ROOT / current["active_research_protocol"]).read_text())
+        )
+        for script in phases[a.phase]:
+            subprocess.run(
+                [sys.executable, str(ROOT / "scripts" / script)], cwd=ROOT, check=True
+            )
+        return
     if current["version"] == "final_multifold_v32":
         phases = {
             "all": [("research_final_multifold.py", [])],

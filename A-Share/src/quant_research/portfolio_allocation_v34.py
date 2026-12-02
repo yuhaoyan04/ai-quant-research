@@ -25,6 +25,8 @@ def allocation(
 ):
     from quant_research.intraday_backtest import dec
 
+    if getattr(policy, "stock_budget", None) is not None:
+        raise ValueError("A fixed stock budget requires the validated invested allocation adapter")
     if not names or budget <= 0:
         return (), {"qp_status": "empty", "qp_fallback": False, "qp_exposure": 0.0}
     sleeve = book.sleeves[refresh]

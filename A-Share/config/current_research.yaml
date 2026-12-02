@@ -1,5 +1,5 @@
 version: final_multifold_v32
-status: cash_variant_evaluated_investment_budget_requirement_needs_historical_verification
+status: investment_budget_and_persistent_intents_repaired_historical_only_not_production
 access_policy: config/research_access_policy.yaml
 framework_config: config/final_multifold_v32.yaml
 entry: scripts/research_final_multifold.py
@@ -90,5 +90,46 @@ investment_objective_correction:
     reduce it.
   market_head: Remove gross-equity timing from the primary stock-selection strategy;
     retain only as a research contrast.
-  implementation_and_historical_validation_complete: false
+  implementation_and_historical_validation_complete: true
   next_research_period: 2010-2024; 2025-2026 already observed
+  evidence: data/processed/a_share_persistent_targets_v41
+  stock_budget: 0.99
+  cash_reserve: 0.01
+  market_head_controls_gross_exposure: false
+  shorting: false
+  performance_improvement_guaranteed: false
+  persistent_target_intents: true
+active_portfolio_candidate:
+  implementation: src/quant_research/invested_allocation.py
+  variant: persistent_target_sell_first
+  allocation_adapter_required: true
+  desired_stock_budget: 0.99
+  necessary_cash_reserve: 0.01
+  market_head_controls_stock_budget: false
+  cash_shortfalls_logged: true
+  keep_original_stock_ranking: true
+  shorting: false
+  selection_reason: Mechanical fidelity to the long stock-selection mandate, not the
+    highest historical Sharpe.
+  close_to_full_investment_and_low_turnover_both_verified: false
+  production_approved: false
+  protocol: config/persistent_targets_v41.yaml
+  entry: scripts/research_persistent_targets_v41.py
+  carry_target_intents: true
+  intent_horizon_sessions: 5
+  max_account_name_weight: 0.02
+invested_budget_research:
+  protocols:
+  - config/invested_budget_v39.yaml
+  - config/stable_invested_budget_v40.yaml
+  - config/persistent_targets_v41.yaml
+  cases: 72
+  models:
+  - xgb
+  - ridge
+  holdout_accessed: false
+  conditional_followup_disclosed: true
+  production_approved: false
+active_research_entry: scripts/research_persistent_targets_v41.py
+active_research_protocol: config/persistent_targets_v41.yaml
+active_research_evidence: data/processed/a_share_persistent_targets_v41

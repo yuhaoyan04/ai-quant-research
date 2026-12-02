@@ -201,3 +201,27 @@ def test_attainable_budget_matches_independent_linear_program():
             )
             assert a["qp_attainable_stock_budget"] == pytest.approx(-lp.fun, abs=1e-7)
             assert w.sum() == pytest.approx(-lp.fun, abs=2e-6)
+
+
+def test_fixed_budget_policy_cannot_silently_use_the_free_cash_allocator():
+    from types import SimpleNamespace as S
+    from quant_research.portfolio_allocation_v34 import allocation
+
+    with pytest.raises(ValueError, match="validated invested allocation adapter"):
+        allocation(
+            None,
+            0,
+            None,
+            [],
+            {},
+            0,
+            0,
+            None,
+            None,
+            None,
+            S(stock_budget=0.99),
+            None,
+            None,
+            {},
+            None,
+        )

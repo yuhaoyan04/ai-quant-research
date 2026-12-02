@@ -1,0 +1,16 @@
+protocol: persistent_portfolio_target_intents_v41
+output: data/processed/a_share_persistent_targets_v41
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+folds: [2020, 2021, 2022, 2023, 2024]
+models: [xgb, ridge]
+registration_scope: Diagnostic mechanical follow-up after v39/v40, not independent validation or initial preregistration.
+parent_source_commit: d083a29c33ec75dac2df93247e29b9492695b880
+only_changes:
+- Preserve portfolio target shares until its five-session sleeve refresh; expire and recreate child orders daily using new known prices.
+- Cancel new-buy gaps when latest model rank leaves the eligible depth or stock state fails. Do not force replacement with a liquid lower-ranked name.
+- Capacity planning covers five execution windows, matching sleeve refresh interval. Actual execution remains capped at five percent of each day's observed window volume.
+- Minimum basket size fifty follows the two percent account name cap; maximum two hundred per sleeve remains unchanged.
+- Combined intended position cap two percent of account NAV, with unavoidable locked actual inventory separately recorded.
+unchanged: Frozen 61 RankX features, model scores, five-day label, QP objective, signal gate, long-only, fees, impact, actual cash, T+1 and price limits.
+matrix: 2 models times 5 cuts plus 2 continuous accounts = 12; all 60 previous accounts retained.
