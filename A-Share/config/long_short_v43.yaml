@@ -1,0 +1,116 @@
+protocol: frozen_model_long_short_diagnostic_v43
+output: data/processed/a_share_long_short_v43_final
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+folds:
+- 2020
+- 2021
+- 2022
+- 2023
+- 2024
+models:
+- xgb
+- ridge
+capital_cny: 100000000
+parent_source_commit: 361d1bdd10194eb7bba429328789f3b77bed2ee9
+portfolio:
+  sleeves: 5
+  entry_names_per_leg: 100
+  retain_rank_per_leg: 200
+  resize_band: 0.1
+  capital_reserve: 0.01
+  label: Existing frozen five-day relative-return model; no refitting, new labels
+    or hyperparameter selection.
+  ranking: Existing v37 risk-adjusted score, descending for long and ascending for
+    short; stable identifier breaks ties.
+  refresh: Day t post-close prediction -> next session 14:50-14:55 execution; one
+    sleeve per day, persistent share targets between five-session refreshes.
+  short_neutrality: Dollar-balanced targets only, not beta/sector/style neutrality;
+    actual fills can cause net exposure drift.
+variants:
+  long_rank_fee:
+    long: 0.99
+    short: 0.0
+    borrow_rate: 0.0
+    margin: 1.0
+    liquid_short: false
+    strict: false
+  ls_free:
+    long: 0.495
+    short: 0.495
+    borrow_rate: 0.0
+    margin: 1.0
+    liquid_short: false
+    strict: false
+  ls_borrow8:
+    long: 0.495
+    short: 0.495
+    borrow_rate: 0.08
+    margin: 1.0
+    liquid_short: false
+    strict: false
+  ls_borrow12:
+    long: 0.495
+    short: 0.495
+    borrow_rate: 0.12
+    margin: 1.0
+    liquid_short: false
+    strict: false
+  ls_liquid8:
+    long: 0.495
+    short: 0.495
+    borrow_rate: 0.08
+    margin: 1.0
+    liquid_short: true
+    strict: false
+  ls_liquid_execution8:
+    long: 0.45
+    short: 0.45
+    borrow_rate: 0.08
+    margin: 1.2
+    liquid_short: true
+    strict: true
+borrow_assumptions:
+  rates: 0/8/12 percent are fixed sensitivity assumptions, NOT observed historical
+    broker quotes.
+  availability: No historical broker locate/inventory ledger exists. Broad availability
+    is idealized; liquid proxy means SH/SZ stocks in top 1000 by lagged daily ADV,
+    NOT verified borrowable shares.
+  collateral: Sale proceeds locked by security; cannot fund long purchases. Additional
+    cash margin is 100 percent or 120 percent stress, not a historically reconstructed
+    broker agreement. No free cash yield.
+  fee_accrual: Previous close short liability times annual rate times actual calendar
+    days / 365; weekends included.
+  corporate_actions: Same pre-close reinvestment proxy as prior research, applied
+    symmetrically to signed shares with residual cash; no free ex-dividend short profit.
+    Not an event-level economic entitlement ledger.
+  delisting: Long marks can be zero at effective delisting; short liabilities must
+    carry last nonzero mark pending settlement, never erased at zero automatically.
+  execution: Strict arm preserves five percent actual window volume, price bands,
+    order protection, original spread/impact, T+1 and historical fees. New shorts
+    additionally use known 14:45 reference as a conservative short-sale limit proxy;
+    five-minute data cannot verify real tick-level short-sale price rules.
+  margin_calls: Disable risk increases when free collateral is negative, allow risk
+    reductions; scale existing target intentions using pretrade prices to fit 99 percent
+    own-funding budget. Record any unresolved deficit.
+comparison: Matched equal-rank long baseline, NOT direct attribution against v41 QP
+  portfolio. The strict proxy changes liquidity pool, margin and matching together;
+  no single-cause attribution.
+statistics: 2 models x 6 variants x (5 static cuts + one annual-model continuous account)
+  = 72 new accounts. Keep every outcome; no promotion to deployable short strategy.
+regulatory_sources:
+- https://www.szse.cn/www/investor/knowledge/stock/margin/t20220105_590507.html
+- https://www.sse.com.cn/lawandrules/guide2025/stock/jyglywznylc/zn/c/c_20230404_10797853.shtml
+- https://www.sse.com.cn/home/component/news/c/c_20240710_10759727.shtml
+preflight_amendments:
+- complete_accounts_before_amendment: 0
+  archived_failed_plan_sha256: f0b443cab2e2df7aedd9c0b5145e5dabd524ade5602a80a835d669753e46923d
+  archive: data/processed/a_share_long_short_v43
+  reason: Normalize first-trade dates at the market interface; add explicit pending-intent
+    lineage and fee-component diagnostics. No outcomes had completed. Original failed
+    preflight is preserved without overwriting its frozen plan.
+- complete_accounts_before_amendment: 0
+  archive: data/processed/a_share_long_short_v43_run
+  archived_failed_plan_sha256: eaea7c286991e4bbdfa0f341f13573cb7ac40d5367fab14db5ac4b81f107dceb
+  reason: 'Pre-outcome code review: scale persistent target shares with corporate
+    actions and cancel unowned stale action targets. No completed performance outcomes.'

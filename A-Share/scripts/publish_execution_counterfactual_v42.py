@@ -154,9 +154,12 @@ def enrich_report(report):
         f"当前通过 {load(P/'tests.json')['tests']} 项测试。",
         report,
     )
-    return (
+    report = (
         re.sub(r"\n{3,}", "\n\n", report.rstrip() + "\n\n" + section()).rstrip() + "\n"
     )
+    from publish_long_short_v43 import enrich_report as short_enrich
+
+    return short_enrich(report)
 
 
 def publish():

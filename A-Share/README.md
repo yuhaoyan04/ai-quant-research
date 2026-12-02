@@ -153,3 +153,17 @@ python scripts/publish_execution_counterfactual_v42.py
 ```
 
 仅用冻结的 2010–2024 研究资料、五组切分和连续账户，比较取消数量限制、理想可成交加原冲击、理想可成交仅扣税费。诊断执行器只在该入口进程中安装，主策略入口和 v41 规划算法保持不变；不增加借款或可卖库存，不放大真实成交量计算冲击。缺少有效尾盘成交价时，理想档使用已知下单参考价并在独立账本标记，不将这种假设当成真实成交。原 12 个严格对照直接复用。代码复现以该轮源码提交和冻结计划为准，不覆盖旧实验；详见唯一报告第 8.8 节。
+
+多空诊断 v43 使用冻结股票分数，单独的有符号股数/借券负债账本和同构排名单多对照；不改动当前单多运行入口。72组覆盖零/8%/12%借券费敏感性、历史ADV流动性券池代理和120%现金保证金/成交压力。不存在历史真实可借库存，因此这些是有条件研究，不宣称实盘可实现。卖空所得锁定，不用于购买股票；借券费按自然日计提，除权同步调整负债与未成交目标，退市不自动清除空头负债。
+
+```bash
+python scripts/research_long_short_v43.py
+python scripts/analyze_long_short_v43.py
+python scripts/audit_long_short_prices_v43.py
+python scripts/audit_long_short_lineage_v43.py
+python scripts/publish_long_short_v43.py
+```
+
+相同训练边界和purge仅复用已冻结预测；2025/2026不再评价。预检失败与其过期进程产物另存并排除，正式结果在本地 `a_share_long_short_v43_final`；唯一报告第8.9节展示全部条件与结果。
+
+已有v43冻结计划时，可用 `python scripts/resume_long_short_v43.py` 调整独立账户的CPU并行调度并复用通过哈希核验的已完成缓存；金融设置、策略源码和账户运算不变，额外调度源码及并行度写入本地清单。连续账户另用 `python scripts/audit_long_short_prices_v43.py` 核验基础成交价与日线价格范围，检查不参与事后选股。

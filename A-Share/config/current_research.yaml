@@ -142,3 +142,12 @@ execution_counterfactual_study:
   holdout_accessed: false
   primary_strategy_changed: false
   not_a_realistic_execution_claim: true
+long_short_study:
+  protocol: config/long_short_v43.yaml
+  entry: scripts/research_long_short_v43.py
+  evidence: data/processed/a_share_long_short_v43_final
+  accounts: 72
+  holdout_accessed: false
+  borrow_inventory_verified: false
+  primary_long_only_strategy_changed: false
+  production_approved: false
