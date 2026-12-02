@@ -1,0 +1,19 @@
+protocol: invested_low_turnover_logic_repair_v39
+output: data/processed/a_share_invested_budget_v39
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+folds: [2020, 2021, 2022, 2023, 2024]
+models: [xgb, ridge]
+variants: [cash_reference, budget_window_start, budget_sell_first, capacity_budget_sell_first]
+primary: capacity_budget_sell_first
+stock_budget: 0.99
+capital_cny: 100000000
+training: Frozen original models and 61 RankX inputs; no refitting or hyperparameter changes.
+signal: Frozen training-only OOF top-bin relative return must be positive and current predictions must have nonzero cross-sectional dispersion; otherwise no new buys, preserve valid inventory subject to unavoidable sales.
+funding: First maximize attainable investment under forecast capacity, available shares, name limits and explicit buying cash; then optimize alpha/risk/turnover at that fixed budget. Actual sale proceeds fund buys only after actual fills.
+scores: Center raw predictions on the complete contemporaneous scoring cross-section median before clipping; common score offsets cannot change budget. No market-return term for invested arms.
+membership: Primary chooses the smallest 40..200 basket whose held value plus 5 percent of lagged execution-window volume can finance equal slots, within the original top1300 model pool. Preserve eligible incumbents and overlap bonus. Increase breadth immediately for budget needs, shrink at most 20 names per refresh. If no feasible basket, use maximum capacity within that pool and report the shortfall.
+execution: Same long-only five sleeves, original stock states, fees, 5 percent volume ceiling, price limits, T+1, 14:45 reference and 14:50-14:55 VWAP impact eta0.5; actual partial fills and cash conserved.
+statistics: Five static cuts plus continuous account for each model/variant = 48 cases. Compare exposure, cash reasons, turnover and Sharpe/CAGR/Calmar, not Sharpe alone. Do not select a recipe by historical best result.
+holdout: 2025/2026 already observed in v38; this repair reads only 2010-2024. No additional reserved-period tests or pristine-evidence claims.
+shorting: false

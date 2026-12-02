@@ -259,7 +259,10 @@ def sleeve_optimized_weights(book, refresh, account, names, today, status, budge
     return tuple(dec(weight) for weight in optimized)
 
 
-def planned_members(eligible, sleeve, policy, book, refresh, budget, r, today, signal, liquidity_history, entrants):
+def planned_members(eligible, sleeve, policy, book, refresh, budget, r, today, signal, liquidity_history, entrants, *, nav=None):
+    if policy.capacity_aware_members:
+        from quant_research.invested_allocation import capacity_members
+        return capacity_members(eligible, sleeve, policy, book, refresh, budget, r, today, signal, liquidity_history, reference, nav=nav)
     shared = (frozenset(sid for i, other in enumerate(book.sleeves) if i != refresh for sid in other.positions)
               if policy.overlap_rank_bonus else frozenset())
     tail_advantage = None
@@ -335,7 +338,7 @@ def rolling_targets(book, r, refresh, ranked, policy, weights, today, previous, 
         if policy.sector_limit is None:
             slots, sleeve.members, expected = planned_members(eligible, sleeve, policy, book, refresh, budget, r,
                                                                today, signal, liquidity_history,
-                                                               liquid if retention_liquid is not None else None)
+                                                               liquid if retention_liquid is not None else None, nav=nav)
             sleeve.last_target_size = slots
             if policy.adaptive_min is not None:
                 weights = target_weights(slots, "equal")

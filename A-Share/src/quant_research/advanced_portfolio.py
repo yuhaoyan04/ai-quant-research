@@ -188,6 +188,10 @@ def load_allocator_bundle(path, strategies):
     receipt = json.loads(path.read_text())
     if receipt["holdout_accessed"] or receipt["research_end_exclusive"] != "2025-01-01":
         raise ValueError("Unsafe allocation adapter scope")
+    if receipt.get("adapter_type") == "invested_v39":
+        from quant_research.invested_allocation import load_bundle
+
+        return load_bundle(path, strategies)
     risk_path = ROOT / receipt["risk"]["path"]
     checked_file(risk_path, receipt["risk"]["sha256"])
     risk = read_statistical_risk(risk_path)

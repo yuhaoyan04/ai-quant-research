@@ -63,6 +63,8 @@ class PortfolioPolicy:
     optimizer_turnover_bps: float = 15.0
     qp_alpha_shrinkage: float = 0.25
     qp_market_shrinkage: float = 0.5
+    stock_budget: float | None = None
+    capacity_aware_members: bool = False
 
     @property
     def depth(self) -> int:
@@ -74,6 +76,9 @@ class PortfolioPolicy:
 def read_portfolios(path: Path, sources: set[str], depth: int) -> dict[str, PortfolioPolicy]:
     policies = {key: PortfolioPolicy(**value) for key, value in yaml.safe_load(path.read_text()).items()}
     for key, p in policies.items():
+        if (p.stock_budget is not None and (not 0 < p.stock_budget <= 1 or p.weighting != "joint_cash_qp" or p.exposure_mode is not None or p.daily_risk_overlay)
+                or type(p.capacity_aware_members) is not bool or p.capacity_aware_members and p.stock_budget is None):
+            raise ValueError(f"Invalid fixed investment-budget configuration for {key}")
         flexible = p.entry_gate is not None or p.retain_amount_20d is not None or p.adaptive_min is not None or p.overlap_rank_bonus or p.tail_rank_bonus
         if (not re.fullmatch(r"[a-z0-9][a-z0-9_]*", key) or p.source not in sources
                 or not 1 <= p.top_k <= p.depth <= depth or not 0 <= p.rebalance_offset < p.rebalance_every
