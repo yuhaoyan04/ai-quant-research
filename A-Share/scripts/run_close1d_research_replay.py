@@ -259,7 +259,10 @@ def sleeve_optimized_weights(book, refresh, account, names, today, status, budge
     return tuple(dec(weight) for weight in optimized)
 
 
-def planned_members(eligible, sleeve, policy, book, refresh, budget, r, today, signal, liquidity_history, entrants, *, nav=None):
+def planned_members(eligible, sleeve, policy, book, refresh, budget, r, today, signal, liquidity_history, entrants, *, nav=None, risk_inputs=None):
+    if policy.stable_capacity_members:
+        from quant_research.stable_invested_members import select_members
+        return select_members(eligible, sleeve, policy, book, refresh, budget, r, today, signal, liquidity_history, reference, nav=nav, risk_inputs=risk_inputs)
     if policy.capacity_aware_members:
         from quant_research.invested_allocation import capacity_members
         return capacity_members(eligible, sleeve, policy, book, refresh, budget, r, today, signal, liquidity_history, reference, nav=nav)
@@ -338,7 +341,7 @@ def rolling_targets(book, r, refresh, ranked, policy, weights, today, previous, 
         if policy.sector_limit is None:
             slots, sleeve.members, expected = planned_members(eligible, sleeve, policy, book, refresh, budget, r,
                                                                today, signal, liquidity_history,
-                                                               liquid if retention_liquid is not None else None, nav=nav)
+                                                               liquid if retention_liquid is not None else None, nav=nav, risk_inputs=portfolio_risk)
             sleeve.last_target_size = slots
             if policy.adaptive_min is not None:
                 weights = target_weights(slots, "equal")

@@ -1,0 +1,15 @@
+protocol: stable_capacity_membership_repair_v40
+output: data/processed/a_share_stable_invested_budget_v40
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+folds: [2020, 2021, 2022, 2023, 2024]
+models: [xgb, ridge]
+registration_scope: Diagnostic follow-up after v39 outcomes; not initial preregistration or independent validation. Preserve all 48 original cases.
+parent_source_commit: 8c61ffc44cc6920449c5fa9e562ef34921b7baae
+only_changes:
+- Liquidity membership now uses the same historical window / 1 percent daily ADV fallback as the allocator.
+- New-entry liquidity threshold does not expel a valid incumbent; retain original rank/state exits. Do not shrink basket below eligible held-name count.
+- Check total capacity under 2/N name limits rather than requiring every held name to fund a new equal-weight slot.
+unchanged: Models, frozen scores, 99 percent desired stock budget, 1 percent reserve, signal gate, QP objective, actual-cash sell-first execution, 5 percent volume cap, fees, impact, long-only and five sleeves.
+matrix: 2 models times 5 static cuts plus 2 continuous = 12 appended accounts; accumulated v39+v40 = 60.
+holdout: No new 2025/2026 observations or tests. Evaluate mechanism and turnover on historical research only.

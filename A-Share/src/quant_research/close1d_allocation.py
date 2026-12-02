@@ -65,6 +65,7 @@ class PortfolioPolicy:
     qp_market_shrinkage: float = 0.5
     stock_budget: float | None = None
     capacity_aware_members: bool = False
+    stable_capacity_members: bool = False
 
     @property
     def depth(self) -> int:
@@ -76,6 +77,8 @@ class PortfolioPolicy:
 def read_portfolios(path: Path, sources: set[str], depth: int) -> dict[str, PortfolioPolicy]:
     policies = {key: PortfolioPolicy(**value) for key, value in yaml.safe_load(path.read_text()).items()}
     for key, p in policies.items():
+        if type(p.stable_capacity_members) is not bool or p.stable_capacity_members and not p.capacity_aware_members:
+            raise ValueError(f"Invalid stable liquidity membership configuration for {key}")
         if (p.stock_budget is not None and (not 0 < p.stock_budget <= 1 or p.weighting != "joint_cash_qp" or p.exposure_mode is not None or p.daily_risk_overlay)
                 or type(p.capacity_aware_members) is not bool or p.capacity_aware_members and p.stock_budget is None):
             raise ValueError(f"Invalid fixed investment-budget configuration for {key}")
