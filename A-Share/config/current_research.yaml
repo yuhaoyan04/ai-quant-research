@@ -66,3 +66,9 @@ ensemble_study:
   evidence: data/processed/a_share_model_ensemble_v36
   candidate_automatically_promoted: false
   holdout_approved: false
+advanced_pipeline_study:
+  protocol: config/advanced_pipeline_v37.yaml
+  entry: scripts/research_advanced_platform_v37.py
+  evidence: data/processed/a_share_advanced_pipeline_v37
+  candidate_automatically_promoted: false
+  holdout_approved: false

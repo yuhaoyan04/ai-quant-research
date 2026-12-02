@@ -1,0 +1,46 @@
+protocol: advanced_pipeline_v37
+output: data/processed/a_share_advanced_pipeline_v37
+access_policy: config/research_access_policy.yaml
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+folds: [2020, 2021, 2022, 2023, 2024]
+capital_cny: 100000000
+sources: [xgb, ridge, ridge_gaussian, ridge_whiten, ridge_conditional, xgb_conditional, xgb_scale, xgb_curve, ridge_curve]
+input:
+  columns: Same frozen 61 RankX factors; no factor reselection
+  gaussian: Blom inverse-normal transform of current-day average ranks
+  conditional: Per-day regress other 59 RankX factors on intercept, log_float_mcap and amount_mean_20d; rerank residuals, retain the two controls
+  whitening: Training-date-equal Gaussian covariance, 20 percent diagonal shrinkage, Cholesky whitening; test rows never fit the transform
+  covariance_shrinkage: 0.2
+output_calibration:
+  oof_source: v36 rolling OOF 2016 onward; both 1d/5d labels strictly mature before each outer cutoff
+  scale: Positive zero-intercept slope on date-centered forecasts and mean-centered actual returns; slope clipped to [0.25,4]
+  curve: 20 bins of the unchanged risk-tilted score percentile, date-equal OOF mean-relative return, 252 pseudo-day shrinkage toward the linear OOF prior, increasing isotonic regression, current-cross-section mean centered
+  bins: 20
+  prior_days: 252
+  scale_bounds: [0.25, 4.0]
+  decision: Calibrated returns alter only QP return input; original score ordering retained for calibrated controls
+risk:
+  lookback: 120
+  components: 5
+  low_rank_weight: 0.5
+  minimum_history: 96
+  fit_clock: Monthly snapshots fitted through the last completed session of each month, available after that close
+  estimation: PCA of trailing completed daily returns; missing stock returns use same-day market proxy only inside risk estimation; insufficient stock history has conservative diagonal fallback
+  diagonal_floor: 0.0001
+  fallback_diagonal: 0.0009
+  volatility_budgets: [0.10, 0.08]
+portfolio:
+  base: Unchanged v34 cash-aware QP, costs, capacity, concentration, turnover and five-sleeve actual holdings
+  primary: PCA risk plus 10 percent annual ex-ante volatility guard
+  guard: Project the QP target along a feasible line toward maximum forecast-capacity sales; if target is unattainable retain the minimum-risk feasible point and mark relaxation. Not an exact constrained-QP optimum or an actual-volatility guarantee.
+  controls: PCA without guard and legacy risk with 10 percent guard for XGB only
+primary_comparison: xgb_curve with pca10 versus unchanged xgb with legacy risk; no recipe chosen per fold
+secondary: Input transformations, training-only whitening, output-only calibration, 8 percent risk budget, risk/guard ablations
+matrix:
+  static: 9 sources times 2 risk policies plus 2 XGB ablations, times 5 cuts = 100
+  continuous: 9 sources times 3 policies plus 2 XGB ablations = 29 main; 9 PCA10 cautious = 9 stress
+  total: 138
+selection: No test Sharpe search, no discarded failures, no per-year winner. Models keep v32 experienced hyperparameters. All comparisons stay historical research.
+metrics: [sharpe, cagr, calmar, max_drawdown, turnover, cash, fills, ex_ante_risk, realized_risk, two_percent_hurdle]
+holdout: SEALED 2025/2026; no fitting, calibration, selection or return evaluation

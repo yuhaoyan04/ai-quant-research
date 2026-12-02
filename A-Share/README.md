@@ -48,6 +48,7 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q
 
 | 工作 | 固定设置 | 入口 |
 |---|---|---|
+| 输入/输出校准与持仓风险：高斯、条件残差、训练白化、OOF 收益曲线、PCA 风险预算；原 138 组 + 诊断驱动的 42 组量纲对照 + 37 组共同风险修复 | `config/advanced_pipeline_v37.yaml`、`config/advanced_return_units_v37.yaml`、`config/advanced_common_risk_v37.yaml` | `python scripts/research_advanced_platform_v37.py` |
 | 模型混合：4 个单模型、6 种配方、训练期 OOF 权重、80 组回放 | `config/model_ensemble_v36.yaml` | `python scripts/research_ensemble_platform_v36.py` |
 | 最新全链审核：输入血缘、purge、18 组连续账户、脆弱性与准入门 | `config/framework_review_v35.yaml` | `python scripts/research_review_platform_v35.py` |
 | 五组切分、purge、模型/市场头对照、连续回放与报告 | `config/final_multifold_v32.yaml` | `python scripts/research_final_multifold.py` |
@@ -125,3 +126,5 @@ v35 按“底表/训练输入审核 → 登记方案与源码 → 连续回放 �
 审核使用 `PASS / FAIL / ASSUMPTION / OPEN`，区分研究与部署范围。硬错误拒绝继续；财报点时性、公司行动经济账本、状态完整性、真实冲击校准及独立未来证据仍保留待补项，不能因测试通过就宣称实盘就绪。`config/research_governance.yaml` 仅为旧版本快照，当前访问边界以 `config/research_access_policy.yaml` 为准。机器审核结果写到本地 `data/processed/a_share_framework_review_v35/review.json`，不另维护第二份研究报告。
 
 v36 在同一 61 列 RankX / 五日相对收益协议下研究股票头混合：固定比例收益混合、排名混合与仅使用训练期滚动样本外预测的非负凸权重。额外补做 2016–2019 年的 Ridge/XGBoost 预测，各外层切分只取已成熟标签。排名仅用于选股顺序；组合优化始终读取收益率单位的混合预测。五组静态账户、连续账户和冲击压力情景均完整报告，不按外层测试表现挑选年度权重，也不改变市场头或解封 2025/2026。
+
+v37 使用显式 `allocation_bundle` 接口接入带校验码的统计风险与逐策略配置；未提供该接口时沿用原分配器。PCA 风险仅使用过去 120 日、按月末更新；波动预算通过可行线投影实现，无法满足时标记，不声称为精确约束优化或实际风险保证。研究诊断发现收益量纲的二次缩放和共同协方差低估，保留原 138 组，分别另存 42 组、37 组匹配对照；追加由历史诊断触发，不宣称独立验证或最初全部预注册。费用与成交账本共用，2025/2026 封存。已冻结结果应使用对应源码提交复现；新源码/设置另建实验版本，旧归档不覆盖。

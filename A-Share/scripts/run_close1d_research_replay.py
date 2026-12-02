@@ -293,7 +293,7 @@ def planned_members(eligible, sleeve, policy, book, refresh, budget, r, today, s
 def rolling_targets(book, r, refresh, ranked, policy, weights, today, previous, status, liquid,
                     *, history=None, signal=None, scores=None, nav=ZERO, liquidity_history=None,
                     target_exposure=Decimal(1), sectors=None, retention_liquid=None, diagnostics=None,
-                    portfolio_risk=None, market_views=None):
+                    portfolio_risk=None, market_views=None, allocation_engine=None):
     """Calculate each sleeve's intent using only prices known at submission."""
     risky = status.no_buy | status.closed | {
         sid for sid in r.positions if sid in previous and previous[sid].is_st == 1
@@ -358,7 +358,8 @@ def rolling_targets(book, r, refresh, ranked, policy, weights, today, previous, 
                 weights = tuple(dec(weight * invested) for weight in direct_weights(alpha, mode))
             elif policy.weighting in {"stock_cash_qp", "joint_cash_qp"}:
                 from quant_research.portfolio_allocation_v34 import allocation
-                weights, qp_audit = allocation(book, refresh, r, sleeve.members, today, nav, budget,
+                allocate = allocation if allocation_engine is None else allocation_engine
+                weights, qp_audit = allocate(book, refresh, r, sleeve.members, today, nav, budget,
                     history, signal, scores, policy, liquidity_history, portfolio_risk, market_views, reference, status.closed)
                 if diagnostics is not None:
                     diagnostics.update(qp_audit)
@@ -540,6 +541,7 @@ def run_one(strategy: str) -> tuple[str, dict]:
                 retention_liquid=keep_liquid,
                 diagnostics=allocation_diagnostics,
                 portfolio_risk=ctx.get("portfolio_risk"), market_views=ctx.get("market_return_views"),
+                allocation_engine=ctx.get("allocation_engines", {}).get(strategy),
             )
             if policy.weighting == "joint_cash_qp":
                 allocation_diagnostics["planning_market_exposure"] = target_exposure
@@ -829,7 +831,8 @@ def run(source: Path, output: Path, workers: int, events: Path | None = None, st
         delisted_valuation: str | None = None, slippage: str | None = None,
         st_exit_discount_bps: float | None = None, portfolio_config: Path | None = None,
         external_exposure: Path | None = None, replay_config: Path | None = None,
-        planning_market: Path | None = None, portfolio_inputs: Path | None = None) -> None:
+        planning_market: Path | None = None, portfolio_inputs: Path | None = None,
+        allocation_bundle: Path | None = None) -> None:
     manifest_path = source / "manifest.json"
     receipt = load_json(manifest_path)
     valuation = delisted_valuation or ("zero" if "listing_notices_sha256" in receipt else "carry_last")
@@ -991,12 +994,17 @@ def run(source: Path, output: Path, workers: int, events: Path | None = None, st
             states, halted = security_status_history(sessions, restrictions)
             write_frame(output / "security_status.parquet", states)
             del states
+        allocation_engines, allocation_provenance = {}, None
+        if allocation_bundle is not None:
+            from quant_research.advanced_portfolio import load_allocator_bundle
+            allocation_engines, allocation_provenance = load_allocator_bundle(allocation_bundle, choices)
         CONTEXT.update(config=config, market=markets, sessions=sessions, targets=targets, output=output,
                        restrictions=restrictions, delisted_valuation=valuation, halted=halted,
                        minimum_listing_age_days=minimum_age, session_ordinals=ordinals,
                        portfolios=portfolios, liquidity=liquidity,
                        optimization_scores=optimization_scores, return_history=risk_history,
                        portfolio_risk=portfolio_risk, market_return_views=market_return_views,
+                       allocation_engines=allocation_engines,
                        liquidity_history=liquidity_history, sectors=sector_data, exposures=exposures, stock_gates=stock_gates)
         with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context("fork")) as pool:
             completed = dict(pool.map(run_one, choices))
@@ -1020,6 +1028,7 @@ def run(source: Path, output: Path, workers: int, events: Path | None = None, st
                     "daily_status_manifest_sha256": receipt["daily_manifest_sha256"] if overflow_mode or minimum_age else None,
                     "external_exposure_source": external_provenance,
                     "stock_gate_source": stock_gate_source, "portfolio_inputs": portfolio_provenance,
+                    "allocation_adapter": allocation_provenance,
                     "exposure_source_sha256": sha256_file(exposure_path) if exposures else None,
                     "plot_version": version("matplotlib"), "results": completed,
                     "files": {str(p.relative_to(output)): sha256_file(p) for p in files}}

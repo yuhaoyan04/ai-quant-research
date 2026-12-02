@@ -327,6 +327,11 @@ def enrich_report(report):
         f"当前通过 {load(P/'tests.json')['tests']} 项测试。",
         report,
     )
+    advanced = ROOT / "data/processed/a_share_advanced_pipeline_v37"
+    if (advanced / "audit.json").exists() and (advanced / "tests.json").exists():
+        from publish_advanced_pipeline_v37 import enrich_report as enrich_advanced
+
+        report = enrich_advanced(report)
     return re.sub(r"\n{3,}", "\n\n", report)
 
 

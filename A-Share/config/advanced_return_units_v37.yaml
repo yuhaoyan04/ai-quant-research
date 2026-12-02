@@ -1,0 +1,14 @@
+protocol: advanced_return_units_v37_followup
+output: data/processed/a_share_advanced_pipeline_v37/return_units_followup
+parent: config/advanced_pipeline_v37.yaml
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+folds: [2020, 2021, 2022, 2023, 2024]
+sources: [xgb_scale, xgb_curve, ridge_curve]
+alpha_shrinkage: 1.0
+market_shrinkage: 0.5
+motivation: Calibration already estimates return-valued OOF means; separately test removing the old extra 0.25 stock-return shrinkage. No grid or per-year coefficient choice.
+registration_scope: Follow-up after inspecting the initial prediction-unit diagnostics and some initial replay results; not an independent or retrospectively preregistered experiment.
+primary: xgb_curve PCA10 with alpha coefficient 1.0 versus the corresponding 0.25 parent case and frozen XGB reference
+matrix: 30 static cases; 9 continuous main and 3 PCA10 cautious cases = 42
+constraints: Unchanged 100m, no shorting, five sleeves, actual cash, volume ceiling, historical costs, limits and status rules

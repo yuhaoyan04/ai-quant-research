@@ -1,0 +1,13 @@
+protocol: advanced_common_risk_v37_repair
+output: data/processed/a_share_advanced_pipeline_v37/common_risk_repair
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+folds: [2020, 2021, 2022, 2023, 2024]
+sources: [xgb, xgb_conditional, xgb_curve]
+leading_component_weight: 1.0
+other_component_weight: 0.5
+alpha_coefficients: {xgb: 0.25, xgb_conditional: 0.25, xgb_curve: 1.0}
+primary: xgb_curve PCA10 after preserving the leading covariance component; compare matching prior curve/PCA10 and frozen XGB
+registration_scope: Diagnostic-driven structural repair after the first 180 historical cases; not independent validation or part of the initial preregistration.
+mechanism: Restore the leading component from weight 0.5 to 1, subtract its added variance from the diagonal where feasible, retain the 1 percent daily idiosyncratic floor. No fitted inflation factor or parameter grid.
+matrix: 30 static, 6 continuous main and 1 predeclared curve PCA10 cautious = 37 accounts
