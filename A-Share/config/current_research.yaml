@@ -60,3 +60,9 @@ framework_review:
     ridge: 1.5654587404807254
   note: Continuous annual-model accounts; not five-fold medians. Zero risk-free rate,
     no sealed-period verification.
+ensemble_study:
+  protocol: config/model_ensemble_v36.yaml
+  entry: scripts/research_ensemble_platform_v36.py
+  evidence: data/processed/a_share_model_ensemble_v36
+  candidate_automatically_promoted: false
+  holdout_approved: false

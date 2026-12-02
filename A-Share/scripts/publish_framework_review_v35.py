@@ -445,6 +445,11 @@ def enrich_report(report):
     line = "| 最新框架审核 | v35：18 组逐年模型连续账户；严格时点/缓存/账本检查，机会成本与收益集中度诊断；研究通过、部署待补证据；第 8.4 节 |\n"
     report = re.sub(r"\| 最新框架审核 \|[^\n]*\n", "", report)
     report = report.replace("| 留出边界 |", line + "| 留出边界 |", 1)
+    ensemble = ROOT / "data/processed/a_share_model_ensemble_v36"
+    if (ensemble / "audit.json").exists() and (ensemble / "tests.json").exists():
+        from publish_model_ensemble_v36 import enrich_report as enrich_ensemble
+
+        report = enrich_ensemble(report)
     return re.sub(r"\n{3,}", "\n\n", report)
 
 

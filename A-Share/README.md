@@ -48,6 +48,7 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q
 
 | 工作 | 固定设置 | 入口 |
 |---|---|---|
+| 模型混合：4 个单模型、6 种配方、训练期 OOF 权重、80 组回放 | `config/model_ensemble_v36.yaml` | `python scripts/research_ensemble_platform_v36.py` |
 | 最新全链审核：输入血缘、purge、18 组连续账户、脆弱性与准入门 | `config/framework_review_v35.yaml` | `python scripts/research_review_platform_v35.py` |
 | 五组切分、purge、模型/市场头对照、连续回放与报告 | `config/final_multifold_v32.yaml` | `python scripts/research_final_multifold.py` |
 | 93 列因子、预处理、模型与持仓对照 | `config/feature_platform_v28.yaml` | `python scripts/run_platform_research.py --phase all` |
@@ -122,3 +123,5 @@ python scripts/publish_market_allocation.py --font /path/to/NotoSansCJKsc-Regula
 v35 按“底表/训练输入审核 → 登记方案与源码 → 连续回放 → 独立对账与诊断 → 自动化测试 → 统一报告”执行。五个年度模型按信号日衔接，账户跨年不重置，18 组方案全部保留；收益门槛与最好十日诊断不改变实际账本。已有缓存必须匹配哈希；修改登记方案须建立新版本目录。
 
 审核使用 `PASS / FAIL / ASSUMPTION / OPEN`，区分研究与部署范围。硬错误拒绝继续；财报点时性、公司行动经济账本、状态完整性、真实冲击校准及独立未来证据仍保留待补项，不能因测试通过就宣称实盘就绪。`config/research_governance.yaml` 仅为旧版本快照，当前访问边界以 `config/research_access_policy.yaml` 为准。机器审核结果写到本地 `data/processed/a_share_framework_review_v35/review.json`，不另维护第二份研究报告。
+
+v36 在同一 61 列 RankX / 五日相对收益协议下研究股票头混合：固定比例收益混合、排名混合与仅使用训练期滚动样本外预测的非负凸权重。额外补做 2016–2019 年的 Ridge/XGBoost 预测，各外层切分只取已成熟标签。排名仅用于选股顺序；组合优化始终读取收益率单位的混合预测。五组静态账户、连续账户和冲击压力情景均完整报告，不按外层测试表现挑选年度权重，也不改变市场头或解封 2025/2026。
