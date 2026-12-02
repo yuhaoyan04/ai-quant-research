@@ -143,3 +143,13 @@ python scripts/publish_persistent_targets_v41.py
 ```
 
 该入口需要已有本地冻结模型分数、OOF 证据和历史行情；公开仓库不附这些数据。v39 48 组应使用源码提交 `8c61ffc44cc6920449c5fa9e562ef34921b7baae`，v40 12 组使用 `d083a29c33ec75dac2df93247e29b9492695b880` 复现；v41 为后续 12 组机械修复，保留所有旧结果。更改冻结源码后必须另建实验目录，不覆盖旧计划。持续补单可能推迟实际买入，账户收益始终以实际交易和每日净值计算，不直接套用固定窗口标签。
+
+执行条件诊断 v42 单独运行：
+
+```bash
+python scripts/research_execution_counterfactual_v42.py
+python scripts/analyze_execution_counterfactual_v42.py
+python scripts/publish_execution_counterfactual_v42.py
+```
+
+仅用冻结的 2010–2024 研究资料、五组切分和连续账户，比较取消数量限制、理想可成交加原冲击、理想可成交仅扣税费。诊断执行器只在该入口进程中安装，主策略入口和 v41 规划算法保持不变；不增加借款或可卖库存，不放大真实成交量计算冲击。缺少有效尾盘成交价时，理想档使用已知下单参考价并在独立账本标记，不将这种假设当成真实成交。原 12 个严格对照直接复用。代码复现以该轮源码提交和冻结计划为准，不覆盖旧实验；详见唯一报告第 8.8 节。

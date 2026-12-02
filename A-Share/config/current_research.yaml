@@ -133,3 +133,12 @@ invested_budget_research:
 active_research_entry: scripts/research_persistent_targets_v41.py
 active_research_protocol: config/persistent_targets_v41.yaml
 active_research_evidence: data/processed/a_share_persistent_targets_v41
+execution_counterfactual_study:
+  protocol: config/execution_counterfactual_v42.yaml
+  entry: scripts/research_execution_counterfactual_v42.py
+  evidence: data/processed/a_share_execution_counterfactual_v42
+  new_accounts: 36
+  reused_references: 12
+  holdout_accessed: false
+  primary_strategy_changed: false
+  not_a_realistic_execution_claim: true

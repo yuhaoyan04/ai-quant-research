@@ -1,0 +1,16 @@
+protocol: execution_only_counterfactual_v42
+output: data/processed/a_share_execution_counterfactual_v42
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+folds: [2020, 2021, 2022, 2023, 2024]
+models: [xgb, ridge]
+variants: [uncapped_valid, full_fill_impact, full_fill_fee_only]
+parent_source_commit: 59e337b72ce8a71b0ca8fcc8df5d134974d1bfe0
+registration_scope: User-requested execution diagnostic after v41. Historical reused research; no new model fitting, hyperparameter selection or reserved-period evaluation.
+unchanged: v41 frozen scores, stock pool, five sleeves, 99 percent target budget, planner's lagged five-window forecast capacity, 2 percent name cap, true cash, sell-first funding, T+1, board lots, historical fees and delisting value policy.
+uncapped_valid: Remove only the execution volume ceiling. Keep valid-trade requirement, halts, price limits, order price protection and original spread/impact using TRUE historical liquidity.
+full_fill_impact: Also relax halt, market price-band and order guard restrictions. Use validated observed tail VWAP; otherwise use the known submission reference. Keep original historical spread/impact model. Fill only to actual cash and sellable inventory.
+full_fill_fee_only: Same tradability assumptions, historical fees and tax remain; remove spread, impact and ST exit discount. Planning cost estimates remain original to isolate execution assumptions.
+missing_prices: Do not invent an order when no submission reference exists. Executable targets require a known reference; observed VWAP is preferred. Fallback fills separately recorded. No future daily closing price is used as a fill proxy.
+interpretation: These are execution-only conditional diagnostics, not unconstrained portfolio reoptimization and not realistic tradability claims. Endogenous holdings/targets evolve under the SAME policy after fills; they are not identical frozen orders.
+statistics: 2 models x 3 scenarios x (5 static cuts + 1 continuous account) = 36 appended accounts. Reuse audited v41 strict references without overwriting them.

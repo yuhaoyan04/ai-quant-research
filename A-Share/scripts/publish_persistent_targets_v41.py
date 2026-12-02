@@ -156,9 +156,12 @@ def enrich_report(report):
         "最新投资预算修复见第 8.6 节，收益时序见第 8.5 节。",
         "最新投资预算与持续补单修复见第 8.6–8.7 节，收益时序见第 8.5 节。",
     )
-    return (
+    report = (
         re.sub(r"\n{3,}", "\n\n", report.rstrip() + "\n\n" + section()).rstrip() + "\n"
     )
+    from publish_execution_counterfactual_v42 import enrich_report as diagnostic_enrich
+
+    return diagnostic_enrich(report)
 
 
 def publish():
