@@ -49,3 +49,14 @@ portfolio_candidate:
   - xgb_final
   - ridge
   holdout_approved: false
+framework_review:
+  protocol: config/framework_review_v35.yaml
+  entry: scripts/research_review_platform_v35.py
+  evidence: data/processed/a_share_framework_review_v35
+  research_execution_allowed: true
+  deployment_approved: false
+  continuous_primary_sharpe:
+    xgb_final: 1.6111997102873792
+    ridge: 1.5654587404807254
+  note: Continuous annual-model accounts; not five-fold medians. Zero risk-free rate,
+    no sealed-period verification.

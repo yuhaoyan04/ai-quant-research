@@ -1,4 +1,7 @@
 experiment_id: research_governance_v1
+document_role: legacy_snapshot_not_active_research_policy
+active_access_policy: config/research_access_policy.yaml
+active_review_protocol: config/framework_review_v35.yaml
 policy_version: 1
 purpose: phase4_historical_oos_contamination_and_future_evidence_governance
 policy_frozen_date_utc: "2026-10-20"

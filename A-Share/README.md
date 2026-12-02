@@ -48,6 +48,7 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q
 
 | 工作 | 固定设置 | 入口 |
 |---|---|---|
+| 最新全链审核：输入血缘、purge、18 组连续账户、脆弱性与准入门 | `config/framework_review_v35.yaml` | `python scripts/research_review_platform_v35.py` |
 | 五组切分、purge、模型/市场头对照、连续回放与报告 | `config/final_multifold_v32.yaml` | `python scripts/research_final_multifold.py` |
 | 93 列因子、预处理、模型与持仓对照 | `config/feature_platform_v28.yaml` | `python scripts/run_platform_research.py --phase all` |
 | 261 列原始因子库、公式审计与训练期筛选 | `config/rich_factor_library_v29.yaml` | `python scripts/run_factor_library.py --phase all` |
@@ -117,3 +118,7 @@ python scripts/publish_market_allocation.py --font /path/to/NotoSansCJKsc-Regula
 联合持仓优化与执行研究（v34）沿用已经冻结的股票模型：先构建截至信号日的风险/成交额缓存，再回放 120 组主情景、30 组收益向量消融，最后审计并更新唯一报告。QP 使用 OSQP 1.0.5，版本已加入依赖和研究锁文件。
 
 `quant_research.multiwindow_execution.MultiWindowReplay` 是单独测试的多窗口事件接口：显式子单、跨柱现金、累计最低佣金和限价约束。v34 的全历史主矩阵仍使用单个 14:50–14:55 窗口，不把接口测试写成完成了全历史多窗口回放。
+
+v35 按“底表/训练输入审核 → 登记方案与源码 → 连续回放 → 独立对账与诊断 → 自动化测试 → 统一报告”执行。五个年度模型按信号日衔接，账户跨年不重置，18 组方案全部保留；收益门槛与最好十日诊断不改变实际账本。已有缓存必须匹配哈希；修改登记方案须建立新版本目录。
+
+审核使用 `PASS / FAIL / ASSUMPTION / OPEN`，区分研究与部署范围。硬错误拒绝继续；财报点时性、公司行动经济账本、状态完整性、真实冲击校准及独立未来证据仍保留待补项，不能因测试通过就宣称实盘就绪。`config/research_governance.yaml` 仅为旧版本快照，当前访问边界以 `config/research_access_policy.yaml` 为准。机器审核结果写到本地 `data/processed/a_share_framework_review_v35/review.json`，不另维护第二份研究报告。

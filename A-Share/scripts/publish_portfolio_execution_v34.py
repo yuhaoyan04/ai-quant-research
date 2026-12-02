@@ -415,6 +415,11 @@ def enrich_report(report):
     report = report.replace(
         "## 2. 整体流程与固定协议", headline + "## 2. 整体流程与固定协议", 1
     )
+    review = ROOT / "data/processed/a_share_framework_review_v35/review.json"
+    if review.exists():
+        from publish_framework_review_v35 import enrich_report as enrich_review
+
+        report = enrich_review(report)
     return re.sub(r"\n{3,}", "\n\n", report)
 
 

@@ -962,8 +962,8 @@ def run(source: Path, output: Path, workers: int, events: Path | None = None, st
             views.trade_date = pd.to_datetime(views.trade_date)
             if views.trade_date.duplicated().any() or views.trade_date.max() >= pd.Timestamp("2025-01-01") or not np.isfinite(views.market_mean5d).all():
                 raise ValueError("Invalid causal market-return views")
-            if views.trade_date.min() < pd.Timestamp(portfolio_provenance["training_cutoff_exclusive"]):
-                raise ValueError("Portfolio view used before model training cutoff")
+            from quant_research.research_review import validate_training_segments
+            validate_training_segments(views.trade_date, portfolio_provenance)
             market_return_views = dict(zip(views.trade_date.dt.date, views.market_mean5d, strict=True))
         if any(portfolios[name].volatility_impact_coefficient or portfolios[name].weighting in {"stock_cash_qp", "joint_cash_qp"} for name in choices if name in portfolios) and portfolio_risk is None:
             raise ValueError("Stock-aware impact and QP require causal risk inputs")

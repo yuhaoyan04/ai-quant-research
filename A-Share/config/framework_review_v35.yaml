@@ -1,0 +1,29 @@
+protocol: framework_review_v35
+output: data/processed/a_share_framework_review_v35
+access_policy: config/research_access_policy.yaml
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+folds: [2020, 2021, 2022, 2023, 2024]
+models: [xgb_final, ridge]
+allocations: [reference, joint_cash, joint_sticky]
+execution_scenarios: [reference, volume_impact, cautious]
+primary_contrast: joint_cash minus reference, volume_impact execution
+secondary_contrast: joint_sticky minus reference, volume_impact execution
+selection: No per-year winner, refit, parameter search or silent removal of failures. Reuse each year's frozen v32/v34 forecasts, stitched by SIGNAL date. Compare all 18 cases.
+capital_cny: 100000000
+continuous_account: true
+primary_metrics: [sharpe, cagr, calmar]
+diagnostics: [max_drawdown, annual_gross_turnover, mean_cash_weight, value_fill_fraction, mean_effective_holdings]
+inference:
+  clock: paired continuous daily net returns, 2020-2024 only
+  bootstrap_block_days: [5, 20, 60]
+  bootstrap_draws: 2000
+  seed: 20261202
+  multiple_comparisons: Descriptive conditional intervals only; do not claim selection-corrected significance or independent folds.
+additional_checks:
+  - Exact independent reconstruction of all five saved training masks from label maturity.
+  - Source checksums, model hashes, known-before-cutoff, signal-date segment coverage.
+  - Annual disjoint and best-10-day removal diagnostics; never remove days from reported strategy NAV.
+  - Accepted solver feasibility and rejected/fallback frequency reported separately.
+  - Existing data, imputation and minute-label audit receipts bound to the reviewed versions.
+  - Financial PIT, corporate action, state coverage and book calibration stay explicit unresolved gates.

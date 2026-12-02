@@ -85,6 +85,8 @@ def design(year):
                         output_transform="raw",
                         volatility_weight_power=0,
                         optimizer_risk_aversion=CFG["optimizer"]["risk_aversion"],
+                        qp_alpha_shrinkage=CFG["optimizer"]["alpha_shrinkage"],
+                        qp_market_shrinkage=CFG["optimizer"]["market_shrinkage"],
                         optimizer_turnover_bps=CFG["optimizer"][
                             (
                                 "sticky_turnover_penalty_bps"
