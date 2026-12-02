@@ -1,5 +1,5 @@
 version: final_multifold_v32
-status: active_historical_research_not_holdout_approved
+status: cash_variant_evaluated_investment_budget_requirement_needs_historical_verification
 access_policy: config/research_access_policy.yaml
 framework_config: config/final_multifold_v32.yaml
 entry: scripts/research_final_multifold.py
@@ -14,10 +14,13 @@ stock_scores: data/processed/a_share_final_multifold_v32/fold_{year}/scores
 market_scores: data/processed/a_share_final_multifold_v32/fold_{year}/controller
 results: data/processed/a_share_final_multifold_v32
 holdout:
-  state: SEALED
+  state: EVALUATED_FIXED_PROTOCOL
   start_inclusive: '2025-01-01'
-  outcome_evaluation_enabled: false
-  final_protocol_confirmation_required: true
+  outcome_evaluation_enabled: true
+  final_protocol_confirmation_required: false
+  model_fitting_enabled: false
+  model_selection_enabled: false
+  authorization: config/holdout_evaluation_v38.yaml
 execution_variant: half_tick
 execution: Same historical v27 contract; dated fold configs and policies generated
   under each fold/backtest.
@@ -72,3 +75,20 @@ advanced_pipeline_study:
   evidence: data/processed/a_share_advanced_pipeline_v37
   candidate_automatically_promoted: false
   holdout_approved: false
+reserved_period_evaluation:
+  protocol: config/holdout_evaluation_v38.yaml
+  results: data/processed/a_share_reserved_evaluation_v38
+  one_fixed_recipe: true
+  holdout_label_fitting: false
+  production_approved: false
+  meets_latest_invested_low_turnover_requirement: false
+investment_objective_correction:
+  user_requirement: Maintain stock investment budget while reducing turnover; high
+    discretionary cash is not the intended solution.
+  required_constraint: Fixed stock budget after necessary fee reserve, or highest
+    genuinely attainable budget under execution constraints; turnover penalty cannot
+    reduce it.
+  market_head: Remove gross-equity timing from the primary stock-selection strategy;
+    retain only as a research contrast.
+  implementation_and_historical_validation_complete: false
+  next_research_period: 2010-2024; 2025-2026 already observed

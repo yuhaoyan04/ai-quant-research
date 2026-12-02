@@ -103,11 +103,16 @@ def score_targets(sessions: pd.DatetimeIndex, depth: int) -> tuple[pd.DataFrame,
 
 
 def screened_score_targets(source: Path, sessions: pd.DatetimeIndex, depth: int,
-                           normalize: bool = False, names: set[str] | None = None, complete_decisions: bool = False) -> tuple[pd.DataFrame, dict, dict]:
+                           normalize: bool = False, names: set[str] | None = None, complete_decisions: bool = False,
+                           evaluation_authorization: Path | None = None) -> tuple[pd.DataFrame, dict, dict]:
     manifest = source / "manifest.json"
     receipt = load_json(manifest)
     strategies = {name: col for name, col in receipt["strategies"].items() if names is None or name in names}
-    if receipt["holdout_accessed"] or not receipt["listing_notices_sha256"] or not strategies:
+    scope = None
+    if evaluation_authorization is not None:
+        from quant_research.holdout_authorization import evaluation_scope
+        scope = evaluation_scope(evaluation_authorization, START, END)
+    if (receipt["holdout_accessed"] and scope is None) or not receipt["listing_notices_sha256"] or not strategies:
         raise ValueError("Expected a screened research-only score receipt")
     path = source / receipt["scores"]["path"]
     digest = sha256_file(path)
@@ -119,6 +124,9 @@ def screened_score_targets(source: Path, sessions: pd.DatetimeIndex, depth: int,
     )
     for col in ("trade_date", "available_date"):
         scores[col] = pd.to_datetime(scores[col])
+    if scope is not None:
+        from quant_research.holdout_authorization import validate_frozen_forecast
+        validate_frozen_forecast(scores.trade_date, receipt, scope)
     ix = sessions.get_indexer(scores["trade_date"])
     if (not np.array_equal(scores["trade_date"].unique(), sessions[:-1] if complete_decisions else sessions[:-3])
             or (ix < 0).any() or not np.array_equal(sessions[ix + 1], scores["available_date"])

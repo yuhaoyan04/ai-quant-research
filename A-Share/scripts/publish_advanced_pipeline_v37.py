@@ -579,7 +579,13 @@ def enrich_report(report):
         f"当前通过 {load(P/'tests.json')['tests']} 项测试。",
         report,
     )
-    return re.sub(r"\n{3,}", "\n\n", report)
+    report = re.sub(r"\n{3,}", "\n\n", report)
+    reserved = ROOT / "data/processed/a_share_reserved_evaluation_v38"
+    if (reserved / "audit.json").exists() and (reserved / "tests.json").exists():
+        from publish_reserved_period_v38 import enrich_report as enrich_reserved
+
+        report = enrich_reserved(report)
+    return report
 
 
 def publish(font=None):

@@ -1,0 +1,23 @@
+protocol: fixed_reserved_period_evaluation_v38
+output: data/processed/a_share_reserved_evaluation_v38
+authorization:
+  state: AUTHORIZED_EVALUATION
+  user_instruction: 根据我们最终选择的策略框架，开始评估一次真正的留出测试集
+  authorized_on: '2026-12-02'
+  model_selection_enabled: false
+  holdout_label_fitting_enabled: false
+training_cutoff_exclusive: '2025-01-01'
+evaluation_start_inclusive: '2025-01-01'
+evaluation_end_exclusive: '2026-11-26'
+primary: xgb_final_joint_cash_volume_impact
+capital_cny: 100000000
+model: Same 61 RankX factors and final_multifold_v32 XGBoost hyperparameters; fit once on jointly mature 1d/5d training rows, freeze throughout 2025/2026.
+market_head: Original Ridge, train-period imputation/scaling and in-sample prediction quartiles; frozen before 2025.
+portfolio: Same v35 XGB joint_cash volume_impact; five sleeves, buffers, gamma 4, turnover 15bp, alpha 0.25, market 0.5; no PCA or test-selected transform.
+account: New 100m cash account from first 2025 session; no annual reset, first session marks cash and first signal fills next session. End holdings marked, no artificial terminal liquidation.
+execution: Same 14:45 reference, 14:49 submission, 14:50-14:55 VWAP, 5 percent capacity, partial fills, status/T+1/limit restrictions and child fees; impact eta 0.5.
+risk_updates: Rolling risk and capacity may consume already observed holdout market data causally, never future observations or holdout target fitting.
+benchmarks: [sh.000905, sh.000300, sh.000852]
+alpha: Daily net returns versus price-index returns; CAPM and CSI300 plus CSI1000-minus-CSI300 size proxy, HAC lags 5/20/60. Zero and 2 percent opportunity-cost sensitivities. Not a fully neutralized total-return alpha.
+statistics: One fixed recipe; whole interval and nonoverlapping calendar years; 20-day block bootstrap conditional intervals, no retuning after outcomes.
+historical_disclosure: Old project inspected some outcomes through 2026-09-30; reserved-period verification, not pristine independent evidence.

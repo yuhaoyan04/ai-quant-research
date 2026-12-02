@@ -414,7 +414,8 @@ def run_one(strategy: str) -> tuple[str, dict]:
     signal_book = ctx["targets"][policy.source if policy else strategy]
     destination = ctx["output"] / strategy
     destination.mkdir(parents=True, exist_ok=True)
-    settings = load_settings(participation=config["execution"]["participation"], slippage=config["execution"]["slippage"],
+    fee_source = {"path": ctx["execution_config"]} if ctx.get("execution_config") is not None else {}
+    settings = load_settings(**fee_source, participation=config["execution"]["participation"], slippage=config["execution"]["slippage"],
                              fee_mode=config["execution"]["fees"])
     settings = replace(settings, st_exit_discount_bps=dec(config["execution"].get("st_exit_discount_bps", 0)))
     if policy is not None and policy.initial_cash_cny is not None:
@@ -832,7 +833,8 @@ def run(source: Path, output: Path, workers: int, events: Path | None = None, st
         st_exit_discount_bps: float | None = None, portfolio_config: Path | None = None,
         external_exposure: Path | None = None, replay_config: Path | None = None,
         planning_market: Path | None = None, portfolio_inputs: Path | None = None,
-        allocation_bundle: Path | None = None) -> None:
+        allocation_bundle: Path | None = None,
+        evaluation_authorization: Path | None = None, execution_config: Path | None = None) -> None:
     manifest_path = source / "manifest.json"
     receipt = load_json(manifest_path)
     valuation = delisted_valuation or ("zero" if "listing_notices_sha256" in receipt else "carry_last")
@@ -849,8 +851,18 @@ def run(source: Path, output: Path, workers: int, events: Path | None = None, st
     config["execution"]["st_exit_discount_bps"] = discount
     overflow_mode = config["execution"]["slippage"] == "vwap_with_impact"
     first, last = config["first_mark"], config["last_mark"]
-    if (receipt["holdout_accessed"] or receipt["first_session"] != str(first) or receipt["last_session"] != str(last)
-            or last >= date(2025, 1, 1)):
+    evaluation_scope = None
+    boundary = pd.Timestamp("2025-01-01")
+    if evaluation_authorization is not None:
+        from quant_research.holdout_authorization import evaluation_scope as authorized_scope
+        evaluation_scope = authorized_scope(evaluation_authorization, first, last)
+        boundary = evaluation_scope["end"]
+        if (not receipt["holdout_accessed"] or receipt.get("evaluation_authorization_sha256") != evaluation_scope["config_sha256"]):
+            raise ValueError("Staging lacks matching evaluation authorization")
+        if allocation_bundle is not None or execution_config is None:
+            raise ValueError("Fixed evaluation requires its dated fee contract and original allocator")
+    if ((receipt["holdout_accessed"] and evaluation_scope is None) or receipt["first_session"] != str(first) or receipt["last_session"] != str(last)
+            or pd.Timestamp(last) >= boundary):
         raise ValueError("Replay requires matching research-only staging dates ending before 2025")
     for f, expected in receipt["files"].items():
         if sha256_file(source / f) != expected:
@@ -917,7 +929,7 @@ def run(source: Path, output: Path, workers: int, events: Path | None = None, st
         planning_source = None
         if planning_market is not None:
             warm = pd.read_parquet(planning_market, filters=[("trade_date", "<=", pd.Timestamp(last))])
-            if warm.trade_date.max() >= pd.Timestamp("2025-01-01"):
+            if warm.trade_date.max() >= boundary:
                 raise ValueError("Planning history crossed the sealed boundary")
             planning_source = sha256_file(planning_market)
         else:
@@ -934,7 +946,11 @@ def run(source: Path, output: Path, workers: int, events: Path | None = None, st
                      if any(portfolios[name].exposure_mode for name in choices if name in portfolios) else {})
         external_provenance = None
         if external_exposure is not None:
-            extra_exposures, external_provenance = external_exposures(external_exposure, last)
+            if evaluation_scope is None:
+                extra_exposures, external_provenance = external_exposures(external_exposure, last)
+            else:
+                from quant_research.holdout_authorization import frozen_exposures
+                extra_exposures, external_provenance = frozen_exposures(external_exposure, last, evaluation_scope)
             exposures.update(extra_exposures)
         if any(portfolios[name].exposure_mode and portfolios[name].exposure_mode not in exposures for name in choices if name in portfolios):
             raise ValueError("Portfolio exposure mode has no verified source")
@@ -952,21 +968,25 @@ def run(source: Path, output: Path, workers: int, events: Path | None = None, st
         if portfolio_inputs is not None:
             from quant_research.portfolio_risk_inputs import read_risk_inputs
             portfolio_provenance = load_json(portfolio_inputs / "manifest.json")
-            if (portfolio_provenance["holdout_accessed"] or portfolio_provenance["last_label_known"] >= portfolio_provenance["training_cutoff_exclusive"]):
+            if ((portfolio_provenance["holdout_accessed"] and evaluation_scope is None) or portfolio_provenance["last_label_known"] >= portfolio_provenance["training_cutoff_exclusive"]):
                 raise ValueError("Portfolio forecasts have immature training labels")
             risk_path = ROOT / portfolio_provenance["risk_cache"]["path"]
             view_path = portfolio_inputs / portfolio_provenance["market_views"]["path"]
             if sha256_file(risk_path) != portfolio_provenance["risk_cache"]["sha256"] or sha256_file(view_path) != portfolio_provenance["market_views"]["sha256"]:
                 raise ValueError("Changed portfolio risk or market forecasts")
             portfolio_risk = read_risk_inputs(risk_path)
-            if portfolio_risk.dates.max() >= np.datetime64("2025-01-01"):
+            if portfolio_risk.dates.max() >= np.datetime64(boundary):
                 raise ValueError("Portfolio inputs crossed the sealed boundary")
             views = pd.read_parquet(view_path)
             views.trade_date = pd.to_datetime(views.trade_date)
-            if views.trade_date.duplicated().any() or views.trade_date.max() >= pd.Timestamp("2025-01-01") or not np.isfinite(views.market_mean5d).all():
+            if views.trade_date.duplicated().any() or views.trade_date.max() >= boundary or not np.isfinite(views.market_mean5d).all():
                 raise ValueError("Invalid causal market-return views")
             from quant_research.research_review import validate_training_segments
-            validate_training_segments(views.trade_date, portfolio_provenance)
+            if evaluation_scope is None:
+                validate_training_segments(views.trade_date, portfolio_provenance)
+            else:
+                from quant_research.holdout_authorization import validate_frozen_forecast
+                validate_frozen_forecast(views.trade_date, portfolio_provenance, evaluation_scope)
             market_return_views = dict(zip(views.trade_date.dt.date, views.market_mean5d, strict=True))
         if any(portfolios[name].volatility_impact_coefficient or portfolios[name].weighting in {"stock_cash_qp", "joint_cash_qp"} for name in choices if name in portfolios) and portfolio_risk is None:
             raise ValueError("Stock-aware impact and QP require causal risk inputs")
@@ -1005,6 +1025,7 @@ def run(source: Path, output: Path, workers: int, events: Path | None = None, st
                        optimization_scores=optimization_scores, return_history=risk_history,
                        portfolio_risk=portfolio_risk, market_return_views=market_return_views,
                        allocation_engines=allocation_engines,
+                       execution_config=execution_config,
                        liquidity_history=liquidity_history, sectors=sector_data, exposures=exposures, stock_gates=stock_gates)
         with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context("fork")) as pool:
             completed = dict(pool.map(run_one, choices))
@@ -1016,10 +1037,12 @@ def run(source: Path, output: Path, workers: int, events: Path | None = None, st
         write_frame(output / "nav_curves.parquet", curves)
         plot_curves(curves, summary, output / "nav_curves.png")
         files = [p for p in output.rglob("*") if p.is_file() and p.suffix in {".csv", ".png", ".parquet"}]
-        manifest = {"protocol": config["protocol"], "holdout_accessed": False, "sessions": len(sessions),
+        manifest = {"protocol": config["protocol"], "holdout_accessed": evaluation_scope is not None, "sessions": len(sessions),
                     "first_mark": str(first), "last_mark": str(last), "strategy_count": len(completed),
                     "replay_config_sha256": sha256_file(effective_config), "planning_market_sha256": planning_source, "execution_config_sha256": sha256_file(EXECUTION_CONFIG),
                     "market_sha256": sha256_file(manifest_path), "runner_sha256": sha256_file(Path(__file__)),
+                    "evaluation_authorization_sha256": evaluation_scope["config_sha256"] if evaluation_scope else None,
+                    "evaluation_fee_config_sha256": sha256_file(execution_config) if execution_config else None,
                     "listing_notices_sha256": listing_digest, "delisted_valuation": valuation,
                     "execution": config["execution"],
                     "portfolio_config_sha256": sha256_file(portfolio_config) if portfolio_config else None,
