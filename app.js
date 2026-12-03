@@ -39,12 +39,12 @@ tabs.forEach((tab, index) => {
 function render(data) {
   const archive = data.readiness.indices;
   const csi = data.replication.find((r) => r.code === "000852");
-  const best = data.enhancement.find((r) => r.id === "tail_biweekly_a" && r.cost_bp === 10 &&
+  const weekly = data.enhancement.find((r) => r.id === "xgb_top_bottom" && r.cost_bp === 10 &&
     r.start.startsWith("2022") && r.end.startsWith("2024"));
   const ready = archive.reduce((n, r) => n + r.eligible, 0);
   const scheduled = archive.reduce((n, r) => n + r.scheduled, 0);
   node("headline").innerHTML = block("中证1000 · 年化跟踪误差", pct(csi.te), csi.start + " 起的核验窗口") +
-    block("历史主动 Sharpe", ir(best.ir), "双周 A · 2022–2024 · 10 bp") +
+    block("周频 · 历史主动 Sharpe", ir(weekly.ir), "同调仓日对照 · 2022–2024 · 10 bp") +
     block("正式回放 · 已通过窗口", ready + " / " + scheduled, ready === scheduled ? "证据已齐" : "归档准入受阻", ready < scheduled);
 
   function showReplication() {
