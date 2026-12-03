@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>指数研究 · 证据看板</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame head">
+      <span class="identity"><span class="mark" aria-hidden="true">▥</span> INDEX RESEARCH</span>
+      <a href="https://github.com/yuhaoyan04/ai-quant-research/blob/main/Index/PROJECT.md">研究报告 ↗</a>
+    </div>
+  </header>
+  <main class="frame">
+    <section class="hero" aria-labelledby="title">
+      <p class="kicker">A 股宽基指数</p>
+      <h1 id="title">指数研究证据看板</h1>
+      <p class="intro">跟踪误差、历史指增回放与正式回放准入。</p>
+      <div id="headline" class="summary" aria-live="polite"></div>
+    </section>
+    <section class="workbench" aria-label="研究结果">
+      <nav class="tabs" role="tablist" aria-label="数据视图">
+        <button id="tab-replication" role="tab" aria-controls="panel-replication" aria-selected="true">指数复现</button>
+        <button id="tab-enhancement" role="tab" aria-controls="panel-enhancement" aria-selected="false" tabindex="-1">指数增强</button>
+        <button id="tab-readiness" role="tab" aria-controls="panel-readiness" aria-selected="false" tabindex="-1">数据准入</button>
+      </nav>
+      <div id="panel-replication" role="tabpanel" aria-labelledby="tab-replication">
+        <div class="section-head">
+          <div><h2>跟踪误差</h2><p>对照官方全收益指数。各指数覆盖区间随表展示。</p></div>
+          <label>滚动窗口 <select id="window"><option value="63">63 个交易日</option><option value="126">126 个交易日</option></select></label>
+        </div>
+        <div id="replication"></div>
+      </div>
+      <div id="panel-enhancement" role="tabpanel" aria-labelledby="tab-enhancement" hidden>
+        <div class="section-head">
+          <div><h2>中证1000 · 历史主动 Sharpe</h2><p>相对同成交口径被动组合 B0。区间为 20 日配对分块抽样。</p></div>
+          <div class="filters">
+            <label>历史区间 <select id="period">
+              <option value="2022-2024">2022–2024</option><option value="2022-2023">2022–2023</option><option value="2024-2024">2024</option>
+            </select></label>
+            <label>单边费用 <select id="fee"><option value="10">10 bp</option><option value="20">20 bp</option></select></label>
+          </div>
+        </div>
+        <div id="enhancement"></div>
+        <p class="note">候选经过多轮历史比较。区间未校正跨轮选型，2025–2026 年封存期未用于这组迁移。</p>
+      </div>
+      <div id="panel-readiness" role="tabpanel" aria-labelledby="tab-readiness" hidden>
+        <div class="section-head">
+          <div><h2>正式回放准入</h2><p>按调仓日检查证据。所有条件通过的窗口才可进入正式流程。</p></div>
+          <label>指数 <select id="audit-index"></select></label>
+        </div>
+        <div id="readiness"></div>
+      </div>
+    </section>
+    <p id="error" class="note" hidden role="alert"></p>
+    <noscript><p>启用 JavaScript 以浏览交互报表。</p></noscript>
+  </main>
+  <footer class="frame"><span>数据 · 中证指数、本地 A 股归档</span><a href="https://github.com/yuhaoyan04/ai-quant-research/tree/main/Index/dashboard">数据构建与源码 ↗</a></footer>
+</body>
+</html>
