@@ -1,0 +1,83 @@
+protocol: matched_direction_execution_matrix_v44
+output: data/processed/a_share_direction_execution_v44_final
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+folds:
+- 2020
+- 2021
+- 2022
+- 2023
+- 2024
+models:
+- xgb
+- ridge
+capital_cny: 100000000
+workers_per_batch: 6
+parallel_batches: 3
+parent_source_commit: 8deed5eb053fc87da4633c36a02d2049bf4917e5
+portfolio:
+  sleeves: 5
+  resize_band: 0.1
+  capital_reserve: 0.01
+  universe: Same historical eligible SH/SZ/BJ score universe for all nine cells. No
+    additional liquidity filter by direction or execution profile.
+  gross_target: 0.99
+  short_borrow_rate: 0.08
+  short_cash_margin: 1.0
+  selection: Existing frozen v37 risk-adjusted stock score; long highest, short lowest;
+    five sleeves and persistent target shares.
+  models: Existing frozen 61 RankX five-day relative-return XGB and Ridge forecasts,
+    identical files across cells; no fitting or parameter search.
+  total_target_names_per_refresh: 200
+  leg_breadth: 'Single long/short: 200 names, retain rank400. Long-short: 100 per
+    leg, retain rank200 per leg. Fixed total slots avoids attributing doubled breadth
+    to direction alone.'
+profiles:
+  strict: Five percent actual window volume, valid transaction price, halts/limits/order
+    guards, original spread and impact, new-short limit-reference proxy.
+  relaxed: Remove ONLY the execution quantity ceiling; keep valid transactions, halts/limits/order
+    guards and original spread/impact. Larger participation incurs existing overflow
+    impact.
+  ideal: No quantity, halt, exchange-price-band or order-price restriction; validated
+    observed VWAP preferred, otherwise known submission reference; zero spread/impact.
+    Historical taxes and fees retained.
+directions:
+  long:
+    long: 0.99
+    short: 0.0
+  short:
+    long: 0.0
+    short: 0.99
+  long_short:
+    long: 0.495
+    short: 0.495
+common_constraints: Actual cash, segregated short proceeds, 100 percent additional
+  cash short margin, integer board lots, conservative T+1, 8 percent calendar-day
+  borrow accrual, adverse-state exits and nonzero delisted short obligations apply
+  in every cell.
+borrow_availability: All eligible short targets are CONDITIONALLY assumed borrowable.
+  There is no historical broker locate/inventory/recall ledger. Strict refers to matching
+  assumptions, not verified real-world short feasibility.
+corporate_actions: Existing pre-close total-return reinvestment proxy, with signed
+  shares, residual cash and scaled pending targets. Not a complete economic corporate-action
+  ledger.
+price_window: t post-close factors -> t+1 decision reference known by 14:45 -> 14:49
+  submission -> 14:50-14:55 VWAP; official EOD NAV includes same-day post-fill PnL.
+statistics: 3 directions x 3 matching profiles x 2 models x (5 static cuts + 1 continuous
+  annual-model account) = 108 accounts. Show every cell, Sharpe/CAGR/Calmar/DD, realized
+  exposures, turnover and all constraints.
+cash_control: Zero cash interest and zero risk-free rate as existing protocol; flat
+  cash NAV earns zero, its Sharpe is undefined, reported separately from stock short
+  profits.
+reserved_period: 2025-2026 previously viewed with the obsolete cash-heavy v38 strategy;
+  current matrix does not access it or claim pristine independent validation.
+report: Rebuild PROJECT.md by research logic, retain only decision-relevant evidence
+  and current matched results. Preserve previous full report and immutable machine
+  artifacts outside the public report body.
+technical_preflight:
+  complete_accounts: 0
+  archive: data/processed/a_share_direction_execution_v44
+  plan_sha256: 66bafa75c418796331c278b5505d606ab288940ed1edd083b66c15d74d6ad680
+  correction: Nonpositive prices from far-out participation impact must reject/reduce
+    an order before quoting fees. No model or strategy parameter changed, no completed
+    performance outcomes.

@@ -1,6 +1,7 @@
 """Publish the mechanical investment repair, preserving negative historical results."""
 
 from pathlib import Path
+from report_version import is_unified_report, legacy_publish_blocked
 import re
 import json
 import numpy as np
@@ -113,6 +114,8 @@ def section():
 
 
 def enrich_report(report):
+    if is_unified_report(report):
+        return report
     if not (P / "audit.json").exists() or not (P / "tests.json").exists():
         return report
     report = re.sub(r"\n### 8\.7 组合目标[\s\S]*$", "\n", report, count=1)
@@ -165,6 +168,8 @@ def enrich_report(report):
 
 
 def publish():
+    if legacy_publish_blocked(ROOT):
+        return
     audit = load(P / "audit.json")
     tests = load(P / "tests.json")
     if (

@@ -3,6 +3,7 @@
 import argparse
 import gzip
 from pathlib import Path
+from report_version import is_unified_report, legacy_publish_blocked
 import re
 import matplotlib
 
@@ -555,6 +556,8 @@ $$
 
 
 def enrich_report(report):
+    if is_unified_report(report):
+        return report
     if not all(
         (P / name).exists()
         for name in [
@@ -589,6 +592,8 @@ def enrich_report(report):
 
 
 def publish(font=None):
+    if legacy_publish_blocked(ROOT):
+        return
     a = load(P / "audit.json")
     t = load(P / "tests.json")
     if (

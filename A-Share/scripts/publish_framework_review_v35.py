@@ -4,6 +4,7 @@ import argparse
 import gzip
 import json
 from pathlib import Path
+from report_version import is_unified_report, legacy_publish_blocked
 import re
 import sys
 
@@ -432,6 +433,8 @@ $$
 
 
 def enrich_report(report):
+    if is_unified_report(report):
+        return report
     if not (P / "review.json").exists():
         return report
     report = re.sub(r"\n### 8\.4 严格审核[\s\S]*$", "", report)
@@ -454,6 +457,8 @@ def enrich_report(report):
 
 
 def publish(font=None):
+    if legacy_publish_blocked(ROOT):
+        return
     review = build_review()
     FIG.mkdir(parents=True, exist_ok=True)
     if font:

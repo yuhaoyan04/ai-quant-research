@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 import json
 from pathlib import Path
+from report_version import is_unified_report, legacy_publish_blocked
 import re
 import matplotlib
 
@@ -316,6 +317,8 @@ def plots(results):
 
 
 def publish(font=None):
+    if legacy_publish_blocked(ROOT):
+        return
     FIG.mkdir(parents=True, exist_ok=True)
     if font:
         font_manager.fontManager.addfont(str(font))

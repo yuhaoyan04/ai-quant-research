@@ -4,6 +4,7 @@ import argparse
 import gzip
 import json
 from pathlib import Path
+from report_version import is_unified_report, legacy_publish_blocked
 import re
 import matplotlib
 
@@ -382,6 +383,8 @@ $$
 
 
 def enrich_report(report):
+    if is_unified_report(report):
+        return report
     if not (P / "audit.json").exists():
         return report
     old = "### 7.4 回测成交、费用与未完成订单"
@@ -424,6 +427,8 @@ def enrich_report(report):
 
 
 def publish(font=None):
+    if legacy_publish_blocked(ROOT):
+        return
     assert (P / "ablation/audit.json").exists() and (
         P / "constant_market/audit.json"
     ).exists()

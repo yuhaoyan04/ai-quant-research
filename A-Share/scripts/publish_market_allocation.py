@@ -4,6 +4,7 @@ import argparse
 import gzip
 import json
 from pathlib import Path
+from report_version import is_unified_report, legacy_publish_blocked
 import re
 import matplotlib
 
@@ -210,6 +211,8 @@ $$
 
 
 def enrich_report(report):
+    if is_unified_report(report):
+        return report
     if not (P / "audit.json").exists():
         return report
     marker = "### 7.1 股票头、输出后处理与市场头有何区别\n"
@@ -250,6 +253,8 @@ $$
 
 
 def publish(font):
+    if legacy_publish_blocked(ROOT):
+        return
     root = ROOT / "docs/figures/market_v33"
     root.mkdir(parents=True, exist_ok=True)
     if font:

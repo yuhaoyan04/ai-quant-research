@@ -1,6 +1,7 @@
 """Publish the cash-budget repair and its complete, including negative, results."""
 
 from pathlib import Path
+from report_version import is_unified_report, legacy_publish_blocked
 import re
 import gzip
 import numpy as np
@@ -167,6 +168,8 @@ $$
 
 
 def enrich_report(report):
+    if is_unified_report(report):
+        return report
     if not (P / "audit.json").exists() or not (P / "tests.json").exists():
         return report
     report = re.sub(r"\n### 8\.6 修复投资预算[\s\S]*$", "\n", report, count=1)
@@ -191,6 +194,8 @@ def enrich_report(report):
 
 
 def publish():
+    if legacy_publish_blocked(ROOT):
+        return
     a = load(P / "audit.json")
     t = load(P / "tests.json")
     if (

@@ -1,153 +1,35 @@
-version: final_multifold_v32
-status: investment_budget_and_persistent_intents_repaired_historical_only_not_production
+version: direction_execution_v44
+status: matched_historical_direction_execution_research_not_production
 access_policy: config/research_access_policy.yaml
-framework_config: config/final_multifold_v32.yaml
-entry: scripts/research_final_multifold.py
+active_research_entry: scripts/research_direction_execution_v44.py
+active_research_protocol: config/direction_execution_v44.yaml
+active_research_evidence: data/processed/a_share_direction_execution_v44_final
 daily: data/processed/a_share_repaired_research_v24
 five_minute: data/processed/a_share_repaired_research_v24/five_minute
 prepared: data/processed/a_share_seasoned_inputs_repaired_v24
-labels: data/processed/a_share_platform_labels_v28
 factor_columns: config/final_factor_columns_v32.yaml
 factor_count: 61
-stock_model: xgb_final
-stock_scores: data/processed/a_share_final_multifold_v32/fold_{year}/scores
-market_scores: data/processed/a_share_final_multifold_v32/fold_{year}/controller
-results: data/processed/a_share_final_multifold_v32
+models:
+- xgb
+- ridge
+new_fitting_enabled: false
+market_head_controls_gross_exposure: false
+capital_cny: 100000000
+gross_target: 0.99
+report: PROJECT.md
+production_approved: false
+actual_borrow_inventory_verified: false
 holdout:
-  state: EVALUATED_FIXED_PROTOCOL
   start_inclusive: '2025-01-01'
-  outcome_evaluation_enabled: true
-  final_protocol_confirmation_required: false
+  current_matrix_accessed: false
+  outcome_evaluation_enabled: false
   model_fitting_enabled: false
   model_selection_enabled: false
-  authorization: config/holdout_evaluation_v38.yaml
-execution_variant: half_tick
-execution: Same historical v27 contract; dated fold configs and policies generated
-  under each fold/backtest.
+  previously_observed: true
+  pristine_independent_validation: false
 legacy_reference:
-  training: config/close5d_framework_transfer_repaired_v24.yaml
-  execution: config/complete_decisions_v27.yaml
-candidate_factor_library: data/processed/a_share_factor_library_v29
-historical_studies:
-- config/feature_platform_v28.yaml
-- config/rich_factor_study_v30.yaml
-- config/model_attribution_v31.yaml
-selection: Reference fixed before the new five-fold run; do not select a different
-  model for each test interval.
-market_allocation_study: config/market_allocation_v33.yaml
-market_allocation_results: data/processed/a_share_market_allocation_v33
-market_allocation_promotion: Not automatically promoted; matched historical evidence
-  in report section 7.2.
-portfolio_execution_study: config/portfolio_execution_v34.yaml
-portfolio_execution_results: data/processed/a_share_portfolio_execution_v34
-portfolio_execution_promotion: Joint cash QP is the latest candidate; unchanged frozen
-  baseline and sealed 2025/2026. Multiwindow API tested, not used in the historical
-  120-case matrix.
-portfolio_execution_entry: scripts/research_portfolio_platform_v34.py
-portfolio_candidate:
-  allocation: joint_cash
-  execution: volume_impact
-  capital_cny: 100000000
-  stock_models:
-  - xgb_final
-  - ridge
-  holdout_approved: false
-framework_review:
-  protocol: config/framework_review_v35.yaml
-  entry: scripts/research_review_platform_v35.py
-  evidence: data/processed/a_share_framework_review_v35
-  research_execution_allowed: true
-  deployment_approved: false
-  continuous_primary_sharpe:
-    xgb_final: 1.6111997102873792
-    ridge: 1.5654587404807254
-  note: Continuous annual-model accounts; not five-fold medians. Zero risk-free rate,
-    no sealed-period verification.
-ensemble_study:
-  protocol: config/model_ensemble_v36.yaml
-  entry: scripts/research_ensemble_platform_v36.py
-  evidence: data/processed/a_share_model_ensemble_v36
-  candidate_automatically_promoted: false
-  holdout_approved: false
-advanced_pipeline_study:
-  protocol: config/advanced_pipeline_v37.yaml
-  entry: scripts/research_advanced_platform_v37.py
-  evidence: data/processed/a_share_advanced_pipeline_v37
-  candidate_automatically_promoted: false
-  holdout_approved: false
-reserved_period_evaluation:
-  protocol: config/holdout_evaluation_v38.yaml
-  results: data/processed/a_share_reserved_evaluation_v38
-  one_fixed_recipe: true
-  holdout_label_fitting: false
-  production_approved: false
-  meets_latest_invested_low_turnover_requirement: false
-investment_objective_correction:
-  user_requirement: Maintain stock investment budget while reducing turnover; high
-    discretionary cash is not the intended solution.
-  required_constraint: Fixed stock budget after necessary fee reserve, or highest
-    genuinely attainable budget under execution constraints; turnover penalty cannot
-    reduce it.
-  market_head: Remove gross-equity timing from the primary stock-selection strategy;
-    retain only as a research contrast.
-  implementation_and_historical_validation_complete: true
-  next_research_period: 2010-2024; 2025-2026 already observed
-  evidence: data/processed/a_share_persistent_targets_v41
-  stock_budget: 0.99
-  cash_reserve: 0.01
-  market_head_controls_gross_exposure: false
-  shorting: false
-  performance_improvement_guaranteed: false
-  persistent_target_intents: true
-active_portfolio_candidate:
-  implementation: src/quant_research/invested_allocation.py
-  variant: persistent_target_sell_first
-  allocation_adapter_required: true
-  desired_stock_budget: 0.99
-  necessary_cash_reserve: 0.01
-  market_head_controls_stock_budget: false
-  cash_shortfalls_logged: true
-  keep_original_stock_ranking: true
-  shorting: false
-  selection_reason: Mechanical fidelity to the long stock-selection mandate, not the
-    highest historical Sharpe.
-  close_to_full_investment_and_low_turnover_both_verified: false
-  production_approved: false
-  protocol: config/persistent_targets_v41.yaml
-  entry: scripts/research_persistent_targets_v41.py
-  carry_target_intents: true
-  intent_horizon_sessions: 5
-  max_account_name_weight: 0.02
-invested_budget_research:
-  protocols:
-  - config/invested_budget_v39.yaml
-  - config/stable_invested_budget_v40.yaml
-  - config/persistent_targets_v41.yaml
-  cases: 72
-  models:
-  - xgb
-  - ridge
-  holdout_accessed: false
-  conditional_followup_disclosed: true
-  production_approved: false
-active_research_entry: scripts/research_persistent_targets_v41.py
-active_research_protocol: config/persistent_targets_v41.yaml
-active_research_evidence: data/processed/a_share_persistent_targets_v41
-execution_counterfactual_study:
-  protocol: config/execution_counterfactual_v42.yaml
-  entry: scripts/research_execution_counterfactual_v42.py
-  evidence: data/processed/a_share_execution_counterfactual_v42
-  new_accounts: 36
-  reused_references: 12
-  holdout_accessed: false
-  primary_strategy_changed: false
-  not_a_realistic_execution_claim: true
-long_short_study:
-  protocol: config/long_short_v43.yaml
-  entry: scripts/research_long_short_v43.py
-  evidence: data/processed/a_share_long_short_v43_final
-  accounts: 72
-  holdout_accessed: false
-  borrow_inventory_verified: false
-  primary_long_only_strategy_changed: false
-  production_approved: false
+  frozen_signal_protocol: config/final_multifold_v32.yaml
+  long_only_implementation: config/persistent_targets_v41.yaml
+  previous_direction_study: config/long_short_v43.yaml
+  reserved_period_evaluation: config/holdout_evaluation_v38.yaml
+  automatically_promote_best_historical_strategy: false

@@ -31,6 +31,35 @@ def main():
     p.add_argument("--workers", type=int, default=48)
     a = p.parse_args()
     current = yaml.safe_load((ROOT / "config/current_research.yaml").read_text())
+    if current.get("active_research_protocol") == "config/direction_execution_v44.yaml":
+        audits = [
+            "analyze_direction_execution_v44.py",
+            "audit_direction_prices_v44.py",
+            "audit_direction_lineage_v44.py",
+        ]
+        phases = {
+            "execution": ["research_direction_execution_v44.py"],
+            "audit": audits,
+            "analysis": audits
+            + ["analyze_market_context_v44.py", "publish_direction_execution_v44.py"],
+            "execution_analysis": audits
+            + ["analyze_market_context_v44.py", "publish_direction_execution_v44.py"],
+            "all": ["research_direction_execution_v44.py"]
+            + audits
+            + ["analyze_market_context_v44.py", "publish_direction_execution_v44.py"],
+        }
+        if a.phase not in phases:
+            p.error(
+                "Active v44 reuses frozen scores; model fitting and reserved-period evaluation are unavailable"
+            )
+        require_sealed_research_policy(
+            yaml.safe_load((ROOT / current["active_research_protocol"]).read_text())
+        )
+        for script in phases[a.phase]:
+            subprocess.run(
+                [sys.executable, str(ROOT / "scripts" / script)], cwd=ROOT, check=True
+            )
+        return
     if current.get("active_research_protocol") == "config/persistent_targets_v41.yaml":
         phases = {
             "execution": ["research_persistent_targets_v41.py"],

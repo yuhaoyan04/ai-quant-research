@@ -3,6 +3,7 @@
 import argparse
 import gzip
 from pathlib import Path
+from report_version import is_unified_report, legacy_publish_blocked
 import re
 
 import matplotlib
@@ -313,6 +314,8 @@ Top200 先按当日完整候选分数选出，再对其中有效标签计算五�
 
 
 def enrich_report(report):
+    if is_unified_report(report):
+        return report
     if not (P / "audit.json").exists() or not (P / "tests.json").exists():
         return report
     report = re.sub(r"\n### 6\.4 多模型混合[\s\S]*?(?=\n## 7\.)", "\n", report, count=1)
@@ -336,6 +339,8 @@ def enrich_report(report):
 
 
 def publish(font=None):
+    if legacy_publish_blocked(ROOT):
+        return
     a = load(P / "audit.json")
     checked_file(P / "registered_plan.json", a["registered_plan_sha256"])
     checked_file(
