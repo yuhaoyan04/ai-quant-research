@@ -1,0 +1,31 @@
+{
+  "archive_sha256": "48b3a243658661e80e7cfbc1d04730187007086162fe9354571bfc30cc363b12",
+  "indices": [
+    {
+      "code": "000300",
+      "name": "沪深300",
+      "first_execution": "2005-05-09",
+      "last_execution": "2026-11-02",
+      "scheduled": 259,
+      "eligible": 0,
+      "status": "blocked",
+      "weights_complete": 259,
+      "published_pre_order": 0,
+      "membership_verified": 1,
+      "valuation_verified": 229
+    },
+    {
+      "code": "000852",
+      "name": "中证1000",
+      "first_execution": "2014-11-03",
+      "last_execution": "2026-11-02",
+      "scheduled": 145,
+      "eligible": 0,
+      "status": "blocked",
+      "weights_complete": 145,
+      "published_pre_order": 0,
+      "membership_verified": 0,
+      "valuation_verified": 143
+    }
+  ]
+}

@@ -27,6 +27,9 @@ dev = ["pytest>=8.4"]
 [project.scripts]
 index-replicate = "index_build.cli:main"
 index-style = "index_build.style_cli:main"
+index-audit = "index_build.governance:main"
+index-reserve-evaluation = "index_build.governance:reserve_main"
+index-paper-orders = "index_build.order_plan:main"
 
 [tool.setuptools.packages.find]
 where = ["replication/src"]

@@ -1,0 +1,50 @@
+# 指数研究的验证合同
+
+## 当前结果可以支持什么
+
+| 证据 | 可支持的结论 | 待验证条件 |
+| --- | --- | --- |
+| 官方全收益事后复现 | 复现档案的误差和成分重合度 | 每笔委托之前是否确实可取得目标权重和生效名单 |
+| 2022–2024 年历史研究回放 | 固定样本里的信号、成本、风险和调仓对照 | 反复查看这段数据后选出的高 IR 需要新样本验证 |
+| 归档准入审计 | 沪深300的 259 个调仓窗口与中证1000的 145 个调仓窗口均有完整权重。合计 404 期中，0 期同时具备发布时间、名单及估值所需证据 | 补齐真实可见时间和生效证据，重新运行准入 |
+| 模拟订单合同 | 对给定的合格时点输入检查持仓完整性，按已确认现金、可卖股数、数量和交易状态形成拟单 | 券商账本、逐笔回报、时钟同步、撤单及成交风控尚待接入 |
+
+2025–2026 年 A-Share 保留期继续按其项目规则封存。已查看的任何历史区间都保留此标记。当前新增功能没有打开保留期，也没有重新选择历史冠军。 [看板准入统计](dashboard/readiness.json) · [研究报告](PROJECT.md)
+
+## 五道检查
+
+1. **当时的投资范围。** 单独提供有效成分名单和权重文件，用稳定证券标识核对集合、重复值与权重合计。今天仍上市的成分不能替换历史已退市者。对实际账本仍持有的证券逐一核对估值，允许有证据的停牌延续及退市现金处置。缺标记停止验收，防止持仓消失时把缺失默认为零收益。
+2. **两种时间。** 每条名单、权重、因子、风险和流动性证据同时携带事件时间、首次观测时间及留档文件的 SHA-256。拟单读取和校验留档字节，从验证通过的文件生成名单、权重和行情输入。时间使用显式时区。名单及权重可提前公布，有效区间须覆盖下单时刻。更正自实际收到时生效。
+3. **按标签和日历切分。** 训练记录的信号、标签结束和标签实际可用日期均须早于边界。缺可用日期的记录留在训练集外。需要禁入期时按真实交易日历扣除指定交易日。严禁按股票行随机切分同一横截面。
+4. **冻结和一次性登记。** 事前在受独立控制的仓库登记协议文件的 SHA-256，协议写清代码与配置版本、数据版本、候选集合、固定选择规则、交易成本、主参照、主要指标、日期、已看区间以及预期调仓完整清单。使用同一持久 SQLite 台账，在读结果之前调用 reserve_frozen_window。它核对协议摘要、日历和准入后，以单个写事务登记，拒绝本指数互相重叠的重试。冻结前的探索可以继续，正式报告必须控制已试假设并保留失败结果。 [多重检验研究](https://academic.oup.com/rfs/article-abstract/29/1/5/1843824)
+5. **成交和运营。** 验收流程需要重放在途及卖不掉的旧仓，保留资产和现金约束。拟单服务对市场快照检查后，用整数分和整数股做预算，按渠道提供的手数向下取整，只保留 T+1 后可卖股数和确认现金。尚未成交的卖单不增加购买额度。流动性限额、停牌和锁板原因各自保留，结果带输入 SHA-256。默认只对生效名单中的新目标买入，已剔除但仍持有的证券进入退出路径。
+
+边界检查依赖上游证明来源真实性。当前历史回放脚本仍作为条件研究入口。切分与一次性登记函数用于新的冻结评估，旧收益不会因为加入这些函数而获得正式资格。拟单只是本地输出，尚无券商连接。上游含重大缺口时，即使历史表现较高，也不能给出无偏或可实盘执行的保证。
+
+## 输入与命令
+
+在 Index 目录安装项目后，按下列命令审计。要求严格通过时加 --require-ready，缺证据时使用退出码 2。
+
+~~~bash
+.venv/bin/python -m index_build.governance \
+  --ledger enhancement/data/inception/20261125/readiness/readiness_calendar.csv \
+  --output /tmp/index-readiness.json --require-ready
+.venv/bin/python -m index_build.order_plan --bundle inputs.json \
+  --evidence-dir evidence/ --output /tmp/paper-orders.json
+.venv/bin/index-reserve-evaluation --protocol frozen.json \
+  --registered-sha256 "$REGISTERED_SHA256" --readiness readiness.csv \
+  --ledger /path/to/shared/index-attempts.sqlite
+~~~
+
+拟单输入 JSON 按 keys 提供如下数据。时间均有时区，价格和预算单位为分。
+
+| 键 | 定义 |
+| --- | --- |
+| order_at、cutoff、evidence | 委托时刻、决策截止及五类来源。evidence 每行含 kind、event_at、first_seen_at、valid_until、source_file、source_sha256 |
+| target_weights | 由上游策略生成的证券 ID 和目标权重。当前入口只核实目标在已准入的成分内，上游打分与优化仍需独立审计 |
+| holdings | 当前真实账本按证券 ID 提供 shares 和 sellable，含本次已离开指数的证券 |
+| nav_fen、cash_fen、fee_bp | 净值、已确认可用现金，以及整数基点成本 |
+
+留档目录包含五个文件。membership 是生效证券 ID 的 JSON 数组。weights 是含 security_id 和 weight 的 JSON 行数组。liquidity 是按证券 ID 索引的 JSON 对象，每条含 price_fen、first_seen_at、buy_lot、sell_lot、max_order_shares、can_buy、can_sell。features 和 risk 按提交的字节校验摘要。首次观测时间及归一化步骤要能追溯至独立保存的原始公告、供应商或行情记录。
+
+冻结协议登记的最小机器字段是 index_code、first、last、last_previously_seen、frozen_at、scheduled_rebalances。用独立发布的协议摘要作承诺。持久台账需和 outcome 读取权限共同维护。现有门禁可以拒绝公开归档的正式回放，暂未生成任何正式业绩。 [时间与保留期测试](replication/tests/test_governance.py) · [拟单代码](replication/src/index_build/order_plan.py)

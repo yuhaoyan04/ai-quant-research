@@ -1,0 +1,61 @@
+"""Build a static dashboard payload from public aggregate research results."""
+
+import csv
+import json
+from pathlib import Path
+
+
+HERE = Path(__file__).resolve().parent
+INDEX = HERE.parent
+NAMES = dict(zip(("000852", "000300", "000905", "000906", "930050"),
+                 ("中证1000", "沪深300", "中证500", "中证800", "中证A50"), strict=True))
+STRATEGIES = {
+    "F1": "F1 多因子",
+    "f1_score_blend": "XGBoost 与 F1 混合",
+    "xgb_top_bottom": "周频双尾",
+    "tail_biweekly_a": "双周 A",
+    "tail_biweekly_b": "双周 B",
+}
+
+
+def read(path):
+    with (INDEX / path).open(newline="") as file:
+        return list(csv.DictReader(file))
+
+
+def build():
+    stability = read("replication/reports/replication_summary_final/stability.csv")
+    replication = []
+    for code, name in NAMES.items():
+        scope = "recent" if code == "000852" else "full"
+        base = [r for r in stability if (r["index_code"], r["scope"], r["basis"]) == (code, scope, "total")]
+        windows = {r["rolling_sessions"]: r for r in base}
+        first = windows["63"]
+        replication.append({"name": name, "code": code, "start": first["anchor"], "end": first["through"],
+                            "days": int(first["days"]), "te": float(first["full_tracking_error"]),
+                            "rolling": {k: float(row["maximum_rolling_tracking_error"]) for k, row in windows.items()}})
+    scores = read("enhancement/analysis/ir-frontier-v1/paired_ir.csv")
+    enhancement = []
+    for r in scores:
+        if (r["study"] != "csi1000-frozen-scores-turnover-v3" or r["reference"] != "B0"
+                or r["strategy"] not in STRATEGIES):
+            continue
+        enhancement.append({"name": STRATEGIES[r["strategy"]], "id": r["strategy"],
+                            **{k: r[k] for k in ("start", "end")},
+                            **{k: int(r[k]) for k in ("days", "cost_bp")},
+                            **{k: float(r[k]) for k in ("ir", "ir_ci_lower", "ir_ci_upper", "te_annual", "geometric_excess_annual")}})
+    if len(enhancement) != 30:
+        raise ValueError("Expected five historical strategies, three intervals and two fees")
+    readiness = json.loads((HERE / "readiness.json").read_text())
+    return {"replication": replication, "enhancement": enhancement, "readiness": readiness}
+
+
+if __name__ == "__main__":
+    target = HERE / "evidence.json"
+    encoded = json.dumps(build(), ensure_ascii=False, indent=2) + "\n"
+    import sys
+    if "--check" in sys.argv:
+        if target.read_text() != encoded:
+            raise SystemExit("Dashboard evidence is stale")
+    else:
+        target.write_text(encoded)

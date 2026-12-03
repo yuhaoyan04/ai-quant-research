@@ -1,12 +1,21 @@
 # A 股指数研究
 
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-306998)](#开发环境)
+[![指数看板](https://img.shields.io/badge/指数研究-交互看板-096652)](https://yuhaoyan04.github.io/ai-quant-research/)
+
 一个项目覆盖历史指数复现、独立指数编制和指数增强。先复现可核验的被动基线，再比较信号、风险模型、配权、执行和成本。
+
+中证1000在已核验的近期全收益窗口内，年化跟踪误差为 **0.118%**。2022–2024 年历史指增候选在单边 10 bp 下主动 Sharpe 为 **2.30**。当前归档中，沪深300和中证1000合计 **404** 个调仓窗口里有 **0** 个满足全部正式回放条件，主要缺口是委托前权重可用性的证据。
 
 | 模块 | 入口 |
 | --- | --- |
 | 统一研究报告 | [PROJECT.md](PROJECT.md) |
+| 时点、样本切分与实盘前准入 | [验证合同](VALIDATION.md) |
+| 交互证据看板 | [在线展示](https://yuhaoyan04.github.io/ai-quant-research/) · [源码与数据构建](dashboard/) |
 | 指数复现、规则和自编股票池 | [开发指南](replication/GUIDE.md) · [详细报告](replication/REPORT.md) |
 | 指增信号、组合与回测 | [策略清单](STRATEGY_CATALOG.md) · [运行脚本](enhancement/scripts) |
+
+![指数研究证据看板预览](dashboard/preview.png)
 
 ## 开发环境
 
@@ -18,10 +27,14 @@ python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.lock
 SETUPTOOLS_USE_DISTUTILS=local .venv/bin/python -m pip install --no-build-isolation --no-deps -e .
 .venv/bin/python -m pytest -q
+.venv/bin/python dashboard/build.py --check
+node --check dashboard/app.js
 .venv/bin/python enhancement/scripts/study_calibrated_alpha.py --help
 ~~~
 
 复现指南中的相对数据和配置路径以 Index/replication 为运行目录。增强脚本可从 Index 调用，输出路径及输入说明见[统一报告](PROJECT.md)。
+
+从 Index 目录运行 `python -m http.server 8765 --bind 127.0.0.1 --directory dashboard`，打开本地 `http://127.0.0.1:8765` 即可切换 63／126 日滚动窗口、历史区间、费用和指数。看板使用公开汇总数据，可离线运行。
 
 ## 本地研究输入
 
