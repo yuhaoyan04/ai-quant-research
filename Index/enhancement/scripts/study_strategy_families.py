@@ -27,7 +27,7 @@ def prepare(index, start, label_until):
     return records, labels, quotes, cal, official
 
 
-def summarize(daily, reference, start, end, label):
+def summarize(daily, reference, start, end, label, *, extra_references=()):
     dates = daily.loc[daily["trade_date"].between(start, end)]
     wide = dates.pivot(index="trade_date", columns="strategy", values="net_return")
     if wide.isna().any().any():
@@ -38,14 +38,16 @@ def summarize(daily, reference, start, end, label):
     choices = [name for name in wide.columns if name not in {"B0", "F1", reference}]
     boot = block_indices(len(wide))
     output = []
+    references = ("B0", "F1", reference, *extra_references)
     for strategy in ("B0", "F1", *choices):
         col = wide.columns.get_loc(strategy)
         a = ret[:, col]
         path = np.r_[1., np.cumprod(1 + a)]
         drawdown = 1 - np.min(path / np.maximum.accumulate(path))
         annual_return = np.expm1(TRADING_YEAR * logret[:, col].mean())
+        annual_volatility = np.sqrt(TRADING_YEAR) * a.std(ddof=1)
         trades = dates.loc[dates["strategy"].eq(strategy)]
-        for benchmark_id in ("B0", "F1", reference):
+        for benchmark_id in references:
             if strategy == benchmark_id:
                 continue
             j = wide.columns.get_loc(benchmark_id)
@@ -61,11 +63,13 @@ def summarize(daily, reference, start, end, label):
                 "strategy": strategy, "reference": benchmark_id, "net_excess_annual": np.expm1(TRADING_YEAR * log_mean),
                 "te_annual": te, "active_sharpe": (TRADING_YEAR * delta.mean()) / te if te else np.nan,
                 "net_excess_ci_lower": lo, "net_excess_ci_upper": hi, "p_two_sided": p,
-                "annual_volatility": np.sqrt(TRADING_YEAR) * a.std(ddof=1), "calmar": annual_return / drawdown if drawdown else np.nan,
+                "annual_return": annual_return, "annual_volatility": annual_volatility,
+                "sharpe_rf0": TRADING_YEAR * a.mean() / annual_volatility if annual_volatility else np.nan,
+                "max_drawdown": -drawdown, "calmar": annual_return / drawdown if drawdown else np.nan,
                 "turnover_annual": TRADING_YEAR * trades["turnover_one_way"].mean(),
             })
     result = pd.DataFrame(output)
-    for reference_id in ("B0", "F1", reference):
+    for reference_id in references:
         mask = result["strategy"].isin(choices) & result["reference"].eq(reference_id)
         p = result.loc[mask, "p_two_sided"].sort_values()
         adjusted = np.maximum.accumulate((len(p) - np.arange(len(p))) * p.to_numpy()).clip(max=1)

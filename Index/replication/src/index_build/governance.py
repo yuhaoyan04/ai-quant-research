@@ -49,6 +49,14 @@ def audit_archive(path: Path) -> dict:
     return {"archive_sha256": sha256(payload).hexdigest(), "indices": results}
 
 
+def require_archive_coverage(path: Path, index_code: str, first: str, last: str) -> None:
+    """Require an admitted history spanning the requested rebalance dates."""
+    index = next((r for r in audit_archive(path)["indices"] if r["code"] == index_code), None)
+    if (index is None or index["status"] != "ready"
+            or not index["first_execution"] <= first <= last <= index["last_execution"]):
+        raise AdmissionError(f"Incomplete rebalance evidence for {index_code}")
+
+
 def read_archive(payload: bytes) -> pd.DataFrame:
     frame = pd.read_csv(BytesIO(payload), dtype={"index_code": str, **dict.fromkeys(READINESS_FLAGS, str)})
     required = {"index_code", "signal_date", "execution_date", *READINESS_FLAGS}

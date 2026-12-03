@@ -1,0 +1,37 @@
+{
+  "archive_sha256": "96d785bc6f3ae2f3df21b97c10cefe84b3ac4d4c29204b2a7b496c0c429fd2da",
+  "scope": "fixed_archived_fills",
+  "archive_end": "2024-12-31",
+  "starting_cash_from_archive": "all cash on 2020-01-02",
+  "initial_fee_assumption_bp_per_side": 10,
+  "commission_bp_per_side": 3,
+  "slippage_scenarios_bp_per_side": [
+    0,
+    3,
+    8,
+    15,
+    30
+  ],
+  "controls": {
+    "B0": "official",
+    "F1": "B0",
+    "xgb_top_bottom": "B0_week",
+    "tail_biweekly_a": "B0_phase_a",
+    "tail_biweekly_b": "B0_phase_b"
+  },
+  "cutoff_windows": {
+    "2022–2024": [
+      "2022-01-01",
+      "2024-12-31"
+    ],
+    "2022–2023": [
+      "2022-01-01",
+      "2023-12-31"
+    ],
+    "2024": [
+      "2024-01-01",
+      "2024-12-31"
+    ]
+  },
+  "legacy_nav_reconciled": true
+}

@@ -1,12 +1,15 @@
 """Transfer frozen all-A-share stock forecasts to a capped index overlay."""
 
 import argparse
+from hashlib import file_digest
 import json
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
+from index_build.governance import AdmissionError, require_archive_coverage
+from index_build.weekly_enhancement import WEEKLY, rebalance_dates, risk_bound, scores_known_before
 from build_factor_risk import PROJECT, STOCKS, TRADING_YEAR
 from enhancement_families import active_weights, exposures_capped
 from research_csi1000_optimizer import ranked
@@ -31,11 +34,15 @@ DIRECTIONAL = ("bottom_biweekly_a", "bottom_biweekly_b", "bottom_buffer",
                "bottom_persistent", "bottom_average_two", "bottom_average_buffer")
 
 
-def load_scores(first, last):
+def load_scores(first, last, *, verify_digest=False):
     path = SOURCE / "fitted/scores.parquet"
     manifest = json.loads((SOURCE / "manifest.json").read_text())
     if last > END or manifest["holdout_accessed"] or manifest["training_last_known"] >= START:
         raise ValueError("Frozen feature forecasts must precede evaluation and stay inside the research periods")
+    if verify_digest:
+        with path.open("rb") as file:
+            if file_digest(file, "sha256").hexdigest() != manifest["scores"]["sha256"]:
+                raise ValueError("The frozen score archive differs from its manifest")
     scores = pd.read_parquet(path, columns=["trade_date", "available_date", "security_id", *FIELDS],
                              filters=[("trade_date", ">=", pd.Timestamp(first).date()),
                                       ("trade_date", "<=", pd.Timestamp(last).date())])
@@ -150,6 +157,54 @@ def manage_turnover(name, target, benchmark, current, industry, beta, adv):
     return benchmark + exposures_capped(active, industry, beta)
 
 
+def freeze_weekly_targets(records, scores, calendar, monthly, source, output):
+    """Create the primary and control targets without running the legacy fee replay."""
+    dates = rebalance_dates(calendar, min(monthly), END)
+    if dates.difference(record[0] for record in records):
+        raise ValueError("Missing decision inputs on the weekly rebalance calendar")
+    targets, audit = [], []
+    missing = pd.DataFrame(columns=["available_date", WEEKLY.signal_field])
+    for day, stamp, rows, fields, industry, beta, _, factor_root, _ in records:
+        b = rows["benchmark_weight"].to_numpy()
+        securities = rows.index.to_numpy()
+        books = {"B0": b} if day in monthly else {}
+        if day in dates:
+            session = calendar.get_loc(day)
+            if session == 0 or stamp != calendar[session - 1]:
+                raise ValueError(f"The weekly signal on {day} must use the previous exchange session")
+            signal = scores_known_before(scores.get(stamp, missing), rows.index, day)
+            coverage = signal.notna().mean()
+            q = ranked(signal)
+            tails = np.sign(q) * np.maximum(np.abs(q) - WEEKLY.tail_cut, 0)
+            groups = industry.argmax(axis=1)
+            proposed = active_weights(tails, b, groups) if coverage >= WEEKLY.minimum_score_coverage else np.zeros_like(b)
+            defensive = mix_score(fields, industry, beta, None)["mix"]
+            f1 = clip_active(.25 * b * (defensive - b @ defensive), b, groups)
+            d = rows["specific_variance_daily"].to_numpy()
+            for name, a in ((WEEKLY.primary_strategy, proposed), ("F1", f1)):
+                active = risk_bound(exposures_capped(a, industry, beta), b, industry, beta, factor_root, d)
+                books[name] = b + active
+                audit.append((day, stamp, name, coverage, np.abs(active).sum() / 2, risk(active, factor_root, d)))
+            books[WEEKLY.passive_control] = b
+        for name, weights in books.items():
+            targets.append(pd.DataFrame({"trade_date": day, "strategy": name,
+                                         "security_id": securities, "target_weight": weights}))
+    path = output / "targets.parquet"
+    pd.concat(targets, ignore_index=True).to_parquet(path, index=False)
+    pd.DataFrame(audit, columns=["execution_date", "signal_date", "strategy", "forecast_coverage",
+                               "active_share", "predicted_annual_tracking_error"]).to_csv(
+        output / "target_audit.csv", index=False)
+    with path.open("rb") as file:
+        target_hash = file_digest(file, "sha256").hexdigest()
+    manifest = {
+        "policy": WEEKLY.manifest(), "targets_sha256": target_hash,
+        "research_end": END, "weekly_dates": sorted(dates),
+        "source_training_last_known": source["training_last_known"],
+        "source_scores_sha256": source["scores"]["sha256"], "holdout_accessed": False,
+    }
+    (output / "selection.json").write_text(json.dumps(manifest, indent=2) + "\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--index", choices=list(REFERENCES), default="000852")
@@ -159,11 +214,20 @@ def main():
     parser.add_argument("--stagger", action="store_true", help="Average multiple weeks or separate directional tails")
     parser.add_argument("--directional", action="store_true", help="Skip weak stocks while keeping both rebalance phases")
     parser.add_argument("--phase-controls", action="store_true", help="Add passive controls for each biweekly phase")
+    parser.add_argument("--weekly-only", action="store_true", help="Use a single planned rebalance per trading week")
+    parser.add_argument("--readiness-ledger", type=Path, help="Verified CSI 1000 readiness ledger")
     args = parser.parse_args()
     if args.index != "000852" and not args.freeze:
         parser.error("Supply the CSI 1000 research-period selection for transfer")
     if args.phase_controls and not args.refine:
         parser.error("Phase controls are defined for the biweekly tail experiment")
+    if args.weekly_only:
+        if args.index != "000852" or not args.readiness_ledger or any((args.refine, args.directional, args.stagger, args.freeze)):
+            parser.error("The weekly specification requires CSI 1000 readiness and a standalone run")
+        try:
+            require_archive_coverage(args.readiness_ledger, args.index, "2014-11-03", END)
+        except AdmissionError as error:
+            parser.error(str(error))
     args.output.mkdir(parents=True)
     cfg = json.loads((PROJECT / "config/research-v1.json").read_text())
     basket, f, names, official = benchmark(args.index)
@@ -176,8 +240,12 @@ def main():
     features, prices, sessions = load_market(basket, anchors, replay_start=min(monthly))
     sessions = sessions[sessions <= END]
     weekly, f = dated_weekly_rosters(basket, prices, sessions, f, extra)
-    records, _ = signal_rows(weekly, features, prices, sessions, f, names, sample_until=min(monthly))
-    scores, source = load_scores("2020-01-01", END)
+    records, _ = signal_rows(weekly, features, prices, sessions, f, names, sample_until=min(monthly),
+                             strict_prior=args.weekly_only)
+    scores, source = load_scores("2020-01-01", END, verify_digest=args.weekly_only)
+    if args.weekly_only:
+        freeze_weekly_targets(records, scores, stored, monthly, source, args.output)
+        return
     targets, coverage = aims_at(records, scores, sessions, monthly, args.refine, args.stagger, args.directional)
     coverage.to_csv(args.output / "score_coverage.csv", index=False)
     catalog = dict(CATALOG)
@@ -216,7 +284,8 @@ def main():
             prepared_active=targets, adjust_prepared=manage_turnover if variants else None,
         )
         evaluation = daily.loc[~daily["strategy"].isin(controls)]
-        metrics = pd.concat([summarize(evaluation, REFERENCES[args.index], *bounds, name) for name, bounds in windows.items()],
+        metrics = pd.concat([summarize(evaluation, REFERENCES[args.index], *bounds, name)
+                            for name, bounds in windows.items()],
                             ignore_index=True)
         if picked is None:
             m = metrics.query("window == 'selection_2020_2021' and strategy != 'B0_week'")

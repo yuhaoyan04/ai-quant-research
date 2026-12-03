@@ -1,12 +1,17 @@
 """Hold portfolio targets fixed and compare opening, VWAP and multi-day execution."""
 
 import argparse
+from hashlib import file_digest
 import json
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
+from index_build.execution_costs import CostModel, execute_funded
+from index_build.governance import AdmissionError, require_archive_coverage
+from index_build.weekly_enhancement import WEEKLY
+from audit_execution_costs import REFERENCES as MATCHED_CONTROLS
 from build_factor_risk import PROJECT, STOCKS
 from research_csi1000_optimizer import prepare_day, price_limit_fraction, trade
 from study_strategy_families import EARLY, RECENT, summarize
@@ -17,19 +22,20 @@ MINUTE = STOCKS / "intraday_5m_qfq_code_changes_v1"
 MODES = {"open": 1, "open_retry5": 5, "open_staged3": 3, "day_vwap": 1, "tail_vwap": 1}
 
 
-def market_data(weights):
+def market_data(weights, *, opening_only=False):
     start = int(weights["trade_date"].min()[:4])
     last = int(weights["trade_date"].max()[:4])
     ids = sorted(weights["security_id"].unique())
     weights_by_year = {}
-    for year in range(start, last + 1):
-        date = weights.loc[weights["trade_date"].str.startswith(str(year)), "trade_date"].unique()
-        weights_by_year[year] = [pd.Timestamp(d) for d in date]
-    tail = pd.read_parquet(MINUTE / "accepted_endpoints.parquet",
-                          columns=["instrument_id", "trade_date", "tail_vwap", "tail_vwap_price_conflict"],
-                          filters=[("trade_date", "in", sum(weights_by_year.values(), []))])
-    tail = tail.loc[~tail["tail_vwap_price_conflict"] & tail["tail_vwap"].gt(0)].drop(columns="tail_vwap_price_conflict")
-    tail["trade_date"] = tail["trade_date"].astype(str)
+    if not opening_only:
+        for year in range(start, last + 1):
+            date = weights.loc[weights["trade_date"].str.startswith(str(year)), "trade_date"].unique()
+            weights_by_year[year] = [pd.Timestamp(d) for d in date]
+        tail = pd.read_parquet(MINUTE / "accepted_endpoints.parquet",
+                              columns=["instrument_id", "trade_date", "tail_vwap", "tail_vwap_price_conflict"],
+                              filters=[("trade_date", "in", sum(weights_by_year.values(), []))])
+        tail = tail.loc[~tail["tail_vwap_price_conflict"] & tail["tail_vwap"].gt(0)].drop(columns="tail_vwap_price_conflict")
+        tail["trade_date"] = tail["trade_date"].astype(str)
     pieces = []
     for year in range(start - 1, last + 1):
         path = f"daily/year={year}/data.parquet"
@@ -51,6 +57,10 @@ def market_data(weights):
     quotes = pd.concat(pieces, ignore_index=True).sort_values(["security_id", "trade_date"])
     rolling = quotes.groupby("security_id", sort=False)["amount"].rolling(20, min_periods=5).mean()
     quotes["prior_adv"] = rolling.droplevel(0).groupby(quotes["security_id"]).shift()
+    if opening_only:
+        returns = quotes["qfq_return_1d"].where(quotes["qfq_status"].eq("linked"))
+        rolling = returns.groupby(quotes["security_id"], sort=False).rolling(20, min_periods=5).std()
+        quotes["prior_volatility"] = rolling.droplevel(0).groupby(quotes["security_id"]).shift()
     return dict(iter(quotes.groupby("trade_date", sort=True)))
 
 
@@ -74,27 +84,40 @@ def price_split(q, asset_index, gross, variant):
     return gross / intra, intra, valid & (buy_level < upper - 1e-8), valid & (sell_level > lower + 1e-8), valid
 
 
-def replay(weights, market, official, variant, bp):
+def replay(weights, market, official, variant, bp, *, cost_model=None):
     instruments = pd.Index(sorted(weights["security_id"].unique()))
     targets = {d: part.pivot(index="security_id", columns="strategy", values="target_weight").reindex(instruments).fillna(0)
                for d, part in weights.groupby("trade_date")}
     names = sorted(weights["strategy"].unique())
     holding = {s: np.zeros(len(instruments)) for s in names}
-    cash = dict.fromkeys(names, 1e8)
+    cash = dict.fromkeys(names, WEEKLY.capital_cny if cost_model is not None else 1e8)
     goal = {}
     countdown = dict.fromkeys(names, 0)
     fee = bp / 10000
     records = []
+    component_records = []
+    start = min(targets)
+    if cost_model is not None:
+        if variant.endswith("vwap"):
+            raise ValueError("Component execution currently supports opening orders")
+        reference = official.loc[official.index >= start]
+        if reference.empty or reference.isna().any() or set(reference.index).difference(market):
+            raise ValueError("Incomplete session coverage for component execution")
     for day, rows in market.items():
-        if day < min(targets) or day not in official.index or pd.isna(official.at[day]):
+        if day < start or day not in official.index or pd.isna(official.at[day]):
             continue
         gross, before, after, buy, sell, missing = prepare_day(rows, instruments)
         today = targets.get(day)
         if today is not None:
             for name in today.columns:
                 countdown[name] = MODES[variant]
-        capacity = rows.set_index("security_id").reindex(instruments)["prior_adv"].fillna(0).to_numpy() * .05
+        market_rows = rows.set_index("security_id").reindex(instruments)
+        adv = market_rows["prior_adv"].fillna(0).to_numpy()
+        capacity = adv * (WEEKLY.prior_adv_fraction if cost_model is not None else .05)
         valid_quote = None
+        if cost_model is not None:
+            daily_volatility = market_rows["prior_volatility"].to_numpy()
+            valid_quote = (adv > 0) & np.isfinite(daily_volatility) & ~missing
         if any(countdown.values()) and variant.endswith("vwap"):
             before, after, buy, sell, valid_quote = price_split(rows, instruments, gross, variant)
             if variant == "tail_vwap":
@@ -103,6 +126,10 @@ def replay(weights, market, official, variant, bp):
             old = holding[strategy]
             nav = old.sum() + cash[strategy]
             turn, cost, desired_notional, missing_execution_notional = 0., 0., 0., 0.
+            components = np.zeros(5)
+            bought, sold = 0., 0.
+            if cost_model is not None and (old[missing] > 0).any():
+                raise ValueError(f"Unverified mark for a held position in {strategy} on {day}")
             if countdown[strategy]:
                 now = old * before
                 open_nav = now.sum() + cash[strategy]
@@ -116,7 +143,15 @@ def replay(weights, market, official, variant, bp):
                 if valid_quote is not None:
                     missing_execution_notional = np.abs(planned[~valid_quote]).sum() / open_nav
                 target = (now + planned) / open_nav
-                funded, cash[strategy], cost, turn = trade(now, cash[strategy], target, buy, sell, capacity, fee)
+                if cost_model is None:
+                    funded, cash[strategy], cost, turn = trade(now, cash[strategy], target, buy, sell, capacity, fee)
+                else:
+                    funded, cash[strategy], buy_fill, sell_fill, components = execute_funded(
+                        now, cash[strategy], target, buy, sell, capacity, adv, daily_volatility,
+                        day=day, model=cost_model)
+                    bought, sold = buy_fill.sum(), sell_fill.sum()
+                    cost = components.sum()
+                    turn = (bought + sold) / (2 * open_nav)
                 holding[strategy] = funded * after
                 goal[strategy] = goal[strategy] * after
                 countdown[strategy] -= 1
@@ -125,8 +160,15 @@ def replay(weights, market, official, variant, bp):
             new = holding[strategy].sum() + cash[strategy]
             records.append((day, strategy, new / nav - 1, new, turn, cost / nav, old[missing].sum() / nav,
                             official.at[day], desired_notional, missing_execution_notional))
-    return pd.DataFrame(records, columns=["trade_date", "strategy", "net_return", "nav", "turnover_one_way",
+            if cost_model is not None:
+                component_records.append((*components, bought, sold, cash[strategy]))
+    daily = pd.DataFrame(records, columns=["trade_date", "strategy", "net_return", "nav", "turnover_one_way",
         "cost_fraction", "missing_weight", "official_return", "planned_notional_fraction", "missing_fill_quote_fraction"])
+    if cost_model is not None:
+        columns = ["commission_cny", "stamp_cny", "transfer_cny", "half_spread_cny",
+                   "impact_cny", "buy_cny", "sell_cny", "cash_cny"]
+        daily[columns] = pd.DataFrame(component_records, columns=columns)
+    return daily
 
 
 def main():
@@ -135,24 +177,74 @@ def main():
     parser.add_argument("--study", type=Path, required=True)
     parser.add_argument("--strategies", nargs="+", help="Freeze these enhanced strategies alongside the two controls")
     parser.add_argument("--research-2024", action="store_true", help="Report only the 2020–2024 research period")
+    parser.add_argument("--cost-components", action="store_true", help="Fund trades with explicit fees and liquidity impact")
+    parser.add_argument("--readiness-ledger", type=Path, help="Verified CSI 1000 readiness ledger")
     args = parser.parse_args()
-    args.output.mkdir(parents=True, exist_ok=True)
-    _, _, _, official = benchmark("000852")
-    selected = args.strategies or [json.loads((args.study / "selection.json").read_text())["selected_on_2021"]]
-    weights = pd.read_parquet(args.study / "cost-10/weights.parquet", filters=[("strategy", "in", ["B0", "F1", *selected])])
+    model = None
+    if args.cost_components:
+        if not args.research_2024 or not args.readiness_ledger:
+            parser.error("The 2024 cutoff and a readiness ledger are required for component execution")
+        try:
+            require_archive_coverage(args.readiness_ledger, "000852", "2014-11-03", "2024-12-31")
+        except AdmissionError as error:
+            parser.error(str(error))
+        model = CostModel()
+    selected = args.strategies
+    strict = model is not None and not selected
+    archive = args.study / "cost-10/weights.parquet"
+    if strict:
+        selection = json.loads((args.study / "selection.json").read_text())
+        if selection.get("policy") != WEEKLY.manifest() or selection.get("holdout_accessed") is not False:
+            parser.error("Component execution requires a target archive from the frozen weekly policy")
+        selected = [WEEKLY.primary_strategy]
+        archive = args.study / "targets.parquet"
+    elif not selected:
+        selected = [json.loads((args.study / "selection.json").read_text())["selected_on_2021"]]
+    controls = tuple(sorted({MATCHED_CONTROLS.get(name, "B0") for name in selected} - {"official", "B0", "F1"})) if model else ()
+    names = {"B0", "F1", *selected, *controls}
+    filters = [("strategy", "in", sorted(names))]
+    if model:
+        filters.append(("trade_date", "<=", "2024-12-31"))
+    with archive.open("rb") as file:
+        if strict:
+            if file_digest(file, "sha256").hexdigest() != selection.get("targets_sha256"):
+                parser.error("The frozen target archive differs from its manifest")
+            file.seek(0)
+        weights = pd.read_parquet(file, filters=filters)
     if args.research_2024 and weights["trade_date"].max() > "2024-12-31":
         raise ValueError("Requested research period crosses the end of 2024")
+    if model:
+        if set(weights.strategy) != names:
+            raise ValueError("Missing frozen targets or same-schedule passive controls")
+        schedules = weights.groupby("strategy").trade_date.agg(set)
+        if strict and (not selection["weekly_dates"]
+                       or schedules[WEEKLY.primary_strategy] != set(selection["weekly_dates"])
+                       or schedules["F1"] != schedules[WEEKLY.primary_strategy]):
+            raise ValueError("Targets differ from the frozen weekly calendar")
+        for name in selected:
+            control = MATCHED_CONTROLS.get(name)
+            if control in controls and schedules[name] != schedules[control]:
+                raise ValueError(f"Target calendar differs from the passive control for {name}")
+        series = pd.read_csv(PROJECT / "data/baseline/csi1000-20261125/daily_benchmark.csv",
+                             usecols=["trade_date", "official_total_return"])
+        official = series.loc[series.trade_date.le("2024-12-31")].set_index("trade_date").official_total_return
+    else:
+        _, _, _, official = benchmark("000852")
+    args.output.mkdir(parents=True, exist_ok=model is None)
     windows = [("history_2022_2024", ("2022-01-01", "2024-12-31")), ("2024", ("2024-01-01", "2024-12-31"))] if args.research_2024 else [
         ("test_early", EARLY), ("test_recent", RECENT)]
-    market = market_data(weights)
+    market = market_data(weights, opening_only=model is not None)
     daily, reports = [], []
-    for bp in (10, 20):
-        for variant in MODES:
-            r = replay(weights, market, official, variant, bp)
-            daily.append(r.assign(variant=variant, cost_bp=bp))
+    variants = ("open",) if strict else (("open", "open_retry5", "open_staged3") if model else MODES)
+    for bp in ((0,) if model else (10, 20)):
+        for variant in variants:
+            r = replay(weights, market, official, variant, bp, cost_model=model)
+            scenario = {"variant": variant, "cost_bp": None if model else bp,
+                        "fee_model": "components" if model else "flat"}
+            daily.append(r.assign(**scenario))
             for window, limits in windows:
-                m = summarize(r, "H00852", *limits, window)
-                reports.append(m.assign(variant=variant, cost_bp=bp))
+                m = summarize(r, WEEKLY.official_total_return, *limits, window, extra_references=controls)
+                reports.append(m.assign(**scenario))
             print(variant, bp, flush=True)
     pd.concat(daily, ignore_index=True).to_csv(args.output / "daily.csv", index=False)
     pd.concat(reports, ignore_index=True).to_csv(args.output / "metrics.csv", index=False)

@@ -111,7 +111,7 @@ def load_market(roster, extra_anchors=(), *, replay_start="2024-01-01", signal_s
 
 
 def signal_rows(roster, factors, prices, sessions, cov, names, *, sample_until, horizon_days=HORIZON,
-                signal_spec=SIGNALS):
+                signal_spec=SIGNALS, strict_prior=False):
     by_anchor = dict(iter(factors.groupby("trade_date", sort=False)))
     records = []
     labels = []
@@ -119,7 +119,7 @@ def signal_rows(roster, factors, prices, sessions, cov, names, *, sample_until, 
         b = rows.set_index("security_id", verify_integrity=True).sort_index()
         stamp = rows["weight_as_of"].iat[0]
         v = by_anchor[stamp].set_index("security_id", verify_integrity=True).reindex(b.index)
-        safe = v["available_date"].le(date)
+        safe = v["available_date"].lt(date) if strict_prior else v["available_date"].le(date)
         observed = v.filter(items=[key for key, direction in signal_spec.values()]).loc[safe]
         x = np.column_stack([ranked(v[key].where(safe)) * direction for key, direction in signal_spec.values()])
         raw_beta = v["market_beta_60d"].where(safe)

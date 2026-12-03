@@ -10,11 +10,11 @@ INDEX = HERE.parent
 NAMES = dict(zip(("000852", "000300", "000905", "000906", "930050"),
                  ("中证1000", "沪深300", "中证500", "中证800", "中证A50"), strict=True))
 STRATEGIES = {
-    "F1": "F1 多因子",
-    "f1_score_blend": "XGBoost 与 F1 混合",
-    "xgb_top_bottom": "周频双尾",
-    "tail_biweekly_a": "双周 A",
-    "tail_biweekly_b": "双周 B",
+    "xgb_top_bottom": ("周频双尾", "B0_week"),
+    "f1_score_blend": ("XGBoost 与 F1 混合", "B0_week"),
+    "F1": ("F1 多因子", "B0"),
+    "tail_biweekly_a": ("双周 A", "B0_phase_a"),
+    "tail_biweekly_b": ("双周 B", "B0_phase_b"),
 }
 
 
@@ -36,14 +36,14 @@ def build():
                             "rolling": {k: float(row["maximum_rolling_tracking_error"]) for k, row in windows.items()}})
     scores = read("enhancement/analysis/ir-frontier-v1/paired_ir.csv")
     enhancement = []
-    for r in scores:
-        if (r["study"] != "csi1000-frozen-scores-turnover-v3" or r["reference"] != "B0"
-                or r["strategy"] not in STRATEGIES):
-            continue
-        enhancement.append({"name": STRATEGIES[r["strategy"]], "id": r["strategy"],
-                            **{k: r[k] for k in ("start", "end")},
-                            **{k: int(r[k]) for k in ("days", "cost_bp")},
-                            **{k: float(r[k]) for k in ("ir", "ir_ci_lower", "ir_ci_upper", "te_annual", "geometric_excess_annual")}})
+    for strategy, (name, reference) in STRATEGIES.items():
+        for r in scores:
+            if (r["study"], r["strategy"], r["reference"]) != ("csi1000-frozen-scores-turnover-v3", strategy, reference):
+                continue
+            enhancement.append({"name": name, "id": strategy, "reference": reference,
+                                **{k: r[k] for k in ("start", "end")},
+                                **{k: int(r[k]) for k in ("days", "cost_bp")},
+                                **{k: float(r[k]) for k in ("ir", "ir_ci_lower", "ir_ci_upper", "te_annual", "geometric_excess_annual")}})
     if len(enhancement) != 30:
         raise ValueError("Expected five historical strategies, three intervals and two fees")
     readiness = json.loads((HERE / "readiness.json").read_text())
