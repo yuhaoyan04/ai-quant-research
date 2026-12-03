@@ -4,13 +4,14 @@
 
 ## 当前实验
 
-- 61 列 RankX、冻结的五日相对收益 XGBoost / Ridge 分数；本轮不拟合、不搜参。
-- 严格 / 宽松 / 理想成交 × 只多 / 只空 / 多空；1亿元、五袖滚动、统一99%目标总敞口及200总名额。
-- 2020–2024 连续年度模型账户，加2020至2024五个扩展训练静态切分，共108个账户。逐条验证标签成熟日和 purge。
-- 本轮不访问2025–2026结果；这些年份过去已被旧方案查看，不能称为未见独立验证。
-- 做空统一假设目标可借，费率8%/年、额外现金保证金100%；真实历史券源未验证。公司行动采用参考价比例代理。
+- 61列RankX、冻结的五日相对收益 XGBoost / Ridge；股票模型不重训、不搜参，2025–2026不新增评价。
+- 本轮：经济价值换股、单期收益风险成本优化、历史容量约束、多期均匀/衰减规划，共60个新账户，复用12个原严格单多参照。
+- 追加经济换股并列择序修订12个账户，以及每日等权维护12个诊断账户，用于定位目标维护频率；明确为结果驱动后续研究，非独立验证。
+- 两模型、五个静态切分和连续年度模型账户；1亿元、五个信号袖、严格成交、历史费用、实际现金与T+1。
+- 原方向研究108个账户保留在报告：严格/宽松/理想 × 只多/只空/多空。借券仍是假设，不是实盘证明。
+- 尚无同时满足近满仓、低换手和系统性Sharpe改善的升级方案；公司行动仍采用比例再投资代理，分袖规划尚未完全联合净额化。
 
-协议见 [direction_execution_v44.yaml](config/direction_execution_v44.yaml)，活动入口见 [current_research.yaml](config/current_research.yaml)。旧版本保留供追溯，不是当前默认策略；旧报告发布器不会重新拼回统一报告。
+[组合协议](config/portfolio_decisions_v45.yaml)、[后续诊断协议](config/portfolio_frequency_control_v45.yaml)、[活动入口](config/current_research.yaml)。原只多缓冲保留为历史参照，不自动晋级最高回测数字。旧方案曾查看2025–2026，不能称未见独立验证。
 
 ## 环境与测试
 
@@ -46,18 +47,29 @@ python scripts/run_current_research.py --phase audit
 python scripts/run_current_research.py --phase analysis
 ```
 
-`--phase all` 顺序执行以上步骤；有回执的任务验证哈希后复用。当前入口拒绝 `fit`，也不提供预留期评价阶段。独立运行明细：
+`--phase prepare` 准备历史尾盘容量及训练期持续性估计。`--phase all` 顺序准备并执行以上步骤；有回执的任务验证哈希后复用。当前入口拒绝 `fit`，也不提供预留期评价阶段。独立运行明细：
 
 ```bash
-python scripts/research_direction_execution_v44.py
-python scripts/analyze_direction_execution_v44.py
-python scripts/audit_direction_prices_v44.py
-python scripts/audit_direction_lineage_v44.py
-python scripts/analyze_market_context_v44.py
-python scripts/publish_direction_execution_v44.py
+python scripts/prepare_portfolio_v45.py
+python scripts/prepare_frequency_control_v45.py
+python scripts/research_portfolio_decisions_v45.py
+python scripts/analyze_portfolio_decisions_v45.py
+python scripts/audit_portfolio_prices_v45.py
+python scripts/audit_portfolio_lineage_v45.py
+python scripts/research_frequency_control_v45.py
+python scripts/research_rank_tie_control_v45.py
+python scripts/analyze_frequency_control_v45.py
+python scripts/analyze_rank_tie_control_v45.py
+python scripts/audit_all_portfolio_prices_v45.py
+python scripts/diagnose_portfolio_calibration_v45.py
+python scripts/evaluate_portfolio_uncertainty_v45.py
+python scripts/publish_portfolio_decisions_v45.py
 ```
 
-机器结果保存在本地 `data/processed/a_share_direction_execution_v44_final/`；旧完整报告压缩备份也在该目录。公开仓库只包含代码、配置、报告与图表，不包含行情、模型、预测、逐笔账本或压缩备份。代码导出：
+活动入口的 `all` 包含主矩阵、后续诊断、收益校准诊断和报告；`analysis` 只审计已有结果并更新图表。后续诊断保留其结果驱动属性，不会因为纳入复现入口而变成预注册验证。
+
+
+机器结果保存在本地 `data/processed/a_share_portfolio_decisions_v45_final/`；旧完整报告压缩备份也在该目录。公开仓库只包含代码、配置、报告与图表，不包含行情、模型、预测、逐笔账本或压缩备份。代码导出：
 
 ```bash
 python scripts/export_public_project.py --destination /tmp/a-share-public

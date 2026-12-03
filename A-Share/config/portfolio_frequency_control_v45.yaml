@@ -1,0 +1,84 @@
+protocol: daily_equal_weight_followup_v45
+output: data/processed/a_share_portfolio_frequency_control_v45
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+folds:
+- 2020
+- 2021
+- 2022
+- 2023
+- 2024
+models:
+- xgb
+- ridge
+capital_cny: 100000000
+workers_per_batch: 2
+parallel_batches: 6
+reference: data/processed/a_share_direction_execution_v44_final
+portfolio:
+  sleeves: 5
+  stock_budget: 0.99
+  names: 200
+  candidate_rank: 400
+  sleeve_name_limit_multiple: 2.0
+  risk_aversion: 4.0
+  resize_band: 0.1
+  cost_multiplier: 1.0
+  forecast_window: 20
+  forecast_quantile: 0.2
+  capacity_participation: 0.05
+  min_forecast_observations: 5
+variants:
+  daily_equal:
+    policy: daily_equal
+    capacity: false
+    horizon: 1
+    decay: false
+fixed_inputs: Frozen v37 risk-adjusted XGB/Ridge ranking plus its original training-OOF
+  five-day return calibration. No stock-model fitting, no return re-estimation on
+  test data.
+training_calibration: Existing fold calibration file must have last_label_known <
+  cutoff; continuous account selects the matching annual fold. Signal persistence
+  estimated ONLY from 2016-2019 existing OOF forecasts, not future outcomes. It is
+  a planning scenario, not proof of realized alpha decay.
+liquidity: Prior 20 observed security sessions of actual tail-window shares; median
+  and 20th percentile, min 5. Fallback 1 percent lagged ADV divided by known price,
+  explicitly counted. Today actual tail data is NEVER given to the planner.
+account: Identical frozen v44 strict long-only cash/account/fees/T+1/limits/action
+  proxy. No short exposure, borrowing or margin calls in these experiments. Economic
+  corporate-action ledger remains unverified; same proxy on both sides, no deployment
+  claim.
+allocation: Max feasible invested sleeve budget is an equality, not a rewarded cash
+  choice. Only execution-capacity and unavoidable inherited-risk constraints can reduce
+  it. Integer lots and actual cash determine realized exposure.
+mpc: Five incremental daily alpha forecasts sum to the calibrated five-day alpha;
+  risk measured daily; transaction costs paid only on changes; implement first step
+  only; one new signal sleeve daily, replan all five unexpired vintages daily in EVERY
+  QP arm, using the remaining 1-5 sessions and historical vintage forecasts. No hypothetical
+  future predictions or future execution observations.
+selection: Fixed recipes, not a hyperparameter search. Show all 60 new accounts and
+  12 previously audited strict-long references, including failed or inferior arms.
+  Five overlapping static windows are not independent replications. QP arms share
+  daily replanning; economic swap and the old buffer refresh membership only once
+  per sleeve cycle, so that contrast is a policy package rather than an isolated solver
+  change.
+technical_amendment:
+  purpose: Numerical convergence correction only; no recipe or economic parameter
+    selection
+  preflight_accounts: 10
+  registered_complete_accounts: 2
+  complete_cases:
+  - continuous/ridge__economic_swap/receipt.json
+  - continuous/xgb__economic_swap/receipt.json
+  original_plan_sha256: 1f58ee16bfc7769ae5934c7d732d56bf594d6c25b80e2ef51ae2d5ac72e861ea
+  correction: Add warm-start numerical retry before feasible fallback. Economic policy,
+    data, models, risk aversion and costs unchanged.
+numerical_solver: 6000 iterations then warm retry up to 24000, eps_abs=eps_rel=2e-7;
+  verify primal feasibility; deterministic feasible fallback reported, never treated
+  as optimal
+numeric_threads: 1
+followup_disclosure: 'Designed after observing first six continuous economic/QP results:
+  optimized actual gross ~98% versus old buffer ~87%. Tests update cadence and budget
+  maintenance with unchanged rank/equal-weight buffer; not an independently preregistered
+  success claim. Original 60-arm matrix remains unchanged.'
+total_accounts: 12

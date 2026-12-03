@@ -1,9 +1,9 @@
-version: direction_execution_v44
-status: matched_historical_direction_execution_research_not_production
+version: portfolio_decisions_v45
+status: historical_portfolio_research_no_upgraded_production_strategy
 access_policy: config/research_access_policy.yaml
-active_research_entry: scripts/research_direction_execution_v44.py
-active_research_protocol: config/direction_execution_v44.yaml
-active_research_evidence: data/processed/a_share_direction_execution_v44_final
+active_research_entry: scripts/research_portfolio_decisions_v45.py
+active_research_protocol: config/portfolio_decisions_v45.yaml
+active_research_evidence: data/processed/a_share_portfolio_decisions_v45_final
 daily: data/processed/a_share_repaired_research_v24
 five_minute: data/processed/a_share_repaired_research_v24/five_minute
 prepared: data/processed/a_share_seasoned_inputs_repaired_v24
@@ -33,3 +33,24 @@ legacy_reference:
   previous_direction_study: config/long_short_v43.yaml
   reserved_period_evaluation: config/holdout_evaluation_v38.yaml
   automatically_promote_best_historical_strategy: false
+primary_long_only_reference:
+  protocol: config/direction_execution_v44.yaml
+  variant: strict_long
+  note: Historical reference, not a verified fully-invested production strategy; actual
+    mean gross about 87 percent
+  automatically_promote_new_optimizer: false
+followup:
+  protocol: config/portfolio_frequency_control_v45.yaml
+  entry: scripts/research_frequency_control_v45.py
+  evidence: data/processed/a_share_portfolio_frequency_control_v45
+  result_driven_diagnostic: true
+  independent_validation: false
+implementation_correction:
+  protocol: config/portfolio_rank_tie_control_v45.yaml
+  entry: scripts/research_rank_tie_control_v45.py
+  evidence: data/processed/a_share_portfolio_rank_tie_control_v45
+  rule: Equal calibrated returns preserve the original model ranking when filling
+    economic-membership vacancies
+  old_results_preserved: true
+  report_economic_variant: economic_rank_ties
+  independent_validation: false

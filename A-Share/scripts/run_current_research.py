@@ -31,6 +31,57 @@ def main():
     p.add_argument("--workers", type=int, default=48)
     a = p.parse_args()
     current = yaml.safe_load((ROOT / "config/current_research.yaml").read_text())
+    if current.get("active_research_protocol") == "config/portfolio_decisions_v45.yaml":
+        audits = [
+            "analyze_portfolio_decisions_v45.py",
+            "audit_portfolio_prices_v45.py",
+            "audit_portfolio_lineage_v45.py",
+            "analyze_frequency_control_v45.py",
+            "analyze_rank_tie_control_v45.py",
+            "audit_all_portfolio_prices_v45.py",
+        ]
+        prepare = ["prepare_portfolio_v45.py", "prepare_frequency_control_v45.py"]
+        execution = [
+            "research_portfolio_decisions_v45.py",
+            "research_frequency_control_v45.py",
+            "research_rank_tie_control_v45.py",
+        ]
+        report = [
+            "diagnose_portfolio_calibration_v45.py",
+            "evaluate_portfolio_uncertainty_v45.py",
+            "publish_portfolio_decisions_v45.py",
+        ]
+        phases = {
+            "prepare": prepare,
+            "execution": execution,
+            "audit": audits,
+            "analysis": audits + report,
+            "execution_analysis": audits + report,
+            "all": prepare + execution + audits + report,
+        }
+        if a.phase not in phases:
+            p.error(
+                "Active portfolio study reuses frozen scores; stock fitting and reserved-period evaluation are unavailable"
+            )
+        require_sealed_research_policy(
+            yaml.safe_load((ROOT / current["active_research_protocol"]).read_text())
+        )
+        import os
+
+        env = dict(
+            os.environ,
+            OPENBLAS_NUM_THREADS="1",
+            OMP_NUM_THREADS="1",
+            MKL_NUM_THREADS="1",
+        )
+        for script in phases[a.phase]:
+            subprocess.run(
+                [sys.executable, str(ROOT / "scripts" / script)],
+                cwd=ROOT,
+                check=True,
+                env=env,
+            )
+        return
     if current.get("active_research_protocol") == "config/direction_execution_v44.yaml":
         audits = [
             "analyze_direction_execution_v44.py",

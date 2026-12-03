@@ -541,6 +541,9 @@ $q$ 为股数、$V$ 为窗口实际股数、$p$ 为原始价格，$\sigma$ 和 A
 
 
 def publish():
+    if "<!-- portfolio-study: v45 -->" in (ROOT / "PROJECT.md").read_text():
+        print("Portfolio study integrated; use publish_portfolio_decisions_v45.py")
+        return
     audit = json.loads((P / "audit.json").read_text())
     assert audit["accounts"] == 108 and not audit["holdout_accessed"]
     for file, sha in audit["files"].items():
