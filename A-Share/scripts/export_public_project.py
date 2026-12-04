@@ -22,10 +22,10 @@ TOP_FILES = [
 ]
 SUFFIXES = {
     "src": {".py"},
-    "scripts": {".py", ".ps1"},
+    "scripts": {".py", ".ps1", ".js"},
     "tests": {".py"},
     "config": {".yaml", ".csv"},
-    "docs": {".md", ".png"},
+    "docs": {".md", ".png", ".html"},
 }
 IGNORED = {"__pycache__", ".ipynb_checkpoints", ".pytest_cache", ".venv"}
 LINK = re.compile(r"(!?)\[([^\]]*)\]\(([^)]+)\)")

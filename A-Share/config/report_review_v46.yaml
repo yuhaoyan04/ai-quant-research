@@ -1,0 +1,11 @@
+protocol: evidence_led_report_review_v46
+output: data/processed/a_share_report_review_v46
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+figure_start: '2006-01-01'
+figure_end: '2024-12-31'
+models: [ridge, xgb]
+folds: [2020, 2021, 2022, 2023, 2024]
+price_tolerance_cny: 0.01
+vendor_factor_relative_tolerance: 0.000002
+notes: Report and audit work only; existing datasets, model weights and strategy ledgers remain immutable. Vendor adjustment dates are corroboration, not independent announcements. No 2025/2026 prices, labels or performance are inspected.

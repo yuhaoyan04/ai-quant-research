@@ -1,0 +1,24 @@
+protocol: scheduled_long_event_clock_v47
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+output: data/processed/a_share_execution_timeline_v47
+source: data/processed/a_share_repaired_research_v24
+capital_cny: 100000000
+horizon_sessions: 5
+sleeves: 5
+entry: signal_session_plus_1
+exit: signal_session_plus_6
+label_known: signal_session_plus_7
+close_price: traded_five_minute_bar_close_at_1455
+vwap_price: actual_amount_divided_by_shares_in_1450_1455
+open_price: official_daily_first_trade_price_not_independently_certified_auction
+open_execution_requires: auction_price_and_matched_quantity_not_first_five_minute_volume
+entry_retry_sessions: 1
+unfilled_entry: cancel_after_entry_window_and_record_remaining_intent
+unfilled_exit: retain_actual_inventory_as_overdue_and_retry_without_resetting_expiry
+auction_sell_cash_reuse: false
+valuation: official_daily_close_cash_plus_actual_stock_value_plus_verified_receivables
+return_aggregation: total_daily_pnl_divided_by_previous_total_nav_not_equal_average_of_sleeve_returns
+corporate_actions: explicit_verified_cash_or_split_entitlements_no_automatic_reference_or_open_gap_smoothing
+new_labels_production_approved: false
+reason: Timing candidate on immutable v24 source. v46 trade-status and corporate-action issues must be repaired throughout factors and market data before promotion or new strategy performance claims.

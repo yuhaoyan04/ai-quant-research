@@ -1,9 +1,13 @@
 # A-Share：A 股截面选股研究
 
-[PROJECT.md](PROJECT.md) 是唯一持续维护的研究报告，按数据、时序、模型、组合、成交、结果和限制展开。本文件只说明开发与复现。
+[PROJECT.md](PROJECT.md) 是唯一持续维护的研究报告；[公式预渲染阅读副本](docs/PROJECT.html) 可下载后在本地浏览器打开。本文件只说明开发与复现。
 
 ## 当前实验
 
+- 最新审核发现6个交易状态矛盾证券日，5个获得源分钟佐证，4条旧复权链接需要改正；冻结旧结果保留，数据准入暂未通过。
+- 新增60组X/Y配对诊断；2模型、5切分、固定参数。只报告原预测IC和分组收益，不自动晋级，也不与旧净值混算。
+- 新时序组件：t日收盘信号，t+1开盘/尾盘入场，t+6同阶段退出，t+7保守成熟。严格固定到期、逾期退出和原缓冲留仓是不同策略。
+- 已重算Open/Close/VWAP的1d/5d及隔夜/日内分量，并按原键关联61列原始因子；候选日频表仍受源数据审核限制，不是已修复可直接训练的数据。
 - 61列RankX、冻结的五日相对收益 XGBoost / Ridge；股票模型不重训、不搜参，2025–2026不新增评价。
 - 本轮：经济价值换股、单期收益风险成本优化、历史容量约束、多期均匀/衰减规划，共60个新账户，复用12个原严格单多参照。
 - 追加经济换股并列择序修订12个账户，以及每日等权维护12个诊断账户，用于定位目标维护频率；明确为结果驱动后续研究，非独立验证。
@@ -40,6 +44,24 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q
 | 本地 `data/`、`run_logs/` | 行情、模型、预测、账本及机器验收记录；不上传 Git |
 
 复现全量结果需要先取得报告所列免费源、构建历史版本及其哈希清单，单独克隆仓库不会取得行情或冻结模型。具备这些前置文件后：
+
+最新时序与报告审核（不运行2025–2026）：
+
+```bash
+python scripts/audit_adjustment_events_v46.py
+python scripts/audit_trade_status_v46.py
+python scripts/research_preprocessing_v46.py --workers 6
+python scripts/build_execution_timeline_v47.py
+python scripts/assemble_timed_daily_v47.py
+python scripts/check_scheduled_replay_v47.py
+python scripts/publish_report_review_v46.py
+npm install --prefix /tmp/quant-report-math markdown-it markdown-it-texmath katex
+node scripts/render_report_html.js /tmp/quant-report-math/node_modules
+```
+
+`scheduled_long_replay.ScheduledLongReplay` 为新逐事件只多引擎，支持 `tail`、需要真实竞价观察的 `open`、显式条件假设的 `open_proxy`。默认买单仅计划入场窗有效，退出失败保留逾期库存。股票、批次、袖、订单、剩余意图和四段PnL分别归档。真实分红/转增须有提交前已知的核验记录；不由开盘或参考价差自动创造权益。
+
+下面为冻结旧研究的复现入口，不会将旧账户自动改名为新时序结果；旧发布器也不会覆盖最新报告：
 
 ```bash
 python scripts/run_current_research.py --phase execution

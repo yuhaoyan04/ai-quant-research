@@ -432,6 +432,9 @@ $$
 
 
 def publish():
+    if "<!-- report-review: v46 -->" in (ROOT / "PROJECT.md").read_text():
+        print("The evidence-led report is maintained by publish_report_review_v46.py")
+        return
     audit = json.loads((P / "audit.json").read_text())
     assert audit["new_accounts"] == 60 and not audit["holdout_accessed"]
     checked_file(
