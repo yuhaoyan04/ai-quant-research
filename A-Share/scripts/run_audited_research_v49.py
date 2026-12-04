@@ -43,6 +43,9 @@ def main():
         "audit": ["audit_audited_data_v48.py", "freeze_audited_research.py"],
         "analysis": ["publish_audited_research_v49.py"],
     }
+    current = yaml.safe_load((ROOT / "config/current_research.yaml").read_text())
+    if current.get("report_publisher") == "scripts/publish_holding_regression_v50.py":
+        phases["analysis"] = ["publish_holding_regression_v50.py"]
     phases["all"] = (
         phases["data"]
         + phases["fit"]

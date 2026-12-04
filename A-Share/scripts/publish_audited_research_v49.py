@@ -686,4 +686,8 @@ def publish():
 
 
 if __name__ == "__main__":
+    if "<!-- holding-attribution: v50 -->" in (ROOT / "PROJECT.md").read_text():
+        raise SystemExit(
+            "Use publish_holding_regression_v50.py to preserve the corrected strategy comparison"
+        )
     publish()

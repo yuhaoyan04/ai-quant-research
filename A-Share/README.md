@@ -13,10 +13,10 @@
 - 从固定原始分钟柱重提取执行窗；标签与回测共用原始窗口表和新版日级调整映射。
 - 重建61列实际输入因子、Open/近Close/VWAP的1d/5d标签；原值归档，X在当日合资格截面填补并Rank，Y不填补。
 - 信号t收盘后生成；t+1入场，五日标签在t+6退出，t+7保守成熟；按成熟日purge。
-- Ridge与XGBoost固定参数重训五切分；1亿元、五袖、只多、前200、固定五日到期，历史费用、实际现金、T+1、涨跌停、5%共享容量与滑点。
+- Ridge与XGBoost固定参数重训五切分。组合主参考恢复原净额目标协议：1亿元、五目标袖、前200/留400、10%数量缓冲、余量持续维护；共用资金，实际只交易总持仓差额。历史费用、T+1、涨跌停、5%共享容量与冲击保留。
 - 通过数据与12账户独立验收后，release.json封板；这是参考价再投资代理下的研究版本，未批准实盘。
 
-旧数据、预测与缓冲策略账户保留追溯，不改名为新版本结果。旧研究曾查看部分留出，不能称2025–2026为完全未见的独立验证。
+单窗入场、五日强制到期的v49账户保留为压力对照，不能代替原低换手策略的复现。五日标签不等于每五日强制将整组股票卖出再买回。旧研究曾查看部分留出，不能称2025–2026为完全未见的独立验证。
 
 ## 环境与测试
 
@@ -44,10 +44,19 @@ python scripts/run_current_research.py --phase data
 python scripts/run_current_research.py --phase fit
 python scripts/run_current_research.py --phase execution
 python scripts/run_current_research.py --phase audit
-python scripts/run_current_research.py --phase analysis
 ```
 
-`data`依次补公告、构建北交所分钟修订、从原始柱提取窗口、重建因子/标签并独立验收。`audit`核对12个账户并封板。封板后拒绝覆盖数据；若要修改规则，必须创建新版本。
+`data`依次补公告、构建北交所分钟修订、从原始柱提取窗口、重建因子/标签并独立验收。`audit`核对12个账户并封板。封板后拒绝覆盖数据或模型；若要修改规则，必须创建新版本。净额组合研究只读v49，不重训：
+
+```bash
+python scripts/diagnose_holding_regression_v50.py
+python scripts/analyze_holding_regression_v50.py
+python scripts/replicate_net_targets_v50.py
+python scripts/audit_net_target_replication_v50.py
+python scripts/publish_holding_regression_v50.py
+```
+
+最后运行下方的HTML预渲染命令。新的6个配对账户和12个策略复现账户保存于本地a_share_holding_regression_v50；行情、模型与预测仍是同一封板版本。
 
 首次公共行动归档由collect_public_actions_v48.py获取；v49保留父证据并补查全部未解释证券。v48后缀的构建器和账户内核由v49协议显式复用，不代表复用旧模型或旧标签。
 

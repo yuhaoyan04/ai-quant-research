@@ -1,5 +1,5 @@
 version: audited_research_v49
-status: research_dataset_frozen_twelve_accounts_passed
+status: data_frozen_existing_net_target_strategy_reproduced
 access_policy: config/research_access_policy.yaml
 active_research_entry: scripts/run_audited_research_v49.py
 active_research_protocol: config/data_repair_v49.yaml
@@ -19,11 +19,10 @@ capital_cny: 100000000
 gross_target: 0.99
 horizon: 5
 entry: signal_plus_1
-exit: signal_plus_6
 label_known: signal_plus_7
 production_approved: false
 report: PROJECT.md
-report_publisher: scripts/publish_audited_research_v49.py
+report_publisher: scripts/publish_holding_regression_v50.py
 report_reading_copy: docs/PROJECT.html
 release: data/processed/a_share_audited_research_v49/release.json
 holdout:
@@ -40,5 +39,10 @@ legacy_reference:
   previous_direction_study: config/long_short_v43.yaml
   reserved_period_evaluation: config/holdout_evaluation_v38.yaml
   automatically_promote_best_historical_strategy: false
-holding_reference: strict five-day capacity pressure baseline; not yet a fully invested
-  low-turnover strategy
+holding_reference: Shared cash, five target sleeves, top200/retain400, 10 percent
+  resize buffer, persistent target differences and net market orders; no forced gross
+  round trip
+label_exit: signal_plus_6
+strategy_reproduction_entry: scripts/replicate_net_targets_v50.py
+strategy_reproduction_evidence: data/processed/a_share_holding_regression_v50/replication
+pressure_reference: data/processed/a_share_audited_research_v49/backtests
