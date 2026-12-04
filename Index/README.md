@@ -7,15 +7,19 @@
 
 中证1000在已核验的近期全收益窗口内，年化跟踪误差为 **0.118%**。指数增强按周打分并调仓。2022–2024 年的历史周频双尾策略在单边 10 bp 下，对同日调仓的被动组合取得 **2.01** 主动 Sharpe。该回放包含月度更新日。当前归档的 **404** 个调仓窗口有 **0** 个满足全部正式回放条件，主要缺口是委托前权重可用性的证据。
 
+**表 1｜项目入口。** 研究报告包含指数复现、执行成本和合成验证。
+
 | 模块 | 入口 |
 | --- | --- |
 | 统一研究报告 | [PROJECT.md](PROJECT.md) |
 | 时点、样本切分与实盘前准入 | [验证合同](VALIDATION.md) |
 | 交互证据看板 | [在线展示](https://yuhaoyan04.github.io/ai-quant-research/) · [源码与数据构建](dashboard/) |
 | 指数复现、规则和自编股票池 | [开发指南](replication/GUIDE.md) · [详细报告](replication/REPORT.md) |
-| 周频指增定稿 | [规则与运行命令](PROJECT.md#3-定稿的周频双尾方案) · [冻结规格](replication/src/index_build/weekly_enhancement.py) · [历史策略清单](STRATEGY_CATALOG.md) |
+| 周频指增 | [规则与结果](PROJECT.md#3-从排序信号到周频持仓) · [冻结规格](replication/src/index_build/weekly_enhancement.py) · [历史策略清单](STRATEGY_CATALOG.md) |
 
 ![指数研究证据看板预览](dashboard/preview.png)
+
+**图 1｜公开看板的指数增强页。** 可切换历史区间与费用，对照同调仓日被动组合。
 
 ## 开发环境
 
@@ -40,6 +44,8 @@ node --check dashboard/app.js
 
 报告中的“本地路径”指完整回放需要的归档数据或产物。公开仓库提供代码、配置、报告、汇总指标和图。完整历史回放另需以下数据与使用权限。
 
+**表 2｜真实历史回放依赖的原始输入。** 路径相对工作区根目录，完整数据需本地准备。
+
 | 输入 | 从工作区根目录定位 |
 | --- | --- |
 | 历史指数收益、月末篮子、交易日历 | Index/enhancement/data/baseline 和 Index/enhancement/data/inception |
@@ -49,3 +55,21 @@ node --check dashboard/app.js
 | 冻结的五日股票预测，仅用于信号迁移 | A-Share/data/processed/a_share_framework_transfer_scores_repaired_v24 |
 
 展示的业绩来自历史回放。严格周频的新规格已冻结，正式结果等待数据准入。代码、执行命令和历史证据边界见研究报告。
+
+## 真实数据回放
+
+从 Index 目录执行。当前归档会在准入阶段返回退出码 2。通过后可使用同一份冻结目标分别运行主规格和成本约束候选。
+
+~~~bash
+index_ledger=enhancement/data/inception/20261125/readiness/readiness_calendar.csv
+index_targets=enhancement/analysis/csi1000-weekly-v1-targets
+.venv/bin/index-audit --ledger "$index_ledger" --require-ready &&
+.venv/bin/python enhancement/scripts/study_frozen_scores.py --weekly-only \
+  --readiness-ledger "$index_ledger" --output "$index_targets" &&
+.venv/bin/python enhancement/scripts/study_index_execution.py --research-2024 --cost-components \
+  --readiness-ledger "$index_ledger" --study "$index_targets" \
+  --output enhancement/analysis/csi1000-weekly-v1-execution &&
+.venv/bin/python enhancement/scripts/study_index_execution.py --research-2024 --cost-components \
+  --compare-cost-aware --readiness-ledger "$index_ledger" --study "$index_targets" \
+  --output enhancement/analysis/csi1000-weekly-cost-aware-comparison
+~~~

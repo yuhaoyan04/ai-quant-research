@@ -1,0 +1,5 @@
+regime,arm,sessions,turnover_one_way_pct,fees_bp_of_daily_nav,net_excess_bp,mean_selected_scale,max_order_reconciliation_cny
+persistent,full_tilt,60,3.56400326,0.76862144,69.32707195,1.00000000,0.00000000
+persistent,cost_aware,60,3.56290666,0.76835161,69.32539968,1.00000000,0.00000000
+weekly_flip,full_tilt,60,113.96925517,47.82725570,44.65391532,1.00000000,0.00000001
+weekly_flip,cost_aware,60,74.99300979,28.02924393,31.36279319,0.65934698,0.00000000
