@@ -9,7 +9,7 @@
 | 项目 | 研究文档 | 开发与复现 |
 |---|---|---|
 | A 股截面选股 | [研究报告](A-Share/PROJECT.md) | [开发入口](A-Share/README.md) |
-| 指数研究 | [研究报告](Index/PROJECT.md) | [开发入口](Index/README.md) · [验证合同](Index/VALIDATION.md) · [交互看板](https://yuhaoyan04.github.io/ai-quant-research/) |
+| 指数复现与周频增强 | [研究报告](Index/PROJECT.md) · [成交与成本对照](Index/PROJECT.md#4-从目标到成交) | [开发入口](Index/README.md) · [验证合同](Index/VALIDATION.md) · [交互看板](https://yuhaoyan04.github.io/ai-quant-research/) |
 
 仓库只分发代码、配置、文档与报告展示图表，不包含本地行情、训练数据、模型权重、预测或账户账本。自动化测试使用临时与合成样本，可以在没有历史数据的克隆中运行；完整历史研究需要先采集和构建相应本地数据。
 
