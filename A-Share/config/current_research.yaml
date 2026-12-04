@@ -1,34 +1,31 @@
-version: portfolio_decisions_v45
-status: data_quality_review_pending_no_production_promotion
+version: audited_research_v49
+status: research_dataset_frozen_twelve_accounts_passed
 access_policy: config/research_access_policy.yaml
-active_research_entry: scripts/research_portfolio_decisions_v45.py
-active_research_protocol: config/portfolio_decisions_v45.yaml
-active_research_evidence: data/processed/a_share_portfolio_decisions_v45_final
-daily: data/processed/a_share_repaired_research_v24
-five_minute: data/processed/a_share_repaired_research_v24/five_minute
-prepared: data/processed/a_share_seasoned_inputs_repaired_v24
+active_research_entry: scripts/run_audited_research_v49.py
+active_research_protocol: config/data_repair_v49.yaml
+active_research_evidence: data/processed/a_share_audited_research_v49
+daily: data/processed/a_share_audited_research_v49/daily
+five_minute_view: quant_research.audited_minute_view.AuditedMinuteView
+prepared: data/processed/a_share_audited_research_v49/models/inputs
 factor_columns: config/final_factor_columns_v32.yaml
 factor_count: 61
 models:
-- xgb
 - ridge
+- xgb
 new_fitting_enabled: false
+parameter_search_enabled: false
 market_head_controls_gross_exposure: false
 capital_cny: 100000000
 gross_target: 0.99
-report: PROJECT.md
+horizon: 5
+entry: signal_plus_1
+exit: signal_plus_6
+label_known: signal_plus_7
 production_approved: false
-report_publisher: scripts/publish_report_review_v46.py
+report: PROJECT.md
+report_publisher: scripts/publish_audited_research_v49.py
 report_reading_copy: docs/PROJECT.html
-timing_revision:
-  protocol: config/execution_timeline_v47.yaml
-  engine: src/quant_research/scheduled_long_replay.py
-  candidate_daily: data/processed/a_share_execution_timeline_v47/daily
-  legacy_buffer_can_hold_longer_than_label: true
-  strict_five_day_exit: signal_session_plus_6
-  production_approved: false
-  source_status_action_repair_required: true
-actual_borrow_inventory_verified: false
+release: data/processed/a_share_audited_research_v49/release.json
 holdout:
   start_inclusive: '2025-01-01'
   current_matrix_accessed: false
@@ -43,24 +40,5 @@ legacy_reference:
   previous_direction_study: config/long_short_v43.yaml
   reserved_period_evaluation: config/holdout_evaluation_v38.yaml
   automatically_promote_best_historical_strategy: false
-primary_long_only_reference:
-  protocol: config/direction_execution_v44.yaml
-  variant: strict_long
-  note: Historical reference, not a verified fully-invested production strategy; actual
-    mean gross about 87 percent
-  automatically_promote_new_optimizer: false
-followup:
-  protocol: config/portfolio_frequency_control_v45.yaml
-  entry: scripts/research_frequency_control_v45.py
-  evidence: data/processed/a_share_portfolio_frequency_control_v45
-  result_driven_diagnostic: true
-  independent_validation: false
-implementation_correction:
-  protocol: config/portfolio_rank_tie_control_v45.yaml
-  entry: scripts/research_rank_tie_control_v45.py
-  evidence: data/processed/a_share_portfolio_rank_tie_control_v45
-  rule: Equal calibrated returns preserve the original model ranking when filling
-    economic-membership vacancies
-  old_results_preserved: true
-  report_economic_variant: economic_rank_ties
-  independent_validation: false
+holding_reference: strict five-day capacity pressure baseline; not yet a fully invested
+  low-turnover strategy

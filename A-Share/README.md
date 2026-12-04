@@ -1,25 +1,26 @@
-# A-Share：A 股截面选股研究
+# A-Share：A股截面选股研究
 
-[PROJECT.md](PROJECT.md) 是唯一持续维护的研究报告；[公式预渲染阅读副本](docs/PROJECT.html) 可下载后在本地浏览器打开。本文件只说明开发与复现。
+[PROJECT.md](PROJECT.md) 是唯一持续维护的研究报告；[公式预渲染副本](docs/PROJECT.html) 可下载后在浏览器打开。本文仅说明开发与复现。
 
-## 当前实验
+## 当前链路
 
-- 最新审核发现6个交易状态矛盾证券日，5个获得源分钟佐证，4条旧复权链接需要改正；冻结旧结果保留，数据准入暂未通过。
-- 新增60组X/Y配对诊断；2模型、5切分、固定参数。只报告原预测IC和分组收益，不自动晋级，也不与旧净值混算。
-- 新时序组件：t日收盘信号，t+1开盘/尾盘入场，t+6同阶段退出，t+7保守成熟。严格固定到期、逾期退出和原缓冲留仓是不同策略。
-- 已重算Open/Close/VWAP的1d/5d及隔夜/日内分量，并按原键关联61列原始因子；候选日频表仍受源数据审核限制，不是已修复可直接训练的数据。
-- 61列RankX、冻结的五日相对收益 XGBoost / Ridge；股票模型不重训、不搜参，2025–2026不新增评价。
-- 本轮：经济价值换股、单期收益风险成本优化、历史容量约束、多期均匀/衰减规划，共60个新账户，复用12个原严格单多参照。
-- 追加经济换股并列择序修订12个账户，以及每日等权维护12个诊断账户，用于定位目标维护频率；明确为结果驱动后续研究，非独立验证。
-- 两模型、五个静态切分和连续年度模型账户；1亿元、五个信号袖、严格成交、历史费用、实际现金与T+1。
-- 原方向研究108个账户保留在报告：严格/宽松/理想 × 只多/只空/多空。借券仍是假设，不是实盘证明。
-- 尚无同时满足近满仓、低换手和系统性Sharpe改善的升级方案；公司行动仍采用比例再投资代理，分袖规划尚未完全联合净额化。
+活动协议为 [data_repair_v49.yaml](config/data_repair_v49.yaml)，活动入口见 [current_research.yaml](config/current_research.yaml)。
 
-[组合协议](config/portfolio_decisions_v45.yaml)、[后续诊断协议](config/portfolio_frequency_control_v45.yaml)、[活动入口](config/current_research.yaml)。原只多缓冲保留为历史参照，不自动晋级最高回测数字。旧方案曾查看2025–2026，不能称未见独立验证。
+- 只使用免费公开源，2006–2009日线预热，2010–2024研究；2025–2026收益继续隔离。
+- 修订六个真实成交日的状态；公司行动按实施日期与条款核对，未知连接保留原价并断段，不能按低开推断分红。
+- 东方财富实施记录、对未解释证券逐只补查的新浪分红/配股表、必要的一手公告分别归档；多来源不重复复权。
+- 北交所仅在成交额与OHLC能唯一确定整数股数时修复零股记录；未解决的柱级矛盾不生成成交标签。
+- 从固定原始分钟柱重提取执行窗；标签与回测共用原始窗口表和新版日级调整映射。
+- 重建61列实际输入因子、Open/近Close/VWAP的1d/5d标签；原值归档，X在当日合资格截面填补并Rank，Y不填补。
+- 信号t收盘后生成；t+1入场，五日标签在t+6退出，t+7保守成熟；按成熟日purge。
+- Ridge与XGBoost固定参数重训五切分；1亿元、五袖、只多、前200、固定五日到期，历史费用、实际现金、T+1、涨跌停、5%共享容量与滑点。
+- 通过数据与12账户独立验收后，release.json封板；这是参考价再投资代理下的研究版本，未批准实盘。
+
+旧数据、预测与缓冲策略账户保留追溯，不改名为新版本结果。旧研究曾查看部分留出，不能称2025–2026为完全未见的独立验证。
 
 ## 环境与测试
 
-使用 Python 3.12：
+推荐Python 3.12：
 
 ```bash
 cd A-Share
@@ -29,72 +30,52 @@ SETUPTOOLS_USE_DISTUTILS=local python -m pip install -c requirements-dev.lock -e
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q
 ```
 
-测试使用临时/合成样本，无需本地全量行情，不触发下载或预留期评价。
+测试使用合成/临时样本，不下载全量数据，不触发预留期评价。
 
-## 目录与复现
+## 数据与结果复现
 
-| 路径 | 内容 |
-|---|---|
-| `PROJECT.md` | 研究报告和当前结果 |
-| `config/` | 数据、因子、模型、持仓、费用及访问边界 |
-| `src/quant_research/` | 数据、时序、因子及基础回测模块 |
-| `scripts/` | 采集、实验、独立账本审计、报告发布和代码导出 |
-| `tests/` | 算法、边界和协议测试 |
-| `docs/figures/` | 报告展示图 |
-| 本地 `data/`、`run_logs/` | 行情、模型、预测、账本及机器验收记录；不上传 Git |
+完整复现需要先取得报告中的公开源、历史不可变父版本及其哈希清单。仓库不附带行情或模型；仅克隆仓库不能直接运行全量实验。
 
-复现全量结果需要先取得报告所列免费源、构建历史版本及其哈希清单，单独克隆仓库不会取得行情或冻结模型。具备这些前置文件后：
-
-最新时序与报告审核（不运行2025–2026）：
+在尚未封板的空输出目录中，按顺序运行：
 
 ```bash
-python scripts/audit_adjustment_events_v46.py
-python scripts/audit_trade_status_v46.py
-python scripts/research_preprocessing_v46.py --workers 6
-python scripts/build_execution_timeline_v47.py
-python scripts/assemble_timed_daily_v47.py
-python scripts/check_scheduled_replay_v47.py
-python scripts/publish_report_review_v46.py
-npm install --prefix /tmp/quant-report-math markdown-it markdown-it-texmath katex
-node scripts/render_report_html.js /tmp/quant-report-math/node_modules
-```
-
-`scheduled_long_replay.ScheduledLongReplay` 为新逐事件只多引擎，支持 `tail`、需要真实竞价观察的 `open`、显式条件假设的 `open_proxy`。默认买单仅计划入场窗有效，退出失败保留逾期库存。股票、批次、袖、订单、剩余意图和四段PnL分别归档。真实分红/转增须有提交前已知的核验记录；不由开盘或参考价差自动创造权益。
-
-下面为冻结旧研究的复现入口，不会将旧账户自动改名为新时序结果；旧发布器也不会覆盖最新报告：
-
-```bash
+export PYTHONPATH=src:scripts
+python scripts/run_current_research.py --phase data
+python scripts/run_current_research.py --phase fit
 python scripts/run_current_research.py --phase execution
 python scripts/run_current_research.py --phase audit
 python scripts/run_current_research.py --phase analysis
 ```
 
-`--phase prepare` 准备历史尾盘容量及训练期持续性估计。`--phase all` 顺序准备并执行以上步骤；有回执的任务验证哈希后复用。当前入口拒绝 `fit`，也不提供预留期评价阶段。独立运行明细：
+`data`依次补公告、构建北交所分钟修订、从原始柱提取窗口、重建因子/标签并独立验收。`audit`核对12个账户并封板。封板后拒绝覆盖数据；若要修改规则，必须创建新版本。
+
+首次公共行动归档由collect_public_actions_v48.py获取；v49保留父证据并补查全部未解释证券。v48后缀的构建器和账户内核由v49协议显式复用，不代表复用旧模型或旧标签。
+
+AuditedMinuteView读取固定原始五分钟父表、北交所修订及六个恢复交易日，再应用新日级尺度；不复制整个分钟库，也不沿用父表的旧复权字段。
+
+报告公式预渲染：
 
 ```bash
-python scripts/prepare_portfolio_v45.py
-python scripts/prepare_frequency_control_v45.py
-python scripts/research_portfolio_decisions_v45.py
-python scripts/analyze_portfolio_decisions_v45.py
-python scripts/audit_portfolio_prices_v45.py
-python scripts/audit_portfolio_lineage_v45.py
-python scripts/research_frequency_control_v45.py
-python scripts/research_rank_tie_control_v45.py
-python scripts/analyze_frequency_control_v45.py
-python scripts/analyze_rank_tie_control_v45.py
-python scripts/audit_all_portfolio_prices_v45.py
-python scripts/diagnose_portfolio_calibration_v45.py
-python scripts/evaluate_portfolio_uncertainty_v45.py
-python scripts/publish_portfolio_decisions_v45.py
+npm install --prefix /tmp/quant-report-math markdown-it markdown-it-texmath katex
+node scripts/render_report_html.js /tmp/quant-report-math/node_modules
 ```
 
-活动入口的 `all` 包含主矩阵、后续诊断、收益校准诊断和报告；`analysis` 只审计已有结果并更新图表。后续诊断保留其结果驱动属性，不会因为纳入复现入口而变成预注册验证。
+## 文件与公开范围
 
+| 路径 | 内容 |
+|---|---|
+| PROJECT.md | 当前结论、公式、图表和限制 |
+| config/ | 协议、因子清单、费用和访问边界 |
+| src/quant_research/ | 数据、时序、因子及回测模块 |
+| scripts/ | 采集、构建、训练、审计、报告和代码导出 |
+| tests/ | 算法、时序、边界和账本测试 |
+| docs/figures/ | 报告展示图 |
+| 本地data/、run_logs/ | 不上传的行情、模型、预测、验收和逐笔账本 |
 
-机器结果保存在本地 `data/processed/a_share_portfolio_decisions_v45_final/`；旧完整报告压缩备份也在该目录。公开仓库只包含代码、配置、报告与图表，不包含行情、模型、预测、逐笔账本或压缩备份。代码导出：
+代码与文档导出到独立空目录：
 
 ```bash
 python scripts/export_public_project.py --destination /tmp/a-share-public
 ```
 
-公开数据源不保证长期可用；研究中的财务时点、公司行动、借券和五分钟撮合限制见报告最后一节。
+行情、模型、预测与明细账本均不进入Git。公开源的长期可用性、财务PIT假设和真实公司权益账本边界见报告。

@@ -31,6 +31,22 @@ def main():
     p.add_argument("--workers", type=int, default=48)
     a = p.parse_args()
     current = yaml.safe_load((ROOT / "config/current_research.yaml").read_text())
+    if current.get("active_research_protocol") == "config/data_repair_v49.yaml":
+        if a.phase not in {"data", "fit", "execution", "audit", "analysis", "all"}:
+            p.error(
+                "Active data repair supports data/fit/execution/audit/analysis/all only"
+            )
+        subprocess.run(
+            [
+                sys.executable,
+                str(ROOT / "scripts/run_audited_research_v49.py"),
+                "--phase",
+                a.phase,
+            ],
+            cwd=ROOT,
+            check=True,
+        )
+        return
     if current.get("active_research_protocol") == "config/portfolio_decisions_v45.yaml":
         audits = [
             "analyze_portfolio_decisions_v45.py",

@@ -945,4 +945,6 @@ $$
 
 
 if __name__ == "__main__":
+    if "<!-- audited-data: v49 -->" in (ROOT / "PROJECT.md").read_text():
+        raise SystemExit("Current report uses audited v49 data; legacy publisher cannot overwrite it")
     publish()

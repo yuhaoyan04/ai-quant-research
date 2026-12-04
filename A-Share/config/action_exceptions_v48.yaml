@@ -1,0 +1,20 @@
+events:
+  - instrument_id: sz.002466
+    date: '2019-12-26'
+    cash: -2.567649
+    bonus: 0.2934456
+    kind: rights_reference_return_only
+    source_url: https://static.cninfo.com.cn/finalpage/2019-12-26/1207194799.PDF
+    calculation: (previous_close + 8.75 * 0.2934456) / (1 + 0.2934456)
+  - instrument_id: sz.000981
+    date: '2022-02-25'
+    reference: 2.10
+    kind: court_reorganization_special_reference
+    source_url: https://pdf.dfcfw.com/pdf/H2_AN202202241548937152_1.pdf
+    calculation: Issuer explicitly announces special ex-right reference 2.10; not a plain stock dividend.
+  - instrument_id: sh.601258
+    date: '2019-12-30'
+    reference: 1.42
+    kind: court_reorganization_special_reference
+    source_url: https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/BOND/2019/2019-12/2019-12-27/13172540.PDF
+    calculation: Issuer explicitly announces special ex-right reference 1.42; no inference from the opening gap.
