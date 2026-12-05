@@ -1,8 +1,8 @@
 version: primary_corrected_paired_v55
-status: 958_fits_audited_130_physical_core_accounts_passed_full_matrix_in_progress
+status: terminal_closure_dates_corrected_physical_core_replay_in_progress
 access_policy: config/research_access_policy.yaml
 active_research_entry: scripts/run_end_to_end_v55.py
-active_execution_entry: scripts/run_physical_matrix_v57.py
+active_execution_entry: scripts/run_physical_matrix_v58.py
 active_research_protocol: config/end_to_end_v55.yaml
 active_research_evidence: data/processed/a_share_end_to_end_v55
 daily: data/processed/a_share_audited_research_v54/daily
@@ -30,7 +30,7 @@ entry: signal_plus_1
 label_known: signal_plus_7
 production_approved: false
 report: PROJECT.md
-report_publisher: scripts/publish_physical_progress_v56.py
+report_publisher: scripts/publish_physical_progress_v58.py
 report_reading_copy: docs/PROJECT.html
 report_evidence: data/processed/a_share_entitlements_v56
 release: data/processed/a_share_audited_research_v54/release.json
@@ -67,6 +67,12 @@ execution_rebuild:
   models_reusable: true
   pilot_accounts_independently_audited: 4
   core_matrix_accounts: 130
-  core_matrix_arithmetic_passed: 130
+  prior_core_matrix_arithmetic_passed: 130
+  known_terminal_date_gaps: 3
+  corrected_replay_root: data/processed/a_share_physical_replays_v58_working
+  terminal_overlay: data/processed/a_share_entitlements_v56/closure_reviews/closure_notices.csv
+  signal_no_buy_sets_identical_all_1212_sessions: true
+  terminal_policy: Financial delisting long value zero only after both actual exit and
+    public information availability; short liabilities carried; no merger zeroing
   full_long_only_comparison_accounts: 638
   primary_performance_accepted: false

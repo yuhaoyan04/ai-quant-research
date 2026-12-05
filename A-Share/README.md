@@ -59,11 +59,11 @@ python scripts/collect_entitlement_alternatives_v56.py --help
 python scripts/build_entitlement_registry_v56.py
 python scripts/audit_entitlement_inventory_v56.py
 python scripts/run_current_research.py --phase execution --workers 20
-python scripts/run_physical_matrix_v57.py --matrix all --workers 48
+python scripts/run_physical_matrix_v58.py --matrix all --workers 32
 python scripts/run_current_research.py --phase analysis
 ```
 
-旧代理回放、封板和发布入口已暂停。130组核心配对账户已全部通过算术审核，638组只多模块对照正在新账本上重算；需要补证据和审计失败的账户保留在汇总中，不能删掉后挑选赢家。账户算术通过不代表特殊事件、借券条件和最终绩效已完成验收。完成的模型拟合无需因记账方式变化重训。
+旧代理回放、封板和发布入口已暂停。首轮130组核心账户通过算术审核后，业务检查发现3只证券缺摘牌日期，少数持仓沿用旧价；已补公司公告，修订版按130→638组顺序重放。所有交易日的禁止买入集合已验证不变，958组模型可以复用。旧账户保留作诊断，需要补证据和审计失败的账户不能删掉后挑选赢家。账户算术通过不代表特殊事件、借券条件和最终绩效已完成验收。
 
 封板文件拒绝覆盖；修改科学设置须新建版本。后缀v48/v51的构建器与算法由当前配置显式复用，不表示复用旧标签、旧模型或旧绩效。只读分钟接口为`quant_research.audited_minute_view.AuditedMinuteView`。
 

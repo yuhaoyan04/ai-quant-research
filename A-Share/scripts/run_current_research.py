@@ -32,11 +32,10 @@ def main():
     p.add_argument("--workers", type=int, default=48)
     a = p.parse_args()
     current = yaml.safe_load((ROOT / "config/current_research.yaml").read_text())
-    if (
-        a.phase == "execution"
-        and current.get("active_execution_entry")
-        == "scripts/run_physical_matrix_v57.py"
-    ):
+    if a.phase == "execution" and current.get("active_execution_entry") in {
+        "scripts/run_physical_matrix_v57.py",
+        "scripts/run_physical_matrix_v58.py",
+    }:
         require_sealed_research_policy(
             yaml.safe_load((ROOT / current["active_research_protocol"]).read_text())
         )
@@ -53,11 +52,10 @@ def main():
             check=True,
         )
         return
-    if (
-        a.phase == "analysis"
-        and current.get("report_publisher")
-        == "scripts/publish_physical_progress_v56.py"
-    ):
+    if a.phase == "analysis" and current.get("report_publisher") in {
+        "scripts/publish_physical_progress_v56.py",
+        "scripts/publish_physical_progress_v58.py",
+    }:
         require_sealed_research_policy(
             yaml.safe_load((ROOT / current["active_research_protocol"]).read_text())
         )

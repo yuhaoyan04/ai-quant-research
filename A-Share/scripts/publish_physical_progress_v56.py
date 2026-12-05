@@ -187,7 +187,14 @@ def figures(core):
     plt.close(fig)
 
 
-def main():
+def main(*, replay_root=None, terminal_correction=False):
+    replay_root = (
+        replay_root or ROOT / "data/processed/a_share_physical_replays_v57_working"
+    )
+    active = replay_root / "active_snapshot.json"
+    snapshot_root = (
+        Path(json.loads(active.read_text())["path"]) if active.exists() else None
+    )
     accepted = json.loads((P / "fit_acceptance.json").read_text())
     assert accepted["fits_checked"] == 958 and not accepted["holdout_outcomes_accessed"]
     all_fits = pd.read_csv(FITS / "core_model_results.csv")
@@ -497,8 +504,25 @@ $$
             ],
         ],
     )
+    accounting_status = (
+        "首轮130个核心账户通过了现金、股数和权益算术审核，但额外的长期无新报价检查发现3只股票缺摘牌日期，少数旧账户仍保留非零估值；修订后必须重新回放。"
+        if terminal_correction
+        else "13类方法×close5d/open5d×五切分的130个核心账户，均通过现金、持股、应收、实际配股、每日损益和五袖合计的独立复核。"
+    )
+    if terminal_correction and snapshot_root is not None:
+        core_journal = snapshot_root / "core_matrix_status.json"
+        if core_journal.exists():
+            progress = json.loads(core_journal.read_text())
+            if (
+                progress["finished"] == 130
+                and progress["status_counts"].get(
+                    "ACCOUNT_ARITHMETIC_PASSED_NOT_FINAL_PERFORMANCE"
+                )
+                == 130
+            ):
+                accounting_status = "补齐3个摘牌日期后的130个核心账户，已全部重新回放并通过现金、持股、权益及终值复核；全量长期无新报价持仓检查也没有再出现候选异常。"
     doc.add(
-        r"""X/Y对照、训练方式与深度对照已经完成拟合，但最终选择还需在新的实际权益回测中配对比较。暂不把旧代理账本的赢家沿用为最终方案。
+        rf"""X/Y对照、训练方式与深度对照已经完成拟合，但最终选择还需在新的实际权益回测中配对比较。暂不把旧代理账本的赢家沿用为最终方案。
 
 ## 5. 持仓与成交：待完成最终配对回测
 
@@ -512,20 +536,38 @@ $$
 
 ## 6. 验收状态与下一步
 
-已通过：Data54公司行动和六标签复算；958组模型成熟边界与预测复算；新权益账本的单元边界案例；浦发、茅台和天齐配股真实原价例子。13类方法×close5d/open5d×五切分的130个核心账户，均通过现金、持股、应收、实际配股、每日损益和五袖合计的独立复核。已有公告档案和Data54哈希也重新核验一致。
+已通过：Data54公司行动和六标签复算；958组模型成熟边界与预测复算；新权益账本的单元边界案例；浦发、茅台和天齐配股真实原价例子。{accounting_status}已有公告档案和Data54哈希也重新核验一致。
 
 638组只多模块对照包含前述130组核心账户，另外比较X/Y处理、训练窗口、权重、风险扣分和流动性门槛；特殊重整、换股、失败配股及空头合同条件继续补证。账户算术通过不代表全部公司行动和可实施条件均已终验。**这些完成前，不封板最终净值，不报告新的Sharpe/CAGR/Calmar。**
 
 本项目曾查看部分历史留出结果，不能称为从未看过的独立验证；当前仍严格隔离2025–2026，不因研究结果不理想而提前打开。
 """
     )
-    active = (
-        ROOT
-        / "data/processed/a_share_physical_replays_v57_working/active_snapshot.json"
-    )
+    if terminal_correction:
+        doc.add(
+            "**终值修订：** 300090、300156、300362原先已有禁止新增买入日期，但摘牌日为空。现按公司公告补齐；日期精度仍按下一交易日可用，不将供应商入库时间当作已证明的公告公开时间。财务退市多头按事先固定的保守情景归零，不代表法律权益或退市板块残值必为零；换股合并不能照搬归零。已知归零的持股也不能再以旧价格抬高调仓资金基数。"
+        )
     if active.exists():
-        snapshot_root = Path(json.loads(active.read_text())["path"])
         assert snapshot_root.resolve().is_relative_to(ROOT / "data/processed")
+        paired_file = snapshot_root / "terminal_correction_paired_core.csv"
+        if terminal_correction and paired_file.exists():
+            paired = pd.read_csv(paired_file)
+            assert len(paired) == 130
+            doc.table(
+                "终值修订影响：相同模型、信号和执行参数下，修订后减修订前的指标差值；65个账户/标签的中位数及最小—最大值。此表仅检查修补影响，不用来选择策略。",
+                ["标签", "Sharpe变化", "CAGR变化（百分点）"],
+                [
+                    [
+                        label,
+                        fmt(paired.loc[paired.label.eq(label), "delta_sharpe"]),
+                        fmt(paired.loc[paired.label.eq(label), "delta_cagr"] * 100),
+                    ]
+                    for label in ("close5d", "open5d")
+                ],
+            )
+            doc.add(
+                "这次修订的指标变化很小；它修复了业务完整性，不能据此解释此前较大的回撤或宣称获得了高Sharpe。完整策略仍须完成同口径的模块对照。"
+            )
         status_file = snapshot_root / "all_matrix_status.json"
         if status_file.exists():
             status = json.loads(status_file.read_text())

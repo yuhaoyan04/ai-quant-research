@@ -30,8 +30,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("snapshot", type=Path)
     args = ap.parse_args()
-    base = ROOT / "data/processed/a_share_physical_replays_v57_working"
-    assert args.snapshot.resolve().parent == base.resolve()
+    base = args.snapshot.resolve().parent
+    assert base.parent == (ROOT / "data/processed").resolve()
+    assert base.name in {
+        "a_share_physical_replays_v57_working",
+        "a_share_physical_replays_v58_working",
+    }
     prior = None
     while True:
         current = yaml.safe_load((ROOT / "config/current_research.yaml").read_text())
@@ -41,7 +45,10 @@ def main():
             continue
         if (
             current.get("report_publisher")
-            != "scripts/publish_physical_progress_v56.py"
+            not in {
+                "scripts/publish_physical_progress_v56.py",
+                "scripts/publish_physical_progress_v58.py",
+            }
             or Path(active["path"]).resolve() != args.snapshot.resolve()
         ):
             print("Study changed; preserving the newer report", flush=True)
@@ -70,7 +77,7 @@ def main():
                 prior = finished
             if finished == planned:
                 subprocess.run(
-                    [sys.executable, "scripts/publish_physical_progress_v56.py"],
+                    [sys.executable, current["report_publisher"]],
                     cwd=ROOT,
                     check=True,
                 )
