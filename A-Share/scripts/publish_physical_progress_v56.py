@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 
 from quant_research.ingest import ROOT
+from quant_research.research_review import digest
 from collect_entitlement_calendar_v56 import P
 from publish_report_review_v46 import Document
 
@@ -272,6 +273,34 @@ $$
 
 Q为实际持股、B为尚未可卖的送转/已认购新股，空头义务以负数计；SubscriptionDeposit为除权前按成本计的认购款资产。股息到账只在应收和现金之间转移，红股上市只在锁定股和可卖股之间转移，这两步本身不产生收益。
 """)
+    offer_pairs = P / "rights_offer_review/paired_announcements.json"
+    if offer_pairs.exists():
+        offers = json.loads(offer_pairs.read_text())
+        assert offers["issues"] == 37 and offers["successful_pdf_downloads"] == 74
+        assert offers["issuer_zero_subscription_fee_statements"] == 37
+        assert offers["unconditional_success_statements"] == 37
+        assert not offers["holdout_accessed"]
+        for pair in offers["records"]:
+            for name in ("initial_offer", "result_announcement"):
+                row = pair[name]
+                assert row["notice_date"] < "2025-01-01"
+                receipt = json.loads(
+                    (
+                        offer_pairs.parent / "pdf" / f"{row['article_id']}.json"
+                    ).read_text()
+                )
+                assert digest(ROOT / receipt["pdf_path"]) == receipt["sha256"]
+                assert digest(ROOT / receipt["text_path"]) == receipt["text_sha256"]
+        doc.add(
+            "研究期37次配股已补齐74份发行前后公告：均有实际发行成功和免收认购佣金、过户费、印花税等发行费用的明确条款，当前这些事件的零认购费用有公告依据。发行前公告用于认购决定，事后成功公告仅用于核对结果。检索未出现额外未匹配的发行公告，但不据此声称全市场绝无遗漏；失败退款和借券配股义务仍未完成建模。零碎配股权无法还原逐户循环进位，按不足一股向下取整近似。"
+        )
+    withdrawal_file = P / "withdrawn_distribution_schedules.json"
+    if withdrawal_file.exists():
+        withdrawal = json.loads(withdrawal_file.read_text())
+        assert not withdrawal["holdout_accessed"]
+        doc.add(
+            "已核验的撤销案例：永泰能源原定2024年8月23日登记、26日派息，在登记日前已公告推迟，最终改为11月14日登记、15日实际派息。8月不调整价格、不确认股息，11月按实际持股计一次；已有日频数据对此处理正确，修订仅清除权益队列中的旧日程。配股比例改为对原始每十股条款作精确十进制除法，避免2.8÷10的浮点误差使1000股的额度从280股误算成279股。"
+        )
     examples = json.loads((P / "real_distribution_examples.json").read_text())[
         "examples"
     ]
@@ -505,7 +534,7 @@ $$
         ],
     )
     accounting_status = (
-        "首轮130个核心账户通过了现金、股数和权益算术审核，但额外的长期无新报价检查发现3只股票缺摘牌日期，少数旧账户仍保留非零估值；修订后必须重新回放。"
+        "摘牌日期、登记日前撤销的分红日程和配股比例精度修订已接入；当前实际权益账户正在重新回放审核。"
         if terminal_correction
         else "13类方法×close5d/open5d×五切分的130个核心账户，均通过现金、持股、应收、实际配股、每日损益和五袖合计的独立复核。"
     )
@@ -520,7 +549,14 @@ $$
                 )
                 == 130
             ):
-                accounting_status = "补齐3个摘牌日期后的130个核心账户，已全部重新回放并通过现金、持股、权益及终值复核；全量长期无新报价持仓检查也没有再出现候选异常。"
+                accounting_status = (
+                    "当前130个核心账户已全部回放并通过现金、持股、权益及终值复核。"
+                )
+                stale_path = snapshot_root / "stale_inventory_review.json"
+                if stale_path.exists():
+                    stale = json.loads(stale_path.read_text())
+                    if stale["candidates"] == 0:
+                        accounting_status += f"另外核查的{stale['audited_accounts_inspected']}个账户，期末陈旧报价持仓没有留下候选异常。"
     doc.add(
         rf"""X/Y对照、训练方式与深度对照已经完成拟合，但最终选择还需在新的实际权益回测中配对比较。暂不把旧代理账本的赢家沿用为最终方案。
 
@@ -586,6 +622,18 @@ $$
             doc.add(
                 f"**模块对照进度：** 已完成{status['finished']}/{status['planned']}个账户尝试，其中{passed}个通过账户算术审核、{status['finished'] - passed}个需要补证或排查。{remaining}此处不据通过数量宣布最终绩效封板。"
             )
+            integrity_path = snapshot_root / "all_matrix_integrity.json"
+            stale_path = snapshot_root / "stale_inventory_review.json"
+            if integrity_path.exists() and stale_path.exists():
+                integrity = json.loads(integrity_path.read_text())
+                stale = json.loads(stale_path.read_text())
+                assert integrity["journal_sha256"] == digest(status_file)
+                assert integrity["accounts_checked"] == status["planned"]
+                assert stale["audited_accounts_inspected"] == status["planned"]
+                assert not integrity["primary_performance_accepted"]
+                doc.add(
+                    f"整批完整性复核：{integrity['accounts_checked']}个账户与固定方案、输入快照及独立审核记录逐一对应，共核对{integrity['parquet_hashes_checked']}个账本文件哈希；期末陈旧报价持仓检查留下{stale['candidates']}条待核查记录。该检查不替代公司行动与可成交条件的业务验收。"
+                )
     archive = P / "provenance/PROJECT_before_physical_ledger.md"
     archive.parent.mkdir(parents=True, exist_ok=True)
     if not archive.exists():

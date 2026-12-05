@@ -76,6 +76,23 @@ def main():
                 )
                 prior = finished
             if finished == planned:
+                if base.name == "a_share_physical_replays_v58_working":
+                    # Counters alone do not certify the exact planned matrix.
+                    # Retain unresolved cases in the report; never omit them
+                    # to manufacture a successful comparison.
+                    passed = status["status_counts"].get(
+                        "ACCOUNT_ARITHMETIC_PASSED_NOT_FINAL_PERFORMANCE", 0
+                    )
+                    if passed == planned:
+                        for script in (
+                            "scripts/audit_physical_matrix_v58.py",
+                            "scripts/audit_stale_inventories_v58.py",
+                        ):
+                            subprocess.run(
+                                [sys.executable, script, str(args.snapshot)],
+                                cwd=ROOT,
+                                check=True,
+                            )
                 subprocess.run(
                     [sys.executable, current["report_publisher"]],
                     cwd=ROOT,

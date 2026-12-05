@@ -33,6 +33,24 @@ def iso(value):
     return date.fromisoformat(text) if text else None
 
 
+def withdrawn_schedule_key(row):
+    """A withdrawal before registration cancels this schedule, not later cash."""
+    notice, record, ex = (
+        iso(row.get(name)) for name in ("notice_date", "record_date", "ex_date")
+    )
+    if (
+        row.get("effect") != "withdraw_implementation_before_record"
+        or not row.get("pdf_path")
+        or not row.get("pdf_sha256")
+        or None in (notice, record, ex)
+        or not notice < record < ex < date(2025, 1, 1)
+    ):
+        raise ValueError(
+            "Withdrawal requires primary evidence strictly before record date"
+        )
+    return row["code"], row["ex_date"]
+
+
 def reconcile(rows, nominal, security_id):
     """All rows refer to one code/ex-date. Conflicts require another source."""
 
@@ -92,6 +110,14 @@ def main():
     if (P / "release.json").exists():
         raise RuntimeError("Frozen entitlement registry; use another version")
     P.mkdir(parents=True, exist_ok=True)
+    withdrawn = {}
+    withdrawal_path = P / "withdrawn_distribution_schedules.json"
+    if withdrawal_path.exists():
+        for row in json.loads(withdrawal_path.read_text())["records"]:
+            key = withdrawn_schedule_key(row)
+            assert digest(ROOT / row["pdf_path"]) == row["pdf_sha256"]
+            assert key not in withdrawn
+            withdrawn[key] = row
     primary_cash = {}
     for review_path in (
         P / "actual_cash_reviews.json",
@@ -182,9 +208,20 @@ def main():
         columns=["instrument_id", "security_id", "trade_date"],
     )
     identities = intervals_from_history(mapping)
-    good, pending, overridden = [], [], []
+    good, pending, overridden, withdrawn_rows = [], [], [], []
     for key in sorted(set(nominal) | set(candidates) | set(primary_cash)):
         code, ex = key
+        if key in withdrawn:
+            withdrawn_rows.append(
+                dict(
+                    code=code,
+                    ex_date=ex,
+                    primary_withdrawal=withdrawn[key],
+                    preserved_original_vendor_rows=candidates[key],
+                    preserved_original_bulk_rows=nominal[key],
+                )
+            )
+            continue
         sid = None
         known_record_dates = sorted(
             {
@@ -297,6 +334,12 @@ def main():
             holdout_outcomes_accessed=False,
         ),
     )
+    save(
+        P / "withdrawn_schedule_reconciliation.json",
+        dict(records=withdrawn_rows, holdout_accessed=False),
+    )
+    if withdrawal_path.exists():
+        sources[str(withdrawal_path.relative_to(ROOT))] = digest(withdrawal_path)
     status = dict(
         status="WORKING_NOT_FROZEN",
         accepted_distributions=len(good),
@@ -310,6 +353,7 @@ def main():
         files=sources,
         source_sha256=digest(__file__),
         primary_actual_distribution_reviews=len(overridden),
+        withdrawn_before_record_schedules=len(withdrawn_rows),
         terms_resolver_sha256=digest(ROOT / "src/quant_research/distribution_terms.py"),
         output_sha256={
             name: digest(P / name)

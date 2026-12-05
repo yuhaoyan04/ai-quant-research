@@ -11,6 +11,7 @@ from collect_entitlement_calendar_v56 import P, save
 from quant_research.ingest import ROOT
 from quant_research.research_review import digest
 from quant_research.rights_subscriptions import RightsIssue
+from prepare_exact_rights_terms_v58 import exact_terms
 
 FIELDS = dict(
     record_date="F011D",
@@ -59,7 +60,7 @@ def main():
     )
     other = defaultdict(list)
     for file in (P / "rights_cninfo").glob("*.json"):
-        obj = json.loads(file.read_text())
+        obj = json.loads(file.read_text(), parse_float=Decimal)
         if obj.get("ok"):
             for row in obj["records"]:
                 other[obj["code"], ds(row.get("F011D"))].append((row, file))
@@ -89,6 +90,16 @@ def main():
                     raise ValueError("conflicting_subscription_price")
             if not row["notice_date"] or row["notice_date"] > row["record_date"]:
                 raise ValueError("original_offer_availability_needs_review")
+            canonical = {
+                exact_terms(values["F004N"], values["F005N"]) for values, _ in matching
+            }
+            if len(canonical) != 1:
+                raise ValueError("conflicting_exact_source_offer_terms")
+            quota, price = canonical.pop()
+            # Preserve the source numerator as decimal; float division can
+            # turn 2.8 / 10 into 0.27999999999999997 and lose a whole share.
+            row["actual_quota_per_share"] = str(quota)
+            row["subscription_price"] = str(price)
             candidates = [
                 d
                 for d in sessions
@@ -132,6 +143,7 @@ def main():
             conditional_refund_date_not_treated_as_failure=True,
             issuer_fund_arrival_not_treated_as_share_credit=True,
             investor_quotas_not_aggregate_issuance_ratios=True,
+            direct_decimal_per_ten_offer_conversion=True,
             investor_specific_subscription_costs_review_pending=True,
             failed_offers_and_borrowed_rights_contracts_review_pending=True,
             source_sha256=digest(__file__),

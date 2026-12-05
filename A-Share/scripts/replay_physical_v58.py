@@ -67,6 +67,16 @@ def setup():
     additions = {
         name: SOURCE / name for name in ("closure_notices.csv", "closure_reviews.json")
     }
+    additions.update(
+        {
+            name: physical.EVIDENCE / name
+            for name in (
+                "withdrawn_distribution_schedules.json",
+                "rights_exact_terms_candidate.json",
+                "rights_exact_terms_comparison.csv",
+            )
+        }
+    )
     files.update({name: digest(path) for name, path in additions.items()})
     review = json.loads(additions["closure_reviews.json"].read_text())
     assert (
@@ -75,6 +85,16 @@ def setup():
     )
     for r in review["records"]:
         assert digest(ROOT / r["pdf_path"]) == r["pdf_sha256"]
+    withdrawn = json.loads(
+        additions["withdrawn_distribution_schedules.json"].read_text()
+    )
+    assert not withdrawn["holdout_accessed"]
+    for row in withdrawn["records"]:
+        assert row["notice_date"] < row["record_date"] < row["ex_date"]
+        for proof in (row, row["replacement_evidence"]):
+            assert digest(ROOT / proof["pdf_path"]) == proof["pdf_sha256"]
+    exact = json.loads(additions["rights_exact_terms_candidate.json"].read_text())
+    assert exact["output_sha256"] == files["rights_working.parquet"]
     impl = dict(parent["implementation_sha256"])
     impl[str(Path(__file__).relative_to(ROOT))] = digest(__file__)
     key = hashlib.sha256(

@@ -1,5 +1,5 @@
 version: primary_corrected_paired_v55
-status: terminal_closure_dates_corrected_physical_core_replay_in_progress
+status: exact_rights_and_withdrawn_schedule_replay_in_progress
 access_policy: config/research_access_policy.yaml
 active_research_entry: scripts/run_end_to_end_v55.py
 active_execution_entry: scripts/run_physical_matrix_v58.py
@@ -68,6 +68,13 @@ execution_rebuild:
   pilot_accounts_independently_audited: 4
   core_matrix_accounts: 130
   prior_core_matrix_arithmetic_passed: 130
+  terminal_only_core_matrix_arithmetic_passed: 130
+  current_core_replay_required: true
+  withdrawn_schedule_reviews: data/processed/a_share_entitlements_v56/withdrawn_distribution_schedules.json
+  exact_rights_terms: data/processed/a_share_entitlements_v56/rights_exact_terms_candidate.json
+  prior_full_comparison_finished: 638
+  prior_full_comparison_arithmetic_passed: 623
+  prior_full_comparison_withdrawn_schedule_review_required: 15
   known_terminal_date_gaps: 3
   corrected_replay_root: data/processed/a_share_physical_replays_v58_working
   terminal_overlay: data/processed/a_share_entitlements_v56/closure_reviews/closure_notices.csv

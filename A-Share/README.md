@@ -58,12 +58,20 @@ python scripts/collect_entitlement_calendar_v56.py
 python scripts/collect_entitlement_alternatives_v56.py --help
 python scripts/build_entitlement_registry_v56.py
 python scripts/audit_entitlement_inventory_v56.py
+python scripts/collect_rights_offers_v58.py
+python scripts/archive_rights_offer_pairs_v58.py
+python scripts/collect_withdrawn_schedule_v58.py
+python scripts/review_withdrawn_schedule_v58.py
+python scripts/build_entitlement_registry_v56.py
+python scripts/build_rights_registry_v56.py
+python scripts/prepare_exact_rights_terms_v58.py
 python scripts/run_current_research.py --phase execution --workers 20
 python scripts/run_physical_matrix_v58.py --matrix all --workers 32
+python scripts/audit_physical_matrix_v58.py "data/processed/a_share_physical_replays_v58_working/<snapshot>"
 python scripts/run_current_research.py --phase analysis
 ```
 
-旧代理回放、封板和发布入口已暂停。首轮130组核心账户通过算术审核后，业务检查发现3只证券缺摘牌日期，少数持仓沿用旧价；已补公司公告，修订版按130→638组顺序重放。所有交易日的禁止买入集合已验证不变，958组模型可以复用。旧账户保留作诊断，需要补证据和审计失败的账户不能删掉后挑选赢家。账户算术通过不代表特殊事件、借券条件和最终绩效已完成验收。
+旧代理回放、封板和发布入口已暂停。已补齐3只股票的摘牌日期，并修复原定分红在登记日前撤销仍留在待核查队列、配股比例经浮点除法可能少算一股的问题；新输入下重新回放130组核心及638组完整对照。撤销旧日程不抹去后续实际分红。日频因子/标签及958组模型可以复用。矩阵审核另检查是否完整覆盖固定方案，以及账户、输入和审核记录的哈希是否一致。旧账户保留作诊断，需要补证据和审计失败的账户不能删掉后挑选赢家。账户算术通过不代表特殊事件、借券条件和最终绩效已完成验收。
 
 封板文件拒绝覆盖；修改科学设置须新建版本。后缀v48/v51的构建器与算法由当前配置显式复用，不表示复用旧标签、旧模型或旧绩效。只读分钟接口为`quant_research.audited_minute_view.AuditedMinuteView`。
 
