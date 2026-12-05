@@ -17,6 +17,15 @@ import yaml
 from quant_research.ingest import ROOT
 
 
+def read_progress(path):
+    # The older launcher writes its growing journal in place. An in-flight
+    # partial write is not an experiment failure; retry on the next poll.
+    try:
+        return json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("snapshot", type=Path)
@@ -26,7 +35,10 @@ def main():
     prior = None
     while True:
         current = yaml.safe_load((ROOT / "config/current_research.yaml").read_text())
-        active = json.loads((base / "active_snapshot.json").read_text())
+        active = read_progress(base / "active_snapshot.json")
+        if active is None:
+            time.sleep(60)
+            continue
         if (
             current.get("report_publisher")
             != "scripts/publish_physical_progress_v56.py"
@@ -36,7 +48,10 @@ def main():
             return
         path = args.snapshot / "all_matrix_status.json"
         if path.exists():
-            status = json.loads(path.read_text())
+            status = read_progress(path)
+            if status is None:
+                time.sleep(60)
+                continue
             assert (
                 not status["holdout_accessed"]
                 and not status["primary_performance_accepted"]
