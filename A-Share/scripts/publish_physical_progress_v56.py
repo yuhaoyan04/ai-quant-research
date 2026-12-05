@@ -514,11 +514,36 @@ $$
 
 已通过：Data54公司行动和六标签复算；958组模型成熟边界与预测复算；新权益账本的单元边界案例；浦发、茅台和天齐配股真实原价例子。13类方法×close5d/open5d×五切分的130个核心账户，均通过现金、持股、应收、实际配股、每日损益和五袖合计的独立复核。已有公告档案和Data54哈希也重新核验一致。
 
-进行中：638组只多模块对照（X/Y处理、训练窗口、模型、权重、风险扣分和流动性门槛）正在同一账本上重算；特殊重整、换股、失败配股及空头合同条件继续补证。账户算术通过不代表全部公司行动和可实施条件均已终验。**这些完成前，不封板最终净值，不报告新的Sharpe/CAGR/Calmar。**
+638组只多模块对照包含前述130组核心账户，另外比较X/Y处理、训练窗口、权重、风险扣分和流动性门槛；特殊重整、换股、失败配股及空头合同条件继续补证。账户算术通过不代表全部公司行动和可实施条件均已终验。**这些完成前，不封板最终净值，不报告新的Sharpe/CAGR/Calmar。**
 
 本项目曾查看部分历史留出结果，不能称为从未看过的独立验证；当前仍严格隔离2025–2026，不因研究结果不理想而提前打开。
 """
     )
+    active = (
+        ROOT
+        / "data/processed/a_share_physical_replays_v57_working/active_snapshot.json"
+    )
+    if active.exists():
+        snapshot_root = Path(json.loads(active.read_text())["path"])
+        assert snapshot_root.resolve().is_relative_to(ROOT / "data/processed")
+        status_file = snapshot_root / "all_matrix_status.json"
+        if status_file.exists():
+            status = json.loads(status_file.read_text())
+            assert (
+                not status["holdout_accessed"]
+                and not status["primary_performance_accepted"]
+            )
+            passed = status["status_counts"].get(
+                "ACCOUNT_ARITHMETIC_PASSED_NOT_FINAL_PERFORMANCE", 0
+            )
+            remaining = (
+                "剩余账户继续运行。"
+                if status["finished"] < status["planned"]
+                else "本轮账户尝试已结束，需复核项仍保留在队列。"
+            )
+            doc.add(
+                f"**模块对照进度：** 已完成{status['finished']}/{status['planned']}个账户尝试，其中{passed}个通过账户算术审核、{status['finished'] - passed}个需要补证或排查。{remaining}此处不据通过数量宣布最终绩效封板。"
+            )
     archive = P / "provenance/PROJECT_before_physical_ledger.md"
     archive.parent.mkdir(parents=True, exist_ok=True)
     if not archive.exists():
