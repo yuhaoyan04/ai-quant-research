@@ -1,0 +1,127 @@
+protocol: end_to_end_full_candidate_actions_v55
+output: data/processed/a_share_end_to_end_v55
+parent: data/processed/a_share_audited_research_v54
+research_start: '2010-01-01'
+evaluation_start: '2020-01-01'
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+capital_cny: 100000000
+seed: 42
+labels:
+- close5d
+- open5d
+folds:
+- 2020
+- 2021
+- 2022
+- 2023
+- 2024
+label_clock: signal t after close; entry t+1; exit t+6; conservatively known t+7
+model_universe: Parent point-in-time signal-day screen, independent of future Y availability
+factor_count: 61
+missing: Signal-day finite cross-sectional median, all missing zero; Y never imputed
+infinities: Preserve source ordering; finite encoding only at model interface
+primary_x: rank
+primary_y: median
+models:
+- ols
+- ridge
+- lasso
+- elasticnet
+- xgb
+- gbdt
+- catboost
+- rf
+- extratrees
+factor_baselines:
+- rank_equal_direction
+- z_equal_direction
+- rank_ic
+- z_ic
+factor_weight_fit: Training-only mean daily Spearman IC, maturity purged; equal weights
+  use its sign
+x_ablation:
+- raw
+- z
+y_ablation:
+- raw
+- z
+- rank
+ablation_models:
+- ridge
+- xgb
+training:
+  static: Five fixed cutoffs, each tested through 2024
+  adaptive_models:
+  - ridge
+  - xgb
+  regimes:
+  - expanding
+  - rolling5
+  - rolling8
+  test_months:
+  - 1
+  - 3
+  - 6
+  fit_boundary: Before first signal day of each calendar block; only known_date <
+    cutoff
+  deduplicate: Reuse identical fits across test-window lengths; never refit on immature
+    outcomes
+portfolio:
+  gross_target: 0.99
+  target_sleeves: 5
+  names_per_refresh: 200
+  retain_rank: 400
+  quantity_resize_band: 0.1
+  account: Shared real cash and net security inventory; five target sleeves
+  weights:
+  - equal
+  - rank_tilt
+  - z_softmax
+  - inverse_vol
+  directions:
+  - long
+  - short
+  - long_short
+  output_risk_ablation:
+  - 0.0
+  - 0.65
+execution:
+  open: Official daily opening price plus adverse spread/impact, conditional auction
+    fill
+  open_capacity: 5 percent of 09:30-09:35 shares; explicitly a proxy, not measured
+    auction volume
+  close: 14:50-14:55 actual VWAP plus adverse spread/impact; target is 14:55 bar close
+  opening_size: Previous close, adjusted only for evidence-approved action; no opening
+    price used to size an auction order
+  close_size: Known 14:45 quote
+  daily_nav: Official close, overnight and intraday PnL reconciled separately
+  pending: Net unmet target reissued until refreshed or invalidated; no forced internal
+    sleeve round trips
+  borrow: Conditional all-selected-stock locates, 8 percent calendar-year fee, restricted
+    proceeds plus 100 percent extra collateral
+  costs: Historical dated fees/stamp taxes, T+1, price limits, actual 5m capacity,
+    adverse spread and square-root impact
+  dividends: No second cash dividend; inherited evidence-gated reference-return reinvestment
+    proxy, not literal entitlement ledger
+  accounting_basis: Conditional reference-return proxy, with verified action dates/terms;
+    no claim to replicate a physical cash-dividend/rights entitlement ledger
+selection:
+  order: Model panel; XY paired ablations; training policies; output/weights; direction
+    replay
+  statistic: Five-cut median and range, worst-period disclosure; annual non-overlapping
+    diagnostics
+  independence: All 2020-2024 comparisons are reused research data; no claim of independent
+    validation
+  no_cartesian_search: One module at a time and explicit limited interactions; report
+    every preregistered case
+  no_sharpe_target: No guarantee of positive alpha or a Sharpe threshold
+forest_bootstrap_fraction: 0.1
+forest_sampling_rationale: 'Fixed before repaired-data outcomes: reduce per-tree computational
+  load to 10 percent of training rows, 128 bootstrapped trees; no outcome-based fraction
+  search.'
+data_repair_rationale: Issuer-evidence completion for every unresolved 2020-2024 normal
+  SH/SZ candidate event; no retrospective stock exclusion or parameter choice using
+  provisional outcomes.
+compute_schedule: One shared 36-worker fit pool; 40 replay workers. Same model parameters
+  and tasks; avoids idle CPU after a model family finishes.

@@ -1,6 +1,7 @@
 """Run the active corrected chain. Held-out evaluation is deliberately not a phase."""
 
 import argparse
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -31,6 +32,83 @@ def main():
     p.add_argument("--workers", type=int, default=48)
     a = p.parse_args()
     current = yaml.safe_load((ROOT / "config/current_research.yaml").read_text())
+    if (
+        a.phase == "execution"
+        and current.get("active_execution_entry")
+        == "scripts/run_physical_matrix_v57.py"
+    ):
+        require_sealed_research_policy(
+            yaml.safe_load((ROOT / current["active_research_protocol"]).read_text())
+        )
+        subprocess.run(
+            [
+                sys.executable,
+                str(ROOT / current["active_execution_entry"]),
+                "--matrix",
+                "core",
+                "--workers",
+                str(a.workers),
+            ],
+            cwd=ROOT,
+            check=True,
+        )
+        return
+    if (
+        a.phase == "analysis"
+        and current.get("report_publisher")
+        == "scripts/publish_physical_progress_v56.py"
+    ):
+        require_sealed_research_policy(
+            yaml.safe_load((ROOT / current["active_research_protocol"]).read_text())
+        )
+        subprocess.run(
+            [sys.executable, str(ROOT / current["report_publisher"])],
+            cwd=ROOT,
+            check=True,
+        )
+        subprocess.run(
+            [
+                "node",
+                str(ROOT / "scripts/render_report_html.js"),
+                os.environ.get(
+                    "QUANT_REPORT_NODE_MODULES", "/tmp/quant-report-math/node_modules"
+                ),
+            ],
+            cwd=ROOT,
+            check=True,
+        )
+        return
+    if current.get("active_research_protocol") in {
+        "config/end_to_end_v53.yaml",
+        "config/end_to_end_v55.yaml",
+    }:
+        phases = dict(
+            data="data",
+            prepare="data",
+            fit="models",
+            execution="replay",
+            audit="audit",
+            analysis="report",
+            all="all",
+        )
+        if a.phase not in phases:
+            p.error(
+                "Paired study supports data/prepare/fit/execution/audit/analysis/all only"
+            )
+        require_sealed_research_policy(
+            yaml.safe_load((ROOT / current["active_research_protocol"]).read_text())
+        )
+        entry = (
+            "run_end_to_end_v55.py"
+            if current["active_research_protocol"].endswith("v55.yaml")
+            else "run_end_to_end_v53.py"
+        )
+        subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / entry), phases[a.phase]],
+            cwd=ROOT,
+            check=True,
+        )
+        return
     if current.get("active_research_protocol") == "config/data_repair_v49.yaml":
         if a.phase not in {"data", "fit", "execution", "audit", "analysis", "all"}:
             p.error(
@@ -82,8 +160,6 @@ def main():
         require_sealed_research_policy(
             yaml.safe_load((ROOT / current["active_research_protocol"]).read_text())
         )
-        import os
-
         env = dict(
             os.environ,
             OPENBLAS_NUM_THREADS="1",

@@ -1,18 +1,26 @@
-version: audited_research_v49
-status: data_frozen_existing_net_target_strategy_reproduced
+version: primary_corrected_paired_v55
+status: 958_fits_audited_130_physical_core_accounts_passed_full_matrix_in_progress
 access_policy: config/research_access_policy.yaml
-active_research_entry: scripts/run_audited_research_v49.py
-active_research_protocol: config/data_repair_v49.yaml
-active_research_evidence: data/processed/a_share_audited_research_v49
-daily: data/processed/a_share_audited_research_v49/daily
+active_research_entry: scripts/run_end_to_end_v55.py
+active_execution_entry: scripts/run_physical_matrix_v57.py
+active_research_protocol: config/end_to_end_v55.yaml
+active_research_evidence: data/processed/a_share_end_to_end_v55
+daily: data/processed/a_share_audited_research_v54/daily
 five_minute_view: quant_research.audited_minute_view.AuditedMinuteView
-prepared: data/processed/a_share_audited_research_v49/models/inputs
+prepared: data/processed/a_share_end_to_end_v55/prepared_daily
 factor_columns: config/final_factor_columns_v32.yaml
 factor_count: 61
 models:
+- ols
 - ridge
+- lasso
+- elasticnet
 - xgb
-new_fitting_enabled: false
+- gbdt
+- catboost
+- rf
+- extratrees
+new_fitting_enabled: true
 parameter_search_enabled: false
 market_head_controls_gross_exposure: false
 capital_cny: 100000000
@@ -22,9 +30,10 @@ entry: signal_plus_1
 label_known: signal_plus_7
 production_approved: false
 report: PROJECT.md
-report_publisher: scripts/publish_holding_regression_v50.py
+report_publisher: scripts/publish_physical_progress_v56.py
 report_reading_copy: docs/PROJECT.html
-release: data/processed/a_share_audited_research_v49/release.json
+report_evidence: data/processed/a_share_entitlements_v56
+release: data/processed/a_share_audited_research_v54/release.json
 holdout:
   start_inclusive: '2025-01-01'
   current_matrix_accessed: false
@@ -43,6 +52,21 @@ holding_reference: Shared cash, five target sleeves, top200/retain400, 10 percen
   resize buffer, persistent target differences and net market orders; no forced gross
   round trip
 label_exit: signal_plus_6
-strategy_reproduction_entry: scripts/replicate_net_targets_v50.py
-strategy_reproduction_evidence: data/processed/a_share_holding_regression_v50/replication
 pressure_reference: data/processed/a_share_audited_research_v49/backtests
+labels:
+- close5d
+- open5d
+logical_data_release: data/processed/a_share_end_to_end_v55/data_release.json
+corporate_action_basis: Raw-price physical shareholder ledger for primary backtests;
+  reference-adjusted prices retained for factors and labels only
+execution_rebuild:
+  required: true
+  protocol: config/physical_entitlements_v56.yaml
+  evidence: data/processed/a_share_entitlements_v56
+  proxy_replays_superseded: true
+  models_reusable: true
+  pilot_accounts_independently_audited: 4
+  core_matrix_accounts: 130
+  core_matrix_arithmetic_passed: 130
+  full_long_only_comparison_accounts: 638
+  primary_performance_accepted: false

@@ -1,0 +1,38 @@
+protocol: actual_shareholder_entitlements_v56
+status: collection_and_ledger_validation_in_progress
+output: data/processed/a_share_entitlements_v56
+adjusted_data: data/processed/a_share_audited_research_v54
+forecasts: data/processed/a_share_end_to_end_v55
+evaluation:
+  first: '2020-01-01'
+  last: '2024-12-31'
+  holdout_start_exclusive: '2025-01-01'
+holdout_accessed: false
+accounting:
+  prices: Unadjusted actual execution and official closing prices
+  eligible_quantity: Shared-account signed inventory at record-date close
+  ex_date: Accrue actual per-eligible-share cash and stock entitlements exactly once
+  cash: Receivable until disclosed payment date; available at that day's EOD
+  shares: Locked stock claim until both disclosed share credit and new-share listing
+    conditions are met, then sellable inventory; credit and listing dates stay separate
+  claims_after_sale: Preserve until settlement even if original shares were sold
+  fractional_shares: Whole shares rounded towards zero; fractional residual explicitly logged
+  dividends_tax: Gross before investor-specific dividend tax; not a tax-exemption claim
+  shorts: Conditional manufactured distributions and borrow supply; disclose separately
+  reference_price: Never convert share count using previous close divided by ex-reference
+  rights: User-selected cash-funded subscription; proportional allocation from known
+    available cash reserved before the opening auction on the last disclosed payment
+    session (09:15 is a model clock; submission occurs within payment hours); actual cash debit,
+    deposit until ex-date, locked shares until listing/credit; unexercised rights
+    never increase shares and their dilution remains in raw-price returns
+  rights_quota: Use the per-original-share offer quota, not aggregate issued shares
+    divided by company total shares (which is a reference-price calculation)
+  restructuring: Only documented allocations to original eligible shareholders are credited
+  unconfirmed: Supplement free public evidence; do not waive, invent or ex-post exclude stocks
+training:
+  adjusted_X_Y: Retain Data54 reference-adjusted factors and separately fitted close5d/open5d
+  reuse_completed_fits: true
+selection:
+  proxy_results: Diagnostic only; no longer primary evidence
+  final_settings: Re-evaluate paired protocols on physical-account results
+  production_approved: false

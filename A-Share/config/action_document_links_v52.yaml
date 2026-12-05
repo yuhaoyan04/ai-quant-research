@@ -1,0 +1,21 @@
+events:
+- instrument_id: sh.603096
+  effective_date: '2021-06-10'
+  terms_article: AN202106021495586571
+  date_article: AN202106021495544840
+  reason: Issuer correction replaces the formula in the implementation notice; that
+    notice supplies the ex-date.
+  terms_pdf_sha256: f76c873226ccd29da10e4cde987ed40cde462b8fc743a18fe65fec6356fc9071
+  date_pdf_sha256: 3d908e801010271961e1cd88dde959e77f6d1411b3abeadcdd480621ee1a28a0
+- instrument_id: sz.300723
+  effective_date: '2021-04-29'
+  terms_article: AN202104221487091462
+  date_article: AN202104221487091462
+  reason: Implementation PDF has an ex-date year typo (2020), but explicitly states
+    registration 2021-04-28 and shares credited 2021-04-29. Accept only this reviewed
+    document; do not infer dates from price gaps.
+  required_text:
+  - 股权登记日为：2021年4月28日
+  - 于2021年4月29日直接记入
+  terms_pdf_sha256: 8bcef18764ae1ccbc4a4a1c745790709ac34756b842d41f8415062b1046a5568
+  date_pdf_sha256: 8bcef18764ae1ccbc4a4a1c745790709ac34756b842d41f8415062b1046a5568

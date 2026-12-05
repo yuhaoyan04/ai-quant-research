@@ -61,3 +61,32 @@ def test_active_entry_cannot_silently_retrain_or_revert_to_old_cash(
     with pytest.raises(SystemExit) as e:
         entry.main()
     assert e.value.code == 2
+
+
+def test_actual_entitlement_report_does_not_dispatch_superseded_proxy_replay(
+    tmp_path, monkeypatch
+):
+    setup_config(tmp_path, monkeypatch)
+    current = dict(
+        active_research_protocol="config/end_to_end_v55.yaml",
+        report_publisher="scripts/publish_physical_progress_v56.py",
+    )
+    (tmp_path / "config/current_research.yaml").write_text(yaml.safe_dump(current))
+    (tmp_path / "config/end_to_end_v55.yaml").write_text(
+        yaml.safe_dump(
+            dict(
+                evaluation=dict(last="2024-12-31", holdout_start_exclusive="2025-01-01")
+            )
+        )
+    )
+    monkeypatch.setattr(sys, "argv", ["run_current_research.py", "--phase", "analysis"])
+    calls = []
+    monkeypatch.setattr(
+        entry.subprocess, "run", lambda cmd, **kw: calls.append((cmd, kw))
+    )
+    entry.main()
+    assert [Path(c[0][1]).name for c in calls] == [
+        "publish_physical_progress_v56.py",
+        "render_report_html.js",
+    ]
+    assert all(c[1]["check"] and c[1]["cwd"] == tmp_path for c in calls)

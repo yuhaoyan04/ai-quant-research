@@ -1,66 +1,71 @@
 # A-Share：A股截面选股研究
 
-[PROJECT.md](PROJECT.md) 是唯一持续维护的研究报告；[公式预渲染副本](docs/PROJECT.html) 可下载后在浏览器打开。本文仅说明开发与复现。
+唯一研究报告为[PROJECT.md](PROJECT.md)，[公式预渲染副本](docs/PROJECT.html)可下载后用浏览器打开。本文只说明代码与复现。
 
-## 当前链路
+公司行动修订版因子/标签数据已封板，958组拟合已完成并独立审核；主回测正在原价实际权益账本上重跑，旧代理口径绩效已撤回。2025–2026收益仍隔离。
 
-活动协议为 [data_repair_v49.yaml](config/data_repair_v49.yaml)，活动入口见 [current_research.yaml](config/current_research.yaml)。
+## 当前协议
 
-- 只使用免费公开源，2006–2009日线预热，2010–2024研究；2025–2026收益继续隔离。
-- 修订六个真实成交日的状态；公司行动按实施日期与条款核对，未知连接保留原价并断段，不能按低开推断分红。
-- 东方财富实施记录、对未解释证券逐只补查的新浪分红/配股表、必要的一手公告分别归档；多来源不重复复权。
-- 北交所仅在成交额与OHLC能唯一确定整数股数时修复零股记录；未解决的柱级矛盾不生成成交标签。
-- 从固定原始分钟柱重提取执行窗；标签与回测共用原始窗口表和新版日级调整映射。
-- 重建61列实际输入因子、Open/近Close/VWAP的1d/5d标签；原值归档，X在当日合资格截面填补并Rank，Y不填补。
-- 信号t收盘后生成；t+1入场，五日标签在t+6退出，t+7保守成熟；按成熟日purge。
-- Ridge与XGBoost固定参数重训五切分。组合主参考恢复原净额目标协议：1亿元、五目标袖、前200/留400、10%数量缓冲、余量持续维护；共用资金，实际只交易总持仓差额。历史费用、T+1、涨跌停、5%共享容量与冲击保留。
-- 通过数据与12账户独立验收后，release.json封板；这是参考价再投资代理下的研究版本，未批准实盘。
+[活动入口](config/current_research.yaml)、[数据协议](config/data_repair_v54.yaml)、[模型实验协议](config/end_to_end_v55.yaml)、[实际权益账本协议](config/physical_entitlements_v56.yaml)。
 
-单窗入场、五日强制到期的v49账户保留为压力对照，不能代替原低换手策略的复现。五日标签不等于每五日强制将整组股票卖出再买回。旧研究曾查看部分留出，不能称2025–2026为完全未见的独立验证。
+- 免费公开源；2006–2009日线预热，2010–2024研究。更晚归档不进入本轮训练或评估。
+- 从未复权原价重建。现金、送转、配股按已核验实施日期和条款连接；普通低开不调平，未确认连接保留标记并断段。
+- 因子与标签：日线与同日五分钟四价共用已核验倍率，成交股数和金额不缩放。保留参考价比例调整序列。
+- 主回测：使用未复权价格和真实股数；登记日确定权益，除权日确认应收，按披露派息日收盘后入现金，送转股按上市日变为可卖持股。不能按参考价变化比例虚增持股，也不重复分红。权益日期补采和新账本验收尚未完成。
+- 配股在最后缴款交易日，先预留当时可用现金再按权益比例认购；现金不足时跨发行按比例分配，未认购部分保留原价稀释损失。认购款、新股锁定及上市可卖分别记账，不能把配股当免费送股。
+- 61个经过公式核验的因子。缺失在已知候选截面用有限值中位数填补，全缺补0；原始无穷值保留，Y和OHLC不填补。
+- `close5d`、`open5d`分别训练，信号t、入场t+1、退出t+6，标签保守t+7成熟；按实际成熟日purge。
+- 五组静态切分；另比较扩展、5/8年滚动训练及1/3/6月更新；四个因子统计基线、九种模型，参数固定。
+- 1亿元、五目标袖、共享资金和净库存；前200/留400、10%股数缓冲，部分成交余量持续维护。X/Y、权重、风险扣分、执行价和容量分别作对照。
+- 开盘以官方价为主，竞价量未观测，使用首五分钟量作容量代理。保留首柱VWAP执行敏感性。空头另外依赖条件借券和保证金假设。
+- 独立检查调整链、标签、模型边界、现金、股数、T+1、费用、容量、日收益及五袖归因；缺少实际权益条款时继续补免费公开证据，不将缺失日假设成除权日。红利口径暂为投资者特定税项之前，不等同于免税声明。
 
-## 环境与测试
-
-推荐Python 3.12：
+## 环境
 
 ```bash
 cd A-Share
 python3.12 -m venv .venv
 source .venv/bin/activate
-SETUPTOOLS_USE_DISTUTILS=local python -m pip install -c requirements-dev.lock -e '.[dev,market-data,close1d]'
+SETUPTOOLS_USE_DISTUTILS=local python -m pip install -c requirements-dev.lock -e '.[dev,market-data,close1d,full-study]'
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q
 ```
 
-测试使用合成/临时样本，不下载全量数据，不触发预留期评价。
+OCR只用于本地扫描公告，可选独立环境使用`rapidocr-onnxruntime==1.4.4`与`pdftoppm`；不修改主训练环境，不上传PDF。
 
-## 数据与结果复现
+## 复现
 
-完整复现需要先取得报告中的公开源、历史不可变父版本及其哈希清单。仓库不附带行情或模型；仅克隆仓库不能直接运行全量实验。
+完整复现依赖本地原始归档及不可变父版本，仓库不附带行情、模型、预测或明细账本。仅克隆代码不能直接运行全量实验。
 
-在尚未封板的空输出目录中，按顺序运行：
+在新输出版本中重建数据：
 
 ```bash
 export PYTHONPATH=src:scripts
-python scripts/run_current_research.py --phase data
-python scripts/run_current_research.py --phase fit
-python scripts/run_current_research.py --phase execution
-python scripts/run_current_research.py --phase audit
+python scripts/collect_differential_actions_v52.py
+python scripts/extend_event_day_announcements_v52.py
+python scripts/parse_differential_actions_v52.py
+python scripts/complete_candidate_actions_v54.py
+python scripts/run_action_rebuild_v54.py
 ```
 
-`data`依次补公告、构建北交所分钟修订、从原始柱提取窗口、重建因子/标签并独立验收。`audit`核对12个账户并封板。封板后拒绝覆盖数据或模型；若要修改规则，必须创建新版本。净额组合研究只读v49，不重训：
+采集脚本保存公告日期、PDF哈希与公式证据；少数跨文档更正/日期笔误由[action_document_links_v52.yaml](config/action_document_links_v52.yaml)逐条说明。无证据时不从价格反推行动。
+
+数据就绪后：
 
 ```bash
-python scripts/diagnose_holding_regression_v50.py
-python scripts/analyze_holding_regression_v50.py
-python scripts/replicate_net_targets_v50.py
-python scripts/audit_net_target_replication_v50.py
-python scripts/publish_holding_regression_v50.py
+python scripts/run_current_research.py --phase data
+python scripts/run_current_research.py --phase fit
+python scripts/collect_entitlement_calendar_v56.py
+python scripts/collect_entitlement_alternatives_v56.py --help
+python scripts/build_entitlement_registry_v56.py
+python scripts/audit_entitlement_inventory_v56.py
+python scripts/run_current_research.py --phase execution --workers 20
+python scripts/run_physical_matrix_v57.py --matrix all --workers 48
+python scripts/run_current_research.py --phase analysis
 ```
 
-最后运行下方的HTML预渲染命令。新的6个配对账户和12个策略复现账户保存于本地a_share_holding_regression_v50；行情、模型与预测仍是同一封板版本。
+旧代理回放、封板和发布入口已暂停。130组核心配对账户已全部通过算术审核，638组只多模块对照正在新账本上重算；需要补证据和审计失败的账户保留在汇总中，不能删掉后挑选赢家。账户算术通过不代表特殊事件、借券条件和最终绩效已完成验收。完成的模型拟合无需因记账方式变化重训。
 
-首次公共行动归档由collect_public_actions_v48.py获取；v49保留父证据并补查全部未解释证券。v48后缀的构建器和账户内核由v49协议显式复用，不代表复用旧模型或旧标签。
-
-AuditedMinuteView读取固定原始五分钟父表、北交所修订及六个恢复交易日，再应用新日级尺度；不复制整个分钟库，也不沿用父表的旧复权字段。
+封板文件拒绝覆盖；修改科学设置须新建版本。后缀v48/v51的构建器与算法由当前配置显式复用，不表示复用旧标签、旧模型或旧绩效。只读分钟接口为`quant_research.audited_minute_view.AuditedMinuteView`。
 
 报告公式预渲染：
 
@@ -69,17 +74,9 @@ npm install --prefix /tmp/quant-report-math markdown-it markdown-it-texmath kate
 node scripts/render_report_html.js /tmp/quant-report-math/node_modules
 ```
 
-## 文件与公开范围
+## 公开范围
 
-| 路径 | 内容 |
-|---|---|
-| PROJECT.md | 当前结论、公式、图表和限制 |
-| config/ | 协议、因子清单、费用和访问边界 |
-| src/quant_research/ | 数据、时序、因子及回测模块 |
-| scripts/ | 采集、构建、训练、审计、报告和代码导出 |
-| tests/ | 算法、时序、边界和账本测试 |
-| docs/figures/ | 报告展示图 |
-| 本地data/、run_logs/ | 不上传的行情、模型、预测、验收和逐笔账本 |
+`src/`为算法，`scripts/`为采集、实验和审计入口，`config/`为协议，`tests/`为合成样本及边界测试，`docs/figures/`为报告图。旧实现留作来源追踪，不作为活动协议。
 
 代码与文档导出到独立空目录：
 
@@ -87,4 +84,4 @@ node scripts/render_report_html.js /tmp/quant-report-math/node_modules
 python scripts/export_public_project.py --destination /tmp/a-share-public
 ```
 
-行情、模型、预测与明细账本均不进入Git。公开源的长期可用性、财务PIT假设和真实公司权益账本边界见报告。
+本地`data/`、模型、预测、逐股账本和下载公告不上传。历史留出曾被旧项目查看，本轮隔离不会使它重新成为完全未见的独立验证。
