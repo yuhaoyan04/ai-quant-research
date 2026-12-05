@@ -1,5 +1,5 @@
 version: primary_corrected_paired_v55
-status: exact_rights_and_withdrawn_schedule_replay_in_progress
+status: long_only_physical_matrix_reconciled_pending_final_strategy_selection
 access_policy: config/research_access_policy.yaml
 active_research_entry: scripts/run_end_to_end_v55.py
 active_execution_entry: scripts/run_physical_matrix_v58.py
@@ -60,7 +60,7 @@ logical_data_release: data/processed/a_share_end_to_end_v55/data_release.json
 corporate_action_basis: Raw-price physical shareholder ledger for primary backtests;
   reference-adjusted prices retained for factors and labels only
 execution_rebuild:
-  required: true
+  required: false
   protocol: config/physical_entitlements_v56.yaml
   evidence: data/processed/a_share_entitlements_v56
   proxy_replays_superseded: true
@@ -69,13 +69,18 @@ execution_rebuild:
   core_matrix_accounts: 130
   prior_core_matrix_arithmetic_passed: 130
   terminal_only_core_matrix_arithmetic_passed: 130
-  current_core_replay_required: true
+  current_core_replay_required: false
+  current_core_matrix_arithmetic_passed: 130
+  current_full_matrix_arithmetic_passed: 638
+  current_full_ledger_hashes_verified: 8294
+  current_full_stale_inventory_candidates: 0
+  current_snapshot: data/processed/a_share_physical_replays_v58_working/snapshot_ce1f67d10bb61675
   withdrawn_schedule_reviews: data/processed/a_share_entitlements_v56/withdrawn_distribution_schedules.json
   exact_rights_terms: data/processed/a_share_entitlements_v56/rights_exact_terms_candidate.json
   prior_full_comparison_finished: 638
   prior_full_comparison_arithmetic_passed: 623
   prior_full_comparison_withdrawn_schedule_review_required: 15
-  known_terminal_date_gaps: 3
+  reviewed_terminal_date_repairs: 3
   corrected_replay_root: data/processed/a_share_physical_replays_v58_working
   terminal_overlay: data/processed/a_share_entitlements_v56/closure_reviews/closure_notices.csv
   signal_no_buy_sets_identical_all_1212_sessions: true

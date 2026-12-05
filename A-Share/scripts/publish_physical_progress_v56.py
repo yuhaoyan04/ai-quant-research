@@ -188,6 +188,157 @@ def figures(core):
     plt.close(fig)
 
 
+def conditional_results(doc, snapshot):
+    """Show the entire checked comparison, without selecting a strategy."""
+    if snapshot is None or not (snapshot / "analysis/receipt.json").exists():
+        return
+    folder = snapshot / "analysis"
+    receipt = json.loads((folder / "receipt.json").read_text())
+    assert receipt["accounts"] == 638 and not receipt["winner_selected"]
+    assert (
+        not receipt["holdout_accessed"] and not receipt["primary_performance_accepted"]
+    )
+    assert receipt["journal_sha256"] == digest(snapshot / "all_matrix_status.json")
+    assert receipt["integrity_sha256"] == digest(snapshot / "all_matrix_integrity.json")
+    for name, sha in receipt["files"].items():
+        assert digest(folder / name) == sha
+    core = pd.read_csv(folder / "core_summary.csv")
+    pairs = pd.read_csv(folder / "paired_accounts.csv")
+    assert len(core) == 26 and core.folds.eq(5).all()
+    doc.add(
+        "## 7. 已对账的只多条件回测\n\n"
+        "以下结果来自2020–2024反复研究区间，使用原价权益账本、交易费与模型执行偏差，尚未作为最终策略封板。红利为投资者特定税项之前的口径；开盘容量仍依赖前述代理假设。Sharpe的无风险利率取0、按252交易日年化，CAGR按实际日历跨度年化，Calmar为CAGR除以最大回撤。五切分有重叠，范围不是独立样本的置信区间。"
+    )
+    models = list(NAMES)
+    fig, axes = plt.subplots(1, 3, figsize=(14, 7), sharey=True, layout="constrained")
+    for ax, metric, label, scale in zip(
+        axes,
+        ("sharpe", "cagr", "calmar"),
+        ("Sharpe", "CAGR（%）", "Calmar"),
+        (1, 100, 1),
+    ):
+        for target, offset, color in (
+            ("close5d", -0.13, "#b76328"),
+            ("open5d", 0.13, "#24738a"),
+        ):
+            g = core.loc[core.label.eq(target)].set_index("model").loc[models]
+            mid = g[metric + "_median"].to_numpy() * scale
+            low = g[metric + "_min"].to_numpy() * scale
+            high = g[metric + "_max"].to_numpy() * scale
+            ax.errorbar(
+                mid,
+                np.arange(len(models)) + offset,
+                xerr=[mid - low, high - mid],
+                fmt="o",
+                markersize=4,
+                capsize=2,
+                color=color,
+                label=target,
+            )
+        ax.set_xlabel(label)
+        ax.grid(axis="x", alpha=0.2)
+        ax.axvline(0, color="#8c969e", lw=0.8)
+    axes[0].set_yticks(np.arange(len(models)), [NAMES[m] for m in models])
+    axes[0].invert_yaxis()
+    axes[0].legend(loc="lower right", fontsize=9)
+    fig.savefig(FIG / "conditional_core_performance.png", dpi=170)
+    plt.close(fig)
+    doc.figures += 1
+    doc.add(
+        f"![图 {doc.figures} 条件回测指标](docs/figures/physical_v56/conditional_core_performance.png)\n\n"
+        f"*图 {doc.figures}　只多核心对照：点为五切分中位数，横线为最小—最大值。两个标签分别训练和回放；图示不代表未见留出期或实盘收益。*"
+    )
+    rows = []
+    for model in models:
+        data = core.loc[core.model.eq(model)].set_index("label")
+        cells = [NAMES[model]]
+        for target in ("close5d", "open5d"):
+            g = data.loc[target]
+            cells.append(
+                f"{g.sharpe_median:.3f} / {g.cagr_median:.2%} / {g.calmar_median:.3f}"
+            )
+        cells.append(
+            " / ".join(
+                f"{data.loc[t].mean_gross_median:.1%}" for t in ("close5d", "open5d")
+            )
+        )
+        rows.append(cells)
+    doc.table(
+        "核心条件回测：各指标分别取五切分中位数，范围见图。仓位为建仓20个交易日之后的平均已投比例的中位数；收益计算仍包含完整建仓过程。",
+        [
+            "方法",
+            "close5d：Sharpe / CAGR / Calmar",
+            "open5d：Sharpe / CAGR / Calmar",
+            "已投比例：close / open",
+        ],
+        rows,
+    )
+    doc.add(
+        "核心对照的Sharpe中位数均低于1，尚未达到此前1.5或2的研究目标。IC更高也未必对应更好的扣费后净值，不能把排序指标当成策略收益；这里没有据单个最高值自动选定模型。"
+    )
+    display = {
+        "x": ("X处理", {"raw": "原值", "z": "截面Z"}),
+        "y": ("Y处理", {"raw": "原收益", "z": "截面Z", "rank": "截面排名"}),
+        "training": (
+            "训练窗口",
+            {
+                f"{r}_{m}m": f"{label}·{m}月"
+                for r, label in (
+                    ("expanding", "扩展"),
+                    ("rolling5", "滚动5年"),
+                    ("rolling8", "滚动8年"),
+                )
+                for m in (1, 3, 6)
+            },
+        ),
+        "portfolio": (
+            "权重",
+            {
+                f"{w}_risk{r:g}": f"{label}" + ("+风险扣分" if r else "")
+                for w, label in (
+                    ("equal", "等权"),
+                    ("rank_tilt", "排名倾斜"),
+                    ("z_softmax", "Z-softmax"),
+                    ("inverse_vol", "排名/波动率"),
+                )
+                for r in (0, 0.65)
+            },
+        ),
+        "liquidity": (
+            "流动性",
+            {f"adv_{v:g}": f"成交额门槛{v / 1e4:g}万元" for v in (2e7, 5e7, 1e8)},
+        ),
+    }
+    table = []
+    for group, (title, variants) in display.items():
+        for name, label in variants.items():
+            g = pairs.loc[pairs.group.eq(group) & pairs.variant.eq(name)]
+            assert len(g) == 20
+            cells = [title, label]
+            for model in ("ridge", "xgb"):
+                a = g.loc[g.model.eq(model), "delta_sharpe"]
+                assert len(a) == 10
+                cells.append(f"{a.median():+.3f} [{a.min():+.3f}, {a.max():+.3f}]")
+            cells += [
+                f"{g.delta_annual_turnover.median():+.2f}",
+                f"{g.delta_sharpe.gt(1e-9).sum()}/20",
+            ]
+            table.append(cells)
+    doc.table(
+        "逐项替换后的配对变化。每个模型列合并两个标签×五切分，共10个匹配场景，显示ΔSharpe中位数[最小,最大]；换手列为20场景的年换手变化中位数。正值表示高于相同标签、模型、切分的静态RankX/Y减中位数/等权对照。场景并非相互独立，等权重复控制只验证实现一致。",
+        ["模块", "替换项", "Ridge ΔSharpe", "XGB ΔSharpe", "Δ年换手", "Sharpe改善数"],
+        table,
+    )
+    doc.add(
+        "本轮可以支持的结论：\n\n"
+        "- **X/Y：** 更高的预测IC没有稳定转化为净Sharpe；不能仅凭IC把Y改成排名。\n"
+        "- **训练：** 扩展1月/3月与5年滚动窗口，在20个配对场景中均未超过静态对照；本轮没有观察到频繁重训的优势。\n"
+        "- **持仓：** 风险扣分降低了换手，但Sharpe改善有时段差异。单独排名倾斜在20场景中均降低Sharpe，不能预设提高高分股票权重就更赚钱。\n"
+        "- **流动性：** 一亿元成交额门槛在20场景中均降低Sharpe，并提高换手。此处只改持仓候选层、没有为新股票池重训模型，不能据此断言流动性过滤无效。\n\n"
+        "完整逐标签、逐模型和逐切分表保存在当前快照的analysis目录。8个树深案例只有2020单截点，不混入五切分结论。以上是条件研究现象，下一阶段仍须验证更贴合成本与成交约束的持仓设计；不据这批反复研究数据宣称稳定独立alpha。"
+    )
+
+
 def main(*, replay_root=None, terminal_correction=False):
     replay_root = (
         replay_root or ROOT / "data/processed/a_share_physical_replays_v57_working"
@@ -207,13 +358,13 @@ def main(*, replay_root=None, terminal_correction=False):
 
 <!-- end-to-end-study: v56 -->
 
-> 更新：2026-12-05。模型实验已完成，实际权益账本正在验收；旧代理口径净值不作为最终绩效。2025–2026不新增查看收益。
+> 更新：2026-12-05。以原价实际权益账户为准；完成范围与条件结果见正文。最终策略尚未封板，2025–2026不新增查看收益。
 
 ## 1. 研究什么，目前确认了什么
 
 用每日收盘后可得的因子预测下一交易日起的五日收益，再把截面分数转成1亿元组合。分别研究close5d与open5d，比较输入、标签、模型、训练窗口、权重与执行约束。
 
-当前完成958组拟合，全部通过训练成熟日、purge、保存预测复算和训练期因子权重检查。**正IC只说明排序能力，不等于扣费后策略收益。** 主回测改用未复权价格与实际股东权益，完整净值须在新账本验收后重算，暂不报告Sharpe赢家。
+当前完成958组拟合，全部通过训练成熟日、purge、保存预测复算和训练期因子权重检查。**正IC只说明排序能力，不等于扣费后策略收益。** 主回测使用未复权价格与实际股东权益；回放核对及条件结果见后文，尚未选定最终策略。
 """)
     doc.figures += 1
     doc.add(
@@ -358,7 +509,7 @@ Q为实际持股、B为尚未可卖的送转/已认购新股，空头义务以�
             ],
             [
                 "回测终验",
-                "仍需检查实际持仓涉及的特殊事件和完整矩阵账本，不据局部结果封板",
+                "完成范围见第6节；账本核对不替代特殊事件与可成交条件验收",
             ],
         ],
     )
@@ -558,11 +709,25 @@ $$
                     if stale["candidates"] == 0:
                         accounting_status += f"另外核查的{stale['audited_accounts_inspected']}个账户，期末陈旧报价持仓没有留下候选异常。"
     doc.add(
-        rf"""X/Y对照、训练方式与深度对照已经完成拟合，但最终选择还需在新的实际权益回测中配对比较。暂不把旧代理账本的赢家沿用为最终方案。
+        rf"""X/Y、训练窗口和持仓设置的实际权益配对结果见第7节；单截点树深探索不作为五切分证据。最终模型与组合尚未选定。
 
-## 5. 持仓与成交：待完成最终配对回测
+## 5. 持仓与成交：固定协议及对照设置
 
 基础方案为五个目标袖、共享真实资金和净库存，每天刷新一袖；每袖选前200名、原成员留至400名，股数变化10%内不调。200名不是整个账户的持股上限，五袖合并后的数量可以更多。五日是预测与刷新周期，缓冲和未成交余量可能使个股持有超过五日，不强制先卖再买制造换手。权重比较等权、排名倾斜、Z-softmax和逆波动，另比较风险扣分与历史成交额门槛。
+
+对只多组合，在每袖已选股票集合$S$内计算$u_i=(\operatorname{{rank}}(s_i)-1)/\max(1,N-1)$，$N=|S|$。$z_i$也在该集合内用总体标准差计算，标准差为0时取0。四种目标权重为：
+
+$$
+w_i=\frac{{a_i}}{{\sum_{{j\in S}} a_j}},\qquad
+a_i=\begin{{cases}}
+1 & \text{{等权}},\\
+0.5+u_i & \text{{排名倾斜}},\\
+\exp\!\left(\operatorname{{clip}}(z_i,-3,3)\right) & \text{{Z-softmax}},\\
+\dfrac{{0.5+u_i}}{{\max(0.005,\sigma_i)}} & \text{{逆波动}}.
+\end{{cases}}
+$$
+
+$\sigma_i$为当时已知的历史波动率。刷新时先分配$0.99V/5$的目标预算，再校核全账户资金；目标权重不等于每次都能全额成交的实际权重。
 
 先按已知状态剔除ST、退市、停牌、新股和不满足资格者，再形成目标。成交失败不事后换成另一只好成交的股票；未完成目标继续维护。只多为主，只空和多空须另披露借券假设，不与可直接落地的只多结果混称。
 
@@ -574,7 +739,7 @@ $$
 
 已通过：Data54公司行动和六标签复算；958组模型成熟边界与预测复算；新权益账本的单元边界案例；浦发、茅台和天齐配股真实原价例子。{accounting_status}已有公告档案和Data54哈希也重新核验一致。
 
-638组只多模块对照包含前述130组核心账户，另外比较X/Y处理、训练窗口、权重、风险扣分和流动性门槛；特殊重整、换股、失败配股及空头合同条件继续补证。账户算术通过不代表全部公司行动和可实施条件均已终验。**这些完成前，不封板最终净值，不报告新的Sharpe/CAGR/Calmar。**
+638组只多模块对照包含前述130组核心账户，另外比较X/Y处理、训练窗口、权重、风险扣分和流动性门槛；特殊重整、换股、失败配股及空头合同条件继续补证。账户算术通过不代表全部公司行动和可实施条件均已终验。**下文若展示只多对照，均为明确执行假设下的研究结果；尚未验收的情景不混称实盘结果，最终策略仍未封板。**
 
 本项目曾查看部分历史留出结果，不能称为从未看过的独立验证；当前仍严格隔离2025–2026，不因研究结果不理想而提前打开。
 """
@@ -634,6 +799,7 @@ $$
                 doc.add(
                     f"整批完整性复核：{integrity['accounts_checked']}个账户与固定方案、输入快照及独立审核记录逐一对应，共核对{integrity['parquet_hashes_checked']}个账本文件哈希；期末陈旧报价持仓检查留下{stale['candidates']}条待核查记录。该检查不替代公司行动与可成交条件的业务验收。"
                 )
+    conditional_results(doc, snapshot_root)
     archive = P / "provenance/PROJECT_before_physical_ledger.md"
     archive.parent.mkdir(parents=True, exist_ok=True)
     if not archive.exists():

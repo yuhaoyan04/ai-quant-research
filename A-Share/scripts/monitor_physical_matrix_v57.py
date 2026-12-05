@@ -87,6 +87,7 @@ def main():
                         for script in (
                             "scripts/audit_physical_matrix_v58.py",
                             "scripts/audit_stale_inventories_v58.py",
+                            "scripts/analyze_physical_matrix_v58.py",
                         ):
                             subprocess.run(
                                 [sys.executable, script, str(args.snapshot)],

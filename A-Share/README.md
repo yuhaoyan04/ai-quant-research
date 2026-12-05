@@ -2,7 +2,7 @@
 
 唯一研究报告为[PROJECT.md](PROJECT.md)，[公式预渲染副本](docs/PROJECT.html)可下载后用浏览器打开。本文只说明代码与复现。
 
-公司行动修订版因子/标签数据已封板，958组拟合已完成并独立审核；主回测正在原价实际权益账本上重跑，旧代理口径绩效已撤回。2025–2026收益仍隔离。
+公司行动修订版因子/标签数据已封板，958组拟合已完成并独立审核；638组只多条件回放已在原价实际权益账本上通过核对。报告展示配对研究结果，最终策略及可部署性尚未封板。2025–2026收益仍隔离。
 
 ## 当前协议
 
@@ -68,10 +68,12 @@ python scripts/prepare_exact_rights_terms_v58.py
 python scripts/run_current_research.py --phase execution --workers 20
 python scripts/run_physical_matrix_v58.py --matrix all --workers 32
 python scripts/audit_physical_matrix_v58.py "data/processed/a_share_physical_replays_v58_working/<snapshot>"
+python scripts/audit_stale_inventories_v58.py "data/processed/a_share_physical_replays_v58_working/<snapshot>"
+python scripts/analyze_physical_matrix_v58.py "data/processed/a_share_physical_replays_v58_working/<snapshot>"
 python scripts/run_current_research.py --phase analysis
 ```
 
-旧代理回放、封板和发布入口已暂停。已补齐3只股票的摘牌日期，并修复原定分红在登记日前撤销仍留在待核查队列、配股比例经浮点除法可能少算一股的问题；新输入下重新回放130组核心及638组完整对照。撤销旧日程不抹去后续实际分红。日频因子/标签及958组模型可以复用。矩阵审核另检查是否完整覆盖固定方案，以及账户、输入和审核记录的哈希是否一致。旧账户保留作诊断，需要补证据和审计失败的账户不能删掉后挑选赢家。账户算术通过不代表特殊事件、借券条件和最终绩效已完成验收。
+已补齐3只股票的摘牌日期，并修复原定分红在登记日前撤销仍留在待核查队列、配股比例经浮点除法可能少算一股的问题。新输入下130组核心和638组完整只多对照已通过核对，8294个账本文件哈希一致，期末陈旧报价检查无待核查项。撤销旧日程不抹去后续实际分红，日频因子/标签及958组模型无需重训。统计按同标签、模型、切分配对，不删除失败案例；五切分有重叠，不当作独立证据。工作报告展示条件研究结果，旧代理回放与最终绩效封板入口仍暂停，特殊事件及借券可实施条件需另外核验。
 
 封板文件拒绝覆盖；修改科学设置须新建版本。后缀v48/v51的构建器与算法由当前配置显式复用，不表示复用旧标签、旧模型或旧绩效。只读分钟接口为`quant_research.audited_minute_view.AuditedMinuteView`。
 
