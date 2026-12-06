@@ -90,3 +90,27 @@ def test_actual_entitlement_report_does_not_dispatch_superseded_proxy_replay(
         "render_report_html.js",
     ]
     assert all(c[1]["check"] and c[1]["cwd"] == tmp_path for c in calls)
+
+
+@pytest.mark.parametrize("phase", ["all", "fit", "execution"])
+def test_pending_market_data_revision_blocks_stale_new_experiments(tmp_path, monkeypatch, phase):
+    setup_config(tmp_path, monkeypatch)
+    (tmp_path / "config/current_research.yaml").write_text(yaml.safe_dump(dict(
+        pending_data_revision=dict(required=True, entry="scripts/run_action_review_v59.py"))))
+    monkeypatch.setattr(sys, "argv", ["run_current_research.py", "--phase", phase])
+    monkeypatch.setattr(entry.subprocess, "run", lambda *a, **kw: pytest.fail("Stale models dispatched"))
+    with pytest.raises(RuntimeError, match="full cross-section/model rebuilding"):
+        entry.main()
+
+
+@pytest.mark.parametrize("phase,stage", [("data","all"),("audit","audit"),("analysis","report")])
+def test_pending_revision_allows_data_repair_and_audit(tmp_path, monkeypatch, phase, stage):
+    setup_config(tmp_path, monkeypatch)
+    (tmp_path / "config/current_research.yaml").write_text(yaml.safe_dump(dict(
+        pending_data_revision=dict(required=True, entry="scripts/run_action_review_v59.py"))))
+    monkeypatch.setattr(sys, "argv", ["run_current_research.py", "--phase", phase])
+    calls=[]
+    monkeypatch.setattr(entry.subprocess, "run", lambda cmd, **kw: calls.append(cmd))
+    entry.main()
+    assert len(calls)==1 and Path(calls[0][1]).name=="run_action_review_v59.py"
+    assert calls[0][-2:]==["--phase",stage]

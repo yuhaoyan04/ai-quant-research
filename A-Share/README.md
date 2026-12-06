@@ -2,7 +2,7 @@
 
 唯一研究报告为[PROJECT.md](PROJECT.md)，[公式预渲染副本](docs/PROJECT.html)可下载后用浏览器打开。本文只说明代码与复现。
 
-公司行动修订版因子/标签数据已封板，958组拟合已完成并独立审核；638组只多条件回放已在原价实际权益账本上通过核对。报告展示配对研究结果，最终策略及可部署性尚未封板。2025–2026收益仍隔离。
+本轮补证47笔公司行动，修复600387旧日线下载恰好截断在2,000行的问题，补回2,616条历史日线，并单独重建五分钟、61因子及六标签。补档仍是待全市场合并的候选；958组拟合和638组条件回放仅描述原Data54快照，不能当作增补后的结果。2025–2026收益仍隔离。
 
 ## 当前协议
 
@@ -36,7 +36,7 @@ OCR只用于本地扫描公告，可选独立环境使用`rapidocr-onnxruntime==
 
 完整复现依赖本地原始归档及不可变父版本，仓库不附带行情、模型、预测或明细账本。仅克隆代码不能直接运行全量实验。
 
-在新输出版本中重建数据：
+以下为原快照的来源追踪，已有封板路径拒绝覆盖；本轮修订使用后面的活动入口：
 
 ```bash
 export PYTHONPATH=src:scripts
@@ -49,31 +49,17 @@ python scripts/run_action_rebuild_v54.py
 
 采集脚本保存公告日期、PDF哈希与公式证据；少数跨文档更正/日期笔误由[action_document_links_v52.yaml](config/action_document_links_v52.yaml)逐条说明。无证据时不从价格反推行动。
 
-数据就绪后：
+当前入口只进行补档、日期核验和报告更新：
 
 ```bash
 python scripts/run_current_research.py --phase data
-python scripts/run_current_research.py --phase fit
-python scripts/collect_entitlement_calendar_v56.py
-python scripts/collect_entitlement_alternatives_v56.py --help
-python scripts/build_entitlement_registry_v56.py
-python scripts/audit_entitlement_inventory_v56.py
-python scripts/collect_rights_offers_v58.py
-python scripts/archive_rights_offer_pairs_v58.py
-python scripts/collect_withdrawn_schedule_v58.py
-python scripts/review_withdrawn_schedule_v58.py
-python scripts/build_entitlement_registry_v56.py
-python scripts/build_rights_registry_v56.py
-python scripts/prepare_exact_rights_terms_v58.py
-python scripts/run_current_research.py --phase execution --workers 20
-python scripts/run_physical_matrix_v58.py --matrix all --workers 32
-python scripts/audit_physical_matrix_v58.py "data/processed/a_share_physical_replays_v58_working/<snapshot>"
-python scripts/audit_stale_inventories_v58.py "data/processed/a_share_physical_replays_v58_working/<snapshot>"
-python scripts/analyze_physical_matrix_v58.py "data/processed/a_share_physical_replays_v58_working/<snapshot>"
+python scripts/run_current_research.py --phase audit
 python scripts/run_current_research.py --phase analysis
 ```
 
-已补齐3只股票的摘牌日期，并修复原定分红在登记日前撤销仍留在待核查队列、配股比例经浮点除法可能少算一股的问题。新输入下130组核心和638组完整只多对照已通过核对，8294个账本文件哈希一致，期末陈旧报价检查无待核查项。撤销旧日程不抹去后续实际分红，日频因子/标签及958组模型无需重训。统计按同标签、模型、切分配对，不删除失败案例；五切分有重叠，不当作独立证据。工作报告展示条件研究结果，旧代理回放与最终绩效封板入口仍暂停，特殊事件及借券可实施条件需另外核验。
+也可以用`scripts/run_action_review_v59.py --phase collect/build/audit/report`分别运行。新增数据保存在独立候选目录，不覆盖Data54或既有账户输入。补入股票会改变当日截面排名和训练样本，主入口在全市场预处理、模型和账户重建前拒绝新的拟合/回测，避免沿用旧结果冒充修订后结果。
+
+既有v58账户已核对8294个账本文件哈希，并修复摘牌日期、已撤销的旧分红日程和配股额度浮点取整问题；这些检查不证明原始行情外部覆盖完整。本轮新增了原始下载整页截断报警，以及新旧代码分红去重。竞价排队、特殊重整分配和实际借券合同仍须独立补证；五切分有重叠，不当作独立证据。
 
 封板文件拒绝覆盖；修改科学设置须新建版本。后缀v48/v51的构建器与算法由当前配置显式复用，不表示复用旧标签、旧模型或旧绩效。只读分钟接口为`quant_research.audited_minute_view.AuditedMinuteView`。
 

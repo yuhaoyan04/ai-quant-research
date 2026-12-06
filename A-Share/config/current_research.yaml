@@ -1,5 +1,5 @@
 version: primary_corrected_paired_v55
-status: long_only_physical_matrix_reconciled_pending_final_strategy_selection
+status: action_dates_reviewed_daily_truncation_repaired_pending_full_data_promotion
 access_policy: config/research_access_policy.yaml
 active_research_entry: scripts/run_end_to_end_v55.py
 active_execution_entry: scripts/run_physical_matrix_v58.py
@@ -20,7 +20,7 @@ models:
 - catboost
 - rf
 - extratrees
-new_fitting_enabled: true
+new_fitting_enabled: false
 parameter_search_enabled: false
 market_head_controls_gross_exposure: false
 capital_cny: 100000000
@@ -30,8 +30,19 @@ entry: signal_plus_1
 label_known: signal_plus_7
 production_approved: false
 report: PROJECT.md
-report_publisher: scripts/publish_physical_progress_v58.py
+report_publisher: scripts/publish_action_review_v59.py
 report_reading_copy: docs/PROJECT.html
+pending_data_revision:
+  required: true
+  entry: scripts/run_action_review_v59.py
+  evidence: data/processed/a_share_actions_v59
+  reason: Confirmed 2616 missing historical daily rows for sh.600387; candidate dates,
+    daily/minute scales, 61 factors and six labels rebuilt separately. Full cross-section
+    transforms, model fits and account replays require a new version before promotion.
+  candidate_registry: data/processed/a_share_actions_v59/registry/distributions_working.parquet
+  candidate_daily_overlay: data/processed/a_share_actions_v59/daily_patch/daily.parquet
+  existing_fits_and_replays_describe_original_snapshot_only: true
+  holdout_outcomes_accessed: false
 report_evidence: data/processed/a_share_entitlements_v56
 release: data/processed/a_share_audited_research_v54/release.json
 holdout:
@@ -60,16 +71,16 @@ logical_data_release: data/processed/a_share_end_to_end_v55/data_release.json
 corporate_action_basis: Raw-price physical shareholder ledger for primary backtests;
   reference-adjusted prices retained for factors and labels only
 execution_rebuild:
-  required: false
+  required: true
   protocol: config/physical_entitlements_v56.yaml
   evidence: data/processed/a_share_entitlements_v56
   proxy_replays_superseded: true
-  models_reusable: true
+  models_reusable: false
   pilot_accounts_independently_audited: 4
   core_matrix_accounts: 130
   prior_core_matrix_arithmetic_passed: 130
   terminal_only_core_matrix_arithmetic_passed: 130
-  current_core_replay_required: false
+  current_core_replay_required: true
   current_core_matrix_arithmetic_passed: 130
   current_full_matrix_arithmetic_passed: 638
   current_full_ledger_hashes_verified: 8294

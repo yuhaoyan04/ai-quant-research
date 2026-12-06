@@ -32,6 +32,19 @@ def main():
     p.add_argument("--workers", type=int, default=48)
     a = p.parse_args()
     current = yaml.safe_load((ROOT / "config/current_research.yaml").read_text())
+    revision = current.get("pending_data_revision", {})
+    if revision.get("required"):
+        if a.phase in {"all", "fit", "execution", "factorial", "controllers", "stress", "execution_analysis"}:
+            raise RuntimeError(
+                "A confirmed market-data repair still requires full cross-section/model rebuilding. "
+                "Use --phase data/audit/analysis for the dated-action candidate; "
+                "existing results describe their original immutable snapshot only."
+            )
+        phases = {"data": "all", "prepare": "build", "audit": "audit", "analysis": "report"}
+        if a.phase in phases:
+            subprocess.run([sys.executable, str(ROOT / revision["entry"]),
+                "--phase", phases[a.phase]], cwd=ROOT, check=True)
+            return
     if a.phase == "execution" and current.get("active_execution_entry") in {
         "scripts/run_physical_matrix_v57.py",
         "scripts/run_physical_matrix_v58.py",
