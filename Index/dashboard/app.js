@@ -93,13 +93,30 @@ function render(data) {
       '</div><p class="note">' + esc(r.first_execution) + " 至 " + esc(r.last_execution) +
       "，共 " + r.eligible + " 个调仓窗口满足全部归档条件。该统计基于权重、名单与行情验收台账。</p>";
   }
+  function showUncertainty() {
+    const window = node("evidence-window").value;
+    const fee = Number(node("evidence-fee").value);
+    const rows = data.uncertainty.filter((r) => r.window === window && r.fee_bp === fee);
+    const first = rows[0];
+    node("uncertainty").innerHTML = block("置零最强 5 日 · 年化净超额",
+      pct(first.annual_excess_neutralize_top5), "原值 " + pct(first.annual_geometric_excess) +
+      " · " + first.sessions + " 个交易日", first.annual_excess_neutralize_top5 < 0) +
+      table(["抽样块长度", "主动 Sharpe", "95% 区间"],
+        rows.map((r) => row(r.block_sessions + " 日", [ir(r.active_sharpe), ir(r.ir_low) + " 至 " + ir(r.ir_high)])));
+  }
+  node("timing").innerHTML = data.timing.map((r) => block("使用前 " + r.lag_sessions + " 个交易日的分数",
+    r.weeks_with_all_rows_prior + " / " + r.weeks, "全部归档行的可用日期早于下单日",
+    r.weeks_with_all_rows_prior < r.weeks)).join("");
   node("window").addEventListener("change", showReplication);
   node("fee").addEventListener("change", showEnhancement);
   node("period").addEventListener("change", showEnhancement);
   selector.addEventListener("change", showReadiness);
+  node("evidence-window").addEventListener("change", showUncertainty);
+  node("evidence-fee").addEventListener("change", showUncertainty);
   showReplication();
   showEnhancement();
   showReadiness();
+  showUncertainty();
 }
 
 fetch("evidence.json")

@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from index_build.decision_ledger import weekly_input_proof
 from index_build.governance import AdmissionError, require_archive_coverage
 from index_build.weekly_enhancement import WEEKLY, rebalance_dates, risk_bound, scores_known_before
 from build_factor_risk import PROJECT, STOCKS, TRADING_YEAR
@@ -157,7 +158,7 @@ def manage_turnover(name, target, benchmark, current, industry, beta, adv):
     return benchmark + exposures_capped(active, industry, beta)
 
 
-def freeze_weekly_targets(records, scores, calendar, monthly, source, output):
+def freeze_weekly_targets(records, scores, calendar, monthly, source, output, *, proof=None):
     """Create the primary and control targets without running the legacy fee replay."""
     dates = rebalance_dates(calendar, min(monthly), END)
     if dates.difference(record[0] for record in records):
@@ -189,6 +190,9 @@ def freeze_weekly_targets(records, scores, calendar, monthly, source, output):
         for name, weights in books.items():
             targets.append(pd.DataFrame({"trade_date": day, "strategy": name,
                                          "security_id": securities, "target_weight": weights}))
+    if proof is not None and not any(row[2] == WEEKLY.primary_strategy and row[3] >= WEEKLY.minimum_score_coverage
+                                    for row in audit):
+        raise AdmissionError("All active weeks lack timely scores. No active target archive was produced.")
     path = output / "targets.parquet"
     pd.concat(targets, ignore_index=True).to_parquet(path, index=False)
     pd.DataFrame(audit, columns=["execution_date", "signal_date", "strategy", "forecast_coverage",
@@ -201,6 +205,7 @@ def freeze_weekly_targets(records, scores, calendar, monthly, source, output):
         "research_end": END, "weekly_dates": sorted(dates),
         "source_training_last_known": source["training_last_known"],
         "source_scores_sha256": source["scores"]["sha256"], "holdout_accessed": False,
+        **({"decision_proof": proof} if proof is not None else {}),
     }
     (output / "selection.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
@@ -216,16 +221,21 @@ def main():
     parser.add_argument("--phase-controls", action="store_true", help="Add passive controls for each biweekly phase")
     parser.add_argument("--weekly-only", action="store_true", help="Use a single planned rebalance per trading week")
     parser.add_argument("--readiness-ledger", type=Path, help="Verified CSI 1000 readiness ledger")
+    parser.add_argument("--weekly-receipts", type=Path, help="Point-in-time receipts for every weekly opening")
+    parser.add_argument("--receipt-files", type=Path, help="Directory with immutable source receipt files")
     args = parser.parse_args()
     if args.index != "000852" and not args.freeze:
         parser.error("Supply the CSI 1000 research-period selection for transfer")
     if args.phase_controls and not args.refine:
         parser.error("Phase controls are defined for the biweekly tail experiment")
+    proof = None
     if args.weekly_only:
         if args.index != "000852" or not args.readiness_ledger or any((args.refine, args.directional, args.stagger, args.freeze)):
             parser.error("The weekly specification requires CSI 1000 readiness and a standalone run")
         try:
             require_archive_coverage(args.readiness_ledger, args.index, "2014-11-03", END)
+            stored, expected, proof = weekly_input_proof(PANEL / "calendar.csv", args.readiness_ledger,
+                                                         args.weekly_receipts, args.receipt_files, START, END)
         except AdmissionError as error:
             parser.error(str(error))
     args.output.mkdir(parents=True)
@@ -234,7 +244,11 @@ def main():
     basket = basket.loc[basket["risk_date"].between(START, END)]
     official = official.loc[official.index <= END]
     monthly = set(basket["risk_date"])
-    stored = pd.Index(pd.read_csv(PANEL / "calendar.csv", dtype=str)["trade_date"])
+    if args.weekly_only:
+        if rebalance_dates(stored, min(monthly), END) != expected:
+            raise AdmissionError("The historical basket does not cover the independently verified weekly calendar")
+    else:
+        stored = pd.Index(pd.read_csv(PANEL / "calendar.csv", dtype=str)["trade_date"])
     extra = weekly_risk_dates(stored[stored <= END], monthly)
     anchors = [stored[stored.get_loc(d) - 1] for d in extra]
     features, prices, sessions = load_market(basket, anchors, replay_start=min(monthly))
@@ -244,7 +258,7 @@ def main():
                              strict_prior=args.weekly_only)
     scores, source = load_scores("2020-01-01", END, verify_digest=args.weekly_only)
     if args.weekly_only:
-        freeze_weekly_targets(records, scores, stored, monthly, source, args.output)
+        freeze_weekly_targets(records, scores, stored, monthly, source, args.output, proof=proof)
         return
     targets, coverage = aims_at(records, scores, sessions, monthly, args.refine, args.stagger, args.directional)
     coverage.to_csv(args.output / "score_coverage.csv", index=False)

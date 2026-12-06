@@ -1,0 +1,10 @@
+{
+  "scope": "previously_observed_return_archive",
+  "strategy": "xgb_top_bottom",
+  "benchmark": "B0_week",
+  "input_sha256": {
+    "cost-10/daily.csv": "96d785bc6f3ae2f3df21b97c10cefe84b3ac4d4c29204b2a7b496c0c429fd2da",
+    "cost-20/daily.csv": "c34d2fc338ba86d77121dadb143316d3bb11fc23c3b8fb4400e6ad9e4af3384f"
+  },
+  "candidate_selection": false
+}

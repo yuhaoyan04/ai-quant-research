@@ -26,6 +26,10 @@
 
 ## 输入与命令
 
+严格周频目标和分项成交共用同一份逐周回执。CSV 每个执行日一组，涵盖 membership、weights、features、risk、liquidity 五类。每行提供 execution_date、order_at、cutoff、kind、event_at、first_seen_at、valid_until、source_file、source_sha256。order_at 对应模拟的上海时间 09:30 开盘估值，cutoff 记录实际采用的数据锁定时点。名单与权重可以沿用有效的历史证据。执行日历由交易所会话独立计算，程序逐期核对回执和原始文件的 SHA-256。冻结目标同时记录交易日历、归档准入台账和回执摘要。 [周频运行命令](README.md#真实数据回放)
+
+分数只有日期时，严格规格使用早于下单日的可用日期。若整个区间均达不到 80% 分数覆盖，停止生成主动组合。仅有归档版本或工具接收文件时间不能自动补出过去的首次可见时刻。 [日期审计与证据缺口](PROJECT.md#5-验收与复现)
+
 在 Index 目录安装项目后，按下列命令审计。要求严格通过时加 --require-ready，缺证据时使用退出码 2。
 
 ~~~bash

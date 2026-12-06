@@ -59,6 +59,8 @@ tbody tr:last-child > * { border-bottom: 0; }
 .point { display: block; top: 5px; height: 10px; width: 10px; margin-left: -5px; border-radius: 50%; background: var(--green); }
 .point.negative { background: var(--amber); }
 .audit-grid { grid-template-columns: repeat(4, 1fr); }
+#timing { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 15px; }
+.tabs { flex-wrap: wrap; }
 .note { color: var(--muted); font-size: 13px; margin: 15px 0 0; }
 footer { color: var(--muted); font-size: 13px; padding-block: 22px; }
 @media (max-width: 700px) {

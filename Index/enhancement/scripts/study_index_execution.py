@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from index_build.decision_ledger import weekly_input_proof
 from index_build.execution_costs import CostModel, cost_aware_scale, execute_funded
 from index_build.governance import AdmissionError, require_archive_coverage
 from index_build.weekly_enhancement import WEEKLY
@@ -16,7 +17,7 @@ from build_factor_risk import PROJECT, STOCKS
 from research_csi1000_optimizer import prepare_day, price_limit_fraction, trade
 from study_strategy_families import EARLY, RECENT, summarize
 from summarize_enhancement_studies import block_indices
-from sweep_index_enhancement import benchmark
+from sweep_index_enhancement import PANEL, benchmark
 
 
 MINUTE = STOCKS / "intraday_5m_qfq_code_changes_v1"
@@ -245,6 +246,8 @@ def main():
     parser.add_argument("--compare-cost-aware", action="store_true",
                         help="Compare two prior-close sizing arms on the frozen weekly targets")
     parser.add_argument("--readiness-ledger", type=Path, help="Verified CSI 1000 readiness ledger")
+    parser.add_argument("--weekly-receipts", type=Path, help="Point-in-time receipts for every weekly opening")
+    parser.add_argument("--receipt-files", type=Path, help="Directory with immutable source receipt files")
     args = parser.parse_args()
     if args.compare_cost_aware and (not args.cost_components or args.strategies):
         parser.error("Cost-aware comparison requires the frozen weekly archive and component execution")
@@ -264,6 +267,14 @@ def main():
         selection = json.loads((args.study / "selection.json").read_text())
         if selection.get("policy") != WEEKLY.manifest() or selection.get("holdout_accessed") is not False:
             parser.error("Component execution requires a target archive from the frozen weekly policy")
+        try:
+            _, expected, proof = weekly_input_proof(PANEL / "calendar.csv", args.readiness_ledger,
+                                                     args.weekly_receipts, args.receipt_files,
+                                                     "2020-01-01", "2024-12-31")
+            if proof != selection.get("decision_proof") or set(selection["weekly_dates"]) != expected:
+                raise AdmissionError("Receipt or calendar provenance differs from the frozen target archive")
+        except AdmissionError as error:
+            parser.error(str(error))
         selected = [WEEKLY.primary_strategy]
         archive = args.study / "targets.parquet"
     elif not selected:

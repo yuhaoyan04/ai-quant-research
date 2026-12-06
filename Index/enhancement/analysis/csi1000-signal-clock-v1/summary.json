@@ -1,0 +1,29 @@
+{
+  "scope": "score_dates_only_market_wide",
+  "first": "2022-01-04",
+  "last": "2024-12-30",
+  "calendar_sha256": "7250a6330cb2794a057105c8a26bb28abaa398966d1f67dffcfb3947f5c78f2e",
+  "scores_sha256": "e86a212b386618eee24ad51a16287cd907069204cdc9c56f3c340c2de1b90832",
+  "lags": [
+    {
+      "lag_sessions": 1,
+      "weeks": 152,
+      "weeks_with_prior_receipt": 0,
+      "weeks_with_all_rows_prior": 0,
+      "recorded": 728078,
+      "before": 0,
+      "same_day": 728078,
+      "later": 0
+    },
+    {
+      "lag_sessions": 2,
+      "weeks": 152,
+      "weeks_with_prior_receipt": 152,
+      "weeks_with_all_rows_prior": 152,
+      "recorded": 727815,
+      "before": 727815,
+      "same_day": 0,
+      "later": 0
+    }
+  ]
+}

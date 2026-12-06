@@ -47,7 +47,18 @@ def build():
     if len(enhancement) != 30:
         raise ValueError("Expected five historical strategies, three intervals and two fees")
     readiness = json.loads((HERE / "readiness.json").read_text())
-    return {"replication": replication, "enhancement": enhancement, "readiness": readiness}
+    timing = json.loads((INDEX / "enhancement/analysis/csi1000-signal-clock-v1/summary.json").read_text())
+    raw = read("enhancement/analysis/csi1000-paired-evidence-v1/paired_sensitivity.csv")
+    uncertainty = [
+        {**{k: int(r[k]) for k in ("block_sessions", "fee_bp", "sessions")}, "window": r["window"],
+         **{k: float(r[k]) for k in ("active_sharpe", "ir_low", "ir_high", "annual_geometric_excess",
+                                     "annual_excess_neutralize_top5", "top5_share_of_positive_log_excess")}}
+        for r in raw
+    ]
+    if len({(r["window"], r["fee_bp"], r["block_sessions"]) for r in uncertainty}) != 12:
+        raise ValueError("Incomplete paired uncertainty grid")
+    return {"replication": replication, "enhancement": enhancement, "readiness": readiness,
+            "timing": timing["lags"], "uncertainty": uncertainty}
 
 
 if __name__ == "__main__":

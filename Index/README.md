@@ -7,11 +7,14 @@
 
 中证1000在已核验的近期全收益窗口内，年化跟踪误差为 **0.118%**。指数增强按周打分并调仓。2022–2024 年的历史周频双尾策略在单边 10 bp 下，对同日调仓的被动组合取得 **2.01** 主动 Sharpe。该回放包含月度更新日。当前归档的 **404** 个调仓窗口有 **0** 个满足全部正式回放条件，主要缺口是委托前权重可用性的证据。
 
+**面试展示路径。** 先看报告的指数误差修复，再在看板切换 2024 年和不同费率，最后用公开验证命令复跑合成账户。技术选型表可追到风险对照、成交假设和逐周回执实现。
+
 **表 1｜项目入口。** 研究报告包含指数复现、执行成本和合成验证。
 
 | 模块 | 入口 |
 | --- | --- |
 | 统一研究报告 | [PROJECT.md](PROJECT.md) |
+| 技术选型和替代方案 | [TECHNICAL_DESIGN.md](TECHNICAL_DESIGN.md) |
 | 时点、样本切分与实盘前准入 | [验证合同](VALIDATION.md) |
 | 交互证据看板 | [在线展示](https://yuhaoyan04.github.io/ai-quant-research/) · [源码与数据构建](dashboard/) |
 | 指数复现、规则和自编股票池 | [开发指南](replication/GUIDE.md) · [详细报告](replication/REPORT.md) |
@@ -19,7 +22,7 @@
 
 ![指数研究证据看板预览](dashboard/preview.png)
 
-**图 1｜公开看板的指数增强页。** 可切换历史区间与费用，对照同调仓日被动组合。
+**图 1｜公开看板的稳健性页。** 可切换历史区间与费用，并对照分块区间、最强五日的敏感性和周频时间证据。
 
 ## 开发环境
 
@@ -30,10 +33,7 @@ cd Index
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.lock
 SETUPTOOLS_USE_DISTUTILS=local .venv/bin/python -m pip install --no-build-isolation --no-deps -e .
-.venv/bin/python -m pytest -q
-.venv/bin/python dashboard/build.py --check
-node --check dashboard/app.js
-.venv/bin/python enhancement/scripts/study_calibrated_alpha.py --help
+.venv/bin/python verify_public.py --output /tmp/index-public-verification
 ~~~
 
 复现指南中的相对数据和配置路径以 Index/replication 为运行目录。增强脚本可从 Index 调用，输出路径及输入说明见[统一报告](PROJECT.md)。
@@ -54,7 +54,7 @@ node --check dashboard/app.js
 | A 股原始行情与点时因子 | A-Share/data/processed 下的对应版本 |
 | 冻结的五日股票预测，仅用于信号迁移 | A-Share/data/processed/a_share_framework_transfer_scores_repaired_v24 |
 
-展示的业绩来自历史回放。严格周频的新规格已冻结，正式结果等待数据准入。代码、执行命令和历史证据边界见研究报告。
+展示的业绩来自历史回放。历史分块和时点审计可分别用 `audit_weekly_evidence.py` 与 `audit_signal_clock.py` 生成，两者需要已查阅区间的本地数据。公开验证命令会复跑合成账户与看板，并写出环境和摘要清单。
 
 ## 真实数据回放
 
@@ -63,13 +63,18 @@ node --check dashboard/app.js
 ~~~bash
 index_ledger=enhancement/data/inception/20261125/readiness/readiness_calendar.csv
 index_targets=enhancement/analysis/csi1000-weekly-v1-targets
+index_receipts=enhancement/data/weekly_receipts/receipts.csv
+index_receipt_files=enhancement/data/weekly_receipts/source
 .venv/bin/index-audit --ledger "$index_ledger" --require-ready &&
 .venv/bin/python enhancement/scripts/study_frozen_scores.py --weekly-only \
-  --readiness-ledger "$index_ledger" --output "$index_targets" &&
+  --readiness-ledger "$index_ledger" --weekly-receipts "$index_receipts" \
+  --receipt-files "$index_receipt_files" --output "$index_targets" &&
 .venv/bin/python enhancement/scripts/study_index_execution.py --research-2024 --cost-components \
-  --readiness-ledger "$index_ledger" --study "$index_targets" \
+  --readiness-ledger "$index_ledger" --weekly-receipts "$index_receipts" \
+  --receipt-files "$index_receipt_files" --study "$index_targets" \
   --output enhancement/analysis/csi1000-weekly-v1-execution &&
 .venv/bin/python enhancement/scripts/study_index_execution.py --research-2024 --cost-components \
-  --compare-cost-aware --readiness-ledger "$index_ledger" --study "$index_targets" \
+  --compare-cost-aware --readiness-ledger "$index_ledger" --weekly-receipts "$index_receipts" \
+  --receipt-files "$index_receipt_files" --study "$index_targets" \
   --output enhancement/analysis/csi1000-weekly-cost-aware-comparison
 ~~~
