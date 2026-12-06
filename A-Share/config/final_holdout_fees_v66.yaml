@@ -1,0 +1,74 @@
+protocol: a_share_intraday_replay_v1
+timezone: Asia/Shanghai
+research_start: 2020-01-01
+research_end_exclusive: 2026-11-26
+submission_before: '14:50:00'
+window_end: '14:55:00'
+base_participation: 0.05
+stress_participation:
+- 0.01
+- 0.1
+initial_cash_cny: 10000000
+annualization: 252
+annual_risk_free_rate: 0.0
+order_policy:
+  residual: carry_until_filled_or_cancelled
+  buying_power: cash_before_window
+  side_limit: locked_bar_conservative
+  fee_minimum: each_parent_order_per_session_with_a_fill
+fee_scenarios:
+  broker_net_commission_bps: 2.313
+  commission_min_cny: 5.0
+  comparison_fixed_round_trip_bps: 20.0
+  regulatory_bps: 0.2
+  handling:
+    sh:
+    - start: 2020-01-01
+      bps: 0.487
+    - start: 2023-08-28
+      bps: 0.341
+    sz:
+    - start: 2020-01-01
+      bps: 0.487
+    - start: 2023-08-28
+      bps: 0.341
+    bj:
+    - start: 2021-11-15
+      bps: 5.0
+    - start: 2022-12-01
+      bps: 2.5
+    - start: 2023-08-28
+      bps: 1.25
+  stamp_duty_sell:
+  - start: 2020-01-01
+    bps: 10.0
+  - start: 2023-08-28
+    bps: 5.0
+  transfer:
+    sh:
+    - start: 2020-01-01
+      bps: 0.2
+    - start: 2022-04-29
+      bps: 0.1
+    sz:
+    - start: 2020-01-01
+      bps: 0.2
+    - start: 2022-04-29
+      bps: 0.1
+    bj:
+    - start: 2021-11-15
+      bps: 0.25
+    - start: 2022-04-29
+      bps: 0.1
+slippage_scenarios:
+  vwap_only:
+    half_spread_bps: 0.0
+    impact_bps_at_cap: 0.0
+  adverse:
+    half_spread_bps: 2.0
+    impact_bps_at_cap: 8.0
+  vwap_with_impact:
+    half_spread_bps: 2.0
+    impact_bps_at_cap: 8.0
+    max_participation: 0.25
+    reuse_sell_cash: true

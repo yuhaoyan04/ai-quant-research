@@ -1,5 +1,5 @@
-version: full_market_strategy_borrow_cost_v65
-status: research_accounts_verified_locates_conditional
+version: final_fixed_reserved_period_v66
+status: historical_reserved_period_evaluated_no_retuning
 access_policy: config/research_access_policy.yaml
 active_research_entry: scripts/run_strategy_research_v65.py
 active_execution_entry: scripts/run_strategy_study_v65.py
@@ -34,12 +34,12 @@ labels:
 - open5d
 production_approved: false
 report: PROJECT.md
-report_publisher: scripts/publish_strategy_v65.py
+report_publisher: scripts/publish_final_holdout_v66.py
 report_reading_copy: docs/PROJECT.html
-report_evidence: data/processed/a_share_strategy_v65
+report_evidence: data/processed/a_share_final_holdout_v66
 release: data/processed/a_share_audited_research_v60/release.json
 logical_data_release: data/processed/a_share_end_to_end_v60/data_release.json
-delivery_release: data/processed/a_share_strategy_v65/delivery_release.json
+delivery_release: data/processed/a_share_final_holdout_v66/delivery_release.json
 minute_quality_release: data/processed/a_share_full_rebuild_v60/minute_quality_release.json
 pending_data_revision:
   required: false
@@ -51,12 +51,16 @@ pending_data_revision:
   holdout_outcomes_accessed: false
 holdout:
   start_inclusive: '2025-01-01'
-  current_matrix_accessed: false
+  current_matrix_accessed: true
   outcome_evaluation_enabled: false
   model_fitting_enabled: false
   model_selection_enabled: false
   previously_observed: true
   pristine_independent_validation: false
+  evaluation_completed: true
+  final_first: '2025-01-02'
+  final_last: '2026-11-25'
+  new_evaluation_requires_new_protocol: true
 legacy_reference:
   frozen_signal_protocol: config/final_multifold_v32.yaml
   long_only_implementation: config/persistent_targets_v41.yaml
@@ -141,3 +145,7 @@ strategy_optimization:
     prior_market_loan_fraction: 0.05
     borrow_lag_sessions: 1
     broker_inventory_verified: false
+active_evaluation_entry: scripts/run_final_evaluation_v66.py
+active_evaluation_protocol: config/final_holdout_v66.yaml
+evaluation_daily: data/processed/a_share_final_holdout_v66/daily_final
+evaluation_inputs: data/processed/a_share_final_holdout_v66/final_evaluation
