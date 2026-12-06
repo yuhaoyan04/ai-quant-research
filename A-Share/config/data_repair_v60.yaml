@@ -1,0 +1,35 @@
+protocol: full_market_rebuild_with_reviewed_raw_repairs_v60
+output: data/processed/a_share_audited_research_v60
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+history_start: '2006-01-01'
+training_start: '2010-01-01'
+models:
+- ridge
+- xgb
+folds:
+- 2020
+- 2021
+- 2022
+- 2023
+- 2024
+input_factors: config/final_factor_columns_v32.yaml
+reference_price_tolerance_cny: 0.010001
+vendor_factor_relative_tolerance: 2.0e-06
+corporate_action_basis: Dated issuer-corroborated reference-return reinvestment proxy;
+  physical entitlements/rights subscription are not synthesized from reference-price
+  ratios.
+unconfirmed_reference_change: Start a new segment and retain the raw row and quality
+  flag. Never smooth an unexplained gap.
+ordinary_reference: Identity regardless of opening gap. Vendor-only conflicting jumps
+  are diagnostic, not additional actions.
+status_repairs: Positive source intraday activity plus official final quote/daily
+  close agreement; preserve reported status separately.
+label_timing: t postclose -> t+1 window entry -> t+6 same window exit -> t+7 conservative
+  maturity.
+new_factor_selection_or_parameter_search: false
+supplemental_actions: evidence/supplemental_actions.parquet
+suspended_actions: Compose dated same-provider terms between previous observed close
+  and resumption; no duplicate provider application.
+minute_override_required: true
+primary_corrections: evidence/primary_action_corrections.parquet

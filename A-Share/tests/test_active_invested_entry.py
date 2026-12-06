@@ -114,3 +114,29 @@ def test_pending_revision_allows_data_repair_and_audit(tmp_path, monkeypatch, ph
     entry.main()
     assert len(calls)==1 and Path(calls[0][1]).name=="run_action_review_v59.py"
     assert calls[0][-2:]==["--phase",stage]
+
+
+def test_promoted_repair_cannot_fall_back_to_superseded_data_or_models(tmp_path, monkeypatch):
+    setup_config(tmp_path, monkeypatch)
+    (tmp_path / "config/current_research.yaml").write_text(yaml.safe_dump(dict(
+        active_research_protocol="config/end_to_end_v60.yaml")))
+    (tmp_path / "config/end_to_end_v60.yaml").write_text(yaml.safe_dump(dict(
+        evaluation=dict(last="2024-12-31", holdout_start_exclusive="2025-01-01"))))
+    monkeypatch.setattr(sys,"argv",["run_current_research.py","--phase","all","--workers","12"])
+    calls=[]
+    monkeypatch.setattr(entry.subprocess,"run",lambda cmd,**kw:calls.append(cmd))
+    entry.main()
+    assert len(calls)==1 and Path(calls[0][1]).name=="run_final_research_v60.py"
+    assert calls[0][-4:]==["--phase","all","--workers","12"]
+
+
+def test_promoted_repair_still_refuses_a_protocol_that_opens_reserved_outcomes(tmp_path, monkeypatch):
+    setup_config(tmp_path, monkeypatch)
+    (tmp_path / "config/current_research.yaml").write_text(yaml.safe_dump(dict(
+        active_research_protocol="config/end_to_end_v60.yaml")))
+    (tmp_path / "config/end_to_end_v60.yaml").write_text(yaml.safe_dump(dict(
+        evaluation=dict(last="2025-12-31", holdout_start_exclusive="2025-01-01"))))
+    monkeypatch.setattr(sys,"argv",["run_current_research.py","--phase","analysis"])
+    monkeypatch.setattr(entry.subprocess,"run",lambda *a,**kw:pytest.fail("Reserved outcomes dispatched"))
+    with pytest.raises(ValueError,match="sealed period"):
+        entry.main()

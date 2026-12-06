@@ -1,3 +1,7 @@
+# 因子设计参考
+
+> 以下为研究候选方向，不等于全部已进入模型。当前活动池为61列，具体以`config/final_factor_columns_v32.yaml`及[项目报告](PROJECT.md)为准；当前报告集中在PROJECT.md维护。
+
 01
 质量 Quality
 

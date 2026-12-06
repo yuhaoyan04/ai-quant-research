@@ -1,0 +1,14 @@
+protocol: raw_shareholder_cross_security_exchange_v61
+data: data/processed/a_share_audited_research_v60
+forecasts: data/processed/a_share_end_to_end_v60
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+election: Automatic stock conversion; do not assume dissent-vote cash option eligibility
+ownership: Source inventory on actual record date; no synthetic sale or zero valuation
+recognition: Cancel old security on effective date and recognize locked target-share claim
+valuation: Raw target prices; only known previous reference used before the execution window
+sale_availability: Later of actual share registration and disclosed listing date
+fractional_stock: Whole-account conservative floor, fraction logged; no claim to exact registrar allocation
+target_policy: Cancel obsolete source targets; actual consideration follows the existing acquirer targets
+short_exchange: Reject until borrow contract and manufactured consideration are documented
+unchanged: Price adjustments, daily factors, labels, model pool, X/Y, costs, capacity and original matching rules

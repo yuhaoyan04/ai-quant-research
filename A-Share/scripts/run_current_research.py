@@ -32,6 +32,18 @@ def main():
     p.add_argument("--workers", type=int, default=48)
     a = p.parse_args()
     current = yaml.safe_load((ROOT / "config/current_research.yaml").read_text())
+    if current.get("active_research_protocol") == "config/end_to_end_v60.yaml":
+        if a.phase not in {"data", "prepare", "fit", "execution", "audit", "analysis", "all"}:
+            p.error("Repaired full-market study supports data/prepare/fit/execution/audit/analysis/all only")
+        require_sealed_research_policy(
+            yaml.safe_load((ROOT / current["active_research_protocol"]).read_text())
+        )
+        subprocess.run(
+            [sys.executable, str(ROOT / "scripts/run_final_research_v60.py"),
+             "--phase", a.phase, "--workers", str(a.workers)],
+            cwd=ROOT, check=True,
+        )
+        return
     revision = current.get("pending_data_revision", {})
     if revision.get("required"):
         if a.phase in {"all", "fit", "execution", "factorial", "controllers", "stress", "execution_analysis"}:

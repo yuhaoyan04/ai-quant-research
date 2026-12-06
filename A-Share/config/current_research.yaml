@@ -1,13 +1,13 @@
-version: primary_corrected_paired_v55
-status: action_dates_reviewed_daily_truncation_repaired_pending_full_data_promotion
+version: full_market_repaired_physical_v61
+status: repaired_research_data_and_fresh_experiments_accepted
 access_policy: config/research_access_policy.yaml
-active_research_entry: scripts/run_end_to_end_v55.py
-active_execution_entry: scripts/run_physical_matrix_v58.py
-active_research_protocol: config/end_to_end_v55.yaml
-active_research_evidence: data/processed/a_share_end_to_end_v55
-daily: data/processed/a_share_audited_research_v54/daily
-five_minute_view: quant_research.audited_minute_view.AuditedMinuteView
-prepared: data/processed/a_share_end_to_end_v55/prepared_daily
+active_research_entry: scripts/run_final_research_v60.py
+active_execution_entry: scripts/run_full_physical_matrix_v61.py
+active_research_protocol: config/end_to_end_v60.yaml
+active_research_evidence: data/processed/a_share_end_to_end_v60
+daily: data/processed/a_share_audited_research_v60/daily
+five_minute_view: quant_research.full_market_minute_view.FullMarketMinuteView
+prepared: data/processed/a_share_end_to_end_v60/prepared_daily
 factor_columns: config/final_factor_columns_v32.yaml
 factor_count: 61
 models:
@@ -20,31 +20,35 @@ models:
 - catboost
 - rf
 - extratrees
-new_fitting_enabled: false
+new_fitting_enabled: true
 parameter_search_enabled: false
 market_head_controls_gross_exposure: false
 capital_cny: 100000000
 gross_target: 0.99
 horizon: 5
 entry: signal_plus_1
+label_exit: signal_plus_6
 label_known: signal_plus_7
+labels:
+- close5d
+- open5d
 production_approved: false
 report: PROJECT.md
-report_publisher: scripts/publish_action_review_v59.py
+report_publisher: scripts/publish_full_rebuild_v60.py
 report_reading_copy: docs/PROJECT.html
+report_evidence: data/processed/a_share_full_rebuild_v60
+release: data/processed/a_share_audited_research_v60/release.json
+logical_data_release: data/processed/a_share_end_to_end_v60/data_release.json
+delivery_release: data/processed/a_share_full_rebuild_v60/delivery_release.json
+minute_quality_release: data/processed/a_share_full_rebuild_v60/minute_quality_release.json
 pending_data_revision:
-  required: true
-  entry: scripts/run_action_review_v59.py
-  evidence: data/processed/a_share_actions_v59
-  reason: Confirmed 2616 missing historical daily rows for sh.600387; candidate dates,
-    daily/minute scales, 61 factors and six labels rebuilt separately. Full cross-section
-    transforms, model fits and account replays require a new version before promotion.
-  candidate_registry: data/processed/a_share_actions_v59/registry/distributions_working.parquet
-  candidate_daily_overlay: data/processed/a_share_actions_v59/daily_patch/daily.parquet
-  existing_fits_and_replays_describe_original_snapshot_only: true
+  required: false
+  merged_daily_rows: 2616
+  all61_factors_recomputed: true
+  six_labels_recomputed: true
+  full_cross_section_transforms_rebuilt: true
+  old_models_or_forecasts_reused: false
   holdout_outcomes_accessed: false
-report_evidence: data/processed/a_share_entitlements_v56
-release: data/processed/a_share_audited_research_v54/release.json
 holdout:
   start_inclusive: '2025-01-01'
   current_matrix_accessed: false
@@ -62,40 +66,23 @@ legacy_reference:
 holding_reference: Shared cash, five target sleeves, top200/retain400, 10 percent
   resize buffer, persistent target differences and net market orders; no forced gross
   round trip
-label_exit: signal_plus_6
-pressure_reference: data/processed/a_share_audited_research_v49/backtests
-labels:
-- close5d
-- open5d
-logical_data_release: data/processed/a_share_end_to_end_v55/data_release.json
 corporate_action_basis: Raw-price physical shareholder ledger for primary backtests;
   reference-adjusted prices retained for factors and labels only
 execution_rebuild:
-  required: true
+  required: false
   protocol: config/physical_entitlements_v56.yaml
-  evidence: data/processed/a_share_entitlements_v56
-  proxy_replays_superseded: true
-  models_reusable: false
-  pilot_accounts_independently_audited: 4
-  core_matrix_accounts: 130
-  prior_core_matrix_arithmetic_passed: 130
-  terminal_only_core_matrix_arithmetic_passed: 130
-  current_core_replay_required: true
-  current_core_matrix_arithmetic_passed: 130
+  evidence: data/processed/a_share_entitlements_v60
+  current_snapshot: data/processed/a_share_physical_replays_v61/snapshot_6bcff3a9846922d7
+  fits_retrained: 958
+  full_long_only_comparison_accounts: 638
   current_full_matrix_arithmetic_passed: 638
   current_full_ledger_hashes_verified: 8294
   current_full_stale_inventory_candidates: 0
-  current_snapshot: data/processed/a_share_physical_replays_v58_working/snapshot_ce1f67d10bb61675
-  withdrawn_schedule_reviews: data/processed/a_share_entitlements_v56/withdrawn_distribution_schedules.json
-  exact_rights_terms: data/processed/a_share_entitlements_v56/rights_exact_terms_candidate.json
-  prior_full_comparison_finished: 638
-  prior_full_comparison_arithmetic_passed: 623
-  prior_full_comparison_withdrawn_schedule_review_required: 15
-  reviewed_terminal_date_repairs: 3
-  corrected_replay_root: data/processed/a_share_physical_replays_v58_working
-  terminal_overlay: data/processed/a_share_entitlements_v56/closure_reviews/closure_notices.csv
-  signal_no_buy_sets_identical_all_1212_sessions: true
-  terminal_policy: Financial delisting long value zero only after both actual exit and
-    public information availability; short liabilities carried; no merger zeroing
-  full_long_only_comparison_accounts: 638
+  all_old_account_results_superseded: true
+  auction_capacity_observed: false
+  investor_specific_dividend_tax_included: false
+  special_reorganization_and_borrow_contracts_certified: false
   primary_performance_accepted: false
+  share_exchange_registry: data/processed/a_share_entitlements_v61/share_exchanges.json
+  merger_contract: config/share_exchanges_v61.yaml
+  model_inputs_unchanged_by_ledger_revision: true
