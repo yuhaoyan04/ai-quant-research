@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from index_build.decision_ledger import assert_roster_matches_basket, verified_weekly_baskets, weekly_input_proof
+from index_build.decision_ledger import NATIVE_DIGEST, assert_roster_matches_basket, verified_weekly_baskets, weekly_input_proof
 from index_build.governance import AdmissionError, require_archive_coverage
 from index_build.weekly_enhancement import WEEKLY, rebalance_dates, risk_bound, scores_known_before
 from build_factor_risk import PROJECT, STOCKS, TRADING_YEAR
@@ -241,11 +241,18 @@ def main():
             parser.error(str(error))
     args.output.mkdir(parents=True)
     cfg = json.loads((PROJECT / "config/research-v1.json").read_text())
-    basket, f, names, official = benchmark(args.index)
+    basket, f, names, official = benchmark(args.index, target_cutoff=END if args.weekly_only else None)
     basket = basket.loc[basket["risk_date"].between(START, END)]
-    official = official.loc[official.index <= END]
+    if official is not None:
+        official = official.loc[official.index <= END]
     monthly = set(basket["risk_date"])
+    direct_roster = args.weekly_only and NATIVE_DIGEST in proof
     if args.weekly_only:
+        admitted = verified_weekly_baskets(args.weekly_receipts, args.receipt_files, proof["weekly_receipts_sha256"])
+        if direct_roster:
+            from bind_opening_roster import read_native_roster
+            basket, f, names, monthly = read_native_roster(args.readiness_ledger, proof[NATIVE_DIGEST], admitted,
+                                                          stored, START, END, basket)
         if rebalance_dates(stored, min(monthly), END) != expected:
             raise AdmissionError("The historical basket does not cover the independently verified weekly calendar")
     else:
@@ -254,11 +261,10 @@ def main():
     anchors = [stored[stored.get_loc(d) - 1] for d in extra]
     features, prices, sessions = load_market(basket, anchors, replay_start=min(monthly))
     sessions = sessions[sessions <= END]
-    weekly, f = dated_weekly_rosters(basket, prices, sessions, f, extra)
+    weekly, f = (basket, f) if direct_roster else dated_weekly_rosters(basket, prices, sessions, f, extra)
     records, _ = signal_rows(weekly, features, prices, sessions, f, names, sample_until=min(monthly),
                              strict_prior=args.weekly_only)
     if args.weekly_only:
-        admitted = verified_weekly_baskets(args.weekly_receipts, args.receipt_files, proof["weekly_receipts_sha256"])
         for day, _, roster, *_ in records:
             if day in expected:
                 assert_roster_matches_basket(day, roster, admitted[day])

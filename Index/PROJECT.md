@@ -135,3 +135,5 @@ $Q_i(s)$ 为拟委托金额，$L_i$ 为用滞后流动性数据估计的成交�
 145 期是月末研究档案，覆盖 2014-10-31 至 2026-10-30 的权重截面。完整性只核对 1,000 只成分、正权重和合计。委托还需要两条独立证据：同一份权重在当时 09:15 前已可取得，以及下单日开盘生效的完整名单。21 个定期调样日已用公告增删清单和下一份收盘快照核对一致，另核实了 2 次临时调样。月中公告能证明何时换股，下一份快照用于事后核对。 [逐期缺口](enhancement/analysis/csi1000-readiness-repair-v1/monthly_receipt_gaps.csv) · [调样证据](enhancement/analysis/csi1000-readiness-repair-v1/official_membership_events.csv)
 
 原估值检查跨月固定使用旧名单，把庞大集团、中银绒业和广汇汽车在调出后仍纳入报价检查。本轮按 2023-06-12、2024-08-07 和 2024-08-26 的官方时点切换成分，核验了新增的 1,425 条证券日行情。两期恢复通过，指数估值覆盖从 143/145 提升到 145/145。仍持有已退市证券的交易账户需要独立的终止估值或处置证据。 [修复核验结果](enhancement/analysis/csi1000-readiness-repair-v1/summary.json)
+
+增加原始次日开盘权重导入后，可直接读取发行人的工作簿和配套标志文件。先核对文件大小、行数、校验和、有效日以及调整市值，再核对独立生效名单与原始交付记录。文件生成时间和收到时间分别留档。验收后，周频入口直接用获准的真实篮子配风险输入。用 CIIS 公开的沪深300样例验证了原件格式，当前尚无符合这些条件的 000852 历史交付件进入台账。去重后的采购清单涵盖 145 个月末档案、26 个已登记调样日期和研究期 256 个周频开盘，共 383 个日期。 [原件核验与覆盖](enhancement/analysis/csi1000-native-opening-v1/summary.json) · [日期清单](enhancement/analysis/csi1000-native-opening-v1/requested_deliveries.csv) · [授权交付说明](https://www.ciis.com.hk/hongkong/sc/idata/csifundamentaldata/index.shtml)

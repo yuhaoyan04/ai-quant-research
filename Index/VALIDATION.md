@@ -68,3 +68,18 @@
 时间回执为 JSON，含 `index_code, reference_date, execution_date, kind, first_observed_at, payload_sha256, source_url, observation_basis, evidence_file, evidence_sha256`。`evidence_file` 保存原始供应商交付记录或当时的存档凭证。时间用带时区的 ISO 格式，早于执行日上海时间 09:15。收盘权重还需在参考日收盘后取得。开盘参考权重与收盘权重属于不同的交付类型，应保留各自的文件及时间。 [官方交付类型](https://www.ciis.com.hk/hongkong/sc/idata/csifundamentaldata/index.shtml)
 
 正式周频入口按交易所日历核对研究区间所需的月末档案，并核对每个周频决定的成员和权重。月中换样后，过期篮子无法通过逐周比对。
+
+### 次日开盘原件
+
+将指数发行人或授权供应商的 `000852weightnextdayYYYYMMDD.xls`、同名 `.flg`、交付记录和独立生效名单留在同一审核目录。文件名日期为生成交易日，工作簿生效日为下一交易日。可使用 [所需日期清单](enhancement/analysis/csi1000-native-opening-v1/requested_deliveries.csv) 划分月末、调样与周频三类需求。各类日期可重叠。
+
+`deliveries.csv` 每行包含 `effective_date, workbook, workbook_sha256, flag, flag_sha256, receipt, receipt_sha256`。路径相对审核目录。JSON 回执应包含以下字段。
+
+| 字段 | 证据 |
+| --- | --- |
+| `index_code, effective_date, workbook_sha256, flag_sha256` | 将回执与原件及对应日期绑定 |
+| `first_observed_at, delivery_evidence, delivery_evidence_sha256` | 带时区的首次可用时点及原始交付记录 |
+| `membership, membership_sha256, membership_observed_at` | 独立生效名单 CSV 及其首次可用时点，CSV 字段为 `index_code, effective_date, instrument_id` |
+| `membership_evidence, membership_evidence_sha256` | 该名单的原始公告、交付或留档证据 |
+
+回执和名单须早于执行日 09:15。生效日期、原件标志、独立名单与权重市值会逐项核对。月内发生调整时，使用对应生效日的原件维护成员，并对窗口末名单及日行情复核。仅在估值也通过后提升正式标志。供应商许可和原始交付日志保留在审核目录。公开样例评估格式与计算一致性。 [CIIS 产品与授权说明](https://www.ciis.com.hk/hongkong/sc/idata/csifundamentaldata/index.shtml)

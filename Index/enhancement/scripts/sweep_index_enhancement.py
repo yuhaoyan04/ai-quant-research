@@ -41,12 +41,17 @@ MAX_SHARE = .05
 HORIZON = 20
 
 
-def benchmark(index):
+def benchmark(index, *, target_cutoff=None):
     if index == "000852":
-        stocks = pd.read_parquet(PRIMARY_RISK / "stock_inputs.parquet")
+        filters = [("risk_date", "<=", target_cutoff)] if target_cutoff else None
+        stocks = pd.read_parquet(PRIMARY_RISK / "stock_inputs.parquet", filters=filters)
         with np.load(PRIMARY_RISK / "factor_covariances.npz") as f:
-            cov = dict(zip(f["risk_dates"], f["covariance_daily"], strict=True))
+            dates = f["risk_dates"]
+            mask = dates <= target_cutoff if target_cutoff else np.ones(len(dates), dtype=bool)
+            cov = dict(zip(dates[mask], f["covariance_daily"][mask], strict=True))
             factor_names = list(f["factors"])
+        if target_cutoff is not None:
+            return stocks, cov, factor_names, None
         series = pd.read_csv(PROJECT / "data/baseline/csi1000-20261125/daily_benchmark.csv")
         reference = series.set_index("trade_date")["official_total_return"]
         return stocks, cov, factor_names, reference

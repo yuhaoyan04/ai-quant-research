@@ -10,6 +10,7 @@ import pandas as pd
 from audit_csi1000_recovery import instrument, read_book, read_changes
 from check_historical_inputs import INCEPTION, file_hash, input_data, maintenance_scope
 from index_build.csi1000_history import load_event_inputs
+from index_build.csi_opening_delivery import read_deliveries
 from index_build.governance import READINESS_FLAGS, audit_archive, read_archive
 from index_build.readiness_evidence import apply_monthly_receipts
 from index_paths import REPLICATION, WORKSPACE
@@ -104,11 +105,14 @@ def member_path(start, end, sessions, initial, events):
     return dates, changes
 
 
-def verify_window_prices(path, source, days):
+def verify_window_prices(directory, source, days, weight_as_of):
     keys = ["trade_date", "instrument_id"]
     pairs = pd.DataFrame(((day, sid) for day, members in days.items() for sid in sorted(members)), columns=keys)
-    old = pd.read_parquet(path, columns=[*keys, "price_audit_status"],
-                          filters=[("index_code", "=", CODE), ("weight_as_of", "=", min(days))])
+    old = pd.concat([
+        pd.read_parquet(directory / f"readiness/prices_{year}.parquet", columns=[*keys, "price_audit_status"],
+                        filters=[("index_code", "=", CODE), ("weight_as_of", "=", weight_as_of)])
+        for year in sorted({day[:4] for day in days})
+    ])
     existing = pairs.merge(old, on=keys, how="left", validate="one_to_one")
     sufficient = existing.price_audit_status.isin(
         ["verified_proportional_price", "reported_no_trade", "documented_suspension", "legacy_proportional_link_verified"])
@@ -125,7 +129,51 @@ def verify_window_prices(path, source, days):
     return marks.loc[~good], int(good.sum())
 
 
-def repair(directory, source_release, archive_receipts, output):
+def audit_native_windows(ledger, native, events, close_snapshots, sessions, last_session, directory, daily):
+    result = ledger.copy()
+    result["weight_basis"] = "archived_close"
+    month_rows = result.loc[result.index_code.eq(CODE)].sort_values("execution_date")
+    following = month_rows.shift(-1)
+    official_events = set(events.effective_date)
+    by_day = {day: set(frame.instrument_id) for day, frame in native.items()}
+    checks = []
+    for row in month_rows.loc[month_rows.execution_date.isin(native)].itertuples():
+        start = row.execution_date
+        following_row = following.loc[row.Index]
+        if pd.notna(following_row.execution_date):
+            available = sessions[(sessions >= start) & (sessions < following_row.execution_date)]
+            closed = following_row.signal_date
+        else:
+            available = sessions[(sessions >= start) & (sessions <= last_session)]
+            observed = [day for day in close_snapshots if start <= day <= last_session]
+            closed = max(observed, default=None)
+        needed = sorted(official_events.intersection(available) - by_day.keys())
+        result.loc[row.Index, ["weight_basis", *list(READINESS_FLAGS)[:3]]] = [
+            "issuer_next_open", True, True, True,
+        ]
+        members, preceding = None, None
+        days, missing_transition_dates = {}, []
+        for day in available:
+            updated = by_day.get(day, members)
+            if (members is not None and updated != members and day not in official_events
+                    and preceding not in by_day):
+                missing_transition_dates.append(day)
+            members, preceding = updated, day
+            days[day] = members
+        matched_close = closed in days and closed in close_snapshots and days[closed] == close_snapshots[closed]
+        pending = None
+        if not needed and not missing_transition_dates and matched_close:
+            unresolved, _ = verify_window_prices(directory, daily, days, row.signal_date)
+            pending = len(unresolved)
+        result.at[row.Index, "price_checks_passed"] = pending == 0
+        result.at[row.Index, "unresolved_price_rows"] = pending if pending is not None else pd.NA
+        checks.append({"execution_date": start, "missing_change_deliveries": needed,
+                       "missing_transition_dates": missing_transition_dates,
+                       "matches_next_closed_basket": matched_close, "unresolved_price_rows": pending})
+    return result, checks
+
+
+def repair(directory, source_release, archive_receipts, output, official_deliveries=None):
     daily = source_release.with_name("history.parquet")
     version = json.loads(source_release.read_bytes())
     daily_sha = file_hash(daily)
@@ -134,7 +182,7 @@ def repair(directory, source_release, archive_receipts, output):
             or daily_sha != version["files"][f'{version["dataset"]}/history.parquet']):
         raise ValueError("Reference history does not match its audited release")
     index, schedule, weights, sessions = input_data(directory)
-    _, schedule = maintenance_scope(index, schedule)
+    index, schedule = maintenance_scope(index, schedule)
     sessions = pd.Index(sessions)
     original = directory / "readiness/readiness_calendar.csv"
     ledger = read_archive(original.read_bytes())
@@ -156,8 +204,7 @@ def repair(directory, source_release, archive_receipts, output):
         days, used = member_path(row.signal_date, next_row.execution_date, sessions, snapshots[row.signal_date], events)
         if not used or days[next_row.signal_date] != snapshots[next_row.signal_date]:
             continue
-        archive_price = directory / f"readiness/prices_{row.signal_date[:4]}.parquet"
-        unresolved, new_marks = verify_window_prices(archive_price, daily, days)
+        unresolved, new_marks = verify_window_prices(directory, daily, days, row.signal_date)
         remaining.extend(unresolved.assign(weight_as_of=row.signal_date).to_dict("records"))
         ledger.at[row.Index, "unresolved_price_rows"] = len(unresolved)
         ledger.at[row.Index, "price_checks_passed"] = unresolved.empty
@@ -168,8 +215,21 @@ def repair(directory, source_release, archive_receipts, output):
     original_counts = audit_archive(original)["indices"]
     if archive_receipts is not None:
         ledger = apply_monthly_receipts(ledger, weights, archive_receipts)
+    native = read_deliveries(official_deliveries, sessions) if official_deliveries is not None else {}
+    if official_deliveries is not None and not native:
+        raise ValueError("The supplied native delivery directory contains no approved files")
+    if native:
+        last_session = index.loc[index.index_code.eq(CODE), "trade_date"].max()
+        ledger, native_checks = audit_native_windows(ledger, native, public, snapshots, sessions, last_session,
+                                                     directory, daily)
+    else:
+        native_checks = []
     ledger["ready"] = ledger[list(READINESS_FLAGS)].all(axis=1)
     output.mkdir(parents=True)
+    if native:
+        filename = output / "verified_native_opening_weights.parquet"
+        pd.concat(native.values(), ignore_index=True).to_parquet(filename, index=False)
+        ledger["native_opening_weights_sha256"] = file_hash(filename)
     ledger.to_csv(output / "readiness_calendar.csv", index=False)
     public.to_csv(output / "official_membership_events.csv", index=False)
     unresolved_periods = ledger.loc[ledger.index_code.eq(CODE) & ~ledger.ready].copy()
@@ -181,6 +241,7 @@ def repair(directory, source_release, archive_receipts, output):
     result = {"old_readiness_sha256": file_hash(original), "audited_history_sha256": daily_sha,
               "before": original_counts, "after": after, "valuation_rechecks": repaired,
               "official_event_membership": public.membership_status.value_counts().to_dict(),
+              "native_valuation_checks": native_checks,
               "weekly_strategy_has_been_replayed": False}
     (output / "summary.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
     return result
@@ -191,9 +252,11 @@ def main():
     parser.add_argument("--inception", type=Path, default=INCEPTION)
     parser.add_argument("--release", type=Path, default=SOURCE / "release.json")
     parser.add_argument("--monthly-receipts", type=Path)
+    parser.add_argument("--official-deliveries", type=Path, help="Original 000852 next-opening workbooks and receipts")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    print(json.dumps(repair(args.inception, args.release, args.monthly_receipts, args.output), ensure_ascii=False, indent=2))
+    print(json.dumps(repair(args.inception, args.release, args.monthly_receipts, args.output,
+                            args.official_deliveries), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

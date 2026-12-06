@@ -77,7 +77,7 @@ def peer_variance(rows, variance):
     return peer.fillna(sector).fillna(values.median()).to_numpy()
 
 
-def risk_inputs(path, dates, alias):
+def risk_inputs(path, dates, alias, *, research_end=None):
     with np.load(path / "factor_covariances.npz") as archive:
         names = list(archive["factors"])
         calendar = list(archive["risk_dates"])
@@ -86,14 +86,26 @@ def risk_inputs(path, dates, alias):
     rows = {date: read_stock_risk(path, date, alias) for date in dates}
     ids = pd.Index(sorted(set().union(*(set(frame["security_id"]) for frame in rows.values()))))
     estimators = {h: SpecificRisk(h, ids) for h in (40, 60, 252)}
-    full_days = pd.Index(pd.read_csv(path / "fit_diagnostics.csv")["trade_date"])
+    diagnostics = pd.read_csv(path / "fit_diagnostics.csv", usecols=["trade_date", "fit_rows"])
+    full_days = pd.Index(diagnostics["trade_date"])
+    if research_end is not None:
+        if max(dates) > research_end or not full_days.is_monotonic_increasing:
+            raise ValueError("The dated risk input exceeds the research window or lacks an ordered calendar")
+        full_days = full_days[full_days <= research_end]
+        fitted = diagnostics.loc[diagnostics.trade_date.le(research_end) & diagnostics.fit_rows.gt(0), "trade_date"]
+        raw_factors = pd.read_csv(path / "factor_returns.csv", nrows=len(fitted))
+        if raw_factors.trade_date.tolist() != fitted.tolist():
+            raise ValueError("Factor returns and dated fit diagnostics disagree")
+    else:
+        raw_factors = pd.read_csv(path / "factor_returns.csv")
     full_days = full_days.append(pd.Index([max(dates)])).drop_duplicates().sort_values()
-    f = pd.read_csv(path / "factor_returns.csv").set_index("trade_date")[names].reindex(full_days)
+    f = raw_factors.set_index("trade_date")[names].reindex(full_days)
     f_by_date = factor_forecasts(f, dates)
     d_by_date = {}
     for year, sessions in pd.Series(full_days, index=full_days).groupby(full_days.str[:4]):
         file = path / "realized_residuals" / f"{year}.parquet"
-        trades = pd.read_parquet(file, columns=["trade_date", "security_id", "residual_return"])
+        filters = [("trade_date", "<=", research_end)] if research_end is not None else None
+        trades = pd.read_parquet(file, columns=["trade_date", "security_id", "residual_return"], filters=filters)
         daily = iter(trades.loc[trades["security_id"].isin(ids)].groupby("trade_date", sort=True))
         pending = next(daily, None)
         for date in sessions:

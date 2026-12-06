@@ -1,0 +1,19 @@
+{
+  "monthly_archive": 145,
+  "official_change": 26,
+  "weekly_order": 256,
+  "native_delivery_and_membership_verified": 0,
+  "distinct_requested_dates": 383,
+  "monthly_archive_matched": 0,
+  "official_format_example": {
+    "index_code": "000300",
+    "effective_date": "2026-07-24",
+    "rows": 300,
+    "flag_generation_at": "2026-07-23T16:08:23+08:00",
+    "weight_sum_pct": 99.995,
+    "workbook_sha256": "2be14deb3a56b3278210f1a27fb9b284b8b8767e26c2827eb1deb3bef473cb5f",
+    "flag_sha256": "8563e64c133353e7aa2cc62e45f8d731d152fb23b5fd3c885a8dcb499fc0c650",
+    "delivery_time_verified": false,
+    "applicable_to_csi1000": false
+  }
+}

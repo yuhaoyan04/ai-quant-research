@@ -10,9 +10,13 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
-from .governance import AdmissionError, assert_basket, assert_decision_inputs, utc
+from .governance import AdmissionError, assert_basket, assert_decision_inputs, read_archive, utc
 from .readiness_evidence import checked_file
-from .weekly_enhancement import rebalance_dates
+from .weekly_enhancement import WEEKLY, rebalance_dates
+
+
+NATIVE_BASKETS = "verified_native_opening_weights.parquet"
+NATIVE_DIGEST = "native_opening_weights_sha256"
 
 
 def weekly_input_proof(calendar_path, readiness, ledger, files, first, last):
@@ -24,9 +28,21 @@ def weekly_input_proof(calendar_path, readiness, ledger, files, first, last):
     if scoped.empty:
         raise AdmissionError("The exchange calendar does not cover the study dates")
     expected = rebalance_dates(calendar, scoped[0], scoped[-1])
+    readiness_bytes = readiness.read_bytes()
     proof = {"calendar_sha256": sha256(payload).hexdigest(),
-             "readiness_sha256": sha256(readiness.read_bytes()).hexdigest(),
+             "readiness_sha256": sha256(readiness_bytes).hexdigest(),
              "weekly_receipts_sha256": verify_weekly_receipts(ledger, files, expected)}
+    archive = read_archive(readiness_bytes)
+    selected = archive.loc[archive.index_code.eq(WEEKLY.index_code) & archive.execution_date.between(scoped[0], scoped[-1])]
+    if "weight_basis" in selected and selected.weight_basis.eq("issuer_next_open").any():
+        if NATIVE_DIGEST not in selected:
+            raise AdmissionError("Native opening monthly entries lack an approved input digest")
+        claims = selected.loc[selected.weight_basis.eq("issuer_next_open"), NATIVE_DIGEST]
+        if claims.isna().any() or claims.nunique() != 1:
+            raise AdmissionError("Native opening monthly entries require one approved input digest")
+        expected_hash = claims.iloc[0]
+        checked_file(readiness.resolve().parent, NATIVE_BASKETS, expected_hash)
+        proof[NATIVE_DIGEST] = expected_hash
     return calendar, expected, proof
 
 
