@@ -3,8 +3,19 @@ from hashlib import sha256
 import pandas as pd
 import pytest
 
-from index_build.decision_ledger import verify_weekly_receipts
+from index_build.decision_ledger import assert_roster_matches_basket, verify_weekly_receipts
 from index_build.governance import AdmissionError, INPUT_KINDS
+
+
+def test_weekly_roster_cannot_keep_a_stock_removed_since_month_end():
+    admitted = pd.Series([.6, .4], index=["retained", "incoming"])
+    stale = pd.DataFrame({"benchmark_weight": [.6, .4]}, index=["retained", "removed"])
+    with pytest.raises(AdmissionError, match="differs from the admitted weekly basket"):
+        assert_roster_matches_basket("2024-08-12", stale, admitted)
+    wrong_weights = pd.DataFrame({"benchmark_weight": [.7, .3]}, index=admitted.index)
+    with pytest.raises(AdmissionError, match="differs from the admitted weekly basket"):
+        assert_roster_matches_basket("2024-08-12", wrong_weights, admitted)
+    assert_roster_matches_basket("2024-08-12", admitted.iloc[::-1].to_frame("benchmark_weight"), admitted)
 
 
 def test_weekly_receipts_require_every_session_early_availability_and_original_bytes(tmp_path):

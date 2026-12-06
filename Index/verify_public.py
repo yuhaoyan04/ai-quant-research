@@ -10,12 +10,14 @@ from subprocess import run
 import sys
 
 import pandas as pd
+from index_build.governance import audit_archive
 
 
 ROOT = Path(__file__).resolve().parent
 SYNTHETIC = ROOT / "enhancement/analysis/csi1000-weekly-cost-aware-v2/synthetic.csv"
 CAPACITY = ROOT / "enhancement/analysis/csi1000-opening-capacity-v1/synthetic_capacity.csv"
 PHYSICAL = ROOT / "enhancement/analysis/csi1000-physical-weekly-v1/synthetic_weekly.csv"
+READINESS = ROOT / "enhancement/analysis/csi1000-readiness-repair-v1/readiness_calendar.csv"
 
 
 def main():
@@ -40,6 +42,8 @@ def main():
     run([sys.executable, "enhancement/scripts/check_physical_weekly.py", "--output", str(physical)],
         cwd=ROOT, check=True, env=env)
     pd.testing.assert_frame_equal(pd.read_csv(physical), pd.read_csv(PHYSICAL), rtol=1e-11, atol=1e-7)
+    if audit_archive(READINESS) != json.loads((ROOT / "dashboard/readiness.json").read_bytes()):
+        raise ValueError("Dashboard readiness differs from the published archive ledger")
     run([sys.executable, "dashboard/build.py", "--check"], cwd=ROOT, check=True, env=env)
     inputs = [
         "requirements.lock", "PROJECT.md", "TECHNICAL_DESIGN.md", "dashboard/evidence.json",
@@ -54,6 +58,7 @@ def main():
         SYNTHETIC.relative_to(ROOT).as_posix(),
         CAPACITY.relative_to(ROOT).as_posix(),
         PHYSICAL.relative_to(ROOT).as_posix(),
+        READINESS.relative_to(ROOT).as_posix(),
         "enhancement/analysis/csi1000-physical-weekly-v1/auction_coverage.json",
         "../A-Share/config/intraday_backtest.yaml", "../A-Share/src/quant_research/intraday_backtest.py",
         "../A-Share/src/quant_research/physical_entitlements.py", "../A-Share/src/quant_research/rights_subscriptions.py",

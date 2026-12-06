@@ -5,7 +5,7 @@
 
 一个项目覆盖历史指数复现、独立指数编制和指数增强。先复现可核验的被动基线，再比较信号、风险模型、配权、执行和成本。
 
-中证1000在已核验的近期全收益窗口内，年化跟踪误差为 **0.118%**。指数增强按周打分并调仓。2022–2024 年的历史周频双尾策略在单边 10 bp 下，对同日调仓的被动组合取得 **2.01** 主动 Sharpe。该回放包含月度更新日。当前归档的 **404** 个调仓窗口有 **0** 个满足全部正式回放条件，主要缺口是委托前权重可用性的证据。
+中证1000在已核验的近期全收益窗口内，年化跟踪误差为 **0.118%**。指数增强按周打分并调仓。2022–2024 年的历史周频双尾策略在单边 10 bp 下，对同日调仓的被动组合取得 **2.01** 主动 Sharpe。该回放包含月度更新日。两条指数合计 **404** 期月末研究档案，正式回放准入为 **0** 期。中证1000的 **145** 期估值均已通过，主要缺口是委托前权重回执和开盘生效名单。
 
 **面试展示路径。** 先看报告的指数误差修复，再在看板切换 2024 年和不同费率，最后用公开验证命令复跑合成账户。技术选型表可追到风险对照、成交假设和逐周回执实现。
 
@@ -61,7 +61,7 @@ SETUPTOOLS_USE_DISTUTILS=local .venv/bin/python -m pip install --no-build-isolat
 从 Index 目录执行。当前归档会在准入阶段返回退出码 2。通过后可使用同一份冻结目标分别运行主规格和成本约束候选。
 
 ~~~bash
-index_ledger=enhancement/data/inception/20261125/readiness/readiness_calendar.csv
+index_ledger=enhancement/analysis/csi1000-readiness-repair-v1/readiness_calendar.csv
 index_targets=enhancement/analysis/csi1000-weekly-v1-targets
 index_receipts=enhancement/data/weekly_receipts/receipts.csv
 index_receipt_files=enhancement/data/weekly_receipts/source
@@ -130,3 +130,14 @@ PYTHONPATH="../A-Share/src${PYTHONPATH:+:$PYTHONPATH}" \
 ~~~
 
 补充研究日期可用 `download_opening_tapes.py --dates 2023-01-03 2024-01-02 2024-12-30 --output enhancement/data/level2-auction-extra-source-v1` 获取固定版本原始逐笔文件。将新目录传给同一抽取脚本，再用 `audit_physical_coverage.py` 汇总覆盖、开盘容量与尚缺的权重证据。
+
+### 修复月末归档准入
+
+从长期归档和中证指数公告重新核对成分路径，将修复结果输出到新目录。
+
+~~~bash
+.venv/bin/python enhancement/scripts/repair_csi1000_readiness.py \
+  --output enhancement/data/csi1000-monthly-readiness-v2
+~~~
+
+若已取得有可用时点记录的历史文件，为同一命令加 `--monthly-receipts /data/reviewed-monthly-receipts`。输出包含可用于回放门禁的 `readiness_calendar.csv`、官方调样证据和逐期缺口。严格周频入口还会核对每周模型实际使用的篮子和权重。 [月度回执格式](VALIDATION.md#月末档案回执)

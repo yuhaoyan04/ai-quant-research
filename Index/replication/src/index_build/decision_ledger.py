@@ -3,12 +3,15 @@
 from datetime import time
 from hashlib import file_digest, sha256
 from io import BytesIO
+import json
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import numpy as np
 import pandas as pd
 
-from .governance import AdmissionError, assert_decision_inputs, utc
+from .governance import AdmissionError, assert_basket, assert_decision_inputs, utc
+from .readiness_evidence import checked_file
 from .weekly_enhancement import rebalance_dates
 
 
@@ -54,3 +57,28 @@ def verify_weekly_receipts(ledger: Path, files: Path, expected_dates) -> str:
             if verified[source] != row.source_sha256:
                 raise AdmissionError(f"Receipt checksum mismatch for {row.kind} on {day}")
     return sha256(payload).hexdigest()
+
+
+def verified_weekly_baskets(ledger: Path, files: Path, receipt_digest: str) -> dict:
+    """Read the actual basket values bound to the admitted weekly receipts."""
+    payload = ledger.read_bytes()
+    if sha256(payload).hexdigest() != receipt_digest:
+        raise AdmissionError("Weekly receipt bytes changed after verification")
+    rows = pd.read_csv(BytesIO(payload), dtype=str)
+    baskets = {}
+    for day, group in rows.groupby("execution_date"):
+        parcels = {}
+        for row in group.loc[group.kind.isin(["membership", "weights"])].itertuples(index=False):
+            source = checked_file(files.resolve(), row.source_file, row.source_sha256)
+            parcels[row.kind] = json.loads(source.read_bytes())
+        weights = pd.DataFrame(parcels["weights"])
+        assert_basket(weights, pd.Series(parcels["membership"], dtype=str))
+        baskets[day] = weights.set_index("security_id").weight.astype(float)
+    return baskets
+
+
+def assert_roster_matches_basket(day, roster, admitted):
+    candidate = roster["benchmark_weight"]
+    if (not candidate.index.is_unique or set(candidate.index) != set(admitted.index)
+            or not np.allclose(candidate, admitted.reindex(candidate.index), atol=1e-8, rtol=0)):
+        raise AdmissionError(f"The replay roster differs from the admitted weekly basket on {day}")

@@ -1,0 +1,405 @@
+index_code,signal_date,execution_date,source_symbol,source,source_path,snapshot_rows,snapshot_weight_sum_pct,complete_weight_snapshot,weight_publication_before_execution_verified,execution_membership_verified,signal_price_rows,execution_price_rows,unresolved_price_rows,price_checks_passed,ready
+000300,2005-04-29,2005-05-09,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2005.json,300,99.94,True,False,False,288,288,3026,False,False
+000300,2005-05-31,2005-06-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2005.json,300,99.9,True,False,False,286,299,3750,False,False
+000300,2005-06-30,2005-07-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2005.json,300,99.95,True,False,False,278,289,3655,False,False
+000300,2005-07-29,2005-08-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2005.json,300,99.92,True,False,False,288,285,3979,False,False
+000300,2005-08-31,2005-09-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2005.json,300,100.03,True,False,False,298,298,3818,False,False
+000300,2005-09-30,2005-10-10,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2005.json,300,100.06,True,False,False,285,277,2682,False,False
+000300,2005-10-31,2005-11-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2005.json,300,100.03000000000002,True,False,False,270,272,3518,False,False
+000300,2005-11-30,2005-12-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2005.json,300,100.01,True,False,False,268,271,3175,False,False
+000300,2005-12-30,2006-01-04,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2005.json,300,100.01,True,False,False,257,298,187,False,False
+000300,2006-01-25,2006-02-06,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2006.json,300,100.08,True,False,False,300,300,19,False,False
+000300,2006-02-28,2006-03-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2006.json,300,99.98,True,False,False,300,300,24,False,False
+000300,2006-03-31,2006-04-03,000300.SH,Juyuan weight snapshots archived in public research,source/juyuan_public_history/hs300-weight-snapshots.parquet,300,99.999,True,False,False,300,300,45,False,False
+000300,2006-04-28,2006-05-08,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2006.json,300,100.01,True,False,False,300,300,17,False,False
+000300,2006-05-31,2006-06-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2006.json,300,99.91,True,False,False,299,299,20,False,False
+000300,2006-06-30,2006-07-03,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2006.json,300,100.04,True,False,False,300,300,23,False,False
+000300,2006-07-31,2006-08-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2006.json,300,99.99,True,False,False,300,300,24,False,False
+000300,2006-08-31,2006-09-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2006.json,300,100.04,True,False,False,300,300,18,False,False
+000300,2006-09-29,2006-10-09,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2006.json,300,100.05,True,False,False,299,299,9,False,False
+000300,2006-10-31,2006-11-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2006.json,300,99.91,True,False,False,300,300,0,True,False
+000300,2006-11-30,2006-12-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2006.json,300,99.98,True,False,False,300,300,0,True,False
+000300,2006-12-29,2007-01-04,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2006.json,300,100.02,True,False,False,300,300,0,True,False
+000300,2007-01-31,2007-02-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2007.json,300,99.92,True,False,False,300,300,0,True,False
+000300,2007-02-28,2007-03-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2007.json,300,99.99,True,False,False,300,300,0,True,False
+000300,2007-03-30,2007-04-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2007.json,300,99.96,True,False,False,300,300,2,False,False
+000300,2007-04-30,2007-05-08,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2007.json,300,100.02,True,False,False,300,300,0,True,False
+000300,2007-05-31,2007-06-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2007.json,300,99.96,True,False,False,300,300,0,True,False
+000300,2007-06-29,2007-07-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2007.json,300,100.07,True,False,False,300,300,0,True,False
+000300,2007-07-31,2007-08-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2007.json,300,99.98,True,False,False,300,300,0,True,False
+000300,2007-08-31,2007-09-03,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2007.json,300,100.05,True,False,False,300,300,0,True,False
+000300,2007-09-28,2007-10-08,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2007.json,300,99.96,True,False,False,300,300,0,True,False
+000300,2007-10-31,2007-11-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2007.json,300,99.96,True,False,False,300,300,0,True,False
+000300,2007-11-30,2007-12-03,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2007.json,300,100.01,True,False,False,300,300,3,False,False
+000300,2007-12-28,2008-01-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2007.json,300,99.96,True,False,False,300,300,0,True,False
+000300,2008-01-31,2008-02-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2008.json,300,100.0,True,False,False,300,300,0,True,False
+000300,2008-02-29,2008-03-03,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2008.json,300,99.97,True,False,False,300,300,0,True,False
+000300,2008-03-31,2008-04-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2008.json,300,100.09,True,False,False,300,300,0,True,False
+000300,2008-04-30,2008-05-05,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2008.json,300,99.98,True,False,False,300,300,0,True,False
+000300,2008-05-30,2008-06-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2008.json,300,100.11,True,False,False,300,300,0,True,False
+000300,2008-06-30,2008-07-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2008.json,300,99.96,True,False,False,300,300,0,True,False
+000300,2008-07-31,2008-08-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2008.json,300,100.0,True,False,False,300,300,0,True,False
+000300,2008-08-29,2008-09-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2008.json,300,100.06,True,False,False,300,300,0,True,False
+000300,2008-09-26,2008-10-06,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2008.json,300,99.99,True,False,False,300,300,0,True,False
+000300,2008-10-31,2008-11-03,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2008.json,300,100.06,True,False,False,300,300,0,True,False
+000300,2008-11-28,2008-12-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2008.json,300,100.02,True,False,False,300,300,0,True,False
+000300,2008-12-31,2009-01-05,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2008.json,300,99.97,True,False,False,300,300,0,True,False
+000300,2009-01-23,2009-02-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2009.json,300,100.01000000000002,True,False,False,300,300,0,True,False
+000300,2009-02-27,2009-03-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2009.json,300,99.99,True,False,False,300,300,0,True,False
+000300,2009-03-31,2009-04-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2009.json,300,99.97,True,False,False,300,300,0,True,False
+000300,2009-04-30,2009-05-04,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2009.json,300,99.98,True,False,False,300,300,0,True,False
+000300,2009-05-27,2009-06-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2009.json,300,100.05,True,False,False,300,300,0,True,False
+000300,2009-06-30,2009-07-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2009.json,300,100.05,True,False,False,300,300,0,True,False
+000300,2009-07-31,2009-08-03,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2009.json,300,99.92,True,False,False,300,300,0,True,False
+000300,2009-08-31,2009-09-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2009.json,300,99.86,True,False,False,300,300,0,True,False
+000300,2009-09-30,2009-10-09,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2009.json,300,99.98,True,False,False,300,300,0,True,False
+000300,2009-10-30,2009-11-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2009.json,300,100.02,True,False,False,300,300,0,True,False
+000300,2009-11-30,2009-12-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2009.json,300,99.95000000000002,True,False,False,300,300,6,False,False
+000300,2009-12-31,2010-01-04,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2009.json,298,99.96,True,False,True,298,298,0,True,False
+000300,2010-01-29,2010-02-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2010.json,300,100.05,True,False,False,300,300,0,True,False
+000300,2010-02-26,2010-03-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2010.json,300,100.01,True,False,False,300,300,0,True,False
+000300,2010-03-31,2010-04-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2010.json,300,99.97,True,False,False,300,300,0,True,False
+000300,2010-04-30,2010-05-04,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2010.json,300,99.88,True,False,False,300,300,0,True,False
+000300,2010-05-31,2010-06-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2010.json,300,100.04,True,False,False,300,300,0,True,False
+000300,2010-06-30,2010-07-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2010.json,300,100.01,True,False,False,300,300,0,True,False
+000300,2010-07-30,2010-08-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2010.json,300,100.0,True,False,False,300,300,0,True,False
+000300,2010-08-31,2010-09-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2010.json,300,99.95,True,False,False,300,300,0,True,False
+000300,2010-09-30,2010-10-08,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2010.json,300,99.95,True,False,False,300,300,0,True,False
+000300,2010-10-29,2010-11-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2010.json,300,99.95,True,False,False,300,300,0,True,False
+000300,2010-11-30,2010-12-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2010.json,300,99.98,True,False,False,300,300,0,True,False
+000300,2010-12-31,2011-01-04,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2010.json,300,99.98,True,False,False,300,300,0,True,False
+000300,2011-01-31,2011-02-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2011.json,300,99.99,True,False,False,300,300,0,True,False
+000300,2011-02-28,2011-03-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2011.json,300,99.97,True,False,False,300,300,0,True,False
+000300,2011-03-31,2011-04-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2011.json,300,100.07,True,False,False,300,300,0,True,False
+000300,2011-04-29,2011-05-03,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2011.json,300,99.93,True,False,False,300,300,0,True,False
+000300,2011-05-31,2011-06-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2011.json,300,100.0,True,False,False,300,300,0,True,False
+000300,2011-06-30,2011-07-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2011.json,300,100.06,True,False,False,300,300,0,True,False
+000300,2011-07-29,2011-08-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2011.json,300,99.89,True,False,False,300,300,7,False,False
+000300,2011-08-31,2011-09-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2011.json,300,99.91,True,False,False,300,300,0,True,False
+000300,2011-09-30,2011-10-10,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2011.json,300,100.0,True,False,False,300,300,0,True,False
+000300,2011-10-31,2011-11-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2011.json,300,99.97,True,False,False,300,300,0,True,False
+000300,2011-11-30,2011-12-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2011.json,300,100.05,True,False,False,300,300,0,True,False
+000300,2011-12-30,2012-01-04,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2011.json,300,99.95,True,False,False,300,300,0,True,False
+000300,2012-01-31,2012-02-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2012.json,300,99.93,True,False,False,300,300,0,True,False
+000300,2012-02-29,2012-03-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2012.json,300,99.95,True,False,False,300,300,0,True,False
+000300,2012-03-30,2012-04-05,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2012.json,300,100.01000000000002,True,False,False,300,300,0,True,False
+000300,2012-04-27,2012-05-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2012.json,300,100.07,True,False,False,300,300,0,True,False
+000300,2012-05-31,2012-06-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2012.json,300,100.04,True,False,False,300,300,0,True,False
+000300,2012-06-29,2012-07-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2012.json,300,99.96,True,False,False,300,300,0,True,False
+000300,2012-07-31,2012-08-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2012.json,300,99.92,True,False,False,300,300,0,True,False
+000300,2012-08-31,2012-09-03,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2012.json,300,100.04,True,False,False,300,300,0,True,False
+000300,2012-09-28,2012-10-08,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2012.json,300,100.01,True,False,False,300,300,0,True,False
+000300,2012-10-31,2012-11-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2012.json,300,100.0,True,False,False,300,300,0,True,False
+000300,2012-11-30,2012-12-03,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2012.json,300,99.96,True,False,False,300,300,0,True,False
+000300,2012-12-31,2013-01-04,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2012.json,300,100.04,True,False,False,300,300,0,True,False
+000300,2013-01-31,2013-02-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2013.json,300,100.0,True,False,False,300,300,0,True,False
+000300,2013-02-28,2013-03-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2013.json,300,100.08,True,False,False,300,300,0,True,False
+000300,2013-03-29,2013-04-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2013.json,300,100.01000000000002,True,False,False,300,300,0,True,False
+000300,2013-04-26,2013-05-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2013.json,300,99.9,True,False,False,300,300,0,True,False
+000300,2013-05-31,2013-06-03,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2013.json,300,100.09,True,False,False,300,300,0,True,False
+000300,2013-06-28,2013-07-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2013.json,300,99.98999999999998,True,False,False,300,300,0,True,False
+000300,2013-07-31,2013-08-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2013.json,300,99.98000000000002,True,False,False,300,300,0,True,False
+000300,2013-08-30,2013-09-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2013.json,300,100.03,True,False,False,300,300,7,False,False
+000300,2013-09-30,2013-10-08,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2013.json,300,100.01,True,False,False,300,300,0,True,False
+000300,2013-10-31,2013-11-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2013.json,300,99.96,True,False,False,300,300,0,True,False
+000300,2013-11-29,2013-12-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2013.json,300,100.02,True,False,False,300,300,0,True,False
+000300,2013-12-31,2014-01-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2013.json,300,99.93,True,False,False,300,300,0,True,False
+000300,2014-01-30,2014-02-07,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2014.json,300,100.07999999999998,True,False,False,300,300,0,True,False
+000300,2014-02-28,2014-03-03,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2014.json,300,99.96,True,False,False,300,300,0,True,False
+000300,2014-03-31,2014-04-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2014.json,300,99.95,True,False,False,300,300,0,True,False
+000300,2014-04-30,2014-05-05,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2014.json,300,99.98,True,False,False,300,300,0,True,False
+000300,2014-05-30,2014-06-03,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2014.json,300,99.97,True,False,False,300,300,0,True,False
+000300,2014-06-30,2014-07-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2014.json,300,100.0,True,False,False,300,300,0,True,False
+000300,2014-07-31,2014-08-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2014.json,300,100.03,True,False,False,300,300,0,True,False
+000300,2014-08-29,2014-09-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2014.json,300,100.03,True,False,False,300,300,0,True,False
+000300,2014-09-30,2014-10-08,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2014.json,300,100.0001,True,False,False,300,300,0,True,False
+000300,2014-10-31,2014-11-03,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2014.json,300,100.00060000000002,True,False,False,300,300,0,True,False
+000300,2014-11-28,2014-12-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2014.json,300,100.11,True,False,False,300,300,0,True,False
+000300,2014-12-31,2015-01-05,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2014.json,300,99.97,True,False,False,300,300,5,False,False
+000300,2015-01-30,2015-02-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2015.json,300,100.06,True,False,False,300,300,0,True,False
+000300,2015-02-27,2015-03-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2015.json,300,99.93,True,False,False,300,300,0,True,False
+000300,2015-03-31,2015-04-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2015.json,300,100.02,True,False,False,300,300,0,True,False
+000300,2015-04-30,2015-05-04,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2015.json,300,100.04,True,False,False,300,300,16,False,False
+000300,2015-05-29,2015-06-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2015.json,300,99.98000000000002,True,False,False,300,300,0,True,False
+000300,2015-06-30,2015-07-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2015.json,300,99.995,True,False,False,300,300,0,True,False
+000300,2015-07-31,2015-08-03,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2015.json,300,99.994,True,False,False,300,300,0,True,False
+000300,2015-08-31,2015-09-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2015.json,300,100.004,True,False,False,300,300,0,True,False
+000300,2015-09-30,2015-10-08,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2015.json,300,100.003,True,False,False,300,300,0,True,False
+000300,2015-10-30,2015-11-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2015.json,300,99.999,True,False,False,300,300,0,True,False
+000300,2015-11-30,2015-12-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2015.json,300,100.002,True,False,False,300,300,2,False,False
+000300,2015-12-31,2016-01-04,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2015.json,300,99.992,True,False,False,300,300,0,True,False
+000300,2016-01-29,2016-02-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2016.json,300,100.002,True,False,False,300,300,0,True,False
+000300,2016-02-29,2016-03-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2016.json,300,99.992,True,False,False,300,300,0,True,False
+000300,2016-03-31,2016-04-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2016.json,300,100.004,True,False,False,300,300,0,True,False
+000300,2016-04-29,2016-05-03,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2016.json,300,100.005,True,False,False,300,300,0,True,False
+000300,2016-05-31,2016-06-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2016.json,300,99.999,True,False,False,300,300,0,True,False
+000300,2016-06-30,2016-07-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2016.json,300,100.0,True,False,False,300,300,0,True,False
+000300,2016-07-29,2016-08-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2016.json,300,99.999,True,False,False,300,300,0,True,False
+000300,2016-08-31,2016-09-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2016.json,300,100.0,True,False,False,300,300,0,True,False
+000300,2016-09-30,2016-10-10,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2016.json,300,99.999,True,False,False,300,300,0,True,False
+000300,2016-10-31,2016-11-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2016.json,300,99.993,True,False,False,300,300,0,True,False
+000300,2016-11-30,2016-12-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2016.json,300,99.999,True,False,False,300,300,0,True,False
+000300,2016-12-30,2017-01-03,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2016.json,300,100.003,True,False,False,300,300,0,True,False
+000300,2017-01-26,2017-02-03,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2017.json,300,99.996,True,False,False,300,300,11,False,False
+000300,2017-02-28,2017-03-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2017.json,300,100.003,True,False,False,300,300,0,True,False
+000300,2017-03-31,2017-04-05,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2017.json,300,100.004,True,False,False,300,300,0,True,False
+000300,2017-04-28,2017-05-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2017.json,300,99.99,True,False,False,300,300,0,True,False
+000300,2017-05-31,2017-06-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2017.json,300,100.004,True,False,False,300,300,0,True,False
+000300,2017-06-30,2017-07-03,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2017.json,300,99.999,True,False,False,300,300,0,True,False
+000300,2017-07-31,2017-08-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2017.json,300,100.004,True,False,False,300,300,0,True,False
+000300,2017-08-31,2017-09-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2017.json,300,99.997,True,False,False,300,300,0,True,False
+000300,2017-09-29,2017-10-09,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2017.json,300,100.002,True,False,False,300,300,0,True,False
+000300,2017-10-31,2017-11-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2017.json,300,100.011,True,False,False,300,300,0,True,False
+000300,2017-11-30,2017-12-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2017.json,300,99.998,True,False,False,300,300,0,True,False
+000300,2017-12-29,2018-01-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2017.json,300,99.997,True,False,False,300,300,0,True,False
+000300,2018-01-31,2018-02-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2018.json,300,99.994,True,False,False,300,300,0,True,False
+000300,2018-02-28,2018-03-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2018.json,300,99.99599999999998,True,False,False,300,300,0,True,False
+000300,2018-03-30,2018-04-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2018.json,300,99.995,True,False,False,300,300,0,True,False
+000300,2018-04-27,2018-05-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2018.json,300,99.995,True,False,False,300,300,0,True,False
+000300,2018-05-31,2018-06-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2018.json,300,99.995,True,False,False,300,300,0,True,False
+000300,2018-06-29,2018-07-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2018.json,300,100.001,True,False,False,300,300,0,True,False
+000300,2018-07-31,2018-08-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2018.json,300,99.997,True,False,False,300,300,0,True,False
+000300,2018-08-31,2018-09-03,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2018.json,300,99.996,True,False,False,300,300,0,True,False
+000300,2018-09-28,2018-10-08,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2018.json,300,99.998,True,False,False,300,300,0,True,False
+000300,2018-10-31,2018-11-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2018.json,300,100.006,True,False,False,300,300,0,True,False
+000300,2018-11-30,2018-12-03,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2018.json,300,100.004,True,False,False,300,300,0,True,False
+000300,2018-12-28,2019-01-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2018.json,300,100.0,True,False,False,300,300,0,True,False
+000300,2019-01-31,2019-02-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2019.json,300,100.007,True,False,False,300,300,0,True,False
+000300,2019-02-28,2019-03-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2019.json,300,100.007,True,False,False,300,300,0,True,False
+000300,2019-03-29,2019-04-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2019.json,300,100.001,True,False,False,300,300,0,True,False
+000300,2019-04-30,2019-05-06,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2019.json,300,99.991,True,False,False,300,300,0,True,False
+000300,2019-05-31,2019-06-03,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2019.json,300,99.994,True,False,False,300,300,0,True,False
+000300,2019-06-28,2019-07-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2019.json,300,99.999,True,False,False,300,300,0,True,False
+000300,2019-07-31,2019-08-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2019.json,300,100.009,True,False,False,300,300,0,True,False
+000300,2019-08-30,2019-09-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2019.json,300,100.003,True,False,False,300,300,0,True,False
+000300,2019-09-30,2019-10-08,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2019.json,300,100.003,True,False,False,300,300,0,True,False
+000300,2019-10-31,2019-11-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2019.json,300,100.002,True,False,False,300,300,0,True,False
+000300,2019-11-29,2019-12-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2019.json,300,99.996,True,False,False,300,300,0,True,False
+000300,2019-12-31,2020-01-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2019.json,300,99.996,True,False,False,300,300,0,True,False
+000300,2020-01-23,2020-02-03,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2020.json,300,99.991,True,False,False,300,300,0,True,False
+000300,2020-02-28,2020-03-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2020.json,300,99.997,True,False,False,300,300,0,True,False
+000300,2020-03-31,2020-04-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2020.json,300,99.995,True,False,False,300,300,0,True,False
+000300,2020-04-30,2020-05-06,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2020.json,300,100.005,True,False,False,300,300,0,True,False
+000300,2020-05-29,2020-06-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2020.json,300,100.009,True,False,False,300,300,0,True,False
+000300,2020-06-30,2020-07-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2020.json,300,100.006,True,False,False,300,300,0,True,False
+000300,2020-07-31,2020-08-03,000300.SH,DoltHub ts_index_weight,source/dolt/000300.SH-2020.json,300,100.007,True,False,False,300,300,0,True,False
+000300,2020-08-31,2020-09-01,000300.SH,DoltHub ts_index_weight,source/dolt/000300.SH-2020.json,300,100.001,True,False,False,300,300,0,True,False
+000300,2020-09-30,2020-10-09,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2020.json,300,99.994,True,False,False,300,300,0,True,False
+000300,2020-10-30,2020-11-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2020.json,300,100.002,True,False,False,300,300,0,True,False
+000300,2020-11-30,2020-12-01,000300.SH,Archived CSI-format workbook,https://web.archive.org/web/20201230095508id_/http://www.csindex.com.cn/uploads/file/autofile/closeweight/000300closeweight.xls,300,100.16,True,False,False,300,300,0,True,False
+000300,2020-12-31,2021-01-04,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2020.json,300,100.006,True,False,False,300,300,0,True,False
+000300,2021-01-29,2021-02-01,000300.SH,DoltHub ts_index_weight,source/dolt/000300.SH-2021.json,300,100.001,True,False,False,300,300,0,True,False
+000300,2021-02-26,2021-03-01,000300.SH,DoltHub ts_index_weight,source/dolt/000300.SH-2021.json,300,100.001,True,False,False,300,300,0,True,False
+000300,2021-03-31,2021-04-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2021.json,300,100.006,True,False,False,300,300,0,True,False
+000300,2021-04-30,2021-05-06,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2021.json,300,99.999,True,False,False,300,300,0,True,False
+000300,2021-05-31,2021-06-01,000300.SH,DoltHub ts_index_weight,source/dolt/000300.SH-2021.json,300,99.999,True,False,False,300,300,0,True,False
+000300,2021-06-30,2021-07-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2021.json,300,99.993,True,False,False,300,300,0,True,False
+000300,2021-07-30,2021-08-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2021.json,300,99.998,True,False,False,300,300,0,True,False
+000300,2021-08-31,2021-09-01,000300.SH,Juyuan weight snapshots archived in public research,source/juyuan_public_history/hs300-weight-snapshots.parquet,300,100.006,True,False,False,300,300,0,True,False
+000300,2021-09-30,2021-10-08,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2021.json,300,99.993,True,False,False,300,300,0,True,False
+000300,2021-10-29,2021-11-01,000300.SH,DoltHub ts_index_weight,source/dolt/000300.SH-2021.json,300,100.007,True,False,False,300,300,0,True,False
+000300,2021-11-30,2021-12-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2021.json,300,100.001,True,False,False,300,300,0,True,False
+000300,2021-12-31,2022-01-04,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2021.json,300,99.988,True,False,False,300,300,0,True,False
+000300,2022-01-28,2022-02-07,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2022.json,300,100.007,True,False,False,300,300,0,True,False
+000300,2022-02-28,2022-03-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2022.json,300,99.995,True,False,False,300,300,0,True,False
+000300,2022-03-31,2022-04-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2022.json,300,100.0,True,False,False,300,300,0,True,False
+000300,2022-04-29,2022-05-05,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2022.json,300,99.998,True,False,False,300,300,0,True,False
+000300,2022-05-31,2022-06-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2022.json,300,99.994,True,False,False,300,300,0,True,False
+000300,2022-06-30,2022-07-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2022.json,300,99.998,True,False,False,300,300,0,True,False
+000300,2022-07-29,2022-08-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2022.json,300,99.996,True,False,False,300,300,0,True,False
+000300,2022-08-31,2022-09-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2022.json,300,100.005,True,False,False,300,300,0,True,False
+000300,2022-09-30,2022-10-10,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2022.json,300,100.0,True,False,False,300,300,0,True,False
+000300,2022-10-31,2022-11-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2022.json,300,100.004,True,False,False,300,300,0,True,False
+000300,2022-11-30,2022-12-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2022.json,300,99.994,True,False,False,300,300,0,True,False
+000300,2022-12-30,2023-01-03,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2022.json,300,99.998,True,False,False,300,300,0,True,False
+000300,2023-01-31,2023-02-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2023.json,300,100.008,True,False,False,300,300,0,True,False
+000300,2023-02-28,2023-03-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2023.json,300,100.006,True,False,False,300,300,0,True,False
+000300,2023-03-31,2023-04-03,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2023.json,300,99.999,True,False,False,300,300,0,True,False
+000300,2023-04-28,2023-05-04,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2023.json,300,100.005,True,False,False,300,300,0,True,False
+000300,2023-05-31,2023-06-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2023.json,300,100.001,True,False,False,300,300,0,True,False
+000300,2023-06-30,2023-07-03,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2023.json,300,99.989,True,False,False,300,300,0,True,False
+000300,2023-07-31,2023-08-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2023.json,300,99.997,True,False,False,300,300,0,True,False
+000300,2023-08-31,2023-09-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2023.json,300,99.997,True,False,False,300,300,0,True,False
+000300,2023-09-28,2023-10-09,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2023.json,300,100.002,True,False,False,300,300,0,True,False
+000300,2023-10-31,2023-11-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2023.json,300,99.997,True,False,False,300,300,0,True,False
+000300,2023-11-30,2023-12-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2023.json,300,99.994,True,False,False,300,300,0,True,False
+000300,2023-12-29,2024-01-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2023.json,300,100.01,True,False,False,300,300,0,True,False
+000300,2024-01-31,2024-02-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2024.json,300,100.003,True,False,False,300,300,0,True,False
+000300,2024-02-29,2024-03-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2024.json,300,99.998,True,False,False,300,300,0,True,False
+000300,2024-03-29,2024-04-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2024.json,300,100.004,True,False,False,300,300,0,True,False
+000300,2024-04-30,2024-05-06,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2024.json,300,100.003,True,False,False,300,300,0,True,False
+000300,2024-05-31,2024-06-03,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2024.json,300,100.003,True,False,False,300,300,0,True,False
+000300,2024-06-28,2024-07-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2024.json,300,100.002,True,False,False,300,300,0,True,False
+000300,2024-07-31,2024-08-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2024.json,300,99.998,True,False,False,300,300,0,True,False
+000300,2024-08-30,2024-09-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2024.json,300,99.989,True,False,False,300,300,0,True,False
+000300,2024-09-30,2024-10-08,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2024.json,300,99.999,True,False,False,300,300,0,True,False
+000300,2024-10-31,2024-11-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2024.json,300,100.005,True,False,False,300,300,0,True,False
+000300,2024-11-29,2024-12-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2024.json,300,100.002,True,False,False,300,300,0,True,False
+000300,2024-12-31,2025-01-02,000300.SH,Archived CSI-format workbook,https://web.archive.org/web/20250109075310id_/https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000300closeweight.xls,300,100.005,True,False,False,300,300,0,True,False
+000300,2025-01-27,2025-02-05,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2025.json,300,100.007,True,False,False,300,300,0,True,False
+000300,2025-02-28,2025-03-03,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2025.json,300,100.0,True,False,False,300,300,20,False,False
+000300,2025-03-31,2025-04-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2025.json,300,99.998,True,False,False,300,300,0,True,False
+000300,2025-04-30,2025-05-06,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2025.json,300,100.002,True,False,False,300,300,0,True,False
+000300,2025-05-30,2025-06-03,000300.SH,Archived CSI-format workbook,https://web.archive.org/web/20250622134710id_/https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000300closeweight.xls,300,100.002,True,False,False,300,300,0,True,False
+000300,2025-06-30,2025-07-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2025.json,300,100.00100000000002,True,False,False,300,300,0,True,False
+000300,2025-07-31,2025-08-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2025.json,300,99.997,True,False,False,300,300,0,True,False
+000300,2025-08-29,2025-09-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2025.json,300,100.001,True,False,False,300,300,19,False,False
+000300,2025-09-30,2025-10-09,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2025.json,300,99.999,True,False,False,300,300,0,True,False
+000300,2025-10-31,2025-11-03,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2025.json,300,100.004,True,False,False,300,300,0,True,False
+000300,2025-11-28,2025-12-01,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2025.json,300,99.992,True,False,False,300,300,0,True,False
+000300,2025-12-31,2026-01-05,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2025.json,300,99.997,True,False,False,300,300,0,True,False
+000300,2026-01-30,2026-02-02,399300.SZ,DoltHub ts_index_weight,source/dolt/399300.SZ-2026.json,300,99.994,True,False,False,300,300,0,True,False
+000300,2026-02-27,2026-03-02,000300.SH,Archived CSI-format workbook,https://market.ft.tech/gateway/api/v1/market/data/index/index_weight/083b2fddcb7bfd7984de0025fd9f2024f844e7f7d1a01670a54b36605b1f44b9,300,100.001,True,False,False,300,300,0,True,False
+000300,2026-03-31,2026-04-01,000300.SH,Archived CSI-format workbook,https://market.ft.tech/gateway/api/v1/market/data/index/index_weight/c53cd29f6007a572a61a41e137b058937709a3982441d3a3be8c811cc472d3a1,300,99.996,True,False,False,300,300,0,True,False
+000300,2026-04-30,2026-05-06,000300.SH,Archived CSI-format workbook,https://market.ft.tech/gateway/api/v1/market/data/index/index_weight/2835fc1e19df14cbf7f0996c130deef2ca0f81cdb2d3f23949962022de0266d9,300,100.003,True,False,False,300,300,0,True,False
+000300,2026-05-29,2026-06-01,000300.SH,Archived CSI-format workbook,https://market.ft.tech/gateway/api/v1/market/data/index/index_weight/45de2bade66f281082ecc1a024cd072a4cdfaa1637a6043447e5993e8f75df1a,300,100.004,True,False,False,300,300,0,True,False
+000300,2026-06-30,2026-07-01,000300.SH,Archived CSI-format workbook,https://market.ft.tech/gateway/api/v1/market/data/index/index_weight/d54acef37682550bf54ec5c2da89300bedef06853137360652d95961d704d901,300,100.008,True,False,False,300,300,0,True,False
+000300,2026-07-31,2026-08-03,000300.SH,Archived CSI-format workbook,https://market.ft.tech/gateway/api/v1/market/data/index/index_weight/4cec1db37bca5709a963c1658c3c5f4afb08c5f6f2829a65b9e3955d6d367f5f,300,100.002,True,False,False,300,300,0,True,False
+000300,2026-08-31,2026-09-01,000300.SH,Archived CSI-format workbook,https://market.ft.tech/gateway/api/v1/market/data/index/index_weight/b232ffc87cd2e88b6107ed89bc9fcfc13868c54b43ca775b4d9eef623c631a35,300,100.0,True,False,False,300,300,0,True,False
+000300,2026-09-30,2026-10-08,000300.SH,Archived CSI-format workbook,https://market.ft.tech/gateway/api/v1/market/data/index/index_weight/e5a11b970350c373a501ef57b6f0bfc97f0d413576336f21c3319133d3357980,300,100.002,True,False,False,300,300,11,False,False
+000300,2026-10-30,2026-11-02,000300.SH,Archived CSI-format workbook,https://web.archive.org/web/20261107075905id_/https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000300closeweight.xls,300,99.99,True,False,False,300,300,0,True,False
+000852,2014-10-31,2014-11-03,000852.SH,Juyuan weight snapshots archived in public research,source/juyuan_public_history/zz1000-weight-snapshots.parquet,1000,100.21,True,False,False,1000,1000,0,True,False
+000852,2014-11-28,2014-12-01,000852.SH,Juyuan weight snapshots archived in public research,source/juyuan_public_history/zz1000-weight-snapshots.parquet,1000,100.04,True,False,False,1000,1000,0,True,False
+000852,2014-12-31,2015-01-05,000852.SH,Juyuan weight snapshots archived in public research,source/juyuan_public_history/zz1000-weight-snapshots.parquet,1000,100.04,True,False,False,1000,1000,0,True,False
+000852,2015-01-30,2015-02-02,000852.SH,Juyuan weight snapshots archived in public research,source/juyuan_public_history/zz1000-weight-snapshots.parquet,1000,100.09,True,False,False,1000,1000,0,True,False
+000852,2015-02-27,2015-03-02,000852.SH,Juyuan weight snapshots archived in public research,source/juyuan_public_history/zz1000-weight-snapshots.parquet,1000,99.91,True,False,False,1000,1000,0,True,False
+000852,2015-03-31,2015-04-01,000852.SH,Juyuan weight snapshots archived in public research,source/juyuan_public_history/zz1000-weight-snapshots.parquet,1000,99.93,True,False,False,1000,1000,0,True,False
+000852,2015-04-30,2015-05-04,000852.SH,Juyuan weight snapshots archived in public research,source/juyuan_public_history/zz1000-weight-snapshots.parquet,1000,100.05,True,False,False,1000,1000,0,True,False
+000852,2015-05-29,2015-06-01,000852.SH,DoltHub ts_index_weight (date-valid codes),source/dolt/000852.SH-2015.json,1000,100.0,True,False,False,1000,1000,0,True,False
+000852,2015-06-30,2015-07-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2015.json,1000,100.004,True,False,False,1000,1000,0,True,False
+000852,2015-07-31,2015-08-03,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2015.json,1000,99.999,True,False,False,1000,1000,0,True,False
+000852,2015-08-31,2015-09-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2015.json,1000,99.998,True,False,False,1000,1000,0,True,False
+000852,2015-09-30,2015-10-08,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2015.json,1000,99.994,True,False,False,1000,1000,0,True,False
+000852,2015-10-30,2015-11-02,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2015.json,1000,100.008,True,False,False,1000,1000,0,True,False
+000852,2015-11-30,2015-12-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2015.json,1000,99.996,True,False,False,1000,1000,0,True,False
+000852,2015-12-31,2016-01-04,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2015.json,1000,99.976,True,False,False,1000,1000,0,True,False
+000852,2016-01-29,2016-02-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2016.json,1000,100.008,True,False,False,1000,1000,0,True,False
+000852,2016-02-29,2016-03-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2016.json,1000,99.994,True,False,False,1000,1000,0,True,False
+000852,2016-03-31,2016-04-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2016.json,1000,100.024,True,False,False,1000,1000,0,True,False
+000852,2016-04-29,2016-05-03,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2016.json,1000,100.03,True,False,False,1000,1000,0,True,False
+000852,2016-05-31,2016-06-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2016.json,1000,99.993,True,False,False,1000,1000,0,True,False
+000852,2016-06-30,2016-07-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2016.json,1000,99.996,True,False,False,1000,1000,0,True,False
+000852,2016-07-29,2016-08-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2016.json,1000,99.997,True,False,False,1000,1000,0,True,False
+000852,2016-08-31,2016-09-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2016.json,1000,99.996,True,False,False,1000,1000,0,True,False
+000852,2016-09-30,2016-10-10,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2016.json,1000,99.981,True,False,False,1000,1000,0,True,False
+000852,2016-10-31,2016-11-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2016.json,1000,100.006,True,False,False,1000,1000,0,True,False
+000852,2016-11-30,2016-12-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2016.json,1000,100.002,True,False,False,1000,1000,0,True,False
+000852,2016-12-30,2017-01-03,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2016.json,1000,100.008,True,False,False,1000,1000,0,True,False
+000852,2017-01-26,2017-02-03,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2017.json,1000,100.006,True,False,False,1000,1000,0,True,False
+000852,2017-02-28,2017-03-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2017.json,1000,100.009,True,False,False,1000,1000,0,True,False
+000852,2017-03-31,2017-04-05,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2017.json,1000,100.007,True,False,False,1000,1000,0,True,False
+000852,2017-04-28,2017-05-02,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2017.json,1000,100.01,True,False,False,1000,1000,0,True,False
+000852,2017-05-31,2017-06-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2017.json,1000,99.991,True,False,False,1000,1000,0,True,False
+000852,2017-06-30,2017-07-03,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2017.json,1000,100.002,True,False,False,1000,1000,0,True,False
+000852,2017-07-31,2017-08-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2017.json,1000,99.997,True,False,False,1000,1000,0,True,False
+000852,2017-08-31,2017-09-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2017.json,1000,99.99,True,False,False,1000,1000,0,True,False
+000852,2017-09-29,2017-10-09,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2017.json,1000,100.007,True,False,False,1000,1000,0,True,False
+000852,2017-10-31,2017-11-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2017.json,1000,99.993,True,False,False,1000,1000,0,True,False
+000852,2017-11-30,2017-12-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2017.json,1000,99.99,True,False,False,1000,1000,0,True,False
+000852,2017-12-29,2018-01-02,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2017.json,1000,99.996,True,False,False,1000,1000,0,True,False
+000852,2018-01-31,2018-02-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2018.json,1000,100.006,True,False,False,1000,1000,0,True,False
+000852,2018-02-28,2018-03-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2018.json,1000,100.007,True,False,False,1000,1000,0,True,False
+000852,2018-03-30,2018-04-02,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2018.json,1000,99.999,True,False,False,1000,1000,0,True,False
+000852,2018-04-27,2018-05-02,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2018.json,1000,99.995,True,False,False,1000,1000,0,True,False
+000852,2018-05-31,2018-06-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2018.json,1000,100.013,True,False,False,1000,1000,0,True,False
+000852,2018-06-29,2018-07-02,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2018.json,1000,100.006,True,False,False,1000,1000,0,True,False
+000852,2018-07-31,2018-08-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2018.json,1000,99.993,True,False,False,1000,1000,0,True,False
+000852,2018-08-31,2018-09-03,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2018.json,1000,100.008,True,False,False,1000,1000,0,True,False
+000852,2018-09-28,2018-10-08,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2018.json,1000,99.999,True,False,False,1000,1000,0,True,False
+000852,2018-10-31,2018-11-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2018.json,1000,100.001,True,False,False,1000,1000,0,True,False
+000852,2018-11-30,2018-12-03,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2018.json,1000,100.003,True,False,False,1000,1000,0,True,False
+000852,2018-12-28,2019-01-02,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2018.json,1000,100.011,True,False,False,1000,1000,0,True,False
+000852,2019-01-31,2019-02-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2019.json,1000,100.005,True,False,False,1000,1000,0,True,False
+000852,2019-02-28,2019-03-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2019.json,1000,100.013,True,False,False,1000,1000,0,True,False
+000852,2019-03-29,2019-04-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2019.json,1000,100.005,True,False,False,1000,1000,0,True,False
+000852,2019-04-30,2019-05-06,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2019.json,1000,99.997,True,False,False,1000,1000,0,True,False
+000852,2019-05-31,2019-06-03,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2019.json,1000,100.0,True,False,False,1000,1000,0,True,False
+000852,2019-06-28,2019-07-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2019.json,1000,100.015,True,False,False,1000,1000,0,True,False
+000852,2019-07-31,2019-08-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2019.json,1000,99.98600000000002,True,False,False,1000,1000,0,True,False
+000852,2019-08-30,2019-09-02,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2019.json,1000,100.003,True,False,False,1000,1000,0,True,False
+000852,2019-09-30,2019-10-08,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2019.json,1000,100.01,True,False,False,1000,1000,0,True,False
+000852,2019-10-31,2019-11-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2019.json,1000,100.005,True,False,False,1000,1000,0,True,False
+000852,2019-11-29,2019-12-02,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2019.json,1000,100.001,True,False,False,1000,1000,0,True,False
+000852,2019-12-31,2020-01-02,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2019.json,1000,99.983,True,False,False,1000,1000,0,True,False
+000852,2020-01-23,2020-02-03,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2020.json,1000,99.992,True,False,False,1000,1000,0,True,False
+000852,2020-02-28,2020-03-02,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2020.json,1000,99.988,True,False,False,1000,1000,0,True,False
+000852,2020-03-31,2020-04-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2020.json,1000,100.001,True,False,False,1000,1000,0,True,False
+000852,2020-04-30,2020-05-06,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2020.json,1000,99.976,True,False,False,1000,1000,0,True,False
+000852,2020-05-29,2020-06-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2020.json,1000,99.987,True,False,False,1000,1000,0,True,False
+000852,2020-06-30,2020-07-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2020.json,1000,100.021,True,False,False,1000,1000,0,True,False
+000852,2020-07-31,2020-08-03,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2020.json,1000,99.986,True,False,False,1000,1000,0,True,False
+000852,2020-08-31,2020-09-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2020.json,1000,100.008,True,False,False,1000,1000,0,True,False
+000852,2020-09-30,2020-10-09,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2020.json,1000,100.01,True,False,False,1000,1000,0,True,False
+000852,2020-10-30,2020-11-02,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2020.json,1000,100.0,True,False,False,1000,1000,0,True,False
+000852,2020-11-30,2020-12-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2020.json,1000,99.991,True,False,False,1000,1000,0,True,False
+000852,2020-12-31,2021-01-04,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2020.json,1000,100.002,True,False,False,1000,1000,0,True,False
+000852,2021-01-29,2021-02-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2021.json,1000,100.003,True,False,False,1000,1000,0,True,False
+000852,2021-02-26,2021-03-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2021.json,1000,100.019,True,False,False,1000,1000,0,True,False
+000852,2021-03-31,2021-04-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2021.json,1000,99.985,True,False,False,1000,1000,0,True,False
+000852,2021-04-30,2021-05-06,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2021.json,1000,99.997,True,False,False,1000,1000,0,True,False
+000852,2021-05-31,2021-06-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2021.json,1000,100.007,True,False,False,1000,1000,0,True,False
+000852,2021-06-30,2021-07-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2021.json,1000,99.988,True,False,False,1000,1000,0,True,False
+000852,2021-07-30,2021-08-02,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2021.json,1000,100.007,True,False,False,1000,1000,0,True,False
+000852,2021-08-31,2021-09-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2021.json,1000,99.994,True,False,False,1000,1000,0,True,False
+000852,2021-09-30,2021-10-08,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2021.json,1000,99.996,True,False,False,1000,1000,0,True,False
+000852,2021-10-29,2021-11-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2021.json,1000,100.002,True,False,False,1000,1000,0,True,False
+000852,2021-11-30,2021-12-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2021.json,1000,99.985,True,False,False,1000,1000,0,True,False
+000852,2021-12-31,2022-01-04,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2021.json,1000,99.991,True,False,False,1000,1000,0,True,False
+000852,2022-01-28,2022-02-07,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2022.json,1000,100.001,True,False,False,1000,1000,0,True,False
+000852,2022-02-28,2022-03-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2022.json,1000,99.98,True,False,False,1000,1000,0,True,False
+000852,2022-03-31,2022-04-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2022.json,1000,99.997,True,False,False,1000,1000,0,True,False
+000852,2022-04-29,2022-05-05,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2022.json,1000,99.99,True,False,False,1000,1000,0,True,False
+000852,2022-05-31,2022-06-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2022.json,1000,100.013,True,False,False,1000,1000,0,True,False
+000852,2022-06-30,2022-07-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2022.json,1000,99.996,True,False,False,1000,1000,0,True,False
+000852,2022-07-29,2022-08-01,000852.SH,DoltHub ts_index_weight (date-valid codes),source/dolt/000852.SH-2022.json,1000,100.009,True,False,False,1000,1000,0,True,False
+000852,2022-08-31,2022-09-01,000852.SH,DoltHub ts_index_weight (date-valid codes),source/dolt/000852.SH-2022.json,1000,100.007,True,False,False,1000,1000,0,True,False
+000852,2022-09-30,2022-10-10,000852.SH,DoltHub ts_index_weight (date-valid codes),source/dolt/000852.SH-2022.json,1000,99.994,True,False,False,1000,1000,0,True,False
+000852,2022-10-31,2022-11-01,000852.SH,DoltHub ts_index_weight (date-valid codes),source/dolt/000852.SH-2022.json,1000,100.0,True,False,False,1000,1000,0,True,False
+000852,2022-11-30,2022-12-01,000852.SH,DoltHub ts_index_weight (date-valid codes),source/dolt/000852.SH-2022.json,1000,99.998,True,False,False,1000,1000,0,True,False
+000852,2022-12-30,2023-01-03,000852.SH,DoltHub ts_index_weight (date-valid codes),source/dolt/000852.SH-2022.json,1000,99.994,True,False,False,1000,1000,0,True,False
+000852,2023-01-31,2023-02-01,000852.SH,DoltHub ts_index_weight (date-valid codes),source/dolt/000852.SH-2023.json,1000,100.009,True,False,False,1000,1000,0,True,False
+000852,2023-02-28,2023-03-01,000852.SH,DoltHub ts_index_weight (date-valid codes),source/dolt/000852.SH-2023.json,1000,99.997,True,False,False,1000,1000,0,True,False
+000852,2023-03-31,2023-04-03,000852.SH,DoltHub ts_index_weight (date-valid codes),source/dolt/000852.SH-2023.json,1000,99.991,True,False,False,1000,1000,0,True,False
+000852,2023-04-28,2023-05-04,000852.SH,DoltHub ts_index_weight (date-valid codes),source/dolt/000852.SH-2023.json,1000,100.002,True,False,False,1000,1000,0,True,False
+000852,2023-05-31,2023-06-01,000852.SH,DoltHub ts_index_weight (date-valid codes),source/dolt/000852.SH-2023.json,1000,100.0,True,False,False,1000,1000,0,True,False
+000852,2023-06-30,2023-07-03,000852.SH,DoltHub ts_index_weight (date-valid codes),source/dolt/000852.SH-2023.json,1000,100.001,True,False,False,1000,1000,0,True,False
+000852,2023-07-31,2023-08-01,000852.SH,DoltHub ts_index_weight (date-valid codes),source/dolt/000852.SH-2023.json,1000,99.993,True,False,False,1000,1000,0,True,False
+000852,2023-08-31,2023-09-01,000852.SH,DoltHub ts_index_weight (date-valid codes),source/dolt/000852.SH-2023.json,1000,100.014,True,False,False,1000,1000,0,True,False
+000852,2023-09-28,2023-10-09,000852.SH,DoltHub ts_index_weight (date-valid codes),source/dolt/000852.SH-2023.json,1000,100.006,True,False,False,1000,1000,0,True,False
+000852,2023-10-31,2023-11-01,000852.SH,DoltHub ts_index_weight (date-valid codes),source/dolt/000852.SH-2023.json,1000,99.999,True,False,False,1000,1000,0,True,False
+000852,2023-11-30,2023-12-01,000852.SH,DoltHub ts_index_weight (date-valid codes),source/dolt/000852.SH-2023.json,1000,99.985,True,False,False,1000,1000,0,True,False
+000852,2023-12-29,2024-01-02,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2023.json,1000,99.994,True,False,False,1000,1000,0,True,False
+000852,2024-01-31,2024-02-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2024.json,1000,99.987,True,False,False,1000,1000,0,True,False
+000852,2024-02-29,2024-03-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2024.json,1000,100.001,True,False,False,1000,1000,0,True,False
+000852,2024-03-29,2024-04-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2024.json,1000,99.995,True,False,False,1000,1000,0,True,False
+000852,2024-04-30,2024-05-06,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2024.json,1000,99.996,True,False,False,1000,1000,0,True,False
+000852,2024-05-31,2024-06-03,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2024.json,1000,99.989,True,False,False,1000,1000,0,True,False
+000852,2024-06-28,2024-07-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2024.json,1000,100.002,True,False,False,1000,1000,0,True,False
+000852,2024-07-31,2024-08-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2024.json,1000,100.005,True,False,False,1000,1000,0,True,False
+000852,2024-08-30,2024-09-02,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2024.json,1000,100.012,True,False,False,1000,1000,0,True,False
+000852,2024-09-30,2024-10-08,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2024.json,1000,99.999,True,False,False,1000,1000,0,True,False
+000852,2024-10-31,2024-11-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2024.json,1000,99.994,True,False,False,1000,1000,0,True,False
+000852,2024-11-29,2024-12-02,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2024.json,1000,99.988,True,False,False,1000,1000,0,True,False
+000852,2024-12-31,2025-01-02,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2024.json,1000,100.014,True,False,False,1000,1000,0,True,False
+000852,2025-01-27,2025-02-05,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2025.json,1000,99.986,True,False,False,1000,1000,0,True,False
+000852,2025-02-28,2025-03-03,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2025.json,1000,99.994,True,False,False,1000,1000,0,True,False
+000852,2025-03-31,2025-04-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2025.json,1000,99.981,True,False,False,1000,1000,0,True,False
+000852,2025-04-30,2025-05-06,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2025.json,1000,99.991,True,False,False,1000,1000,0,True,False
+000852,2025-05-30,2025-06-03,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2025.json,1000,100.002,True,False,False,1000,1000,0,True,False
+000852,2025-06-30,2025-07-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2025.json,1000,100.002,True,False,False,1000,1000,0,True,False
+000852,2025-07-31,2025-08-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2025.json,1000,99.994,True,False,False,1000,1000,0,True,False
+000852,2025-08-29,2025-09-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2025.json,1000,99.999,True,False,False,1000,1000,0,True,False
+000852,2025-09-30,2025-10-09,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2025.json,1000,100.005,True,False,False,1000,1000,0,True,False
+000852,2025-10-31,2025-11-03,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2025.json,1000,99.996,True,False,False,1000,1000,0,True,False
+000852,2025-11-28,2025-12-01,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2025.json,1000,99.996,True,False,False,1000,1000,0,True,False
+000852,2025-12-31,2026-01-05,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2025.json,1000,99.995,True,False,False,1000,1000,0,True,False
+000852,2026-01-30,2026-02-02,000852.SH,DoltHub ts_index_weight,source/dolt/000852.SH-2026.json,1000,99.993,True,False,False,1000,1000,0,True,False
+000852,2026-02-27,2026-03-02,000852.SH,Archived CSI-format workbook,https://market.ft.tech/gateway/api/v1/market/data/index/index_weight/69bf8eb21b2e129c7ca355e2bf0edd36cfc8a045adba6a06a815919188b45f68,1000,99.993,True,False,False,1000,1000,0,True,False
+000852,2026-03-31,2026-04-01,000852.SH,Archived CSI-format workbook,https://market.ft.tech/gateway/api/v1/market/data/index/index_weight/62902c473890e6b9bfd8ef946ae172b1873b1e16c5af648576969fbdab17cb2f,1000,100.015,True,False,False,1000,1000,0,True,False
+000852,2026-04-30,2026-05-06,000852.SH,Archived CSI-format workbook,https://market.ft.tech/gateway/api/v1/market/data/index/index_weight/1179692ffe69ff9148f6e8240aba9ab691cf74331c46fd00a946599b1a47dca7,1000,100.001,True,False,False,1000,1000,0,True,False
+000852,2026-05-29,2026-06-01,000852.SH,Archived CSI-format workbook,https://market.ft.tech/gateway/api/v1/market/data/index/index_weight/eb421156bf104ebb1beb28574d6965c37368f14069ecf914b77e352223c5f3c8,1000,100.003,True,False,False,1000,1000,0,True,False
+000852,2026-06-30,2026-07-01,000852.SH,Archived CSI-format workbook,https://market.ft.tech/gateway/api/v1/market/data/index/index_weight/f505b1f44033cf4df86bb95b2ffeac210bc67a45d09f08b08b4a77b281edb900,1000,99.986,True,False,False,1000,1000,0,True,False
+000852,2026-07-31,2026-08-03,000852.SH,Archived CSI-format workbook,https://market.ft.tech/gateway/api/v1/market/data/index/index_weight/10762dcae0c35b9a60c4b19482f86b4fe241f4638f5e6de01de1960034e60e20,1000,99.984,True,False,False,1000,1000,0,True,False
+000852,2026-08-31,2026-09-01,000852.SH,Archived CSI-format workbook,https://market.ft.tech/gateway/api/v1/market/data/index/index_weight/89adee0b7471b2be3557b44c3efcd44b41db81ff8c0d1f1c4101c7609dc173d2,1000,100.003,True,False,False,1000,1000,0,True,False
+000852,2026-09-30,2026-10-08,000852.SH,Archived CSI-format workbook,https://market.ft.tech/gateway/api/v1/market/data/index/index_weight/d84902bb81b9dab85c31efabbcbdfb44ef15796d28ecf7575c51914f762ae97d,1000,100.006,True,False,False,1000,1000,0,True,False
+000852,2026-10-30,2026-11-02,000852.SH,Archived CSI-format workbook,https://web.archive.org/web/20261107055830id_/https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000852closeweight.xls,1000,99.992,True,False,False,1000,1000,0,True,False

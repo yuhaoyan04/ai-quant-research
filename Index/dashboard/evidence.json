@@ -484,7 +484,7 @@
     }
   ],
   "readiness": {
-    "archive_sha256": "48b3a243658661e80e7cfbc1d04730187007086162fe9354571bfc30cc363b12",
+    "archive_sha256": "6f88c829d1c26fb80289d6742f0fcd947a41912343d8b79b981fcb92dddf2cc4",
     "indices": [
       {
         "code": "000300",
@@ -510,7 +510,7 @@
         "weights_complete": 145,
         "published_pre_order": 0,
         "membership_verified": 0,
-        "valuation_verified": 143
+        "valuation_verified": 145
       }
     ]
   },

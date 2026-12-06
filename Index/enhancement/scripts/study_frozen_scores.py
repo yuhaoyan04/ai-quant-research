@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from index_build.decision_ledger import weekly_input_proof
+from index_build.decision_ledger import assert_roster_matches_basket, verified_weekly_baskets, weekly_input_proof
 from index_build.governance import AdmissionError, require_archive_coverage
 from index_build.weekly_enhancement import WEEKLY, rebalance_dates, risk_bound, scores_known_before
 from build_factor_risk import PROJECT, STOCKS, TRADING_YEAR
@@ -233,7 +233,8 @@ def main():
         if args.index != "000852" or not args.readiness_ledger or any((args.refine, args.directional, args.stagger, args.freeze)):
             parser.error("The weekly specification requires CSI 1000 readiness and a standalone run")
         try:
-            require_archive_coverage(args.readiness_ledger, args.index, "2014-11-03", END)
+            require_archive_coverage(args.readiness_ledger, args.index, "2014-11-03", END,
+                                     calendar_path=PANEL / "calendar.csv")
             stored, expected, proof = weekly_input_proof(PANEL / "calendar.csv", args.readiness_ledger,
                                                          args.weekly_receipts, args.receipt_files, START, END)
         except AdmissionError as error:
@@ -256,6 +257,11 @@ def main():
     weekly, f = dated_weekly_rosters(basket, prices, sessions, f, extra)
     records, _ = signal_rows(weekly, features, prices, sessions, f, names, sample_until=min(monthly),
                              strict_prior=args.weekly_only)
+    if args.weekly_only:
+        admitted = verified_weekly_baskets(args.weekly_receipts, args.receipt_files, proof["weekly_receipts_sha256"])
+        for day, _, roster, *_ in records:
+            if day in expected:
+                assert_roster_matches_basket(day, roster, admitted[day])
     scores, source = load_scores("2020-01-01", END, verify_digest=args.weekly_only)
     if args.weekly_only:
         freeze_weekly_targets(records, scores, stored, monthly, source, args.output, proof=proof)

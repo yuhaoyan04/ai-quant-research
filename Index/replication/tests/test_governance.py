@@ -12,6 +12,7 @@ from index_build.governance import (
     assert_decision_inputs,
     assert_marks,
     audit_archive,
+    require_archive_coverage,
     reserve_frozen_window,
     seal_attempt,
     training_mask,
@@ -35,6 +36,26 @@ def test_archive_recomputes_gate_and_fails_closed(tmp_path):
     pd.DataFrame([row]).to_csv(ledger, index=False)
     with pytest.raises(AdmissionError, match="evidence flags"):
         audit_archive(ledger)
+
+
+def test_scoped_archive_uses_exchange_month_anchors_and_ignores_later_windows(tmp_path):
+    calendar = tmp_path / "calendar.csv"
+    pd.DataFrame({"trade_date": ["2023-12-29", "2024-01-02", "2024-01-31",
+                                "2024-02-01", "2024-02-29", "2024-03-01"]}).to_csv(calendar, index=False)
+    ledger = tmp_path / "archive.csv"
+    rows = pd.DataFrame([
+        {"index_code": "000852", "signal_date": "2023-12-29", "execution_date": "2024-01-02",
+         **dict.fromkeys(READINESS_FLAGS, True)},
+        {"index_code": "000852", "signal_date": "2024-01-31", "execution_date": "2024-02-01",
+         **dict.fromkeys(READINESS_FLAGS, False)},
+    ])
+    rows.to_csv(ledger, index=False)
+    require_archive_coverage(ledger, "000852", "2024-01-02", "2024-01-31", calendar_path=calendar)
+    with pytest.raises(AdmissionError, match="published_pre_order=1"):
+        require_archive_coverage(ledger, "000852", "2024-01-02", "2024-02-29", calendar_path=calendar)
+    rows.iloc[:1].to_csv(ledger, index=False)
+    with pytest.raises(AdmissionError, match="Incomplete month-end calendar"):
+        require_archive_coverage(ledger, "000852", "2024-01-02", "2024-02-29", calendar_path=calendar)
 
 
 def test_bitemporal_gate_uses_the_actual_order_and_receipt_cutoffs():

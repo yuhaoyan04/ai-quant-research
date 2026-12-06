@@ -49,12 +49,27 @@ def audit_archive(path: Path) -> dict:
     return {"archive_sha256": sha256(payload).hexdigest(), "indices": results}
 
 
-def require_archive_coverage(path: Path, index_code: str, first: str, last: str) -> None:
-    """Require an admitted history spanning the requested rebalance dates."""
-    index = next((r for r in audit_archive(path)["indices"] if r["code"] == index_code), None)
-    if (index is None or index["status"] != "ready"
-            or not index["first_execution"] <= first <= last <= index["last_execution"]):
-        raise AdmissionError(f"Incomplete rebalance evidence for {index_code}")
+def require_archive_coverage(path: Path, index_code: str, first: str, last: str, *, calendar_path: Path) -> None:
+    """Require every month-end anchor used in the requested history."""
+    calendar = pd.read_csv(calendar_path, dtype=str).trade_date
+    if (calendar.isna().any() or not calendar.is_monotonic_increasing or not calendar.is_unique
+            or first not in set(calendar) or last not in set(calendar) or first > last):
+        raise AdmissionError("The exchange calendar does not cover the requested research sessions")
+    schedule = pd.DataFrame({"signal_date": calendar.shift(), "execution_date": calendar})
+    month_boundary = schedule.signal_date.notna() & schedule.signal_date.str[:7].ne(schedule.execution_date.str[:7])
+    expected = schedule.loc[month_boundary & schedule.execution_date.str[:7].between(first[:7], last[:7])]
+    if expected.empty or expected.execution_date.iloc[0][:7] != first[:7]:
+        raise AdmissionError("The exchange calendar is missing the first required month-end anchor")
+    ledger = read_archive(path.read_bytes())
+    scoped = ledger.loc[ledger.index_code.eq(index_code)].set_index("execution_date")
+    aligned = expected.join(scoped.drop(columns="signal_date"), on="execution_date").set_index("execution_date")
+    recorded = scoped.signal_date.reindex(aligned.index)
+    if not recorded.eq(aligned.signal_date).all():
+        raise AdmissionError(f"Incomplete month-end calendar for {index_code} in {first}–{last}")
+    unmet = (~aligned[list(READINESS_FLAGS)]).sum()
+    if unmet.any():
+        missing = ", ".join(f"{READINESS_FLAGS[key]}={count}" for key, count in unmet.items() if count)
+        raise AdmissionError(f"Incomplete rebalance evidence for {index_code} in {first}–{last} ({missing})")
 
 
 def read_archive(payload: bytes) -> pd.DataFrame:

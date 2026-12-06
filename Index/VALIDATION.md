@@ -7,7 +7,7 @@
 | 官方全收益事后复现 | 复现档案的误差和成分重合度 | 每笔委托之前是否确实可取得目标权重和生效名单 |
 | 2022–2024 年历史研究回放 | 固定样本里的信号、成本、风险和调仓对照 | 反复查看这段数据后选出的高 IR 需要新样本验证 |
 | CSI1000 周频双尾 v1 | 固定每周调仓日期、分数可用日、目标风险上限和有资金约束的成交口径 | 目标文件摘要验收用于复跑。正式收益需要真实可见时间和独立登记的新样本 |
-| 归档准入审计 | 沪深300的 259 个调仓窗口与中证1000的 145 个调仓窗口均有完整权重。合计 404 期中，0 期同时具备发布时间、名单及估值所需证据 | 补齐真实可见时间和生效证据，重新运行准入 |
+| 归档准入审计 | 沪深300的 259 期与中证1000的 145 期均为月末研究档案。中证1000的指数估值已通过 145 期，完整的委托准入为 0 期 | 补齐可用时间与开盘生效名单，重新运行准入 |
 | 模拟订单合同 | 对给定的合格时点输入检查持仓完整性，按已确认现金、可卖股数、数量和交易状态形成拟单 | 券商账本、逐笔回报、时钟同步、撤单及成交风控尚待接入 |
 
 2025–2026 年 A-Share 保留期继续按其项目规则封存。已查看的任何历史区间都保留此标记。当前新增功能没有打开保留期，也没有重新选择历史冠军。 [看板准入统计](dashboard/readiness.json) · [研究报告](PROJECT.md)
@@ -34,7 +34,7 @@
 
 ~~~bash
 .venv/bin/python -m index_build.governance \
-  --ledger enhancement/data/inception/20261125/readiness/readiness_calendar.csv \
+  --ledger enhancement/analysis/csi1000-readiness-repair-v1/readiness_calendar.csv \
   --output /tmp/index-readiness.json --require-ready
 .venv/bin/python -m index_build.order_plan --bundle inputs.json \
   --evidence-dir evidence/ --output /tmp/paper-orders.json
@@ -55,3 +55,16 @@
 留档目录包含五个文件。membership 是生效证券 ID 的 JSON 数组。weights 是含 security_id 和 weight 的 JSON 行数组。liquidity 是按证券 ID 索引的 JSON 对象，每条含 price_fen、first_seen_at、buy_lot、sell_lot、max_order_shares、can_buy、can_sell。features 和 risk 按提交的字节校验摘要。首次观测时间及归一化步骤要能追溯至独立保存的原始公告、供应商或行情记录。
 
 冻结协议登记的最小机器字段是 index_code、first、last、last_previously_seen、frozen_at、scheduled_rebalances。用独立发布的协议摘要作承诺。持久台账需和 outcome 读取权限共同维护。现有门禁可以拒绝公开归档的正式回放，暂未生成任何正式业绩。 [时间与保留期测试](replication/tests/test_governance.py) · [拟单代码](replication/src/index_build/order_plan.py)
+
+### 月末档案回执
+
+`receipts.csv` 每行提供 `index_code, execution_date, kind, payload, payload_sha256, timing_receipt, timing_receipt_sha256`。两个文件均位于回执目录内。
+
+| kind | 数据文件 | 回执的参考日 |
+| --- | --- | --- |
+| `close_weights` | CSV 含 `instrument_id, weight_pct`，逐只匹配档案实际使用的权重百分数 | 月末信号日 |
+| `opening_membership` | 独立的开盘生效名单，CSV 含 `instrument_id` | 随后的执行交易日 |
+
+时间回执为 JSON，含 `index_code, reference_date, execution_date, kind, first_observed_at, payload_sha256, source_url, observation_basis, evidence_file, evidence_sha256`。`evidence_file` 保存原始供应商交付记录或当时的存档凭证。时间用带时区的 ISO 格式，早于执行日上海时间 09:15。收盘权重还需在参考日收盘后取得。开盘参考权重与收盘权重属于不同的交付类型，应保留各自的文件及时间。 [官方交付类型](https://www.ciis.com.hk/hongkong/sc/idata/csifundamentaldata/index.shtml)
+
+正式周频入口按交易所日历核对研究区间所需的月末档案，并核对每个周频决定的成员和权重。月中换样后，过期篮子无法通过逐周比对。

@@ -339,7 +339,8 @@ def main():
         if not args.research_2024 or not args.readiness_ledger:
             parser.error("The 2024 cutoff and a readiness ledger are required for component execution")
         try:
-            require_archive_coverage(args.readiness_ledger, "000852", "2014-11-03", "2024-12-31")
+            require_archive_coverage(args.readiness_ledger, "000852", "2014-11-03", "2024-12-31",
+                                     calendar_path=PANEL / "calendar.csv")
         except AdmissionError as error:
             parser.error(str(error))
         model = CostModel(add_exchange_fees=args.opening_auction is not None)

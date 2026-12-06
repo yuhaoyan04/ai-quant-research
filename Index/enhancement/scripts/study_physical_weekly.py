@@ -25,8 +25,9 @@ def digest(path):
 
 
 def admitted_inputs(args):
-    require_archive_coverage(args.readiness_ledger, WEEKLY.index_code, "2014-11-03", LAST)
-    calendar, expected, proof = weekly_input_proof(ENHANCEMENT / "data/inception/20261125/calendar.csv", args.readiness_ledger,
+    calendar_path = ENHANCEMENT / "data/inception/20261125/calendar.csv"
+    require_archive_coverage(args.readiness_ledger, WEEKLY.index_code, "2014-11-03", LAST, calendar_path=calendar_path)
+    calendar, expected, proof = weekly_input_proof(calendar_path, args.readiness_ledger,
                                                     args.weekly_receipts, args.receipt_files, FIRST, LAST)
     receipts = pd.read_csv(args.weekly_receipts, dtype=str)
     for row in receipts[["execution_date", "cutoff"]].drop_duplicates().itertuples(index=False):
