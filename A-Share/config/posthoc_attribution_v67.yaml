@@ -1,0 +1,14 @@
+purpose: Describe the frozen result reversal; never optimize on the consumed reserved period.
+post_hoc: true
+parent_delivery: data/processed/a_share_final_holdout_v66/delivery_release.json
+model_refitting: false
+new_backtests: false
+strategy_selection: false
+accounts: Both clocks, both directions, all five accepted historical folds.
+history_year_panel: Use the longest2020 fold once per calendar year; overlapping folds are not pooled observations.
+arithmetic_decomposition: Annualize mean daily contributions by252; components add to arithmetic mean, never to CAGR or Sharpe.
+cost_rebate: Add saved costs back to the same realized path for accounting only; no hypothetical new fills/positions/capital feedback.
+leg_decomposition: Saved raw inventory+claims changes, actual trade/corporate cash, assigned fees and borrowing; verify every daily PnL.
+style_analysis: Descriptive regression on CSI300 and CSI1000-minus-CSI300 price returns; no causal or total-return alpha claim.
+score_diagnostics: Daily5d label returns, all-pool and prior-session loan-eligible liquid pool, fixed ten rank bins; labels are never a trading input.
+drawdown: Algorithmic maximum drawdown peak/trough; no handpicked favorable subintervals.
