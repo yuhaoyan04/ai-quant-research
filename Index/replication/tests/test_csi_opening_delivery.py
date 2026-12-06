@@ -94,7 +94,7 @@ def test_native_membership_must_match_independent_effective_list(tmp_path, deliv
         read_deliveries(tmp_path, sessions)
 
 
-def test_reopened_month_uses_the_effective_basket_on_each_documented_change(monkeypatch):
+def test_reopened_month_uses_the_effective_basket_on_each_documented_change(monkeypatch, tmp_path):
     from pathlib import Path
     import sys
 
@@ -132,6 +132,10 @@ def test_reopened_month_uses_the_effective_basket_on_each_documented_change(monk
                                                "2024-07-01", None, None)
     assert rows[0]["unresolved_price_rows"] == 0
     assert checked.at[0, "price_checks_passed"]
+    from index_build.governance import audit_archive
+    ledger_file = tmp_path / "readiness.csv"
+    checked.to_csv(ledger_file, index=False)
+    assert audit_archive(ledger_file)["indices"][0]["eligible"] == 1
 
 
 def test_weekly_binding_uses_new_members_and_issuer_weights(monkeypatch):
@@ -158,3 +162,18 @@ def test_weekly_binding_uses_new_members_and_issuer_weights(monkeypatch):
     with pytest.raises(AdmissionError, match="differs from the admitted weekly basket"):
         binding.bind_dated_basket("2024-06-17", admitted, local_close, local_close, risk, np.ones(1001),
                                   ["size"], "2024-06-14")
+
+
+def test_issuer_next_opening_file_itself_establishes_membership(tmp_path, delivery):
+    day, _, _, sessions, log, update = delivery
+    for key in list(log):
+        if key.startswith("membership"):
+            del log[key]
+    update()
+    result = read_deliveries(tmp_path, sessions)[day]
+    assert result.instrument_id.tolist() == ["sh.600000", "sz.000001"]
+    assert result.benchmark_weight.tolist() == [.9, .1]
+    del log["delivery_evidence"]
+    update()
+    with pytest.raises(AdmissionError, match="original delivery evidence"):
+        read_deliveries(tmp_path, sessions)

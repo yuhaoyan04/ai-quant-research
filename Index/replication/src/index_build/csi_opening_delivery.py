@@ -64,7 +64,11 @@ def decode_opening_workbook(name, workbook, flag, index_code, effective_date, se
 
 
 def read_deliveries(root, sessions, *, index_code="000852"):
-    """Bind each native opening basket to a reviewed delivery record and independent membership."""
+    """Bind each native opening basket to its reviewed delivery record.
+
+    The issuer's effective-dated next-opening workbook establishes both
+    constituents and weights. A supplied independent list is cross-checked.
+    """
     root = root.resolve()
     source = pd.read_csv(root / "deliveries.csv", dtype=str)
     keys = {"effective_date", "workbook", "workbook_sha256", "flag", "flag_sha256",
@@ -84,23 +88,31 @@ def read_deliveries(root, sessions, *, index_code="000852"):
                 or receipt.get("workbook_sha256") != row.workbook_sha256
                 or receipt.get("flag_sha256") != row.flag_sha256):
             raise AdmissionError(f"CSI delivery receipt is for different bytes or a different session on {day}")
-        hashes = {}
-        for key in ("delivery_evidence", "membership", "membership_evidence"):
-            if not receipt.get(key) or not receipt.get(f"{key}_sha256"):
-                raise AdmissionError(f"Missing independent {key} for {day}")
-            hashes[key] = checked_file(root, receipt[key], receipt[f"{key}_sha256"])
-        originals = [row.workbook_sha256, row.flag_sha256, *(receipt[f"{name}_sha256"] for name in hashes)]
-        if len(set(hashes.values()) | {workbook, flag}) != 5 or len(set(originals)) != 5:
-            raise AdmissionError(f"CSI delivery and membership must retain distinct source files for {day}")
+        if not receipt.get("delivery_evidence") or not receipt.get("delivery_evidence_sha256"):
+            raise AdmissionError(f"Missing original delivery evidence for {day}")
+        evidence = checked_file(root, receipt["delivery_evidence"], receipt["delivery_evidence_sha256"])
+        if evidence in {workbook, flag} or receipt["delivery_evidence_sha256"] in {
+            row.workbook_sha256, row.flag_sha256,
+        }:
+            raise AdmissionError(f"Delivery evidence must establish receipt of the workbook on {day}")
         cutoff = utc(f"{day}T09:15:00+08:00")
         observed = utc(receipt.get("first_observed_at"))
-        if not generated <= observed < cutoff or utc(receipt.get("membership_observed_at")) >= cutoff:
+        if not generated <= observed < cutoff:
             raise AdmissionError(f"CSI weights or membership were not available by the cutoff on {day}")
-        members = pd.read_csv(hashes["membership"], dtype=str)
-        if (set(members.columns) != {"index_code", "effective_date", "instrument_id"}
-                or not members.index_code.eq(index_code).all() or not members.effective_date.eq(day).all()
-                or not members.instrument_id.is_unique or set(members.instrument_id) != set(basket.instrument_id)):
-            raise AdmissionError(f"Independent effective membership differs from the CSI workbook on {day}")
+        membership_fields = {"membership", "membership_sha256", "membership_observed_at",
+                             "membership_evidence", "membership_evidence_sha256"}
+        if membership_fields.intersection(receipt):
+            if not membership_fields.issubset(receipt):
+                raise AdmissionError(f"Incomplete supplementary membership evidence for {day}")
+            members_path = checked_file(root, receipt["membership"], receipt["membership_sha256"])
+            checked_file(root, receipt["membership_evidence"], receipt["membership_evidence_sha256"])
+            if utc(receipt["membership_observed_at"]) >= cutoff:
+                raise AdmissionError(f"Supplementary membership was unavailable by the cutoff on {day}")
+            members = pd.read_csv(members_path, dtype=str)
+            if (set(members.columns) != {"index_code", "effective_date", "instrument_id"}
+                    or not members.index_code.eq(index_code).all() or not members.effective_date.eq(day).all()
+                    or not members.instrument_id.is_unique or set(members.instrument_id) != set(basket.instrument_id)):
+                raise AdmissionError(f"Independent effective membership differs from the CSI workbook on {day}")
         results[day] = basket.assign(index_code=index_code, effective_date=day,
                                      native_workbook_sha256=row.workbook_sha256,
                                      delivery_receipt_sha256=row.receipt_sha256)

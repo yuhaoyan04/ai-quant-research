@@ -41,6 +41,18 @@ def test_archive_flags_require_time_and_exact_used_weight_values(tmp_path):
     assert repaired.at[0, WEIGHTS_FLAG] and repaired.at[0, MEMBERS_FLAG]
     assert not ledger.at[0, WEIGHTS_FLAG] and not ledger.at[0, MEMBERS_FLAG]
 
+    dated = receipt("opening_membership", proper.assign(index_code="000852", effective_date="2024-06-03"),
+                    "2024-06-02T12:00:00+08:00", "2024-06-03")
+    pd.DataFrame([dated, early]).to_csv(tmp_path / "receipts.csv", index=False)
+    assert apply_monthly_receipts(ledger, weights, tmp_path).at[0, MEMBERS_FLAG]
+    wrong_date = receipt("opening_membership", proper.assign(index_code="000852", effective_date="2024-06-04"),
+                         "2024-06-02T12:00:00+08:00", "2024-06-03")
+    pd.DataFrame([wrong_date, early]).to_csv(tmp_path / "receipts.csv", index=False)
+    with pytest.raises(AdmissionError, match="metadata disagrees"):
+        apply_monthly_receipts(ledger, weights, tmp_path)
+    members = receipt("opening_membership", proper[["instrument_id"]],
+                      "2024-06-02T12:00:00+08:00", "2024-06-03")
+
     late = receipt("close_weights", proper, "2024-06-03T09:15:00+08:00", "2024-05-31")
     pd.DataFrame([members, late]).to_csv(tmp_path / "receipts.csv", index=False)
     with pytest.raises(AdmissionError, match="late timing"):

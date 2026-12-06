@@ -1,0 +1,18 @@
+{
+  "index_code": "000852",
+  "periods": 145,
+  "admitted": 0,
+  "passed_by_condition": {
+    "weights_complete": 145,
+    "published_pre_order": 0,
+    "membership_verified": 0,
+    "valuation_verified": 145
+  },
+  "unmet_by_condition": {
+    "weights_complete": 0,
+    "published_pre_order": 145,
+    "membership_verified": 145,
+    "valuation_verified": 0
+  },
+  "historical_returns_replayed": false
+}

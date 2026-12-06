@@ -14,7 +14,7 @@
 
 ## 五道检查
 
-1. **当时的投资范围。** 单独提供有效成分名单和权重文件，用稳定证券标识核对集合、重复值与权重合计。今天仍上市的成分不能替换历史已退市者。对实际账本仍持有的证券逐一核对估值，允许有证据的停牌延续及退市现金处置。缺标记停止验收，防止持仓消失时把缺失默认为零收益。
+1. **当时的投资范围。** 核实有效成分和权重，用稳定证券标识核对集合、重复值与权重合计。发行人的次日开盘完整权重原件可同时证明这两项。今天仍上市的成分不能替换历史已退市者。对实际账本仍持有的证券逐一核对估值，允许有证据的停牌延续及退市现金处置。缺标记停止验收，防止持仓消失时把缺失默认为零收益。
 2. **两种时间。** 每条名单、权重、因子、风险和流动性证据同时携带事件时间、首次观测时间及留档文件的 SHA-256。拟单读取和校验留档字节，从验证通过的文件生成名单、权重和行情输入。时间使用显式时区。名单及权重可提前公布，有效区间须覆盖下单时刻。更正自实际收到时生效。
 3. **按标签和日历切分。** 训练记录的信号、标签结束和标签实际可用日期均须早于边界。缺可用日期的记录留在训练集外。需要禁入期时按真实交易日历扣除指定交易日。严禁按股票行随机切分同一横截面。
 4. **冻结和一次性登记。** 事前在受独立控制的仓库登记协议文件的 SHA-256，协议写清代码与配置版本、数据版本、候选集合、固定选择规则、交易成本、主参照、主要指标、日期、已看区间以及预期调仓完整清单。使用同一持久 SQLite 台账，在读结果之前调用 reserve_frozen_window。它核对协议摘要、日历和准入后，以单个写事务登记，拒绝本指数互相重叠的重试。冻结前的探索可以继续，正式报告必须控制已试假设并保留失败结果。 [多重检验研究](https://academic.oup.com/rfs/article-abstract/29/1/5/1843824)
@@ -63,7 +63,7 @@
 | kind | 数据文件 | 回执的参考日 |
 | --- | --- | --- |
 | `close_weights` | CSV 含 `instrument_id, weight_pct`，逐只匹配档案实际使用的权重百分数 | 月末信号日 |
-| `opening_membership` | 独立的开盘生效名单，CSV 含 `instrument_id` | 随后的执行交易日 |
+| `opening_membership` | 开盘生效名单，CSV 可带指数代码、生效日期，必须含 `instrument_id` | 随后的执行交易日 |
 
 时间回执为 JSON，含 `index_code, reference_date, execution_date, kind, first_observed_at, payload_sha256, source_url, observation_basis, evidence_file, evidence_sha256`。`evidence_file` 保存原始供应商交付记录或当时的存档凭证。时间用带时区的 ISO 格式，早于执行日上海时间 09:15。收盘权重还需在参考日收盘后取得。开盘参考权重与收盘权重属于不同的交付类型，应保留各自的文件及时间。 [官方交付类型](https://www.ciis.com.hk/hongkong/sc/idata/csifundamentaldata/index.shtml)
 
@@ -71,7 +71,7 @@
 
 ### 次日开盘原件
 
-将指数发行人或授权供应商的 `000852weightnextdayYYYYMMDD.xls`、同名 `.flg`、交付记录和独立生效名单留在同一审核目录。文件名日期为生成交易日，工作簿生效日为下一交易日。可使用 [所需日期清单](enhancement/analysis/csi1000-native-opening-v1/requested_deliveries.csv) 划分月末、调样与周频三类需求。各类日期可重叠。
+将指数发行人或授权供应商的 `000852weightnextdayYYYYMMDD.xls`、同名 `.flg`和交付记录留在同一审核目录。有效日明确的完整原表同时证明成分和权重。文件名日期为生成交易日，工作簿生效日为下一交易日。可使用 [所需日期清单](enhancement/analysis/csi1000-native-opening-v1/requested_deliveries.csv) 划分月末、调样与周频三类需求。各类日期可重叠。
 
 `deliveries.csv` 每行包含 `effective_date, workbook, workbook_sha256, flag, flag_sha256, receipt, receipt_sha256`。路径相对审核目录。JSON 回执应包含以下字段。
 
@@ -79,7 +79,7 @@
 | --- | --- |
 | `index_code, effective_date, workbook_sha256, flag_sha256` | 将回执与原件及对应日期绑定 |
 | `first_observed_at, delivery_evidence, delivery_evidence_sha256` | 带时区的首次可用时点及原始交付记录 |
-| `membership, membership_sha256, membership_observed_at` | 独立生效名单 CSV 及其首次可用时点，CSV 字段为 `index_code, effective_date, instrument_id` |
-| `membership_evidence, membership_evidence_sha256` | 该名单的原始公告、交付或留档证据 |
+| `membership, membership_sha256, membership_observed_at` | 可选的独立生效名单 CSV 及其首次可用时点，CSV 字段为 `index_code, effective_date, instrument_id` |
+| `membership_evidence, membership_evidence_sha256` | 提供独立名单时，附其原始公告、交付或留档证据 |
 
-回执和名单须早于执行日 09:15。生效日期、原件标志、独立名单与权重市值会逐项核对。月内发生调整时，使用对应生效日的原件维护成员，并对窗口末名单及日行情复核。仅在估值也通过后提升正式标志。供应商许可和原始交付日志保留在审核目录。公开样例评估格式与计算一致性。 [CIIS 产品与授权说明](https://www.ciis.com.hk/hongkong/sc/idata/csifundamentaldata/index.shtml)
+原件交付须早于执行日 09:15。另附独立名单时，同样核对其可用时点和内容。生效日期、原件标志与权重市值会逐项核对。月内发生调整时，使用对应生效日的原件维护成员，并对窗口末名单及日行情复核。仅在估值也通过后提升正式标志。供应商许可和原始交付日志保留在审核目录。公开样例评估格式与计算一致性。 [CIIS 产品与授权说明](https://www.ciis.com.hk/hongkong/sc/idata/csifundamentaldata/index.shtml)

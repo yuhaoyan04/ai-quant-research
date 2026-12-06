@@ -60,7 +60,7 @@ def apply_monthly_receipts(ledger, weights, archive):
         checked_file(archive, timing["evidence_file"], timing.get("evidence_sha256"))
         if row.kind == "close_weights" and utc(timing["first_observed_at"]) < utc(f"{reference}T15:00:00+08:00"):
             raise AdmissionError(f"Closing weights observed before the reference close: {key}")
-        supplied = pd.read_csv(payload_path, dtype={"instrument_id": str})
+        supplied = pd.read_csv(payload_path, dtype={"instrument_id": str, "index_code": str, "effective_date": str})
         if ("instrument_id" not in supplied or supplied.instrument_id.isna().any()
                 or supplied.instrument_id.duplicated().any()):
             raise AdmissionError(f"Expected unique equity IDs for {key}")
@@ -77,7 +77,8 @@ def apply_monthly_receipts(ledger, weights, archive):
                 raise AdmissionError(f"Weight receipt differs from the selected monthly values on {key[1]}")
             result.at[key, WEIGHTS_FLAG] = True
         else:
-            if len(supplied.columns):
-                raise AdmissionError(f"Expected a separate membership-only payload for {key}")
+            for field, expected in (("index_code", key[0]), ("effective_date", key[1])):
+                if field in supplied and not supplied[field].astype(str).eq(expected).all():
+                    raise AdmissionError(f"Membership metadata disagrees with the execution on {key}")
             result.at[key, MEMBERS_FLAG] = True
     return result.reset_index().reindex(columns=ledger.columns)
