@@ -65,16 +65,22 @@ def reserve_auction_buys(at_limit, cash, adv, volatility, *, day, model):
     return affordable_scale(amounts.sum() * (1 + rate), impact @ (amounts ** 1.5), cash)
 
 
-def cost_aware_scale(benchmark, target, holding, cash, adv, volatility, *, day, model, target_penalty_bp):
+def cost_aware_scale(benchmark, target, holding, cash, adv, volatility, *, day, model, target_penalty_bp,
+                     capacity=None, shortfall_penalty_bp=0., valuation_nav=None):
     """Find the least costly tilt along the line from benchmark to the admitted target."""
     b, w, h, volume, vol = (np.asarray(x, dtype=float) for x in (benchmark, target, holding, adv, volatility))
-    nav = h.sum() + cash
+    nav = h.sum() + cash if valuation_nav is None else valuation_nav
     if (b.ndim != 1 or any(x.shape != b.shape for x in (w, h, volume, vol))
             or not np.isfinite(np.r_[b, w, h, cash, target_penalty_bp, nav]).all()
             or min(cash, target_penalty_bp) < 0 or nav <= 0
             or (np.r_[b, w, h] < 0).any()
             or not np.allclose([b.sum(), w.sum()], 1., rtol=0, atol=1e-8)):
         raise ValueError("A normalized target, current account and a nonnegative tilt penalty are required")
+    if capacity is not None:
+        capacity = np.asarray(capacity, dtype=float)
+        if (capacity.shape != b.shape or not np.isfinite(capacity).all() or (capacity < 0).any()
+                or not np.isfinite(shortfall_penalty_bp) or shortfall_penalty_bp < 0):
+            raise ValueError("Capacity forecasts and shortfall penalty must be finite and nonnegative")
     active = w - b
     valid, impact = impact_terms(volume, vol, model)
     if not active.any() or not valid[active != 0].all():
@@ -89,7 +95,11 @@ def cost_aware_scale(benchmark, target, holding, cash, adv, volatility, *, day, 
                 + 1e4 * (impact @ (np.abs(q) ** 1.5))) / nav
 
     def objective(scale):
-        return target_penalty_bp * (1 - scale) ** 2 + cost_bp(scale)
+        shortfall = 0.
+        if capacity is not None:
+            desired = np.abs((b + scale * active) * nav - h)
+            shortfall = shortfall_penalty_bp * np.maximum(desired - capacity, 0).sum() / nav
+        return target_penalty_bp * (1 - scale) ** 2 + cost_bp(scale) + shortfall
 
     result = minimize_scalar(objective, bounds=(0., 1.), method="bounded", options={"xatol": 1e-7})
     if not result.success:

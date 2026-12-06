@@ -15,6 +15,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent
 SYNTHETIC = ROOT / "enhancement/analysis/csi1000-weekly-cost-aware-v2/synthetic.csv"
 CAPACITY = ROOT / "enhancement/analysis/csi1000-opening-capacity-v1/synthetic_capacity.csv"
+PHYSICAL = ROOT / "enhancement/analysis/csi1000-physical-weekly-v1/synthetic_weekly.csv"
 
 
 def main():
@@ -25,6 +26,8 @@ def main():
     output.mkdir(parents=True)
     synthetic = output / "synthetic.csv"
     env = {**os.environ, "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"}
+    a_share_src = str(ROOT.parent / "A-Share/src")
+    env["PYTHONPATH"] = os.pathsep.join(filter(None, (a_share_src, env.get("PYTHONPATH"))))
     run([sys.executable, "-m", "pytest", "-q"], cwd=ROOT, check=True, env=env)
     run([sys.executable, "enhancement/scripts/check_cost_aware_execution.py", "--output", str(synthetic)],
         cwd=ROOT, check=True, env=env)
@@ -33,16 +36,27 @@ def main():
     run([sys.executable, "enhancement/scripts/check_opening_capacity.py", "--output", str(capacity)],
         cwd=ROOT, check=True, env=env)
     pd.testing.assert_frame_equal(pd.read_csv(capacity), pd.read_csv(CAPACITY), rtol=1e-11, atol=1e-7)
+    physical = output / "synthetic_physical.csv"
+    run([sys.executable, "enhancement/scripts/check_physical_weekly.py", "--output", str(physical)],
+        cwd=ROOT, check=True, env=env)
+    pd.testing.assert_frame_equal(pd.read_csv(physical), pd.read_csv(PHYSICAL), rtol=1e-11, atol=1e-7)
     run([sys.executable, "dashboard/build.py", "--check"], cwd=ROOT, check=True, env=env)
     inputs = [
         "requirements.lock", "PROJECT.md", "TECHNICAL_DESIGN.md", "dashboard/evidence.json",
         "enhancement/scripts/check_cost_aware_execution.py", "enhancement/scripts/study_index_execution.py",
         "enhancement/scripts/check_opening_capacity.py", "replication/src/index_build/opening_research.py",
+        "enhancement/scripts/build_opening_auction.py", "enhancement/scripts/study_physical_weekly.py",
+        "enhancement/scripts/download_opening_tapes.py", "enhancement/scripts/audit_physical_coverage.py",
+        "enhancement/scripts/check_physical_weekly.py", "replication/src/index_build/physical_weekly.py",
         "replication/src/index_build/execution_costs.py", "replication/src/index_build/decision_ledger.py",
         "enhancement/analysis/csi1000-paired-evidence-v1/paired_sensitivity.csv",
         "enhancement/analysis/csi1000-signal-clock-v1/summary.json",
         SYNTHETIC.relative_to(ROOT).as_posix(),
         CAPACITY.relative_to(ROOT).as_posix(),
+        PHYSICAL.relative_to(ROOT).as_posix(),
+        "enhancement/analysis/csi1000-physical-weekly-v1/auction_coverage.json",
+        "../A-Share/config/intraday_backtest.yaml", "../A-Share/src/quant_research/intraday_backtest.py",
+        "../A-Share/src/quant_research/physical_entitlements.py", "../A-Share/src/quant_research/rights_subscriptions.py",
     ]
     digests = {}
     for name in inputs:

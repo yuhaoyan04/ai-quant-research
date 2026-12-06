@@ -93,3 +93,40 @@ index_receipt_files=enhancement/data/weekly_receipts/source
 ~~~
 
 按 1 亿与 10 亿元分别输出 `daily.csv`、`metrics.csv`。输入摘要、容量和现金假设记录在 `auction_inputs.json`。当前验收会在读取历史行情前退出。公开复跑的合成测试见 `verify_public.py`。
+
+### 实物股数回放
+
+新入口复用同仓库 A-Share 的整数股、分项费率与权益模块。它比较同一调仓日的被动账户、原双尾和容量双尾，初始资金均为 10 亿元。旧比例复权账本保留作已归档对照。
+
+~~~bash
+PYTHONPATH="../A-Share/src${PYTHONPATH:+:$PYTHONPATH}" \
+  .venv/bin/python enhancement/scripts/study_physical_weekly.py \
+  --readiness-ledger "$index_ledger" --weekly-receipts "$index_receipts" \
+  --receipt-files "$index_receipt_files" --study "$index_targets" \
+  --physical-inputs /data/approved-physical-inputs \
+  --output enhancement/analysis/csi1000-physical-weekly-history
+~~~
+
+正式输入目录带 `manifest.json`，其中 `scope` 为 `admitted_2020_2024`、`holdout_accessed` 为 false，`sha256` 按下表文件名去掉扩展名保存摘要。证券键用稳定 ID，日期列为 ISO 字符串，额度为元、成交量为股。交易状态应从可留档的上游证据生成。
+
+| 输入 | 字段及来源 |
+| --- | --- |
+| `marks.parquet` | `trade_date, security_id, open, close, resolved`。逐证券日原价；无行情时仅在有明确处置或停牌估值证据时标记为已核验 |
+| `preopen.parquet` | `trade_date, security_id, instrument_id, reference, lower_limit, upper_limit, is_st, halted, prior_adv, prior_volatility, prior_auction_shares, known_at`。用提交前已知有效价格、交易状态和滞后流动性；时间带时区 |
+| `auction.parquet` | `trade_date, security_id, instrument_id, auction_price, auction_volume_shares`。撮合价与原价开盘交叉验证；零成交用有证据的零股记录，缺记录保留缺口 |
+| `distributions.parquet` | A-Share `Distribution` 的字段及 `known_at`。使用现金条款、股数比例、登记、除权、到账和可卖日期 |
+| `rights.parquet` | A-Share `RightsIssue` 的字段及 `known_at`。使用实际认购比例、价格、缴款及上市日期 |
+
+逐日输出原价净值、隔夜和日内损益、现金与应收，并保留订单、实际填单及权益记录。历史入口检查调样归档、每周回执及输入摘要；当前归档先在调样证据处退出。
+
+从本地有下载摘要的逐笔档案构建抽样数据，可复核撮合量和开盘价格。抽样成果保留本地，代码库只记录统计及摘要。
+
+~~~bash
+.venv/bin/python enhancement/scripts/build_opening_auction.py \
+  --tape-dir ../A-Share/data/a_share_full/trades_history_gap_v1 \
+  --daily ../A-Share/data/processed/a_share_audited_research_v60/history.parquet \
+  --dates 2020-07-06 2020-07-21 2020-11-09 2020-12-09 2022-07-20 \
+  --output enhancement/data/opening-auction-level2-v1
+~~~
+
+补充研究日期可用 `download_opening_tapes.py --dates 2023-01-03 2024-01-02 2024-12-30 --output enhancement/data/level2-auction-extra-source-v1` 获取固定版本原始逐笔文件。将新目录传给同一抽取脚本，再用 `audit_physical_coverage.py` 汇总覆盖、开盘容量与尚缺的权重证据。
