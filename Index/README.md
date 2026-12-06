@@ -78,3 +78,18 @@ index_receipt_files=enhancement/data/weekly_receipts/source
   --receipt-files "$index_receipt_files" --study "$index_targets" \
   --output enhancement/analysis/csi1000-weekly-cost-aware-comparison
 ~~~
+
+### 开盘集合竞价容量对照
+
+复用已验收的周频目标。竞价输入为 Parquet，字段为 ISO 日期字符串 `trade_date`、稳定证券 ID `security_id`、已匹配开盘集合竞价股数 `auction_volume_shares`，每个证券日一行。只使用开盘集合竞价成交，首个五分钟连续竞价量不能填入该字段。行情发布清单旁边为对应的 `history.parquet`，读取时校验清单里的 SHA-256。周频回执的截止时间须早于 09:15。
+
+~~~bash
+.venv/bin/python enhancement/scripts/study_index_execution.py --research-2024 --cost-components \
+  --readiness-ledger "$index_ledger" --weekly-receipts "$index_receipts" \
+  --receipt-files "$index_receipt_files" --study "$index_targets" \
+  --audited-release ../A-Share/data/processed/a_share_audited_research_v60/release.json \
+  --opening-auction /data/opening_auction.parquet --auction-source "$index_auction_source" \
+  --output enhancement/analysis/csi1000-opening-auction-history
+~~~
+
+按 1 亿与 10 亿元分别输出 `daily.csv`、`metrics.csv`。输入摘要、容量和现金假设记录在 `auction_inputs.json`。当前验收会在读取历史行情前退出。公开复跑的合成测试见 `verify_public.py`。

@@ -1,0 +1,8 @@
+{
+  "scope": "2024 all-market canonical rows; matured within 2024; price endpoints only",
+  "candidate_security_days": 1259109,
+  "paired_label_rows": 1254119,
+  "median_abs_label_difference_bp": 248.3426823049495,
+  "p90_abs_label_difference_bp": 768.8264167141058,
+  "pooled_pearson_correlation": 0.8575898221045318
+}

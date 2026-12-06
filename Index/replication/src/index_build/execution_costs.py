@@ -20,11 +20,19 @@ class CostModel:
     commission_bp: float = 3.
     half_spread_bp: float = 3.
     impact_coefficient: float = .5
+    add_exchange_fees: bool = False
 
     def __post_init__(self):
         values = (self.commission_bp, self.half_spread_bp, self.impact_coefficient)
         if not np.isfinite(values).all() or min(values) < 0:
             raise ValueError("Expected finite nonnegative costs")
+
+    def effective_commission_bp(self, day):
+        """Inclusive commission, optionally adding Shanghai/Shenzhen pass-through fees."""
+        if not self.add_exchange_fees:
+            return self.commission_bp
+        handling_bp = .487 if pd.Timestamp(day) < pd.Timestamp("2023-08-28") else .341
+        return self.commission_bp + handling_bp + .2
 
 
 def impact_terms(adv, volatility, model):
@@ -32,6 +40,29 @@ def impact_terms(adv, volatility, model):
     coeff = np.zeros_like(adv, dtype=float)
     coeff[valid] = model.impact_coefficient * volatility[valid] / np.sqrt(adv[valid])
     return valid, coeff
+
+
+def affordable_scale(linear_cash, impact_cash, budget):
+    """Scale a set of orders to fit cash with a concave per-share impact rate."""
+    if linear_cash + impact_cash <= budget:
+        return 1.
+    lo, hi = 0., 1.
+    for _ in range(42):
+        mid = (lo + hi) / 2
+        if linear_cash * mid + impact_cash * mid ** 1.5 <= budget:
+            lo = mid
+        else:
+            hi = mid
+    return lo
+
+
+def reserve_auction_buys(at_limit, cash, adv, volatility, *, day, model):
+    """Reserve cash based on buy orders valued at the pre-auction upper limit."""
+    valid, impact = impact_terms(adv, volatility, model)
+    amounts = np.where(valid & np.isfinite(at_limit), at_limit, 0.)
+    _, transfer = public_rates(day)
+    rate = (model.effective_commission_bp(day) + model.half_spread_bp + transfer) / 10000
+    return affordable_scale(amounts.sum() * (1 + rate), impact @ (amounts ** 1.5), cash)
 
 
 def cost_aware_scale(benchmark, target, holding, cash, adv, volatility, *, day, model, target_penalty_bp):
@@ -50,7 +81,7 @@ def cost_aware_scale(benchmark, target, holding, cash, adv, volatility, *, day, 
         # Preserve the frozen target when active-trade costs cannot be estimated.
         return 1., 0.
     stamp, transfer = public_rates(day)
-    linear = model.commission_bp + model.half_spread_bp + transfer
+    linear = model.effective_commission_bp(day) + model.half_spread_bp + transfer
 
     def cost_bp(scale):
         q = (b + scale * active) * nav - h
@@ -68,14 +99,14 @@ def cost_aware_scale(benchmark, target, holding, cash, adv, volatility, *, day, 
 
 
 def execute_funded(holding, cash, target, buy_allowed, sell_allowed, capacity, adv, daily_volatility, *, day, model,
-                   diagnostics=None):
+                   diagnostics=None, reuse_sale_proceeds=True, reserved_buy_fraction=1.):
     """Charge costs while sizing trades. Holdings and notional are in CNY at the reference mark."""
     holding, target, capacity, adv, daily_volatility = (
         np.asarray(values, dtype=float) for values in (holding, target, capacity, adv, daily_volatility)
     )
     if (holding.ndim != 1 or not all(values.shape == holding.shape for values in
             (target, capacity, adv, daily_volatility, np.asarray(buy_allowed), np.asarray(sell_allowed)))
-            or not np.isfinite(cash) or cash < 0 or not np.isfinite(holding).all()
+            or not np.isfinite(cash) or cash < 0 or not 0 <= reserved_buy_fraction <= 1 or not np.isfinite(holding).all()
             or not np.isfinite(target).all() or (holding < 0).any() or (target < 0).any()):
         raise ValueError("Invalid execution portfolio, market or budget")
     before = holding.sum() + cash
@@ -87,11 +118,12 @@ def execute_funded(holding, cash, target, buy_allowed, sell_allowed, capacity, a
     sells = np.where(sell_allowed, np.minimum((-delta).clip(min=0), np.minimum(max_fill, holding)), 0)
     requested_buys = np.where(buy_allowed, np.minimum(delta.clip(min=0), max_fill), 0)
     stamp_bp, transfer_bp = public_rates(day)
+    commission_bp = model.effective_commission_bp(day)
 
     def fees(notional, sell):
         traded = notional.sum()
         return np.array([
-            traded * model.commission_bp / 10000,
+            traded * commission_bp / 10000,
             traded * stamp_bp * sell / 10000,
             traded * transfer_bp / 10000,
             traded * model.half_spread_bp / 10000,
@@ -102,20 +134,12 @@ def execute_funded(holding, cash, target, buy_allowed, sell_allowed, capacity, a
     after_sells = cash + sells.sum() - sell_fees.sum()
     if after_sells < 0 or sell_fees.sum() > sells.sum():
         raise ValueError("Sell costs exceed proceeds under these inputs")
-    buy_scale = 1.
-    requested_fees = fees(requested_buys, False)
-    linear_cash = requested_buys.sum() + requested_fees[:-1].sum()
-    impact_cash = requested_fees[-1]
-    if linear_cash + impact_cash > after_sells:
-        lo, hi = 0., 1.
-        for _ in range(42):
-            mid = (lo + hi) / 2
-            if linear_cash * mid + impact_cash * mid ** 1.5 <= after_sells:
-                lo = mid
-            else:
-                hi = mid
-        buy_scale = lo
-    buys = requested_buys * buy_scale
+    reserved_buys = np.minimum(requested_buys, delta.clip(min=0) * reserved_buy_fraction)
+    requested_fees = fees(reserved_buys, False)
+    linear_cash = reserved_buys.sum() + requested_fees[:-1].sum()
+    buy_budget = after_sells if reuse_sale_proceeds else cash
+    buy_scale = affordable_scale(linear_cash, requested_fees[-1], buy_budget)
+    buys = reserved_buys * buy_scale
     buy_fees = fees(buys, False)
     post_cash = max(0., after_sells - (buys.sum() + buy_fees.sum()))
     total = sell_fees + buy_fees

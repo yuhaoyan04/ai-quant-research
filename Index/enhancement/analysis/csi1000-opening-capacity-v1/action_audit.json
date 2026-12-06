@@ -1,0 +1,72 @@
+{
+  "scope": "All canonical A-share rows in the legacy source; not an index membership or return test",
+  "legacy": "daily_qfq_amount_verified_v1",
+  "audited": "a_share_audited_research_v60",
+  "years": [
+    {
+      "year": 2020,
+      "legacy_canonical_rows": 951759,
+      "legacy_positive_linked_marks": 945322,
+      "legacy_open_gaps_over_2pct": 92616,
+      "legacy_return_vs_close_over_reference_max_abs_error": 0.0,
+      "audited_nonidentity_connections": 2821,
+      "accepted_with_legacy_link_and_same_reference": 2821,
+      "accepted_with_legacy_link_different_reference": 0,
+      "accepted_without_legacy_link": 0,
+      "audited_unknown_connections": 3,
+      "audited_unknown_still_linked_in_legacy": 3
+    },
+    {
+      "year": 2021,
+      "legacy_canonical_rows": 1064890,
+      "legacy_positive_linked_marks": 1058206,
+      "legacy_open_gaps_over_2pct": 74781,
+      "legacy_return_vs_close_over_reference_max_abs_error": 0.0,
+      "audited_nonidentity_connections": 3161,
+      "accepted_with_legacy_link_and_same_reference": 3160,
+      "accepted_with_legacy_link_different_reference": 0,
+      "accepted_without_legacy_link": 1,
+      "audited_unknown_connections": 2605,
+      "audited_unknown_still_linked_in_legacy": 9
+    },
+    {
+      "year": 2022,
+      "legacy_canonical_rows": 1173802,
+      "legacy_positive_linked_marks": 1159397,
+      "legacy_open_gaps_over_2pct": 85067,
+      "legacy_return_vs_close_over_reference_max_abs_error": 0.0,
+      "audited_nonidentity_connections": 3416,
+      "accepted_with_legacy_link_and_same_reference": 3415,
+      "accepted_with_legacy_link_different_reference": 0,
+      "accepted_without_legacy_link": 1,
+      "audited_unknown_connections": 11004,
+      "audited_unknown_still_linked_in_legacy": 33
+    },
+    {
+      "year": 2023,
+      "legacy_canonical_rows": 1260746,
+      "legacy_positive_linked_marks": 1257939,
+      "legacy_open_gaps_over_2pct": 53824,
+      "legacy_return_vs_close_over_reference_max_abs_error": 0.0,
+      "audited_nonidentity_connections": 3725,
+      "accepted_with_legacy_link_and_same_reference": 3725,
+      "accepted_with_legacy_link_different_reference": 0,
+      "accepted_without_legacy_link": 0,
+      "audited_unknown_connections": 11,
+      "audited_unknown_still_linked_in_legacy": 11
+    },
+    {
+      "year": 2024,
+      "legacy_canonical_rows": 1296539,
+      "legacy_positive_linked_marks": 1293304,
+      "legacy_open_gaps_over_2pct": 113147,
+      "legacy_return_vs_close_over_reference_max_abs_error": 0.0,
+      "audited_nonidentity_connections": 4748,
+      "accepted_with_legacy_link_and_same_reference": 4748,
+      "accepted_with_legacy_link_different_reference": 0,
+      "accepted_without_legacy_link": 0,
+      "audited_unknown_connections": 13,
+      "audited_unknown_still_linked_in_legacy": 13
+    }
+  ]
+}
