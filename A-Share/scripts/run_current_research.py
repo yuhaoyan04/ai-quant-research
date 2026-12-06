@@ -32,6 +32,12 @@ def main():
     p.add_argument("--workers", type=int, default=48)
     a = p.parse_args()
     current = yaml.safe_load((ROOT / "config/current_research.yaml").read_text())
+    if current.get("active_research_entry") in {"scripts/run_strategy_research_v64.py", "scripts/run_strategy_research_v65.py"}:
+        if a.phase not in {"data", "prepare", "fit", "execution", "audit", "analysis", "all"}:
+            p.error("Active strategy study supports data/prepare/fit/execution/audit/analysis/all")
+        subprocess.run([sys.executable, str(ROOT / current["active_research_entry"]),
+                        "--phase", a.phase, "--workers", str(a.workers)], cwd=ROOT, check=True)
+        return
     if current.get("active_research_protocol") == "config/end_to_end_v60.yaml":
         if a.phase not in {"data", "prepare", "fit", "execution", "audit", "analysis", "all"}:
             p.error("Repaired full-market study supports data/prepare/fit/execution/audit/analysis/all only")

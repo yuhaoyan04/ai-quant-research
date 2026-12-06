@@ -1,0 +1,72 @@
+protocol: strategy_upgrade_and_contract_reconciliation_v63
+parent: config/strategy_optimization_v62.yaml
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+replay_all_previous_380: true
+add_long_cases: 120
+signals:
+- forest_rank
+- defensive
+- defensive_prior
+- defensive_lowvol
+- defensive_lowbeta
+- quality_lowrisk
+labels:
+- close5d
+- open5d
+folds:
+- 2020
+- 2021
+- 2022
+- 2023
+- 2024
+weights:
+- equal
+- minvar_turnover
+long_pool:
+  prior_ADV_at_least: 50000000
+  names_total: 200
+  retain_multiple: 2
+  resize_band: 0.1
+risk_qp:
+  full_investment: true
+  stock_cap: 0.03
+  beta_cap: 0.65
+  risk_aversion: 10
+  alpha_5d_rank_amplitude: 0.002
+  turnover_L1_cost: 0.0015
+  risk_model: past60d_CSI300_beta_rank_one_plus_residual_diagonal
+  infeasible_beta_cap: relax_to_minimum_feasible_beta_plus_1e-5_and_record
+  solver: monotone_budget_and_beta_dual_prices_with_KKT_checks
+borrow_contract:
+  day_count: 360
+  expiry: six_calendar_months
+  recall_request_after: 180
+  late_stock_fee_per_calendar_day: 0.0005
+  topups_do_not_reset_earliest_loan_date: true
+  gross_dividend_on_EX: true
+  inventory_observed: false
+merger_repair:
+  source: sh.600068
+  target: sh.601868
+  ratio: '4.4337'
+  record: '2021-09-10'
+  cancel_and_lock: '2021-09-13'
+  credit: '2021-09-17'
+  listing: '2021-09-28'
+  unlisted_mark: last_source_raw_close_9.93_divided_by_actual_ratio_4.4337; published_issue1.96
+    is NOT a tradable quote
+  unlimited_first_auction: no_bounded_preauction_reservation_so_no_first_auction_fill;
+    close_has_documented_unlimited_band
+preflight_notes:
+- The previous380 grid remains unchanged. Extra120 long cases declared before their
+  outcomes.
+- Repair four stale borrowed Gezhouba accounts; never zero a merger liability.
+- Add documented late penalties, never presume free automatic six-month extensions.
+- Positive economic factor directions are a declared prior, not a sign estimated from
+  test IC.
+- All candidate comparisons reuse a repeatedly studied period; no holdout claim.
+- 'Engineering pilot: generic QP maximum-iteration failure replaced by equivalent
+  diagonal-plus-rank-one monotone dual solve; objective parameters unchanged.'
+- New issuer IPO first raw quote is documented zero ADDITIONAL distribution, not a
+  second merger allotment; Data60 factor segments stay unchanged.

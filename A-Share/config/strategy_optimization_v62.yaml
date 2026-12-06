@@ -1,0 +1,96 @@
+protocol: Data60_signed_physical_strategy_v62
+parent_data: data/processed/a_share_audited_research_v60
+parent_models: data/processed/a_share_end_to_end_v60
+parent_execution: data/processed/a_share_physical_replays_v61/snapshot_6bcff3a9846922d7
+output: data/processed/a_share_strategy_v62
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+folds:
+- 2020
+- 2021
+- 2022
+- 2023
+- 2024
+labels:
+- close5d
+- open5d
+capital: 100000000
+signals:
+- et
+- rf
+- xgb
+- forest_rank
+- trees_rank
+- all_rank
+- trees_z
+- trees_neutral
+- trees_lowrisk
+- defensive
+directions:
+- long
+- long_short
+portfolio:
+  sleeves: 5
+  names_total: 200
+  retain_multiple: 2
+  resize_band: 0.1
+  gross: 0.99
+  weights: equal
+holding_variants:
+  compact50:
+    names_total: 50
+    retain_multiple: 3
+    resize_band: 0.2
+  compact100:
+    names_total: 100
+    retain_multiple: 3
+    resize_band: 0.2
+  proximal100:
+    names_total: 100
+    retain_multiple: 3
+    resize_band: 0.2
+    weights: proximal
+holding_signals:
+- forest_rank
+- defensive
+borrow:
+  primary_annual_rate: 0.08
+  stress_annual_rates:
+  - 0.12
+  - 0.16
+  day_count_basis: 360
+  current_close_basis: true
+  entry_and_return_days_charged: true
+  non_session_days_charged: true
+  cash_settlement: daily_conservative_reservation_not_monthly_contract_cashflow
+  cash_dividend: gross_on_EX_preopen_after_record_entitlement
+  bonus: negative_fraction_ceil_absolute_locked_until_listing
+  rights: positive_record_close_minus_official_EX_reference_times_record_short_shares
+  short_sale_proceeds: segregated_not_available_for_long_purchases
+  private_margin: 100_percent_before_2024-07-22_then_120_percent
+  max_loan_calendar_days: 180
+  historical_inventory_observed: false
+  primary_pool: known_prior_ADV_at_least_50m_and_top1000
+  broad_pool: conditional_sensitivity_only
+execution:
+  participation: 0.05
+  impact_coefficient: 0.5
+  historical_fees: true
+  price_bands: true
+  t_plus_one: true
+  open: official_open_conditional_on_first5m_proxy_capacity
+selection:
+  new_outcomes_can_change_registered_grid: false
+  all_five_overlapping_folds_reported: true
+  failed_cases_not_dropped: true
+  target_only_not_guarantee:
+    long_sharpe: 1
+    long_short_sharpe: 2
+  source_period_repeated_research: true
+notes:
+- No forecast retraining; fold-safe Data60 predictions, training IC directions, signal-day
+  cross-sectional transformations only.
+- No overnight profit on newly opened positions; raw shareholder/borrower ledger,
+  no adjusted-price cash dividend double counting.
+- Neutrality removes daily score correlation with size, beta, liquidity; it is not
+  exact realized holding neutrality.

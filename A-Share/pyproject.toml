@@ -40,6 +40,7 @@ full-study = [
 market-data = [
   "fsspec[http]",
   "pytdxdata==0.7.4",
+  "openpyxl==3.1.5",
 ]
 
 [project.scripts]

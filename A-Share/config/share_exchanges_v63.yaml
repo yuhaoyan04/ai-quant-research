@@ -1,0 +1,59 @@
+protocol: primary_gezhouba_exchange_evidence_v63
+event:
+  event_id: primary_gezhouba_energychina_20210913
+  source_id: sh.600068
+  target_id: sh.601868
+  record_date: '2021-09-10'
+  ex_date: '2021-09-13'
+  ratio: '4.4337'
+  credit_date: '2021-09-17'
+  listing_date: '2021-09-28'
+  terms_notice_date: '2021-08-25'
+  listing_notice_date: '2021-09-27'
+  evidence: primary_20210825_terms_20210910_termination_20210918_registration_20210927_listing
+sources:
+- name: termination_20210910
+  url: https://static.cninfo.com.cn/finalpage/2021-09-10/1210996266.PDF
+  pdf_path: data/processed/a_share_strategy_v63/merger_proofs/termination_20210910.pdf
+  pdf_sha256: 346921b24d1884ce73c418595fbb1b3ef72c887061618d0b3377998092a49fdc
+  text_path: data/processed/a_share_strategy_v63/merger_proofs/termination_20210910.txt
+  text_sha256: e3a8ac04d761654710f4233dbca9b12d9ca28bfc68f5953a42962c6af0be0cf5
+- name: implementation_20210914
+  url: https://www.sse.com.cn/disclosure/unlistedinfo/announcement/c/new/2021-09-14/600068_20210914_1_mcD0on1V.pdf
+  pdf_path: data/processed/a_share_strategy_v63/merger_proofs/implementation_20210914.pdf
+  pdf_sha256: f378faa114e63b8e7046237d5190f427d9bf0f537969de6c22e53443ebaa18a2
+  text_path: data/processed/a_share_strategy_v63/merger_proofs/implementation_20210914.txt
+  text_sha256: ee5c0d592414f2a8cc75761a2a6004e12a9f37995c085771b98e47e114924775
+- name: registration_20210918
+  url: https://www.sse.com.cn/disclosure/unlistedinfo/announcement/c/new/2021-09-18/600068_20210918_1_zPeb0ijm.pdf
+  pdf_path: data/processed/a_share_strategy_v63/merger_proofs/registration_20210918.pdf
+  pdf_sha256: 0114f7ef6d5814b3188ae97b315b5a20ecebc4570b4af422df216c4211c70f7a
+  text_path: data/processed/a_share_strategy_v63/merger_proofs/registration_20210918.txt
+  text_sha256: f6bda245c7b8ff81e82d84892fec78e859fae6f30697563c3a3fbbb479508053
+- name: terms_20210825
+  url: https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0825/2021082501569_c.pdf
+  pdf_path: data/processed/a_share_strategy_v63/merger_proofs/terms_20210825.pdf
+  pdf_sha256: c83f85dae4bdf96f092b9d6a18b13af619318ddfee2efb37dec9abe653a46cde
+  text_path: data/processed/a_share_strategy_v63/merger_proofs/terms_20210825.txt
+  text_sha256: 5575f63fdb5aadd58698837bffec07a1ca95ee2d6e8c3db9b06ea8059044be74
+- name: listing_20210927
+  url: https://static.cninfo.com.cn/finalpage/2021-09-27/1211161840.PDF
+  pdf_path: data/processed/a_share_strategy_v63/merger_proofs/listing_20210927.pdf
+  pdf_sha256: c20d4ea83239ec07cce6613cfbc7bf9a20dbbd4c80cde35e726a256667c39cb6
+  text_path: data/processed/a_share_strategy_v63/merger_proofs/listing_20210927.txt
+  text_sha256: afc388fb948166690c31c7068898c9f0b8ccb50acbb56c24ebf975aa49ffbbc9
+valuation:
+  events:
+    primary_gezhouba_energychina_20210913:
+      price: 2.2396643886595844
+      known_on: '2021-09-01'
+      basis: last_observed_source_raw_close_divided_by_verified_exchange_ratio_until_A_listing_NOT_tradable_quote
+      first_session: '2021-09-28'
+      first_session_no_price_limit: true
+      listing_notice_date: '2021-09-27'
+      source_raw_close: 9.93
+      source_close_date: '2021-09-01'
+      issue_price: '1.96'
+      issue_terms_notice_date: '2021-08-25'
+  sources_sha256: ae2f8c2e33dc6633432405d8553cb83b7e5bd83f35d1ba59d876deeea0619162
+  holdout_accessed: false

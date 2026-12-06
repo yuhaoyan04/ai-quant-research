@@ -1,0 +1,25 @@
+protocol: paired_long_leg_risk_upgrade_v65
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+accounts: 30
+parent_capacity: config/strategy_capacity_v64.yaml
+labels: [close5d, open5d]
+folds: [2020, 2021, 2022, 2023, 2024]
+variants:
+  forest_minvar: {long_signal: forest_rank, weights: hybrid_minvar}
+  lowbeta_proximal: {long_signal: defensive_lowbeta, weights: proximal}
+  lowbeta_minvar: {long_signal: defensive_lowbeta, weights: hybrid_minvar}
+fixed:
+  short_signal: forest_rank
+  short_weights: proximal
+  long_minvar_parameters: same_v63_no_new_parameter_search
+  borrow_fraction: 0.05
+  borrow_lag: 1
+  borrow_rate: 0.08
+  names_total: 100
+  retain_multiple: 3
+  resize_band: 0.2
+  minute_participation: 0.05
+  no_short_capacity_or_fee_relaxation: true
+  no_test_returns_used_in_daily_decisions: true
+  failures_retained: true
