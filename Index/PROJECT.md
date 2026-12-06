@@ -139,3 +139,9 @@ $Q_i(s)$ 为拟委托金额，$L_i$ 为用滞后流动性数据估计的成交�
 增加原始次日开盘权重导入后，可直接读取发行人的工作簿和配套标志文件。先核对文件大小、行数、校验和、有效日以及调整市值，再核对原始交付记录。另附独立生效名单时，交叉检查内容。文件生成时间和收到时间分别留档。验收后，周频入口直接用获准的真实篮子配风险输入。用 CIIS 公开的沪深300样例验证了原件格式，当前尚无符合这些条件的 000852 历史交付件进入台账。去重后的采购清单涵盖 145 个月末档案、26 个已登记调样日期和研究期 256 个周频开盘，共 383 个日期。 [原件核验与覆盖](enhancement/analysis/csi1000-native-opening-v1/summary.json) · [日期清单](enhancement/analysis/csi1000-native-opening-v1/requested_deliveries.csv) · [授权交付说明](https://www.ciis.com.hk/hongkong/sc/idata/csifundamentaldata/index.shtml)
 
 本轮纠正了两项误拒规则。官方开盘完整原表可以同时证明成分和权重，月度名单也可以保留指数代码与生效日期。重跑后，145 期完整权重与指数估值均通过，145 期仍缺历史可用时间及开盘有效性证据，正式准入为 0 期。代码测试覆盖合格原件进入准入、过晚交付拒绝以及补充名单矛盾拒绝。 [逐期阻塞明细](enhancement/analysis/csi1000-admission-blockers-v1/period_blockers.csv)
+
+### 数据封板状态
+
+封板前置检查汇总历史篮子、逐周输入回执和开盘竞价覆盖。目前指数估值通过 145/145 期，正式历史篮子准入为 0/145，256 个研究期周频开盘中有 5 个日期取得竞价核验样本，另缺 251 个日期。冻结分数还需按每周接收时点核验。日期齐全后，仍需逐证券检查竞价价格和数量、实际权益及目标与风险绑定。当前状态为 `blocked`，`data_sealed=false`。 [可复跑命令](README.md#数据封板验收) · [封板前置检查](enhancement/analysis/csi1000-seal-preflight-v1/preflight.json)
+
+历史权重的补齐渠道是中证指数、CIIS 或授权供应商的历史数据交付，所需文件和日期已列明。当前工作区尚未提供可访问的完整历史交付及逐周接收凭证，正式增强研究仍待这些输入到齐。 [官方获取方式](https://www.ciis.com.hk/hongkong/sc/idata/csifundamentaldata/index.shtml)

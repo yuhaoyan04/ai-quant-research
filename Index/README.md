@@ -143,3 +143,15 @@ PYTHONPATH="../A-Share/src${PYTHONPATH:+:$PYTHONPATH}" \
 若已取得有可用时点记录的历史文件，为同一命令加 `--monthly-receipts /data/reviewed-monthly-receipts`。输出包含可用于回放门禁的 `readiness_calendar.csv`、官方调样证据和逐期缺口。严格周频入口还会核对每周模型实际使用的篮子和权重。 [月度回执格式](VALIDATION.md#月末档案回执)
 
 拿到官方次日开盘原件后，使用 `--official-deliveries /data/reviewed-csi-deliveries` 重新生成台账。原件通过检查后，归档输出包含带摘要的 `verified_native_opening_weights.parquet`。将它与新台账放在同一目录，周频入口会直接绑定已验收的开盘篮子。 [原件目录约定](VALIDATION.md#次日开盘原件)
+
+### 数据封板验收
+
+在 Index 目录执行封板前置检查。当前输入缺口会返回退出码 2，并在新目录保留逐项检查、缺失日期和输入 SHA-256。
+
+~~~bash
+.venv/bin/python enhancement/scripts/check_data_seal.py \
+  --weekly-receipts "$index_receipts" --receipt-files "$index_receipt_files" \
+  --output /tmp/index-data-preflight
+~~~
+
+`inputs_ready_for_full_validation` 表示已具备进入逐订单、权益及冻结目标联合校验的前置数据。`data_sealed` 仅在完整验收后才能设为真。当前 [验收结果](enhancement/analysis/csi1000-seal-preflight-v1/preflight.json) 记录缺失的 251 个周频开盘竞价日期，以及历史篮子和逐周回执的阻塞原因。
