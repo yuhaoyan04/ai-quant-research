@@ -44,7 +44,27 @@
       </div>
       <div id="panel-enhancement" role="tabpanel" aria-labelledby="tab-enhancement" hidden>
         <div class="section-head">
-          <div><h2>最新 · 稳定性验收</h2><p>三类底层模型、四组分数；每周调仓。保留全部机制和消融对照。</p></div>
+          <div><h2>开发期迭代 · 测试保持封存</h2><p>新增23个候选，累计36个；数据修复、开盘标签与配权分别检验。</p></div>
+          <div class="filters">
+            <label>机制 <select id="development-family"><option value="all">全部36个候选</option><option value="previous">此前13个候选</option><option value="signal_alignment">分数处理</option><option value="price_and_impact">价格袖套与冲击</option><option value="verified_open_models">核验后开盘模型</option><option value="joint_projection">联合风险投影</option><option value="risk_allocation">风险分配</option></select></label>
+            <label>样本 <select id="development-window"><option value="diagnostic_2022_2024">2022–2024</option><option value="all_viewed_2020_2024">全部2020–2024</option><option value="year_2024">2024</option></select></label>
+          </div>
+        </div>
+        <div id="development-results"></div>
+        <p class="note">表 D1｜同日被动参照下的扣费结果。所有窗口都是已看开发历史，旧模型原训练未全部重验；新开盘模型采用核验后的过去252日特征窗口。</p>
+        <label>验收候选 <select id="development-candidate"></select></label>
+        <div id="development-gate"></div>
+        <p class="note">表 D2｜固定七项开发门槛。0/36通过；保留失败方案重新累计校正，旧的较小p值不代表当前结论。机器状态 DEVELOPMENT_ONLY。</p>
+        <figure class="research-figure">
+          <img src="development_mechanisms.png" alt="开发历史的净超额路径与相对旧策略的增量区间" loading="lazy">
+          <figcaption>图 D1｜上图保留2020–2024全部路径，阴影为2024；下图为对平滑校准策略的几何年化增量和未作多重校正的95%分块区间。点估计和普通区间不能替代累计验收。</figcaption>
+        </figure>
+        <details><summary>查看全部36个候选的四种区间对照</summary>
+          <figure class="research-figure"><img src="development_all_candidates.png" alt="全部36个候选的主动Sharpe矩阵" loading="lazy"><figcaption>图 D2｜依次为全部五年、主窗口、2024及成本压力；色深表示数值，不表示通过验收。压力测试固定原目标重放。</figcaption></figure>
+        </details>
+        <a href="https://github.com/yuhaoyan04/ai-quant-research/blob/main/Index/DEVELOPMENT_RESEARCH.md">本轮数据修复、公式、全部结果和复现 ↗</a>
+        <div class="section-head">
+          <div><h2>上轮档案 · 分数融合</h2><p>三类底层模型、四组分数；每周调仓。以下p值对应当时13个候选，当前累计结论见上表。</p></div>
           <label>样本 <select id="stability-window"><option value="diagnostic_2022_2024">2022–2024</option><option value="year_2024">2024</option><option value="all_viewed_2020_2024">全部 2020–2024</option></select></label>
         </div>
         <div id="stability-results"></div>
