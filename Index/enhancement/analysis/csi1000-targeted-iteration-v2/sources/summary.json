@@ -1,0 +1,38 @@
+{
+  "scope": "retrospective_provider_interval_validation",
+  "retrieved_at_utc": "2026-12-07T11:23:26.069320+00:00",
+  "formal_trading_admission": false,
+  "checks": [
+    {
+      "effective_date": "2014-12-15",
+      "action": "add",
+      "required": 91,
+      "matched": 91
+    },
+    {
+      "effective_date": "2014-12-15",
+      "action": "remove",
+      "required": 91,
+      "matched": 89
+    },
+    {
+      "effective_date": "2015-06-15",
+      "action": "add",
+      "required": 100,
+      "matched": 100
+    },
+    {
+      "effective_date": "2015-06-15",
+      "action": "remove",
+      "required": 100,
+      "matched": 100
+    }
+  ],
+  "original_official_annex_recovered": false,
+  "input_sha256": {
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/inception/20261125/complete_weight_snapshots.parquet": "32c053004bdc64112d9a6f5e2ea36814ccf3fd7eda8746a0e766b43637ad14b6",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/inception/20261125/replication/official_regular_review_coverage.csv": "b310381b48c2dc83399dfd8c441d7c509e6bbf8b287ab9f74da0832ba949139a",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/fetch_early_membership.py": "1a1dccb6ddd9d0c86900a49c7ef3d6e8ceed5366a8b6e51b80e4a57a4d6c7a5a",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/replication/src/index_build/early_membership.py": "54e36681fa27225d4d6f3547271dda7bb3c00079441b9d3783c47dfca8c6792a"
+  }
+}

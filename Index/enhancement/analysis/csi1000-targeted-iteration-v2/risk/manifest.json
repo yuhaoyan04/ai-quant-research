@@ -1,0 +1,14 @@
+{
+  "scope": "fixed_book_risk_diagnostic",
+  "formal_trading_admission": false,
+  "holdout_accessed": false,
+  "horizon_sessions": 20,
+  "overlapping_windows": true,
+  "maximum_label_end": "2024-12-27",
+  "weights_changed_between_models": false,
+  "inputs_sha256": {
+    "enhancement/data/csi1000-targeted-inputs-v1/manifest.json": "31903cc2140d8ae5248ba3f82edef9527326bce73b8108be4c59c5022d14e8b2",
+    "enhancement/data/csi1000-targeted-study-v1/targets.parquet": "f664bba2891a25892c250c3c69d28891e78dbefb7ef01966f0c60c9d4e8432da",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/audit_targeted_risk.py": "2ffc81b03c6c0a2b2be6f0123d53d57477ab4192b23201322daf5a747c61aea3"
+  }
+}

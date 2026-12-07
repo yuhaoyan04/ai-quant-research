@@ -1,0 +1,5274 @@
+{
+  "sh.600051": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600051.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600051.html",
+    "source_sha256": "51a74e8798a6f379b248132232f2e68a21123ceecd08063e3e5a66b3babd223c",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600020": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600020.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600020.html",
+    "source_sha256": "385103e213dea5a81705ab3536325c35a7d183b03feb1922a228a0a027e3e10d",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2021-06-15"
+      ],
+      [
+        "2024-12-16",
+        "2026-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600033": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600033.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600033.html",
+    "source_sha256": "e8ed4a0d3c601e4aa299f87bcda210a125a382b61e355dd6acc155ba135a468e",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2019-06-17"
+      ],
+      [
+        "2024-06-17",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600052": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600052.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600052.html",
+    "source_sha256": "8b0f766776e3dad6967977344ece66f6b1b228844e5da79242a4ecb43f1628eb",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2017-06-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600074": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600074.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600074.html",
+    "source_sha256": "bf83cb3a3c8b388bdb382b20e96de1ecd064c54b89e56b7187240ad5d9a059e0",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2015-12-14"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600061": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600061.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600061.html",
+    "source_sha256": "51a5283e31ac919d5b827a606b9e516ca4eeebf576609d291e53b2b2bca73839",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600084": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600084.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600084.html",
+    "source_sha256": "071bc1eb4976e227d30ccec9637f9083b3da3bc01e14bf7617e27f173e290774",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2019-06-17"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600078": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600078.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600078.html",
+    "source_sha256": "44d9de03fc682c7376b42519e43e7a01d51678b2a364f997ec5fa6171db521f5",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2016-06-13"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600090": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600090.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600090.html",
+    "source_sha256": "1d86c30f95fcef7f2fe8371b822c382de46bd94819ee77afbfa8a9a06ab608a8",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2016-12-12",
+        "2020-07-13"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600097": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600097.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600097.html",
+    "source_sha256": "8798513524ae5cc0f22bf061bbae6cd7ad1d897bfde4be20c745acb745e539e8",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600094": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600094.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600094.html",
+    "source_sha256": "6ddf534bcb8c12840977d07718d92e5ae14a6532b8d418025853030b973f4fcc",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2015-12-14"
+      ],
+      [
+        "2024-12-16",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600121": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600121.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600121.html",
+    "source_sha256": "e5bdb639e84bd1124c8c47cb0962d47f93e0768442706b9ca87f68c33d60c8d7",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2016-12-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600098": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600098.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600098.html",
+    "source_sha256": "94faf5dc5b43c18bac6006b86de4c7bf3677fb0954b3d33e3c760ffd03b3d671",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2015-12-14"
+      ],
+      [
+        "2021-12-13",
+        "2024-06-17"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600123": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600123.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600123.html",
+    "source_sha256": "e920b2876fb3362ff68650084b007ec68f434e8f0770eab8050a76dc32ecb982",
+    "intervals": [
+      [
+        "2015-06-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600139": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600139.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600139.html",
+    "source_sha256": "332cda4fa4dafe022ea29f733c7e32e40055d7711b4916c26de96055d8489ebf",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2016-12-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600126": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600126.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600126.html",
+    "source_sha256": "34e0b0948e65d7c104765a8ab90e36a542d277f692e17aabe4d31b550ce13893",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2016-12-12",
+        "2017-06-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600146": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600146.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600146.html",
+    "source_sha256": "f0f3afea98146ca4d94a357c4a83d0add02c9c95f98e6c8e409c420e8eb6cbf9",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2018-06-11",
+        "2020-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600162": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600162.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600162.html",
+    "source_sha256": "76ca9d1125a9f4f7d8c54b1e67260c2b010186f42bb00764f34772bd93e8e42d",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2021-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600173": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600173.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600173.html",
+    "source_sha256": "e0d161106268e4eb2b4a87f9eb1f8e8ba583a027424bb50e633b55536fbeb674",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2019-12-16"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600163": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600163.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600163.html",
+    "source_sha256": "073929c8fdb23fc5e52ed479d37d3fe0a08b98787e9b821703832ea8c26b98ca",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2022-06-13",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600190": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600190.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600190.html",
+    "source_sha256": "be8621c3f19d5af712eb618399f409fd898dc1b107726ffe1c842e8b1a66651d",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2018-12-17"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600179": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600179.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600179.html",
+    "source_sha256": "fb02415b9ca57654a4d41c5187526e8f653b79f65a13c579f3d8fa4238e0c961",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2021-12-13",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600207": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600207.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600207.html",
+    "source_sha256": "a6864513a8d424465a3dde953e8fb84f6359264cac34782365c6634d97d2e779",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2016-06-13",
+        "2020-12-14"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600217": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600217.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600217.html",
+    "source_sha256": "351221c46473b1ec9d95842d75ef5a4bc182be00c9c91085b0c7cf3b6854a25b",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2017-12-11",
+        "2026-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600197": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600197.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600197.html",
+    "source_sha256": "c1ba2b192f1c9675c7df6f1d2dc561c803bff4f738fb909abfcc7a877b28a921",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2026-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600235": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600235.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600235.html",
+    "source_sha256": "a3c91a9985fc3da5a14fd8c6b093f36520bcac0f35e573a333b5973641d3eb86",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600223": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600223.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600223.html",
+    "source_sha256": "25cd0213cc9f34c560899016ba232405373b8f3af4909990b8701b67f6ee629b",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2016-12-12"
+      ],
+      [
+        "2020-07-13",
+        "2026-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600239": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600239.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600239.html",
+    "source_sha256": "70da4ad7dbcad57aaa34af218548bc67f2c280112b673dc68d9508480fb7ea9c",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2021-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600269": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600269.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600269.html",
+    "source_sha256": "68854ac558aaf21e89ab7d938cf33a8f3a576a8298e2f7ac9e53ad14487e4a0c",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2020-12-14"
+      ],
+      [
+        "2024-06-17",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600236": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600236.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600236.html",
+    "source_sha256": "a7688fb757aef2b5d97dc77b27aa16e3b43425676129c6e0fa004d7b820ac630",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2015-12-14"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600293": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600293.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600293.html",
+    "source_sha256": "546ce6045bdb9545643291a230597301de8662b7c46c57b7c21af6e58abd801c",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600258": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600258.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600258.html",
+    "source_sha256": "334c5fdea1affa20e637876bfe1908f07f24cc4214078d668c66982d02c736fe",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2017-12-11",
+        "2018-06-11"
+      ],
+      [
+        "2025-12-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600305": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600305.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600305.html",
+    "source_sha256": "bfab58c6bd624f7445a8726031b3297e988695770fd5b3a3449f3bb75856de80",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2015-12-14",
+        "2016-12-12"
+      ],
+      [
+        "2018-12-17",
+        "2026-12-14"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600308": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600308.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600308.html",
+    "source_sha256": "a80793a1a7a0ce5c7b10dd4f830831c070251388715c206c204b6e7c52952cad",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2016-12-12"
+      ],
+      [
+        "2018-12-17",
+        "2023-12-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600322": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600322.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600322.html",
+    "source_sha256": "79802fab93ac78d5aaea95b79dfb33e205cc26a1784a5df58f890cab38dd2c9c",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2020-12-14"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600311": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600311.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600311.html",
+    "source_sha256": "d3a2b8047cef2915ae9ac4785312aa83287111b29ed9f66de19d14709c56b8ab",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2016-06-13"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600373": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600373.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600373.html",
+    "source_sha256": "9ef1f01fbbebcd7c4f45d14b683debcf2df0d63b473246dd28ef62edebb5575e",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2025-12-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600439": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600439.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600439.html",
+    "source_sha256": "b9209b80b819c90313d45245dd64cccb94821ea04a5e838b768e3e39ca002f2c",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2017-06-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600378": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600378.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600378.html",
+    "source_sha256": "ce56c8684436971a5201b8eab52d501a968554f0ab609eea230e17e5b7a0a87b",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2019-12-16",
+        "2022-12-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600446": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600446.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600446.html",
+    "source_sha256": "f37440c9d0ca6e71d96a20b618516e1eff012c0cba13164654617ffa5f4dab3d",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2017-12-11",
+        "2019-12-16"
+      ],
+      [
+        "2022-12-12",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600463": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600463.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600463.html",
+    "source_sha256": "0f3d0f776d468068ed8ceec45a657612d81417deccad6d307676f6a131a03716",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600449": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600449.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600449.html",
+    "source_sha256": "53a74f48acde02f016a975b1131be6831708636487bca4480227fe542e2018b5",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2025-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600467": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600467.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600467.html",
+    "source_sha256": "9c779493fd5361ea89e137286dfb6abb5c77087027530910903bd6fffcd020d5",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2020-12-14"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600479": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600479.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600479.html",
+    "source_sha256": "591a722d27e19cd453326d1345f36bac14f7dc98d4ff741b317b78481a44a054",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2016-12-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600485": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600485.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600485.html",
+    "source_sha256": "3774b0148892cedde3d06a5059c7b089f7106c6956c95a6ae8dbbb04f1217fb2",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600483": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600483.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600483.html",
+    "source_sha256": "f53de293bc74f77913987fbfb8128c0ec111cf3d11194d46055117d10f4111f7",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2019-06-17",
+        "2024-06-17"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600491": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600491.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600491.html",
+    "source_sha256": "5df397d3791417819bc14612ea6e267c7222c6364f4f71d415a2b55c07549d08",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2024-12-16"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600508": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600508.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600508.html",
+    "source_sha256": "cade5e1b183e1c1dcdef944aa8261f4667a11457a5ab90deb039a228142b9a97",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2020-06-15"
+      ],
+      [
+        "2022-12-12",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600499": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600499.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600499.html",
+    "source_sha256": "9112151b69f4e93d27ffd7b4b7a581e90e91ee494d9db951adbc577fac72a627",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2020-06-15",
+        "2022-06-13"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600530": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600530.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600530.html",
+    "source_sha256": "24dbfe8bc9bce1ae0dffeda1b7d2a1494f47b184a4f79b9d87188d0a58781e17",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2016-06-13",
+        "2017-12-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600529": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600529.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600529.html",
+    "source_sha256": "43cbeeebd5fa862856681a171d9d0348e76f08b5a1c640b7a93e7bb88d65e407",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2018-12-17",
+        "2020-06-15"
+      ],
+      [
+        "2025-12-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600555": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600555.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600555.html",
+    "source_sha256": "295f3963e30ea43cf1d4e3cb8ea9641996dddb6706eab5ec70c2bd25603923b1",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2017-12-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600531": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600531.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600531.html",
+    "source_sha256": "26395db1be694f667ae5b6c1da521b578b38fdb4bdac5e7f083427a7b569767b",
+    "intervals": [
+      [
+        "2014-12-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600548": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600548.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600548.html",
+    "source_sha256": "90df33baaae743c680168825199b8482db2278099e6ea49bdefa6665e7f96842",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2018-12-17"
+      ],
+      [
+        "2019-12-16",
+        "2021-06-15"
+      ],
+      [
+        "2021-12-13",
+        "2023-06-12"
+      ],
+      [
+        "2024-12-16",
+        "2025-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600569": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600569.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600569.html",
+    "source_sha256": "881a918491ed24f1163a3e00c582af4a1603052b7d0f19d88e8833b0d3dccfb1",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2016-12-12"
+      ],
+      [
+        "2017-12-11",
+        "2023-12-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600565": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600565.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600565.html",
+    "source_sha256": "ca0bbd6ce0e6bdcd199909242993d5608a20b477766db107866e6af561113979",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2016-06-13"
+      ],
+      [
+        "2020-12-14",
+        "2023-06-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600594": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600594.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600594.html",
+    "source_sha256": "bf487be6ccc5afb17314911426cc9b19843234e1024d0f1f7c0a9cf102c45062",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600595": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600595.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600595.html",
+    "source_sha256": "acf52cb6ce8709b3bc49c38bfc07ae5ac5ad44e2e9a42b823609810027b88c6e",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2019-06-17"
+      ],
+      [
+        "2023-12-11",
+        "2026-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600608": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600608.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600608.html",
+    "source_sha256": "8784330e706d7b2b3d9876696d43dc7f2aeecc0f0d923b0cecee5feb778bb9fe",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600616": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600616.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600616.html",
+    "source_sha256": "60c87bc1d9c94226f1a71bd72cc9aa39b4ae9110c9813a400c003c7ea0d23ca8",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2019-06-17"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600634": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600634.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600634.html",
+    "source_sha256": "539c1e0ab1ac0ba255ae3d130687a02c57d02d38515ad0dfc9737741b4994003",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2018-06-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600629": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600629.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600629.html",
+    "source_sha256": "01749c9730ee4c937fd6d2efa6d2e79540bdf51f24d6726f884a50a2c1fd1272",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2017-06-12"
+      ],
+      [
+        "2017-12-11",
+        "2018-12-17"
+      ],
+      [
+        "2025-12-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600623": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600623.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600623.html",
+    "source_sha256": "1e8d550e89c31c1058db2268442f9d748b90b188c969db0f9243e0b469c48ee0",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2016-06-13"
+      ],
+      [
+        "2023-12-11",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600678": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600678.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600678.html",
+    "source_sha256": "2206a302bf6ba3c23f08db051551b74441a9a58ce97c37dfdd6c2c1317a2d937",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600644": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600644.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600644.html",
+    "source_sha256": "7ba36600d053c7eda2e8e62f1d7a0234ee0a9948e08d961dda1115840ecc52ea",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600641": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600641.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600641.html",
+    "source_sha256": "8b65bb338c72d9ba34114fe6883a98e2ed8ea15e76cc42b55ee2b03e49019d74",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2016-06-13",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600679": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600679.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600679.html",
+    "source_sha256": "98a1adfa92ecc98fd8dd7f1f0d91731b0da7237efae9094f69a88c8ee75bff44",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600683": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600683.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600683.html",
+    "source_sha256": "a35b1b24da03c53ddd47715e43063856dd0b9a69ee548cf09e0a92ebdc767984",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2017-06-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600682": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600682.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600682.html",
+    "source_sha256": "944276c8fbd66c3e96a0f01f0181d7c0da4e7d57505605410fe6054b4cc121b6",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2016-06-13"
+      ],
+      [
+        "2021-06-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600696": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600696.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600696.html",
+    "source_sha256": "f7168fe280b4899512e1bba40a729800bf4ebbec9218bc08b702a3cbcb5131a9",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2022-06-13",
+        "2024-06-17"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600691": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600691.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600691.html",
+    "source_sha256": "95f0dfc7a7959d27f1db54a4a5e1b3aed0a1791dda4aa9dd6e44a71e6283b18b",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2019-06-17",
+        "2020-12-14"
+      ],
+      [
+        "2022-06-13",
+        "2024-12-16"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600706": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600706.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600706.html",
+    "source_sha256": "4b64a3492d12c50ddd498cfeedafc25872f1071a0007e2593ba9e789b370b9bc",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600698": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600698.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600698.html",
+    "source_sha256": "a342cc93ee71e2f49892b907c560d002e4dde61ccc106eee111cc749a2a403f3",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2016-12-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600711": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600711.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600711.html",
+    "source_sha256": "42dcc28bccefe7d5d62070ad1a30987c7f75f5ac49d7db02d8546e04229f74c6",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2024-09-18"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600717": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600717.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600717.html",
+    "source_sha256": "1fc06e58ad0d3558f4af8c36bc31d1bf6a3b9df419ab067d194514aea50bd706",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2022-12-12",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600723": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600723.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600723.html",
+    "source_sha256": "3141cc5eb5dcdd0983620536589fb91bc0b9c921a7f55e80da26a94a740f742f",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2016-12-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600722": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600722.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600722.html",
+    "source_sha256": "3c5fa8feaf2696fe174d30d584698a5b9dc99698405f0a505817d333148aeb7d",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600726": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600726.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600726.html",
+    "source_sha256": "171a2a66740cc3bffae6aa19605f00a6a6f155be68c3575c6f65b79c44c670f0",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2017-12-11"
+      ],
+      [
+        "2025-12-15",
+        "2026-12-14"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600732": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600732.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600732.html",
+    "source_sha256": "4d88f3e7cd604566aec7b5a52bfeee551d96f02b7c5aaa6356a44883fc5966b3",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2020-12-14",
+        "2021-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600746": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600746.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600746.html",
+    "source_sha256": "97e0901e080220b9ae528460b73d2341823451c7ef96d7cf4bef547dccb9f950",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2021-06-15",
+        "2023-12-11"
+      ],
+      [
+        "2025-06-16",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600740": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600740.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600740.html",
+    "source_sha256": "1f7819af40a86a88fc2a91b6fe823d14e7f9d037b1290465844c67d946c968a2",
+    "intervals": [
+      [
+        "2015-06-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600745": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600745.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600745.html",
+    "source_sha256": "1f729af4eb1fc2749b91e96993bfdab5d43fd1fbf10abf5c740762cdaf767aff",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2016-12-12",
+        "2019-06-17"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600763": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600763.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600763.html",
+    "source_sha256": "ea6cb12c8f89d4afcc7ee0c87f2a96e1a7b9b7b708cbc213d950e1e529a39869",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2016-06-13",
+        "2019-06-17"
+      ],
+      [
+        "2026-12-14",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600779": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600779.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600779.html",
+    "source_sha256": "55adf31951853c3fd7d5a73db9aab4f11e5e1239926c1bcedaf62b116f221aca",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2017-06-12",
+        "2018-12-17"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600764": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600764.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600764.html",
+    "source_sha256": "d8e28664436d9b3ab3d85db3e6d7081f4f5b010f8bdb44a0856b7caeb16a55a7",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2017-06-12",
+        "2021-03-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600782": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600782.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600782.html",
+    "source_sha256": "9859128c0ae385a4a518c916e8065b47b5335bb95030fea8aa7c3bcfbdd47699",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2018-12-17"
+      ],
+      [
+        "2023-12-11",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600798": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600798.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600798.html",
+    "source_sha256": "c095e92a533c7d76f0971f88988be110d167be0d12ec9cf988f75639b9b5bf95",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2020-12-14"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600792": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600792.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600792.html",
+    "source_sha256": "349675f281e5b61383060e78aad6f0be2b454f8d1290f153eaae59db0d84ad07",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2016-12-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600807": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600807.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600807.html",
+    "source_sha256": "e510f9bdc674687a8defff0116283172acd5ec3f3e691a0abb5bca94ed24c228",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2016-06-13",
+        "2018-06-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600815": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600815.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600815.html",
+    "source_sha256": "da21fcd6fe40d9248824f3546091dc18d8c95bd2a8e44d66135f405b755a791c",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2016-12-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600819": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600819.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600819.html",
+    "source_sha256": "5dccbfece2ff9a4f4ea4fea61b72132925c12e8a75b6e265501b1d6f9031bba3",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2016-06-13"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600843": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600843.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600843.html",
+    "source_sha256": "b50d2cef95746433ff56959f9c1bc6bb37f4ceccbdeba99db7d9c0116027015e",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2018-06-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600830": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600830.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600830.html",
+    "source_sha256": "2ddfe7e2d7fae04d11d015c075e322146e4dfe6dd6d3d881fdd868a6af49f186",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2018-12-17"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600858": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600858.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600858.html",
+    "source_sha256": "5da81c349dfa5b01b13295d4afcbbd94737bd91d3d568a281024ef4b59ce30f0",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2016-06-13"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600848": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600848.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600848.html",
+    "source_sha256": "9b181e7bdcc10e2a5ef7112520380529de879ffc082c07d390683bebbdc49635",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2016-12-12",
+        "2017-02-14"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600870": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600870.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600870.html",
+    "source_sha256": "6cff965e4e95dcadbdb8e5c8478c129dd49eb61bd5ba0ddb43ccc31249ed8519",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600882": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600882.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600882.html",
+    "source_sha256": "5f96c24a4fee44c35d2f8ddbfd025f09553f9619c8aeb58d551059c69886a4ee",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2015-12-14"
+      ],
+      [
+        "2020-06-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600890": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600890.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600890.html",
+    "source_sha256": "9a4245ed17813da98b2dc7d263f02f1bc8e27c8d1cc992bdeb003e7a6036f08b",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600897": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600897.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600897.html",
+    "source_sha256": "ae9562653a4c66563b7cb2454ce0491c6bf3983595ab649f783d82c85287eaca",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2016-12-12"
+      ],
+      [
+        "2019-12-16",
+        "2020-12-14"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600981": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600981.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600981.html",
+    "source_sha256": "0a9bb8d555aff2bda85f6b4c5d812b1e5412bbe1596cabd2d7f02de42c22c9c9",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2016-12-12"
+      ],
+      [
+        "2019-06-17",
+        "2021-12-13"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600961": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600961.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600961.html",
+    "source_sha256": "682f0edbb6e41bdea75a13a8cd41d70c2579980905ec0f9dc693bb86d15e83fa",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2016-12-12"
+      ],
+      [
+        "2024-06-17",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.600982": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh600982.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.600982.html",
+    "source_sha256": "5dfebbccd471cefbfcfaddbc8445527db09165dec1de2c285b049060300b6381",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2016-12-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.601001": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh601001.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.601001.html",
+    "source_sha256": "dd9655a5b32427543cb0d181f6d1a7b7ccefffd72d4666164c7b1edc7b5b2022",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2020-06-15",
+        "2024-12-16"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.601007": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh601007.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.601007.html",
+    "source_sha256": "fddfc21e706450729ebb600db5ac8c9f9ac94c7f4b56cfb6264550b363d6f585",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2018-06-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.601069": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh601069.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.601069.html",
+    "source_sha256": "4ecae7b5b84a713f0da9876af7723717a02e6c5e6ac4a360cc34d27c7c194d6c",
+    "intervals": [
+      [
+        "2015-06-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.601015": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh601015.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.601015.html",
+    "source_sha256": "23ed8a6a8ac0d8164ed5f1cba6325be49107b34f9347e9e41872b0edfe8561d4",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2020-12-14"
+      ],
+      [
+        "2021-12-13",
+        "2025-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.601188": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh601188.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.601188.html",
+    "source_sha256": "f9a0d067544dbdbdd0d8ae545e7ab92c7902554d91cd38b561e6947a8381ff57",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2016-12-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.601107": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh601107.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.601107.html",
+    "source_sha256": "44ad6098721a6f1a37730ad1bd60167ee863c35a5bb31f259e51d3baae633d4d",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2018-06-11"
+      ],
+      [
+        "2019-06-17",
+        "2020-12-14"
+      ],
+      [
+        "2024-06-17",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.601339": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh601339.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.601339.html",
+    "source_sha256": "6e3a94f885359a115fae028635650556ab31d78ed658ffc12655cb9cb1f16684",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2018-06-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.601388": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh601388.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.601388.html",
+    "source_sha256": "58eb29b6e0fb7f5dab353eac35e55619e1f2d05cfb157b9850c1c9288c8b49c9",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2019-12-16"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.601616": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh601616.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.601616.html",
+    "source_sha256": "067247332f439be617f72fb3865a2a30c89191eb7e82d5097460146f0d581a8c",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2016-12-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.601588": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh601588.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.601588.html",
+    "source_sha256": "162e901e0b6362fadc6a89bff4c65b073df42e806e19a434ea53670258033cd1",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2023-06-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.601677": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh601677.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.601677.html",
+    "source_sha256": "c147cd56b19649dafed2d48a205ed56ac7f9578a5ec63fccb5d34df2702136e9",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2016-12-12"
+      ],
+      [
+        "2018-12-17",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.601636": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh601636.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.601636.html",
+    "source_sha256": "8f631e576105f4b2f8a3fffb2ee8d4d163bd6a302a0a62c4ebbdc4198f890c18",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2021-06-15"
+      ],
+      [
+        "2025-12-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.601799": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh601799.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.601799.html",
+    "source_sha256": "5146e1435a424938b451f8bd46d1d582353de7eaaa491c5e74979ae16dbdcabb",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2016-12-12",
+        "2019-12-16"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.601872": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh601872.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.601872.html",
+    "source_sha256": "6263c7d650690d30f21c61004a037189a3513893ea1d1eb5f0c7eeb1b1d3cf36",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-16"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.601890": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh601890.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.601890.html",
+    "source_sha256": "16c3bcdd3e260c9ed2f77a17d243c7c76ea9fe32dcbf60c36610b3f9d8ce58e3",
+    "intervals": [
+      [
+        "2014-12-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.603099": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh603099.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.603099.html",
+    "source_sha256": "342364e5017ad0442d87c2228630cc8f75961ce53b8baded82c56b195bbd18a5",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2016-12-12"
+      ],
+      [
+        "2025-06-16",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.603100": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh603100.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.603100.html",
+    "source_sha256": "ef32283aabdbb0823f85450f706fc19b8474ef866c76b104e81989f9d83e61d4",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2017-06-12"
+      ],
+      [
+        "2023-06-12",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.603166": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh603166.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.603166.html",
+    "source_sha256": "7f7ef5b76f025adc94d8d2c1fe4880098bb726652a3ec2f1adb49a3b9ffe2037",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2018-12-17"
+      ],
+      [
+        "2026-06-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.603126": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh603126.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.603126.html",
+    "source_sha256": "9dbb3a3ad7c35ee2adf18bc6ec06223ac03802775f530045b6c90f72b4055997",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2019-12-16"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.603168": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh603168.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.603168.html",
+    "source_sha256": "d24eedc50bfca2af304144d668fb1a13804bf5df3527fb0e84d9e3ca07ef5b43",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2017-06-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.603368": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh603368.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.603368.html",
+    "source_sha256": "57451936eddc3da31bcc7be9f1082d30cd98e6e2a45f7b8389ebfec384900d4a",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2025-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.603609": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh603609.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.603609.html",
+    "source_sha256": "db2de2dc34833de1b03db17768996b5c5b498a7b7f7316cbb76097b5b8674945",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2025-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.603456": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh603456.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.603456.html",
+    "source_sha256": "94b77ad92a88b3da347a79a7b4ed50e7842366ea49f4549c1c29f8e1ed99076e",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2017-12-11"
+      ],
+      [
+        "2018-12-17",
+        "2021-12-13"
+      ],
+      [
+        "2025-06-16",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.603636": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh603636.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.603636.html",
+    "source_sha256": "af9992a2c2fb5362f18eb503b284ef9b1fe7d89ea5b286cdbc36fa0585f4f4af",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2025-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.603678": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh603678.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.603678.html",
+    "source_sha256": "2567dc1aed34311bc3a775322e4046531036100a5587dfb99b031501fcf283d5",
+    "intervals": [
+      [
+        "2015-06-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.603686": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh603686.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.603686.html",
+    "source_sha256": "3be28965a3d3360affb54132866534f00b877ffba2faf622497a34c13e1e8aba",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2022-12-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.603688": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh603688.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.603688.html",
+    "source_sha256": "1bc70870b6d335941ba5ac52bb8043022564cf1d0238720fca34623815634bc3",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2016-06-13"
+      ],
+      [
+        "2020-06-15",
+        "2022-12-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000035": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000035.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000035.html",
+    "source_sha256": "a99971302860aa731114e8b3ee97af89afa6d66ac0f7e65a2feb0a12739a010d",
+    "intervals": [
+      [
+        "2014-12-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000032": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000032.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000032.html",
+    "source_sha256": "6c98faaacf76ff6ccd12fc345016ff331882305040370f9acc1751766455e9d4",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2020-12-14",
+        "2024-06-17"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sh.603799": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sh603799.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sh.603799.html",
+    "source_sha256": "296d1f6661defd90fee2455554b324fe15d2db2de6a943df8dd61a866e4cd7e2",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2017-06-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000042": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000042.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000042.html",
+    "source_sha256": "eee3191d5cd67df74c36b8b4236a87245ce316a8e955e956359b1095313713c7",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2018-06-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000048": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000048.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000048.html",
+    "source_sha256": "f2a14edc4846f2fb17f9bd5147c0bd21b09d9fa350f4be7c2f4a5fe018a0da25",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2016-06-13",
+        "2018-06-11"
+      ],
+      [
+        "2021-12-13",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000059": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000059.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000059.html",
+    "source_sha256": "5641cba4d703e8227359f467742a271c6b514b826d090f1114fc62c50c0db10f",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2016-12-12",
+        "2026-12-14"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000062": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000062.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000062.html",
+    "source_sha256": "bce4bb9ccc3cf513b390fd7aa4ba5409e3de784bfb1d3ec63f4e3fce617d279e",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2023-06-12",
+        "2025-06-16"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000068": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000068.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000068.html",
+    "source_sha256": "6e7759685d311b7091c9b33db811dd9e171eee921f3f0dd7c619b59c46909983",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000065": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000065.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000065.html",
+    "source_sha256": "2c61ff8c688b55dcd8a4290a4352550d1eedc5c21acd59fc0fa9f9265cf37473",
+    "intervals": [
+      [
+        "2014-12-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000070": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000070.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000070.html",
+    "source_sha256": "eceb7f72ef27c80433a83cb6e09146a8a828b2a2cb2e3d097e692d59e7f87e96",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2016-06-13",
+        "2022-12-12"
+      ],
+      [
+        "2026-12-14",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000089": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000089.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000089.html",
+    "source_sha256": "fabe19c93db7acec27d668000b9a54c3247fec35218c7818a6740105e41d116c",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2016-12-12"
+      ],
+      [
+        "2024-12-16",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000151": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000151.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000151.html",
+    "source_sha256": "f2631a78099c8ee69e492208c3da1a1ebd054f6694c8e9b732ae360fa6c9455c",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2019-12-16"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000409": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000409.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000409.html",
+    "source_sha256": "5a8f1b073567e04a5d9a7fc811ffb0dec978b4658156370d833cd2e7af3d5685",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2018-06-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000519": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000519.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000519.html",
+    "source_sha256": "5cdb94f0877a3c3439b19e07d2cbf9e862dca2596718f3e77d3092dab7b2bf93",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000526": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000526.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000526.html",
+    "source_sha256": "d69440a2c0da8709930c60d9ec53f7bada34ac34787f902423d8daba6018e085",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000518": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000518.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000518.html",
+    "source_sha256": "ce48b3e951bcc0fa79c3a1ae5ff1246900bc19360a903fb296c47dac02cb7c3e",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2018-06-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000498": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000498.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000498.html",
+    "source_sha256": "5e1e73115e724e29bf9a6ed718d0aa4a6969d0d9527afab645f369bd2d5dbb79",
+    "intervals": [
+      [
+        "2015-06-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000517": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000517.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000517.html",
+    "source_sha256": "7279e85bf35ea2c17214f9eee301bdf101fdbf9bb51c23adad207ce48b82d09b",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2016-06-13"
+      ],
+      [
+        "2018-06-11",
+        "2025-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000531": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000531.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000531.html",
+    "source_sha256": "834e2e1d8493c4b4f774efda81a075ea6c7958de4a588f58557ebacba3b7c10a",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2017-12-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000576": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000576.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000576.html",
+    "source_sha256": "873f01234ea474c9d453ca4ddef8b1d33c2bdef15b6b275d5827a139a0e888f3",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2020-12-14"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000582": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000582.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000582.html",
+    "source_sha256": "4ea16acf8158cbcad9c5533541acff3defffde32897de34b558bbb4497eb1f5a",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2017-06-12",
+        "2025-06-16"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000547": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000547.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000547.html",
+    "source_sha256": "58e7a1021a97a5b16ec4dadc337a5a9816c1d2c5c86b5a21b73387807efbaee4",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000584": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000584.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000584.html",
+    "source_sha256": "1687b0b2182349864e12f23b721a4bac2cafff793a70d1152e486e08bba6b9c0",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2015-12-14",
+        "2020-12-14"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000590": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000590.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000590.html",
+    "source_sha256": "2f1aebfbac7dcdaf565210130dfc38be5df16eaf634b91e5a0fca8a569274fef",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000592": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000592.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000592.html",
+    "source_sha256": "13a43a38d55322861b4b247a69158d3310c8efbb9bcdab8c89f0597542d96004",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2018-12-17",
+        "2022-12-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000600": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000600.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000600.html",
+    "source_sha256": "50b9e6bff46969bda11e1f54518311a91d430e91f070a4bb9b863f7c45eb7c4a",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2021-06-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000622": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000622.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000622.html",
+    "source_sha256": "c12817b5d57dfd710c8a27f4b0491777b8b91e273f1ed8d0837db2cc9565cac4",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000607": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000607.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000607.html",
+    "source_sha256": "99d35855a1c9cd3f7fe473ce8a5085712c52ba17a006ca89ec5da86d3f0b67af",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2018-12-17"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000635": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000635.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000635.html",
+    "source_sha256": "e8db70567a1347c6c3be31a0d44fc3f7f77f0b8b67e822f663e868349dca8a09",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000627": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000627.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000627.html",
+    "source_sha256": "350b2e8566833750c78a68fcaf28a32882685d92e55d9387c3d6e34ba45e4fc0",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2016-12-12"
+      ],
+      [
+        "2021-06-15",
+        "2025-06-16"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000639": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000639.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000639.html",
+    "source_sha256": "d9cdaa5cbb6c6ba1e08b66d84eaa710daec0eae9e48d1de1fd1948b45f78580a",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2017-06-12",
+        "2022-12-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000657": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000657.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000657.html",
+    "source_sha256": "7bdbf46d4f254d542b6a49bd93925db468b1684f2ecbcf153f1624c13bc3b974",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2025-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000662": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000662.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000662.html",
+    "source_sha256": "780b413a58f14e840690a1e0298b59e5fc56e78b2dcf98aaf0e5044040db93bb",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2019-06-17",
+        "2020-08-17"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000672": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000672.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000672.html",
+    "source_sha256": "137baefad63ad2229f6af3c5c4ab8644c89e5e2f33fcd345231940e788db9027",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2017-12-11",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000677": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000677.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000677.html",
+    "source_sha256": "760a167f9d7c736095f1de890ce8bcb5507eefd6bf0b3943ecae36f9ea3e1212",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000681": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000681.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000681.html",
+    "source_sha256": "8a3e3c296fc117842f24fccff4286602c945e6a175f1795e0fc5bd116d4b4222",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2022-06-13",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000682": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000682.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000682.html",
+    "source_sha256": "02524398ef02ea58ad1681b10fbc30b14b26d2d6931b199412a339bbe617d956",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2017-06-12"
+      ],
+      [
+        "2019-12-16",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000708": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000708.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000708.html",
+    "source_sha256": "5c49f99267af379b1227073928657678a3a8d534287c01111eec84a66fe7b6aa",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2016-06-13"
+      ],
+      [
+        "2019-12-16",
+        "2020-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000716": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000716.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000716.html",
+    "source_sha256": "1e5f71ed742b5996a2fd0ea703028a82033e031e9af6bb2d2833ac6b664938fa",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000715": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000715.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000715.html",
+    "source_sha256": "ee24b623288119220b94ffe3579ea1ce9c207aae9533599874bce7ecc3febdb6",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000727": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000727.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000727.html",
+    "source_sha256": "1e9a2ac7175ee7a958d2746b5b57d89de97f3801028a26b1b6e2add327c603be",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2016-06-13"
+      ],
+      [
+        "2021-12-13",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000737": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000737.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000737.html",
+    "source_sha256": "047085cd2af712f1007a74812b95bb080f2acc9bcbf7fbf283aa1ec30eee57aa",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2022-12-12",
+        "2026-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000748": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000748.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000748.html",
+    "source_sha256": "045ffb0c51d130eeca6c4d6d698e1ccb6e06e45e7bb6f11b7600d19476460f94",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000751": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000751.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000751.html",
+    "source_sha256": "c58640f66594a08136dcc3ebf4b0484f8a9a2c0741657f20b71eb2ffd510c459",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2021-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000738": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000738.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000738.html",
+    "source_sha256": "69d5d8e8d4265c38396e4344fbde688f7286fa49a9187cd48a0616f0308ee33a",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000766": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000766.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000766.html",
+    "source_sha256": "49cff0b4358525d4494bb9d9ba9a0b358a11a54d8b5c8d2721d43116489ef62a",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2015-06-15"
+      ],
+      [
+        "2016-12-12",
+        "2017-06-12"
+      ],
+      [
+        "2024-06-17",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000759": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000759.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000759.html",
+    "source_sha256": "48f4eb544271a32296aae75174e06df41026f72ad03ff74bbf049113632445cb",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000767": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000767.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000767.html",
+    "source_sha256": "04c8c328b2c0424e98675d8c495f115a929ac0549340583bb75f8f61b9261f43",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2018-12-17"
+      ],
+      [
+        "2021-06-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000820": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000820.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000820.html",
+    "source_sha256": "52d3f747b3c47b22fc4be60c9ec2f893d55435d0e4259e531e0a3aad4d33ce5a",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2017-06-12",
+        "2019-06-17"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000795": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000795.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000795.html",
+    "source_sha256": "c05cfe198cdda8dfc7884456112c3ae12e6aff6bcf2ab3fa2c1b369b806efafc",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2016-12-12",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000863": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000863.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000863.html",
+    "source_sha256": "f37a494a7cd6a81b5fae7da2b72c2bb8ac4c7718fd173595be79fc8ba4b6a138",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2015-12-14",
+        "2018-06-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000828": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000828.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000828.html",
+    "source_sha256": "d033aead860d50c0e1440c2d767a6788b360787a62809c5a0988d7163e44cfba",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2020-06-15"
+      ],
+      [
+        "2020-12-14",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000886": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000886.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000886.html",
+    "source_sha256": "d80a769aaa70d9d0781a9d8552fd8f7873b9ef99dc1d717923c8b176106a047a",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2017-06-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000885": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000885.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000885.html",
+    "source_sha256": "c0fa167f8770e8836f112dc76741d71fcdf1f6f06f38be78da3380960b4beca1",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2016-12-12",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000889": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000889.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000889.html",
+    "source_sha256": "4dc778e8620fee1e8eb72f36110abd6238e58bccf3a3288e30711a4650b19a09",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2021-12-13"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000888": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000888.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000888.html",
+    "source_sha256": "9d5b4c4c61e2aa36e0a0c930c232933ba3f7c75168bf8c4415066d72e1a78e3b",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2016-06-13",
+        "2016-12-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000892": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000892.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000892.html",
+    "source_sha256": "8f7100db8b90384e9aa944c17867f8992436ab101bb6f5568a0d83d75b53ad4a",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2017-06-12",
+        "2020-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000902": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000902.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000902.html",
+    "source_sha256": "0fb2810b8bd68227feb2593281e91dd7fce21f4b7ee199f0c1086a7cc3991ab3",
+    "intervals": [
+      [
+        "2014-12-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000916": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000916.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000916.html",
+    "source_sha256": "5c8aec95f4ffa9185087e615890e5960ff2119bc8f94a4ee7e8a74988757b815",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2016-12-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000918": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000918.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000918.html",
+    "source_sha256": "18987bebb228442cf30d5946f194c80298b18cee3797985ff900aa1e9e71c9e8",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2022-12-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000922": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000922.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000922.html",
+    "source_sha256": "8f1566fc9deaede56d624f746148ebf1c1730256bf22c6c1b6edf34699082da0",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2017-06-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000928": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000928.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000928.html",
+    "source_sha256": "5616985ba8e4e3dbbff949cf8cf799d423f82ed0f4370f2bd99352ebb9de960f",
+    "intervals": [
+      [
+        "2015-06-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000935": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000935.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000935.html",
+    "source_sha256": "6a9d3b2e76e94f5f8e47962127dc170d2d07f0e36b9389e256ae8d4fdbf5e644",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2016-06-13"
+      ],
+      [
+        "2018-06-11",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000932": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000932.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000932.html",
+    "source_sha256": "b5d76cee8cbd9d42eb3840b7fc51ec93e6da3997e79523d0e4e8b197b16adb7d",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2017-06-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000949": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000949.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000949.html",
+    "source_sha256": "ccbcd9d00643dc2e204af76a9e1f95bad39582bf794611ecfc2cca43939fc307",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2016-12-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000958": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000958.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000958.html",
+    "source_sha256": "3041e39e217eb552c9e02531ecb4b13119d919cf9dcf7aa4a3aff1a4adabf575",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2023-06-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000990": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000990.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000990.html",
+    "source_sha256": "74475c94ae9b2e7cf43c7d50bfd70bcc7de656e16fd12be38a33aa66104ca267",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2016-06-13",
+        "2017-12-11"
+      ],
+      [
+        "2023-06-12",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.000987": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz000987.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.000987.html",
+    "source_sha256": "2a109788a048149b275210ad74dd315a0adefe559dd00a5afb9d857b4acdca54",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2017-06-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.001896": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz001896.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.001896.html",
+    "source_sha256": "242264e0b46d7bb6fbdcbbcaeec62ee4088275380fdb3de457bd5a5997bf9523",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2016-06-13",
+        "2020-12-14"
+      ],
+      [
+        "2026-06-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002002": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002002.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002002.html",
+    "source_sha256": "7d8d615cad8398100c3bd4e8d3c89328e767dfcffbe4f7b756155e07a734059f",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2016-06-13"
+      ],
+      [
+        "2023-06-12",
+        "2023-11-13"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002014": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002014.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002014.html",
+    "source_sha256": "b9e1e3efc92aec73e35dabeaf959f3b014b079a6b92ec6e6694f5c240aa1b1b6",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002003": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002003.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002003.html",
+    "source_sha256": "a48cc7ad8dc47509a17f15ee1ea8375374874a1f7a72ad70327b3004ebb0b9fd",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2018-12-17",
+        "2019-12-16"
+      ],
+      [
+        "2022-12-12",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002010": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002010.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002010.html",
+    "source_sha256": "0a2345163e6a70548d90c1836a7b5be268105a250cb83635214b887a919aebef",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2015-12-14",
+        "2016-06-13"
+      ],
+      [
+        "2024-06-17",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002047": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002047.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002047.html",
+    "source_sha256": "ef19cbd8db7fd156eb8beb66891a347e4a4b3e88a16280171a2d89d3399987c1",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2015-06-15",
+        "2021-12-13"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002030": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002030.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002030.html",
+    "source_sha256": "f3ec66b80c91825ca4e0cebe1967a4504a66f95585610ce53e55d59fe41ab88a",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002075": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002075.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002075.html",
+    "source_sha256": "5fba7a948b260a3388f5f776178ce84d099cb9a2a581d720f180f99d15b64b71",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2016-06-13"
+      ],
+      [
+        "2024-06-17",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002074": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002074.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002074.html",
+    "source_sha256": "d9c62f83bfc7c3902744c6229ee84659fdfb1724901aa6b0e4d2dce89bfe5e64",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2016-06-13"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002083": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002083.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002083.html",
+    "source_sha256": "d809ad26b8727f4e8bdd40f701b53d20ca4b40df39e80e0314d401dca6bb2117",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2016-12-12"
+      ],
+      [
+        "2020-06-15",
+        "2021-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002084": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002084.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002084.html",
+    "source_sha256": "ff1203236a256e267e67019fbc5120c1d90ba23abe731723d5f3e0d776e6530e",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002107": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002107.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002107.html",
+    "source_sha256": "8639b8786363e619aada84f0582159548cac21a44218152dde26b08993ae23e6",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2017-06-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002096": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002096.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002096.html",
+    "source_sha256": "26926298acc8ba4ddb21ee2578cf6686e66c507055cbf739195ab84bb2fa2829",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2015-12-14",
+        "2016-12-12"
+      ],
+      [
+        "2023-12-11",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002116": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002116.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002116.html",
+    "source_sha256": "4973b1d55dea237174061388cfb21a6ef394a547854fef7e2c9ced57e0894375",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2016-12-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002135": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002135.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002135.html",
+    "source_sha256": "542791279d686446d09e5d769f97b5a70316e41208002df8e7e5e3114df9377c",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2024-12-16"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002143": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002143.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002143.html",
+    "source_sha256": "3e9f27a1614bb50f192797235d4718d63261cea61e574ba876e95fe1324d1791",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2015-06-15"
+      ],
+      [
+        "2018-12-17",
+        "2019-06-17"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002154": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002154.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002154.html",
+    "source_sha256": "f9093b507a20333c87e44b9c604cf0af5003a234bf92b09bface181bd8ac5894",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2018-06-11"
+      ],
+      [
+        "2024-06-17",
+        "2025-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002162": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002162.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002162.html",
+    "source_sha256": "dacff2880207520d38d0d109371b9938f8c027515da464b6e1561aae3673a7b6",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2017-12-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002158": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002158.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002158.html",
+    "source_sha256": "41c715b5bdc8b1b2f6a7d0d8f22ad3c04aa71bfde347f0f5194827f93b3f7b04",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2018-06-11",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002171": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002171.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002171.html",
+    "source_sha256": "12d3ccf9d32fa3829e18ec7eade8f229065d17dab5db9328ea367d06ae2dc0fd",
+    "intervals": [
+      [
+        "2014-12-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002174": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002174.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002174.html",
+    "source_sha256": "997eb7ed7bdcee18166f3ebf184cb22cb0ac1709a47f034b5801ff579fa8ebd6",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2022-12-12",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002186": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002186.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002186.html",
+    "source_sha256": "89a073c0b972242480bb82834c94b10a1cf02231654381f8f744ead6675e69de",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002187": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002187.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002187.html",
+    "source_sha256": "ead574e27b537b655ba6978c6711046a5efc9ff3a298faab8d1e9dce8cf9b89c",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002192": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002192.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002192.html",
+    "source_sha256": "e879f996cb819335d37b586066d89349e5118fa700836814fe8e4a7f0ab6a0b9",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2016-12-12",
+        "2020-06-15"
+      ],
+      [
+        "2021-12-13",
+        "2022-12-12"
+      ],
+      [
+        "2024-06-17",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002195": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002195.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002195.html",
+    "source_sha256": "441a4fc70bfeaca2a56f03d19be855611a603a7acd893c6011b2739c36c7bc7c",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002211": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002211.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002211.html",
+    "source_sha256": "2983777d10c25a54be35cda93e1dce6e53338b3188fcf1b15f7eedada4cfbd8d",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002206": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002206.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002206.html",
+    "source_sha256": "980bac45827af4d8c4516a54e2f1383ebb598d7ef6137126dbe48ae3b28b1ae4",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2024-06-17"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002212": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002212.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002212.html",
+    "source_sha256": "6d84b6360c71f75b797b82e16db196ffe780a0f6b6310cffa39f1da57651c72b",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2018-06-11"
+      ],
+      [
+        "2023-06-12",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002213": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002213.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002213.html",
+    "source_sha256": "9ccb6b3422aa4f239d989fb43b16607468e46f06de3359f641c8e352492ef33a",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002226": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002226.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002226.html",
+    "source_sha256": "c799c395ce9a6bf627369bf3a3741346f8bb32e87aa7bd81d3f9f37381604bf1",
+    "intervals": [
+      [
+        "2015-06-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002228": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002228.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002228.html",
+    "source_sha256": "aa5a85c745d2f2e5d2ef23374854a034ab4c83eb2b5fa289e96209530fdc6a8e",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2017-06-12"
+      ],
+      [
+        "2019-06-17",
+        "2022-06-13"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002239": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002239.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002239.html",
+    "source_sha256": "a2f5d9fca5ec926c327019b265b0491d12b731c1c1401f3ed2f0d4af5d9e4acd",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2016-06-13",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002246": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002246.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002246.html",
+    "source_sha256": "dbc8e90e17b19de95e13b4c75821e5e6132db1f0713b051ebc05e39b42d209f4",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2021-06-15"
+      ],
+      [
+        "2026-06-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002240": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002240.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002240.html",
+    "source_sha256": "e50f9f242af80f1f663addc69a42659f5f406e0f87d0f5187dcac59253ce1354",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2018-06-11",
+        "2022-06-13"
+      ],
+      [
+        "2022-12-12",
+        "2023-06-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002280": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002280.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002280.html",
+    "source_sha256": "0c7aae6105cb4f322afc6b7d8524164b8a6521b155b062b9a681994c131387bc",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2015-12-14"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002262": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002262.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002262.html",
+    "source_sha256": "25ca8fdfbf07d403f13f6c2eb5e00b5124ea4f07118c4c8c9e93788316192953",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2023-12-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002300": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002300.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002300.html",
+    "source_sha256": "69fdbd678281762eb0166a5c7229d7d012fe6f607fe5a303cf694dd23b2db47f",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2015-12-14"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002299": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002299.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002299.html",
+    "source_sha256": "ee58190f985fb2668b7767fbc011bd6fec701af1c749484a9d5ad496d559ac11",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002301": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002301.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002301.html",
+    "source_sha256": "a1cc2d421b83dfddf0b590ae58576a8288a53cb10788142f50192c0a5d05488a",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2016-06-13",
+        "2022-12-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002306": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002306.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002306.html",
+    "source_sha256": "f803fc0393cf1f2d5d0b938bf445ac599201566c837693a6f356ac1367b2e7fe",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002330": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002330.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002330.html",
+    "source_sha256": "fe29d4439e4a1b534faa7f3a94ab714e8125b7437b8342b7e6226074fa3f58a7",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002320": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002320.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002320.html",
+    "source_sha256": "a070f2abcc74cc8817cdbc04efaf286dfe0f68ea837cf519b59792642b948c31",
+    "intervals": [
+      [
+        "2015-06-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002337": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002337.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002337.html",
+    "source_sha256": "ad7d636d49011967dfa98bb9c44ed14dcb92155e5acd809d12154f9a8ea3b011",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2017-06-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002335": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002335.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002335.html",
+    "source_sha256": "1ab3aa17f726ed3f427c2167551374664ebd54875716ce26c83d9f3f928a891d",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2015-12-14",
+        "2025-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002349": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002349.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002349.html",
+    "source_sha256": "75dde68c9e86e9d46395de6e91c96a685b12c767b42521b6701faae1c4917d74",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2015-12-14",
+        "2019-12-16"
+      ],
+      [
+        "2022-12-12",
+        "2025-06-16"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002338": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002338.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002338.html",
+    "source_sha256": "d42e63e8e3edab96c7c8ecc7f2f9e09599c6d10e0daff503da0884cbc6bfa2fb",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2017-06-12"
+      ],
+      [
+        "2025-06-16",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002359": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002359.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002359.html",
+    "source_sha256": "e5fd7e73159ef69572ebb1197a1a64b3340605e50dcb13e9a5ff82dae33e3e7b",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2016-06-13",
+        "2017-12-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002350": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002350.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002350.html",
+    "source_sha256": "79f9ce656645a1852350df81c29806cfa9a1da7fc18f59b09f49f5cf962f1b42",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002363": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002363.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002363.html",
+    "source_sha256": "d8d83c02270011168231ae006c7b8958ff04a61e1b6750d5b27270bfa73512a9",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2018-06-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002361": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002361.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002361.html",
+    "source_sha256": "77c51138eac5dc4d9ea08074bc126b37601648a2d55ce39b8b982d0f9235062f",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002366": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002366.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002366.html",
+    "source_sha256": "bfa136044ba71e9f8d1998f97bd16d2958e7559414b266330c20b94fdfd695e5",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2016-06-13"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002373": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002373.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002373.html",
+    "source_sha256": "fd93a20d3d525fc181666760d50b454c762d528d429d84893b2287367e204491",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2015-06-15"
+      ],
+      [
+        "2025-12-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002391": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002391.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002391.html",
+    "source_sha256": "024a34c02d92491ccd979eabac16fb2b1f99b2912e77da3569aa2d00ba83caed",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2016-12-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002378": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002378.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002378.html",
+    "source_sha256": "29c23fcefc338421d186f0d192f04efe1e2bb143b10e154021b1813255650ad6",
+    "intervals": [
+      [
+        "2014-12-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002390": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002390.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002390.html",
+    "source_sha256": "8ef851c1a538978db05455433edc3b171e97105d26ef0b4401a2ab391cf9dd28",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2022-12-12",
+        "2026-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002412": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002412.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002412.html",
+    "source_sha256": "3787e8989bee86a0b7b504cf2d75fae337950aa00f8ebb54c9fb439707b0f5e4",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2015-12-14"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002417": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002417.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002417.html",
+    "source_sha256": "2e6ab5efc9d9916631dabba1b2e570f692ea98f3dd30c385fefb33751c7737f3",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002447": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002447.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002447.html",
+    "source_sha256": "0c01a52005f9067c511102a4a5bcff4c730194a0c2b559b53f004dbafad4f5a1",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2020-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002466": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002466.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002466.html",
+    "source_sha256": "04d079111d019513954fd89ec2b086cf9e05a330de29a26021a23835fc189b09",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002473": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002473.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002473.html",
+    "source_sha256": "df757a28d4c4ed19d5566b2040b8a52a0deabb97a2db266f96ba605f77464dcc",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002472": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002472.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002472.html",
+    "source_sha256": "49ce3661622f7a7390af8fe614f02fdce77e3af0a202ab69ca8d2b65bbe0bcf3",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2017-12-11"
+      ],
+      [
+        "2022-06-13",
+        "2023-12-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002483": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002483.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002483.html",
+    "source_sha256": "8f698284141518d505403a4ffa978b7e76e614e3d75390e7e3d7164a6cc9c3d2",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2015-06-15",
+        "2018-06-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002512": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002512.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002512.html",
+    "source_sha256": "9c8a54acb9d1b59c05eb8f7c8265af710860640ff6c1e5cc7d425bdb6d6f69a2",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2015-12-14",
+        "2016-06-13"
+      ],
+      [
+        "2019-12-16",
+        "2021-12-13"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002507": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002507.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002507.html",
+    "source_sha256": "b19dcf342109dd449bf3d5b067f1f7bff67a72a394366f73804366504657045e",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2017-12-11",
+        "2018-12-17"
+      ],
+      [
+        "2025-12-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002522": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002522.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002522.html",
+    "source_sha256": "890ec58d158426be45607e3d8a6c1f9d3402bdeb298ce462203d481c9cf0699a",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2022-12-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002534": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002534.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002534.html",
+    "source_sha256": "366f95e1c9de76d40ac86477e72a64ced1ae9e704e1adee05d51a2715f8bb4c4",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2016-12-12"
+      ],
+      [
+        "2017-12-11",
+        "2020-06-15"
+      ],
+      [
+        "2021-12-13",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002505": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002505.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002505.html",
+    "source_sha256": "47c2218a879260ffe30aa9bdebb5c3bdaef61a94544d82673c0cd8f40c9a329d",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-16"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002538": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002538.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002538.html",
+    "source_sha256": "69c18de2c67391c6624f361dbba2fc46abe3ef04a5028cf34cb229cd5ef0151a",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2020-12-14"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002539": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002539.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002539.html",
+    "source_sha256": "6351d4be0a073114df6642853ccea53b3f106e83d354f85c0e81b1595933876c",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2016-06-13",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002546": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002546.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002546.html",
+    "source_sha256": "209eb529a894a0dfb1b5cacf45fd2db4877884b6c30c1c1ba9b767af12eb0c1b",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2017-12-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002549": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002549.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002549.html",
+    "source_sha256": "00e4287cdef2607dfe6d071285eb643633cf2a04382138131a0c896cb76309e6",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2022-12-12",
+        "2024-12-16"
+      ],
+      [
+        "2026-06-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002543": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002543.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002543.html",
+    "source_sha256": "f94efb6381d7f302491d52a9138564711e95f83007b89b79be8727763957aeb0",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2015-12-14",
+        "2019-12-16"
+      ],
+      [
+        "2025-08-11",
+        "2026-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002581": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002581.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002581.html",
+    "source_sha256": "4ba1cc4d9efbe305fe92e21d5dc07ba44b6b05ada1ed3470e9b43156764bba67",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2016-12-12"
+      ],
+      [
+        "2017-12-11",
+        "2025-08-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002572": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002572.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002572.html",
+    "source_sha256": "65894d936ecc78842303ddc29c6a7d290eb83333fcf36fb292a5fd5307e35791",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2016-06-13"
+      ],
+      [
+        "2025-12-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002585": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002585.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002585.html",
+    "source_sha256": "e195e680b468b5a46bebe6efeb0d3fc816ef5a0ad1034f72641b191e8aaa3d0f",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2025-06-16"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002601": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002601.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002601.html",
+    "source_sha256": "c5fd87c6be97512541eced0f846ac02be64240ec6bc1efdbeff48edf9cde1d51",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2017-06-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002613": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002613.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002613.html",
+    "source_sha256": "66c4218f73aa82d9c83bab86c27558a48f6eeaabe20470a6f6997bc156c1629b",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2016-06-13"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002616": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002616.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002616.html",
+    "source_sha256": "e72569eca6646e9d276192bcbfe2f25c5fad2a3aeafc597d2edaf3ea18cf1547",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2017-06-12",
+        "2019-06-17"
+      ],
+      [
+        "2021-03-15",
+        "2022-06-13"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002608": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002608.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002608.html",
+    "source_sha256": "4c26918f8b0e488dafc0622df367e5e0809f5ec4f308934fdd5c5f5ab6e081fb",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002620": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002620.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002620.html",
+    "source_sha256": "7f11e4f267534f406df6c1195d194e9724a068c6afabb9917c3acbf2ead4c112",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002621": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002621.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002621.html",
+    "source_sha256": "253a51739b5d31af39d8465e23586b042ca6135036cfab577910840311a9d4ef",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2019-06-17",
+        "2021-12-13"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002623": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002623.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002623.html",
+    "source_sha256": "34a3c517361e07a061efd856bfe38af4a0a14e23aa2a8dd96a8b93bf82f03499",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002622": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002622.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002622.html",
+    "source_sha256": "10bcbd3bdb3e98a0155691f0e3987d13bdc57bd5b8be8bd04e8302e4ede65006",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2019-06-17"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002631": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002631.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002631.html",
+    "source_sha256": "387dd7ebea2b978db214bb9fc419e1868d33dd1e009274e377a848f5fa1d0a85",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2021-12-13"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002639": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002639.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002639.html",
+    "source_sha256": "281940188ad3a94f31f16cce80c43476bd9d26e60d2ce4a4379c1ad416bf2278",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2019-12-16",
+        "2023-12-11"
+      ],
+      [
+        "2026-06-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002641": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002641.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002641.html",
+    "source_sha256": "702f1cc83bf266ec617aa45931412a200da83fd75cf8c1f5dc4b4507cb9e2f2f",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2020-12-14",
+        "2023-12-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002637": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002637.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002637.html",
+    "source_sha256": "f6b3fc29ee93964b89c6033b13e0208fe67dc70f8b472bb6f4be6e7e09a865c9",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002642": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002642.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002642.html",
+    "source_sha256": "4999236825f7ac9e869e1633f977c22ab2509a1db0075c561813bac0726833b2",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002645": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002645.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002645.html",
+    "source_sha256": "e67f4f0fbfca75b77874bccad1424788ef01f1a4e681473cf42117e7d4fd4f1e",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2022-06-13",
+        "2024-06-17"
+      ],
+      [
+        "2026-12-14",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002656": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002656.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002656.html",
+    "source_sha256": "3e80d00fd3f751c88931ed45edfc1207eed495e2b7a6a57ba3282f2947d70e9d",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2017-12-11",
+        "2020-02-17"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002644": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002644.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002644.html",
+    "source_sha256": "60741a151595cb1788877fea75bd8ee968474bdfa5528fb19ec540ee2ed0adec",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2016-06-13",
+        "2017-12-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002661": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002661.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002661.html",
+    "source_sha256": "9a1a57586802b83ef2602c5d08e8a6252ef2c7cb318e8b357f334b9b716e7c24",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002665": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002665.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002665.html",
+    "source_sha256": "dad5770983ead087f78627fc396a2fbd97a9d651ce13123b23c818d469bbfd57",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002674": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002674.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002674.html",
+    "source_sha256": "981b5241ee73bb868face91651503cadc9850d6ed1cb85b9a0f3a60290b5f4d7",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002675": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002675.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002675.html",
+    "source_sha256": "77361fb0422a8848190e6b6d2beeaec24286fa5a0b5836ca97aaa68f06d6d47f",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2016-12-12",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002670": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002670.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002670.html",
+    "source_sha256": "38881be73b64c43df82232045b4f0d9d6da070b1aad2d8d333b621cfa27a5a62",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2016-12-12",
+        "2017-01-18"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002686": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002686.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002686.html",
+    "source_sha256": "d23794e0150ee284d1d530b04163060ffe468ad19d8366c694e2dae0be4b91cb",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002681": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002681.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002681.html",
+    "source_sha256": "ba7bb134d7ba71ad430c580e0b5a9dadea3eb31ed0a891716622006340bb16f3",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2024-06-17",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002691": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002691.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002691.html",
+    "source_sha256": "f2fb08edf8832c45bca0e070c5dfae453c3ee5936b7b41729621410ad0829c60",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002692": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002692.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002692.html",
+    "source_sha256": "8258c5b2012b1b27b76228e48ed66954a6e35c025794294454f0af4009f299b9",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002702": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002702.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002702.html",
+    "source_sha256": "5ba061cc38fa4a86ad5f24f4d1c57d67fee2a9996ad1e7727c1f11a246d0075d",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002713": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002713.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002713.html",
+    "source_sha256": "32ee681cf735d5449c26cbf5dc1d49b5586685cf12a6b6b65a2bbfb7697e8f61",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2017-06-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002715": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002715.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002715.html",
+    "source_sha256": "57d38648448601d19c66e01077cfd978e3222f27ae91f849c54f839c2bfc47c3",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2015-12-14"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002695": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002695.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002695.html",
+    "source_sha256": "300e870a49bb077c0c5e7154283af59725f69a95a2b13f2bb493e02a33330cfe",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2017-06-12",
+        "2023-12-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002717": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002717.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002717.html",
+    "source_sha256": "7e647184731ccdd99edddc0171422de0b1e25449c09b3fc3c894a0e9c84d4452",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2022-12-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002718": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002718.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002718.html",
+    "source_sha256": "f5d05eb4dd209f033a2f33d66cb96e5b9f3fc4388fcef9359ddc23c66ba30d2a",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002723": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002723.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002723.html",
+    "source_sha256": "f2f2beecc19a38519bb1bec1937ae99c9e24d11f19533d2b86c8685df0e2a0c2",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002726": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002726.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002726.html",
+    "source_sha256": "e2de5a23809aadf32dd037b31611d6586ed1d3a2a539557269625e7a2cce9228",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2025-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002731": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002731.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002731.html",
+    "source_sha256": "a973dfaa14aacfcf81cd6524710455004557bb1e5fe56aa5466431519805197d",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2016-06-13"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002733": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002733.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002733.html",
+    "source_sha256": "d589ae15b75fcf45cf23d730a223bfb0ab84cb77acc28100d8e4c8215f5a895c",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2023-12-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002724": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002724.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002724.html",
+    "source_sha256": "a5f92e37c00581886897e400ef465079580a7201db83434b9d4c61d08cad0314",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2018-12-17"
+      ],
+      [
+        "2022-06-13",
+        "2024-06-17"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.002737": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz002737.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.002737.html",
+    "source_sha256": "1efc0664e06f18a4f2e7d0953b2ffa1a690997792b27fac3426f54bf90e7fc6f",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2026-12-14"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300007": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300007.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300007.html",
+    "source_sha256": "e323c366256ea748e5d2a4908402685c6f868664987111e0a85fca7061ce686c",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2023-12-11"
+      ],
+      [
+        "2025-12-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300003": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300003.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300003.html",
+    "source_sha256": "a99a78fb8103892991ef8456a2f9d38f598927ce86ac83ad652c36903cfbf27c",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300015": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300015.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300015.html",
+    "source_sha256": "e8415d9142ab4f498d233eb79b698d06bb057c7b33500623ae72006d3ca8fd28",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300017": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300017.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300017.html",
+    "source_sha256": "dc22e9e305ff06890638cfc7823284fc8d3d2ae276792448651b163cb1f3e4f0",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300022": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300022.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300022.html",
+    "source_sha256": "ebbb9969d7d503d913d126cec8d1d9b9ec3c19751a47c43ff838f0a40f94f8c0",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300033": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300033.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300033.html",
+    "source_sha256": "0b52cf2a2963d7027614e8f0d280db4a2fc534aa38d2b5ece4a551ccafb27dd7",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300036": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300036.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300036.html",
+    "source_sha256": "a9a90fbc56ea4f5144d0f28bdaeaf4fbf68ed4b303cfc06927b894013d08317d",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2016-06-13",
+        "2026-12-14"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300039": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300039.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300039.html",
+    "source_sha256": "c3571a3484caa5025e9218340efaf51fde17c8e4b8f87b5eca452c229f8f1025",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2018-12-17",
+        "2025-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300043": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300043.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300043.html",
+    "source_sha256": "e5c0ff3871ccb1c00845c29e6583324c1c1cac285d323a2b48f487f5e090b40a",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2019-12-16",
+        "2021-12-13"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300059": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300059.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300059.html",
+    "source_sha256": "e0ab3ce10782546897ca9d38504fb828f6e79d4e2b7aacf22f3f7b435c6ccbb0",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300066": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300066.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300066.html",
+    "source_sha256": "63c5685c4800b3166c021ee37227122a25ab1172f09b921133fece0931d3bf0c",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2016-06-13",
+        "2022-06-13"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300065": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300065.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300065.html",
+    "source_sha256": "175167468a36857a32b08193408a7de08e5fe536a4aad65992ffceddd91dc441",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2024-12-16"
+      ],
+      [
+        "2025-12-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300078": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300078.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300078.html",
+    "source_sha256": "326cbb86ae00bdfce9c240be143c8a29f85a8dad80ffc2b52788c5d54466b50c",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2015-12-14",
+        "2022-12-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300072": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300072.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300072.html",
+    "source_sha256": "9e10c947bc181544611366c6572990a1c4820f29a23fc114a6116a8030662cda",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300081": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300081.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300081.html",
+    "source_sha256": "eecff3a4b51b489b2b7e5f089a7459a30d3f34118b36fb3b9d06b242c058d1ad",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2019-06-17",
+        "2021-12-13"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300088": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300088.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300088.html",
+    "source_sha256": "5010f8a3950ebadf208e15727dfe7d1a1e663d4c24253f8d4a2a18afe9984712",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2024-12-16",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300099": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300099.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300099.html",
+    "source_sha256": "a4e0be6004a310ed29335d77d7eb47eb1121c4a65dd02cad7037f8bbc66079af",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300134": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300134.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300134.html",
+    "source_sha256": "a5c69e6cb0dee5171e00477e7fd8cd59086b401ee46dfde30c9064f09613ff5d",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2021-06-15",
+        "2026-12-14"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300115": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300115.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300115.html",
+    "source_sha256": "f9c10c1b32fc7073afdb1f5f0ad0276fc56e710426c3895725643949a4bbe244",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2024-06-17",
+        "2025-06-16"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300106": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300106.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300106.html",
+    "source_sha256": "e0a1653f4cc730112fd6e700a2b81d95fb9a0077b6166b518f9cbc4a2bafdae4",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300144": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300144.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300144.html",
+    "source_sha256": "fd961501c9de5bcd43bc05aef37c3f5c6de264a0dc6b2e96e89f2d2d25a9ae01",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2026-12-14",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300147": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300147.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300147.html",
+    "source_sha256": "35d297e8e04abe6bcf52675c88bee78e937685453638ff03a1d016aff8aa9ef8",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300167": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300167.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300167.html",
+    "source_sha256": "f072d5db12e75b3c433b288d1615bbdf9b7a5fd602fb6e3c13b5cf48ca1f03e7",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300186": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300186.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300186.html",
+    "source_sha256": "93bb76277140740de67b2493e466fe63e58f279093ebbc0a65c74f33f0464710",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300196": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300196.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300196.html",
+    "source_sha256": "1514b5b65396740a954a271c9fe23e6c9872e03fe2e910625d50550c090df961",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300168": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300168.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300168.html",
+    "source_sha256": "267d5e0f5989a964231763759329aab00948399678b4f4cd0a27892ba403b87c",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2017-12-11",
+        "2018-12-17"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300208": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300208.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300208.html",
+    "source_sha256": "9b652e54a66f142c20e98bab1a0e614bd8ef9d9f8984fa2b463269017148caf8",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2024-05-13"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300199": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300199.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300199.html",
+    "source_sha256": "2b8c865461031d3a6bbcdf5b3277b43f89ecdd54e7f4b8381a04ee6ab5a07350",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2025-12-15",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300202": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300202.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300202.html",
+    "source_sha256": "1b80f0aa6b5bd66cf4df52cd6e070b3649629abe9a283fc636adc949f6cec427",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300233": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300233.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300233.html",
+    "source_sha256": "5435b8fe0134a80737b86b2029fb35101551ded1a9081b688dda1633a2c5a070",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2018-12-17",
+        "2024-12-16"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300234": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300234.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300234.html",
+    "source_sha256": "0eb620f810a414d4d9dd6ba8d6268742dbad0d84c9a99cf236597f49774c1138",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2016-06-13"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300236": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300236.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300236.html",
+    "source_sha256": "87a88ed89eb3a0611bf457e2dc325198ef4b18dd7a2ff8ee7d23ed8c7749f85e",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2016-12-12",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300240": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300240.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300240.html",
+    "source_sha256": "dff1e2e0c5fa55cf152a60bf62422727cc13d2ba8875631c70283c5961a9dba4",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300244": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300244.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300244.html",
+    "source_sha256": "a6ed01d9a308cf3ab5479c40faced154236160cf99b042418c333ad5b469d674",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2024-06-17",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300248": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300248.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300248.html",
+    "source_sha256": "f8ee91b57b4d503a836693e62901cf2cfc018cb16daddeabb0f32456becfcad2",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2021-12-13"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300252": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300252.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300252.html",
+    "source_sha256": "b50d21e8619c2f08f4ab905b23b33c81ebcd9e080eb37394d550e1ca5580208e",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2022-06-13"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300256": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300256.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300256.html",
+    "source_sha256": "08990ad69cdefaa94d8cfc2baa71725c334df786321bf440ecb5818f062a5686",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2016-06-13",
+        "2021-09-13"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300253": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300253.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300253.html",
+    "source_sha256": "1637903b60232ecbca0c1b3e539aa1047004114429f80aaf2756c1583deefea9",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2024-12-16",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300267": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300267.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300267.html",
+    "source_sha256": "f18c1567237ee621bad4c7cc39253df33675d28b5f8f422246239bbb209ec4eb",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2020-06-15",
+        "2024-12-16"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300273": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300273.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300273.html",
+    "source_sha256": "63a14cb22335d21bd2d04d3cc40e3f1546691ece3b383e0885ca015d660f880f",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300266": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300266.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300266.html",
+    "source_sha256": "43074e063b42353a79af19ab936ea5e5365b494c930b4d78a4e7c0c23931cdb3",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2016-06-13",
+        "2016-12-12"
+      ],
+      [
+        "2019-12-16",
+        "2023-06-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300291": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300291.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300291.html",
+    "source_sha256": "3fb9e3314e412f17b45b7942b2cb060fe030341ecd6b47ca3991dda790cbb43d",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300274": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300274.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300274.html",
+    "source_sha256": "03f7e9510bb671f8f88efb00b1af5aa3c701ffb74ea9850d07fe25f2dec7bfa2",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300306": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300306.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300306.html",
+    "source_sha256": "620d9c90b165054b57199db19678fc61cc24f76e9b78a4565a81acd448475073",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300299": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300299.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300299.html",
+    "source_sha256": "def477d47b3c5a8089e192f08c0897fe723bdf16415f6c2e9a43f696e38ee1dc",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2014-12-15"
+      ],
+      [
+        "2017-06-12",
+        "2021-12-13"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300292": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300292.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300292.html",
+    "source_sha256": "f5b186e1a528af9062de28b93fc54ad3fecae7698d5706b29b6b9507d58236b3",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2022-12-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300309": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300309.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300309.html",
+    "source_sha256": "40f34cffd6a9cc57e51936562a62fde3d1bb3767f86bf9917943db8587a3ed0d",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2016-06-13",
+        "2020-12-14"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300316": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300316.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300316.html",
+    "source_sha256": "5f0b8fbfceb8d98b2f163336748a38debbce5bae35ad45650dc78d830db0e03c",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2016-06-13",
+        "2018-12-17"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300365": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300365.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300365.html",
+    "source_sha256": "1f126d7851451a3d56dd728a47552a1e8b7ca2834e5260644dce637f0d0785ba",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2018-12-17",
+        "2022-12-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300364": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300364.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300364.html",
+    "source_sha256": "248e25e445511fcc2b3babf89e875d7d08dac861d5935bd4a8dbdb5a65211d40",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2020-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300346": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300346.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300346.html",
+    "source_sha256": "e3568f364e4d71068e45f70c6e0f739b98e4164ea12d16d3ab1fdf7efd5e3add",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ],
+      [
+        "2020-06-15",
+        "2025-06-16"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300371": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300371.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300371.html",
+    "source_sha256": "1c4e5a698f773c41044751a7bb4aaf0a10bea52ecf7130a829845cb9357125e8",
+    "intervals": [
+      [
+        "2014-10-17",
+        "2015-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300384": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300384.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300384.html",
+    "source_sha256": "487303996a81b942d24a4ede0bd1497a3859d7d291d1ef8fb38c559be2d89039",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2017-12-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300385": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300385.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300385.html",
+    "source_sha256": "19f99dfab4ab1b3922831905bccc6ba8dbcd98efa78d5d53eefcceff5700e0c0",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2015-12-14"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300386": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300386.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300386.html",
+    "source_sha256": "1d9b9caa72ae1e3e93440b6e8b018801c824df0d8d4cd25571e0d84d47c3e77c",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2022-12-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300387": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300387.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300387.html",
+    "source_sha256": "853b2c48d55d1fab04d3ee041a9c34bad681e335074d9bc98235a473f54a2cc6",
+    "intervals": [
+      [
+        "2014-12-15",
+        "2015-12-14"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300392": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300392.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300392.html",
+    "source_sha256": "7bdab304b54a5ad0a2c69bf610ad22e93544d1f41cb5d1d05c15fdc10652139e",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2018-06-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300389": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300389.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300389.html",
+    "source_sha256": "11070925117a4dd8042a229d5ec62edbaa9d459968f794b90d4bcd5b1cdfedce",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2017-06-12"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300399": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300399.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300399.html",
+    "source_sha256": "4b6961621024146a968c736f6f6ecf9e907416dd430c0a20e30fb7fd7589f01c",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2017-12-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300403": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300403.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300403.html",
+    "source_sha256": "bdd28ceeb65c6297aa93f65068c5005a81ea2ad3d1d734b9a6cdbddd7b87af8f",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2018-06-11"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300398": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300398.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300398.html",
+    "source_sha256": "f2064a4787bae3f1ea35ecf2aa9613343063d6a165eed004f852d3384af473bd",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2016-12-12"
+      ],
+      [
+        "2018-06-11",
+        ""
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300393": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300393.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300393.html",
+    "source_sha256": "81786b3ebcbed91deb02099d2a1578927c48aa26ab67a77a0995f120f5c570d1",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2016-06-13"
+      ],
+      [
+        "2018-06-11",
+        "2025-12-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300406": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300406.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300406.html",
+    "source_sha256": "d7e80a02cb32543e5a1f9cc2f92d0991010bb3f774ae36b5558b5eed6139a342",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2026-06-15"
+      ]
+    ],
+    "status": "parsed"
+  },
+  "sz.300413": {
+    "source_url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpXiangGuan/stockid/sz300413.phtml",
+    "source_file": "replication/data/early-provider-membership-v2/source/sz.300413.html",
+    "source_sha256": "69e26d8e4abced1802ed91e892dc97b42146d4bec662f10ddba4c20c0bfe4e9e",
+    "intervals": [
+      [
+        "2015-06-15",
+        "2018-12-17"
+      ]
+    ],
+    "status": "parsed"
+  }
+}

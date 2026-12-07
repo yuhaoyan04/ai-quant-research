@@ -34,11 +34,12 @@
           <label>滚动窗口 <select id="window"><option value="63">63 个交易日</option><option value="126">126 个交易日</option></select></label>
         </div>
         <div id="replication"></div>
-        <h3>长期复现 · 应用官方更新名单</h3>
+        <h3>长期复现 · 早期换样补证</h3>
         <div id="retrospective-replication"></div>
+        <p class="note">表 1｜相同 2,933 个日收益。两处退出日期由原始排除中证800规则推断，未冒充官方原始名单；仅日期一致方案仍有滚动窗口超线。TE 降低没有消除累计漂移。</p>
         <figure class="research-figure">
-          <img src="retrospective_replication.png" alt="中证1000官方全收益、修复前后净值与累计偏离" loading="lazy">
-          <figcaption>图 1｜上图为起点 100 的全收益净值，下图为相对官方的累计偏离。2014-10-31 至 2026-11-25，完整保留 2,933 个日收益，不计基金交易费用；滚动窗口最高误差尚未全部低于 0.5%。</figcaption>
+          <img src="targeted_replication.png" alt="官方全收益、补证净值与63日滚动跟踪误差" loading="lazy">
+          <figcaption>图 1｜上图为起点 100 的全收益净值，下图为 63 日滚动年化 TE，红虚线为 0.5%。蓝线仅使用一致日期，绿线另含两处规则推断。不计基金交易费用。</figcaption>
         </figure>
       </div>
       <div id="panel-enhancement" role="tabpanel" aria-labelledby="tab-enhancement" hidden>
@@ -46,16 +47,25 @@
           <div><h2>本轮 · 10 亿元周频条件研究</h2><p>分数滞后两个交易日，计历史费用、价差与冲击；对照同日被动账户。</p></div>
           <label>诊断区间 <select id="research-window">
             <option value="diagnostic_2022_2024">2022–2024</option>
-            <option value="diagnostic_2022_2023">2022–2023</option>
-            <option value="diagnostic_2024">2024</option>
+            <option value="year_2024">2024</option>
           </select></label>
         </div>
         <div id="current-enhancement"></div>
-        <p class="note">表 1｜全部四个候选共用同一设置。成本约束按 2020–2021 年开发期选出。其余区间均已查阅，不作为新的独立验证。事后篮子的可得性及 ADV 成交近似仍需进一步验证。</p>
+        <p class="note">表 2｜全部七个候选共用日历、基准和成本。按 2020–2021 年规则选出的是风格中性，后段退化；平滑加校准为已见历史上的探索候选。事后篮子、比例头寸及 ADV 成交近似仍需进一步验证。</p>
+        <div id="current-uncertainty"></div>
+        <p class="note">表 3｜组合探索候选的分块区间和极值敏感性。三年相对原成本策略的增量区间仍跨零，本轮多重检验不能消除跨轮选型偏差。</p>
         <figure class="research-figure">
-          <img src="retrospective_enhancement.png" alt="四种策略的累计净超额和分段主动Sharpe" loading="lazy">
-          <figcaption>图 2｜上图为扣费净值相对同日被动的累计超额，阴影为 2024 年；下图分别展示两个阶段的年化净超额与主动 Sharpe。两周信号平滑仍然每周调仓。</figcaption>
+          <img src="targeted_enhancement.png" alt="信号平滑、风险校准及两者组合的累计净超额" loading="lazy">
+          <figcaption>图 2｜四组因子对照。上图为相对同日被动的累计净超额，阴影为 2024 年；下图分别给出三年与 2024 单年的结果。两周信号平滑仍然每周调仓。</figcaption>
         </figure>
+        <h3>相同主动持仓的风险校验</h3>
+        <div id="current-risk"></div>
+        <p class="note">表 4｜QLIKE 越低越好。校准只用当时已成熟窗口，2022 年反而变差。重叠 20 日窗口不能当作独立样本。</p>
+        <figure class="research-figure">
+          <img src="targeted_risk.png" alt="固定持仓上原模型、快速波动与因果校准的逐年QLIKE" loading="lazy">
+          <figcaption>图 3｜每个日期固定同一主动持仓，只比较随后 20 日实现方差与预测方差。快速波动并未稳定改善；整体校准保持相关结构，不代表分别修复 F 和 D。</figcaption>
+        </figure>
+        <a href="https://github.com/yuhaoyan04/ai-quant-research/blob/main/Index/TARGETED_RESEARCH.md">本轮研究：证据、公式与完整复跑 ↗</a>
         <div class="section-head">
           <div><h2>旧档案 · 历史主动 Sharpe</h2><p>不同资金与费用设置，保留作研究历史对照。区间为 20 日配对分块抽样。</p></div>
           <div class="filters">

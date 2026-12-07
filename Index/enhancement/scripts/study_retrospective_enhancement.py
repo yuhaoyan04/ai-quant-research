@@ -64,7 +64,7 @@ def delisting_valuation_policy(market):
     return write_offs, pd.DataFrame(evidence)
 
 
-def dated_risk(order_dates, calendar):
+def dated_risk(order_dates, calendar, *, all_covariances=False):
     # Deliberately use the previous session's already formed risk forecast.
     lagged = {d: calendar[calendar.get_loc(d)-1] for d in order_dates}
     with np.load(RISK / 'factor_covariances.npz') as data:
@@ -80,7 +80,9 @@ def dated_risk(order_dates, calendar):
     history_days = dates.loc[dates.trade_date.le(last_risk), 'trade_date']
     history = factors.set_index('trade_date')[names].reindex(history_days)
     covariance = factor_forecasts(history, sorted(set(lagged.values())))
-    return names, rows, {day: covariance[lagged[day]]['ewma120'] for day in order_dates}, lagged
+    selected = {day: covariance[lagged[day]] if all_covariances else covariance[lagged[day]]['ewma120']
+                for day in order_dates}
+    return names, rows, selected, lagged
 
 
 def main():

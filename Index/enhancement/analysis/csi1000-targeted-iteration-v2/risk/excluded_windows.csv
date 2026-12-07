@@ -1,0 +1,13 @@
+trade_date,reason
+2020-01-02,zero_active_book
+2023-06-05,unverified_forward_stock_return
+2024-07-22,unverified_forward_stock_return
+2024-07-29,unverified_forward_stock_return
+2024-08-05,unverified_forward_stock_return
+2024-08-07,unverified_forward_stock_return
+2024-08-12,unverified_forward_stock_return
+2024-08-19,unverified_forward_stock_return
+2024-12-09,incomplete_20_session_window
+2024-12-16,incomplete_20_session_window
+2024-12-23,incomplete_20_session_window
+2024-12-30,incomplete_20_session_window

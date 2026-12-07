@@ -1,0 +1,22 @@
+{
+  "scope": "post_replay_diagnostics_previously_viewed_data",
+  "formal_trading_admission": false,
+  "holdout_accessed": false,
+  "stock_group_reconciliation_passed": true,
+  "frozen_targets_reproduced": true,
+  "input_sha256": {
+    "enhancement/data/csi1000-targeted-study-v4/summary.json": "d433a6e158be0342681b6c27b6cc78a1bd7f9d280fdce150a67f4372c5d24629",
+    "enhancement/data/csi1000-targeted-inputs-v2/manifest.json": "1a531ccac85254506dde2667861471309737ee128d730e36c8fdb0dab6d5d5a7",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/diagnose_targeted_results.py": "8bfb3f0c4368e31c560a9aac5fe5f80fe0f9eceba32ff9c9fa97769066aa84ac"
+  },
+  "stress_targets_refitted": false,
+  "files": {
+    "paired_improvement.csv": "339144baef8fe99793ea79b006fc05fe48cd554403abec8966dae59f9d3fbe8e",
+    "cost_stress_metrics.csv": "017c80b8de59dbfcc473f7e54b6fd55429ae744420c4bd66a4becf299af02276",
+    "monthly_attribution.csv": "d07e8ec6aa42be0c86b25c2c95ad63a9be403b63ded1f2ab27a59599d47fd5e0",
+    "risk_calibration_compare.csv": "e31424aad52a76b4393a42dfa9d3f5cb4637e3608923fdc8bc127fa7012057c4",
+    "cost_stress_daily.csv": "163582fd86f6db915005c2b1740524268932eb9be1a85c2ab2ee10d6bc03a1a9",
+    "monthly_net_active.csv": "da3570c74dc4ce8bb15ff0f959f8d9cc38ab083d2b7e18390587f3f00c558858",
+    "october_stock_contributions.csv": "b2967b1e16b9fb711cad4830ae85ed5c45a41971facb57228d91d39ed5b7e348"
+  }
+}

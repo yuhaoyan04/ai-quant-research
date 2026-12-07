@@ -1,0 +1,22 @@
+{
+  "scope": "historical_membership_and_rule_inference_not_original_official_annex",
+  "announcement_urls": {
+    "original_methodology": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=2998",
+    "2014_review": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=3596",
+    "2015_review": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=4084"
+  },
+  "original_2014_methodology_excludes_csi800": true,
+  "conflicting_securities": [
+    "sh.601872",
+    "sz.002505"
+  ],
+  "provider_csi1000_exit_date": "2014-12-16",
+  "provider_csi500_entry_date": "2014-12-15",
+  "inferred_exit_date": "2014-12-15",
+  "source_bytes_modified": false,
+  "original_official_early_annex_recovered": false,
+  "enhancement_2020_2024_baskets_unchanged": true,
+  "old_weekly_basket_sha256": "01713a9586fed39d4fa90f15bd417cd282bfe179b09505bd33dd6964165a6c8f",
+  "new_weekly_basket_sha256": "01713a9586fed39d4fa90f15bd417cd282bfe179b09505bd33dd6964165a6c8f",
+  "formal_trading_admission": false
+}

@@ -12,6 +12,7 @@ from index_build.csi1000_history import (
 )
 from index_build.sources import digest
 from index_build.weekly_enhancement import rebalance_dates
+from index_build.early_membership import validated_reviews
 from check_historical_inputs import INCEPTION, DAILY_SOURCE, audit_prices, input_data, maintenance_scope
 import replicate_index_nav as accounting
 from repair_csi1000_readiness import event_inventory, selected_snapshots
@@ -40,6 +41,10 @@ def main():
     parser.add_argument('--amendments', type=Path,
                         default=REPLICATION / 'data/official-csi-announcements-20261207')
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--early-membership',type=Path,
+                        help='Optional independent provider interval evidence for the first two reviews')
+    parser.add_argument('--launch-notice',type=Path,
+                        default=REPLICATION/'data/official-csi-announcements-20261207/2998.json')
     args = parser.parse_args()
     if args.output.exists():
         parser.error('Choose a new output directory; previous experiments are immutable')
@@ -55,11 +60,16 @@ def main():
     import index_build.csi1000_history as history_code
     import repair_csi1000_readiness as event_code
     inputs += [Path(history_code.__file__), Path(event_code.__file__)]
+    if args.early_membership is not None:
+        import index_build.early_membership as early_code
+        inputs += [args.early_membership/'provider_records.json',args.launch_notice,Path(early_code.__file__)]
     (args.output / 'protocol.json').write_text(json.dumps({
         'scope': 'retrospective_index_reconstruction', 'index_code': '000852',
         'formal_trading_admission': False, 'future_weights_backfilled': False,
         'official_returns_used_to_fit_weights': False,
-        'variants': ['previous_verified_events', 'corrected_official_events'],
+        'variants': ['previous_verified_events', 'corrected_official_events']+
+                    (['exact_provider_early','rule_inferred_early'] if args.early_membership else []),
+        'early_membership_uses_rule_inference':args.early_membership is not None,
         'annualization': 252, 'inputs_sha256': {str(p): digest(p) for p in inputs},
     }, indent=2) + '\n')
     index, months, weights, sessions = input_data(args.archive)
@@ -73,6 +83,17 @@ def main():
     new_reviews = corrected_reviews(events, coverage, snapshots)
     schedules = {name: schedule(dates, weights, reviews, temporary) for name, reviews in
                  [('previous_verified_events', old_reviews), ('corrected_official_events', new_reviews)]}
+    early_checks=None
+    if args.early_membership is not None:
+        exact,exact_checks=validated_reviews(args.archive,weights,args.early_membership,args.launch_notice)
+        inferred,inferred_checks=validated_reviews(args.archive,weights,args.early_membership,args.launch_notice,
+                                                    allow_exclusion_inference=True)
+        schedules['exact_provider_early']=schedule(dates,weights,{**new_reviews,**exact},temporary)
+        schedules['rule_inferred_early']=schedule(dates,weights,{**new_reviews,**inferred},temporary)
+        early_checks=pd.concat([exact_checks.assign(variant='exact_provider_early'),
+                                inferred_checks.assign(variant='rule_inferred_early')],ignore_index=True)
+        early_checks.to_csv(args.output/'early_membership_checks.csv',index=False)
+    primary_variant=list(schedules)[-1]
     requests = required_prices(dates, schedules)
     cache = args.output / 'audited_prices'
     cache.mkdir()
@@ -82,7 +103,7 @@ def main():
     windows = {(anchor, day): rows.set_index('instrument_id', verify_integrity=True)[accounting.RETURN_COLUMNS]
                for (anchor, day), rows in panel.groupby(['weight_as_of', 'trade_date'], sort=False)}
     del panel, requests
-    capital, capital_source = capital_values(args.capital, args.stocks, schedules['corrected_official_events'])
+    capital, capital_source = capital_values(args.capital, args.stocks, schedules[primary_variant])
     actions = accounting.capital_events(args.capital)
     research_sessions = pd.Index([d for d in dates if '2020-01-01' <= d <= '2024-12-31'])
     weekly = rebalance_dates(pd.Index(sessions), research_sessions[0], research_sessions[-1])
@@ -99,7 +120,7 @@ def main():
     results, targets = [], []
     for name, updates in schedules.items():
         daily, book = replay(name, dates, updates, windows, actions, capital, temporary, accounting,
-                             book_observer=observe if name == 'corrected_official_events' else None)
+                             book_observer=observe if name == primary_variant else None)
         results.append(daily)
         targets.append(book)
     daily, metrics = report_outputs(pd.concat(results, ignore_index=True), official)
@@ -119,6 +140,10 @@ def main():
     summary = {'scope': 'retrospective_index_reconstruction', 'source_status': 'reconstructed',
                'first_close': dates[0], 'last_close': dates[-1], 'expected_returns': len(dates)-1,
                'old_review_events': len(old_reviews), 'corrected_review_events': len(new_reviews),
+               'primary_variant':primary_variant,
+               'provider_early_events':0 if early_checks is None else len(inferred),
+               'rule_inferred_security_dates':0 if early_checks is None else int(inferred_checks.rule_inferred_date.sum()),
+               'early_original_official_annex_recovered':False,
                'temporary_events': len(temporary), 'capital_source': capital_source,
                'all_sessions_reconstructed': bool(metrics.returns.eq(len(dates)-1).all()),
                'formal_trading_admission': False, 'weekly_target_dates': len(capture),

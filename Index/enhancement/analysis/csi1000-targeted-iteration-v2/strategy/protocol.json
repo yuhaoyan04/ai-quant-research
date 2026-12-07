@@ -1,0 +1,54 @@
+{
+  "scope": "conditional_retrospective_research",
+  "stage": "single factorial composition of smoothing and causally calibrated risk",
+  "candidates": [
+    "cost_reference",
+    "smooth_cost",
+    "blend_cost",
+    "style_neutral_cost",
+    "regime_cost",
+    "calibrated_risk_cost",
+    "smooth_calibrated_cost"
+  ],
+  "control": "passive_weekly",
+  "selection": "maximum development-period active Sharpe, deterministic name tie break",
+  "development": [
+    "2020-01-01",
+    "2021-12-31"
+  ],
+  "diagnostics": [
+    "2022-01-01",
+    "2024-12-31"
+  ],
+  "all_diagnostic_years_previously_viewed": true,
+  "formal_trading_admission": false,
+  "holdout_accessed": false,
+  "tail_threshold": 0.6,
+  "retention_bp": 3.0,
+  "capital_cny": 1000000000,
+  "score_lag_sessions": 2,
+  "risk_lag_sessions": 1,
+  "style_neutrality": [
+    "size",
+    "value",
+    "momentum"
+  ],
+  "parameter_grid_search": false,
+  "calibration": "max(1, sum(realized variance) / sum(predicted variance)) using labels completed strictly before the risk date",
+  "calibration_hyperparameters_selected_by_IR": false,
+  "factorial_arms": [
+    "cost_reference",
+    "smooth_cost",
+    "calibrated_risk_cost",
+    "smooth_calibrated_cost"
+  ],
+  "new_independent_out_of_sample_claim": false,
+  "spec_sha256": "9ec56dea44865249585ea346090c29a8142d03dc624bf446980cf10ecc0c61af",
+  "risk_audit_sha256": "4bf3f2b19d79e591deaac5a8e707c62d9450a64f46ef62473e12551395b1766e",
+  "inputs_manifest_sha256": "1a531ccac85254506dde2667861471309737ee128d730e36c8fdb0dab6d5d5a7",
+  "code_sha256": {
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/study_targeted_iteration.py": "9286b64949e6a425c4faa0012f517f1f0e0383b9ef6ca3749343fcabfd8034d7",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/replication/src/index_build/retrospective.py": "e891971d3b466376a84ad47ae0ab4bee3be5c5d535a5eb38a3c118681cbd9088",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/study_index_execution.py": "ecb535cf00a147d4347cd883253cdc86fc0424794a02b50d2d5db469b8484c7e"
+  }
+}

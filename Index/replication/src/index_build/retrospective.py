@@ -9,22 +9,44 @@ import pandas as pd
 from scipy import sparse
 
 
+def expanding_variance_calibration(forecasts,requests):
+    """One-sided variance calibration using only fully matured earlier fixed-book windows."""
+    if (forecasts.trade_date.duplicated().any() or requests.trade_date.duplicated().any()
+            or not requests.risk_date.lt(requests.trade_date).all()
+            or not forecasts.label_end.ge(forecasts.trade_date).all()
+            or not np.isfinite(forecasts[['forecast_variance','realized_variance']]).all(axis=None)
+            or not forecasts[['forecast_variance','realized_variance']].gt(0).all(axis=None)):
+        raise ValueError('Unique dated positive variance observations are required')
+    rows=[]
+    for request in requests.sort_values('trade_date').itertuples(index=False):
+        past=forecasts.loc[forecasts.label_end.lt(request.risk_date)]
+        multiplier=max(1.,past.realized_variance.sum()/past.forecast_variance.sum()) if len(past) else 1.
+        rows.append(dict(trade_date=request.trade_date,risk_date=request.risk_date,
+            variance_multiplier=float(multiplier),matured_windows=len(past),
+            latest_label_end=past.label_end.max() if len(past) else None))
+    return pd.DataFrame(rows)
+
+
 def cost_project_target(benchmark, desired_active, current, industry, beta, factor_root,
-                        specific_variance, trade_cost, *, retention_bp=3., risk_cap=.008):
+                        specific_variance, trade_cost, *, retention_bp=3., risk_cap=.008,
+                        neutral_exposure=None):
     """Convex projection retaining a signal while charging estimated absolute trade costs.
 
     Minimize R * sum((a-a*)**2/b) / sum(a* **2/b) + c @ abs(b+a-current),
     subject to the common long-only, name, exposure, active-share and risk limits.
     R is a signal-retention budget, not a forecast of expected stock returns.
+    Optional neutral_exposure columns impose exact zero active style exposures.
     """
     b, aim, now, h, beta, root, d, cost = map(
         lambda x: np.asarray(x, dtype=float),
         (benchmark, desired_active, current, industry, beta, factor_root, specific_variance, trade_cost))
     n = len(b)
+    neutral = np.empty((n, 0)) if neutral_exposure is None else np.asarray(neutral_exposure, dtype=float)
     if (b.ndim != 1 or not n or any(x.shape != (n,) for x in (aim, now, beta, d, cost))
             or h.ndim != 2 or h.shape[0] != n or root.ndim != 2 or root.shape[1] != n
             or not all(np.isfinite(x).all() for x in (b, aim, now, h, beta, root, d, cost))
             or (b <= 0).any() or abs(b.sum()-1) > 1e-8 or min(retention_bp, risk_cap) <= 0
+            or neutral.ndim != 2 or neutral.shape[0] != n or not np.isfinite(neutral).all()
             or (d < 0).any() or (cost < 0).any() or (now < 0).any()):
         raise ValueError('Finite, dated portfolio and positive benchmark weights are required')
     denominator = np.sum(aim**2 / b)
@@ -52,8 +74,9 @@ def cost_project_target(benchmark, desired_active, current, industry, beta, fact
     cone = sparse.vstack([
         block(sparse.csc_matrix((1, n))), block(-sparse.diags(np.sqrt(d))), block(-sparse.csc_matrix(root)),
     ], format='csc')
-    matrix = sparse.vstack([block(one), limits, cone], format='csc')
-    rhs = np.r_[0., rhs, risk_cap / np.sqrt(252), np.zeros(n+len(root))]
+    equality = block(sparse.vstack([one, sparse.csc_matrix(neutral.T)], format='csc'))
+    matrix = sparse.vstack([equality, limits, cone], format='csc')
+    rhs = np.r_[np.zeros(1+neutral.shape[1]), rhs, risk_cap / np.sqrt(252), np.zeros(n+len(root))]
     penalty = 2 * retention_bp / 1e4 / (denominator * b)
     quadratic = sparse.diags(np.r_[penalty, np.zeros(2*n)], format='csc')
     linear = np.r_[-penalty*aim, cost, np.zeros(n)]
@@ -63,7 +86,7 @@ def cost_project_target(benchmark, desired_active, current, industry, beta, fact
     settings.max_iter = 150
     settings.tol_feas = 1e-9
     settings.tol_gap_abs = settings.tol_gap_rel = 1e-8
-    cones = [clarabel.ZeroConeT(1), clarabel.NonnegativeConeT(limits.shape[0]),
+    cones = [clarabel.ZeroConeT(equality.shape[0]), clarabel.NonnegativeConeT(limits.shape[0]),
              clarabel.SecondOrderConeT(1+n+len(root))]
     result = clarabel.DefaultSolver(quadratic, 100*linear, matrix, 100*rhs, cones, settings).solve()
     if str(result.status) not in {'Solved', 'AlmostSolved'}:
@@ -72,7 +95,7 @@ def cost_project_target(benchmark, desired_active, current, industry, beta, fact
     predicted = np.sqrt(252*(np.square(root @ a).sum() + d @ a**2))
     if (abs(a.sum()) > 1e-7 or (a < lower-1e-7).any() or (a > upper+1e-7).any()
             or (np.abs(exposure @ a) > width+1e-7).any() or np.abs(a).sum() > .10+1e-7
-            or predicted > risk_cap+1e-7):
+            or predicted > risk_cap+1e-7 or (np.abs(neutral.T @ a) > 1e-7).any()):
         raise RuntimeError('Cost projection violates the portfolio contract')
     w = np.maximum(b+a, 0)
     return w/w.sum(), str(result.status)

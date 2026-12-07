@@ -1,0 +1,47 @@
+{
+  "phases": [
+    {
+      "spec_file": "targeted-20261207.json",
+      "spec_sha256": "658ed99d4476d411ac79eae2bf8c20f999833a03d7b90bec3c797b2cee0c6e11",
+      "candidates": [
+        "cost_reference",
+        "smooth_cost",
+        "blend_cost",
+        "style_neutral_cost",
+        "regime_cost"
+      ]
+    },
+    {
+      "spec_file": "targeted-risk-calibration-20261207.json",
+      "spec_sha256": "c3df112c04bddf22f1fc3d9cd83aae7d4c54cff079512b411e66ab3f8adb5922",
+      "candidates": [
+        "cost_reference",
+        "smooth_cost",
+        "blend_cost",
+        "style_neutral_cost",
+        "regime_cost",
+        "calibrated_risk_cost"
+      ]
+    },
+    {
+      "spec_file": "targeted-factorial-20261207.json",
+      "spec_sha256": "9ec56dea44865249585ea346090c29a8142d03dc624bf446980cf10ecc0c61af",
+      "candidates": [
+        "cost_reference",
+        "smooth_cost",
+        "blend_cost",
+        "style_neutral_cost",
+        "regime_cost",
+        "calibrated_risk_cost",
+        "smooth_calibrated_cost"
+      ]
+    }
+  ],
+  "later_samples_already_viewed": true,
+  "new_independent_out_of_sample_claim": false,
+  "tail_threshold_changed": false,
+  "retention_parameter_changed": false,
+  "development_selection": "style_neutral_cost",
+  "exploratory_later_leader": "smooth_calibrated_cost",
+  "frozen_trading_policy_automatically_promoted": false
+}

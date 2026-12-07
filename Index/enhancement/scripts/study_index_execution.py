@@ -122,7 +122,7 @@ def read_auction_volume(path):
 
 def replay(weights, market, official, variant, bp, *, cost_model=None, prior_close_sizing=False,
            overlay_penalty_bp=None, capital_cny=None, auction_volume=None, target_builder=None,
-           delisting_zero_marks=None):
+           delisting_zero_marks=None, account_observer=None):
     if (prior_close_sizing and (cost_model is None or variant != "open")
             or overlay_penalty_bp is not None and not prior_close_sizing):
         raise ValueError("The cost-aware comparison requires prior-close orders and funded opening execution")
@@ -296,6 +296,10 @@ def replay(weights, market, official, variant, bp, *, cost_model=None, prior_clo
                 component_records.append((*components, bought, sold, cash[strategy], scale, savings_bp,
                                           overnight_pnl, intraday_pnl, reserved_buy_fraction,
                                           *(diagnostics[k] for k in FILL_DIAGNOSTICS)))
+            if account_observer is not None:
+                stock_pnl = (now-old)+funded*(after-1)
+                account_observer(day, strategy, instruments.copy(), old.copy()/nav,
+                                 stock_pnl.copy()/nav, cost/nav)
     daily = pd.DataFrame(records, columns=["trade_date", "strategy", "net_return", "nav", "turnover_one_way",
         "cost_fraction", "missing_weight", "official_return", "planned_notional_fraction", "missing_fill_quote_fraction"])
     if cost_model is not None:

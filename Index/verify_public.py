@@ -46,6 +46,7 @@ def main():
         raise ValueError("Dashboard readiness differs from the published archive ledger")
     run([sys.executable, "dashboard/build.py", "--check"], cwd=ROOT, check=True, env=env)
     run([sys.executable, 'enhancement/scripts/check_retrospective_results.py'], cwd=ROOT, check=True, env=env)
+    run([sys.executable, 'enhancement/scripts/check_targeted_results.py'], cwd=ROOT, check=True, env=env)
     inputs = [
         "requirements.lock", "PROJECT.md", "TECHNICAL_DESIGN.md", "DATA_ADMISSION.md", "dashboard/evidence.json",
         'RETROSPECTIVE_RESEARCH.md', 'AGENTS.md', 'VALIDATION.md',
@@ -99,6 +100,16 @@ def main():
         inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT / 'enhancement/analysis' / folder).glob('*'))
                    if p.is_file()]
     inputs += [f'enhancement/figures/retrospective_{name}.png' for name in ('replication', 'enhancement')]
+    inputs += ['TARGETED_RESEARCH.md', 'replication/src/index_build/early_membership.py']
+    inputs += [f'enhancement/scripts/{name}.py' for name in (
+        'fetch_early_membership', 'study_targeted_iteration', 'audit_targeted_risk',
+        'diagnose_targeted_results', 'export_targeted_report', 'render_targeted_iteration',
+        'check_targeted_results')]
+    inputs += [f'enhancement/config/{name}.json' for name in (
+        'targeted-20261207', 'targeted-risk-calibration-20261207', 'targeted-factorial-20261207')]
+    inputs += [p.relative_to(ROOT).as_posix() for p in sorted(
+        (ROOT/'enhancement/analysis/csi1000-targeted-iteration-v2').rglob('*')) if p.is_file()]
+    inputs += [f'enhancement/figures/targeted_{name}.png' for name in ('replication','enhancement','risk')]
     digests = {}
     for name in inputs:
         with (ROOT / name).open("rb") as file:

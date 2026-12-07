@@ -1,0 +1,118 @@
+{
+  "scope": "retrospective_index_reconstruction",
+  "source_status": "reconstructed",
+  "first_close": "2014-10-31",
+  "last_close": "2026-11-25",
+  "expected_returns": 2933,
+  "old_review_events": 21,
+  "corrected_review_events": 22,
+  "primary_variant": "rule_inferred_early",
+  "provider_early_events": 2,
+  "rule_inferred_security_dates": 2,
+  "early_original_official_annex_recovered": false,
+  "temporary_events": 2,
+  "capital_source": {
+    "url": "https://www.tdx.com.cn/products/data/data/dbf/gbbq.zip",
+    "sha256": "b3ee45bdb73a480af36233cd13dd3e5ed1dedb182d2fb6ca9750c97522883225",
+    "file": "gbbq.zip"
+  },
+  "all_sessions_reconstructed": true,
+  "formal_trading_admission": false,
+  "weekly_target_dates": 257,
+  "future_weights_backfilled": false,
+  "official_returns_used_to_fit_weights": false,
+  "metrics": [
+    {
+      "variant": "previous_verified_events",
+      "basis": "price",
+      "returns": 2933,
+      "annual_tracking_error": 0.0018626085386880533,
+      "mean_abs_daily_bp": 0.35835696582095516,
+      "max_abs_daily_bp": 18.556810075558115,
+      "worst_day": "2015-06-24",
+      "cumulative_gap_pp": 0.7241027565944052
+    },
+    {
+      "variant": "corrected_official_events",
+      "basis": "price",
+      "returns": 2933,
+      "annual_tracking_error": 0.0016098710054871465,
+      "mean_abs_daily_bp": 0.3282877344685752,
+      "max_abs_daily_bp": 18.556810075558115,
+      "worst_day": "2015-06-24",
+      "cumulative_gap_pp": 0.5562597753471294
+    },
+    {
+      "variant": "exact_provider_early",
+      "basis": "price",
+      "returns": 2933,
+      "annual_tracking_error": 0.0014722807261736523,
+      "mean_abs_daily_bp": 0.31961248195263686,
+      "max_abs_daily_bp": 12.503709346817926,
+      "worst_day": "2014-12-17",
+      "cumulative_gap_pp": 0.6131223339721856
+    },
+    {
+      "variant": "rule_inferred_early",
+      "basis": "price",
+      "returns": 2933,
+      "annual_tracking_error": 0.0013275278642044873,
+      "mean_abs_daily_bp": 0.3070781432105959,
+      "max_abs_daily_bp": 10.619591414255392,
+      "worst_day": "2015-06-19",
+      "cumulative_gap_pp": 0.6879379926985365
+    },
+    {
+      "variant": "previous_verified_events",
+      "basis": "total",
+      "returns": 2933,
+      "annual_tracking_error": 0.0018549949011931147,
+      "mean_abs_daily_bp": 0.3548319094571732,
+      "max_abs_daily_bp": 18.500274043903516,
+      "worst_day": "2015-06-24",
+      "cumulative_gap_pp": 0.6611317097538034
+    },
+    {
+      "variant": "corrected_official_events",
+      "basis": "total",
+      "returns": 2933,
+      "annual_tracking_error": 0.0016089477039343853,
+      "mean_abs_daily_bp": 0.324999221380665,
+      "max_abs_daily_bp": 18.500274043903516,
+      "worst_day": "2015-06-24",
+      "cumulative_gap_pp": 0.48570498697240794
+    },
+    {
+      "variant": "exact_provider_early",
+      "basis": "total",
+      "returns": 2933,
+      "annual_tracking_error": 0.0014705366214017746,
+      "mean_abs_daily_bp": 0.31618836995454663,
+      "max_abs_daily_bp": 12.493455882959925,
+      "worst_day": "2014-12-17",
+      "cumulative_gap_pp": 0.5539457884284644
+    },
+    {
+      "variant": "rule_inferred_early",
+      "basis": "total",
+      "returns": 2933,
+      "annual_tracking_error": 0.0013255562389768215,
+      "mean_abs_daily_bp": 0.3036417732866782,
+      "max_abs_daily_bp": 10.605685760218254,
+      "worst_day": "2015-06-19",
+      "cumulative_gap_pp": 0.6371307452733532
+    }
+  ],
+  "outputs_sha256": {
+    "early_membership_checks.csv": "95e81f02d64679e090acc7bfa4af327c431097ea78991efcd5dff473c7988c86",
+    "metrics.csv": "a4c9857a03fd4b224e64dbf486a44ec70137177201fb5e953f6770eee9e9bdea",
+    "comparison.png": "1ead6afb1ac9190c892e5f5de7d3f1180e2df804660a4d47829f7bdc2cf9f89c",
+    "weekly_benchmark.parquet": "01713a9586fed39d4fa90f15bd417cd282bfe179b09505bd33dd6964165a6c8f",
+    "rolling_te.csv": "326c50f972db19251c0513dbf12d9967a62e3de2bfc0439042523c0e6de83442",
+    "daily.csv": "544b901a20e8f975ee0fed36b3d1625e6845bf5906f666e66d5f3b2c424ae6c1",
+    "official_event_checks.csv": "9f4b03ec57dd3f54635d249f2c8cf993d0ab402426b8de88d179279e8a3084aa",
+    "protocol.json": "aed4a1b2a104efe0b01510c92cfc9c97f6d718a0a0d78170f3104a6868984779",
+    "error_attribution.csv": "cfa12b5b6360b73ed3426c2b5ff728ecb55e5f2050d6195f26ef3e3e278ac6f1",
+    "event_targets.parquet": "668d3a83124d779e3f32f4b4f3154d126f224a4905ba9d722103157d202859c6"
+  }
+}

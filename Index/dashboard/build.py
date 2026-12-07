@@ -75,8 +75,32 @@ def build():
         'official_comparison': current_metrics('official_comparison.csv'),
         'stress': current_metrics('cost_stress_metrics.csv'),
         'selected_on_development': recent_summary['selected_on_development']}
+    targeted_root = 'enhancement/analysis/csi1000-targeted-iteration-v2'
+    metric_fields = fields + ['annual_cost_fraction','net_excess_ci_low','net_excess_ci_high',
+                              'top_five_zeroed_excess']
+
+    def targeted_metrics(filename):
+        return [{**{k:r[k] for k in ['window','strategy']},
+                 **{k:float(r[k]) for k in metric_fields}}
+                for r in read(f'{targeted_root}/{filename}')
+                if r['strategy'] not in {'passive_weekly','official'}]
+
+    targeted = {
+        'replication': [{**r, **{k:float(r[k]) for k in ['annual_tracking_error','maximum_rolling_te',
+            'annual_mean_bias','ending_relative_gap']},
+            **{k:int(r[k]) for k in ['returns','rolling_sessions','windows_above_0_5pct']}}
+            for r in read(f'{targeted_root}/index/acceptance.csv')],
+        'enhancement': targeted_metrics('strategy/metrics.csv'),
+        'official_comparison': targeted_metrics('strategy/official_metrics.csv'),
+        'stress': targeted_metrics('diagnostics/cost_stress_metrics.csv'),
+        'risk': [{**r,'mean_qlike':float(r['mean_qlike'])} for r in read(
+            f'{targeted_root}/diagnostics/risk_calibration_compare.csv')],
+        'selected_on_development': 'style_neutral_cost',
+        'exploratory_candidate': 'smooth_calibrated_cost',
+    }
     return {"replication": replication, "enhancement": enhancement, "readiness": readiness,
-            "timing": timing["lags"], "uncertainty": uncertainty, 'retrospective': retrospective}
+            "timing": timing["lags"], "uncertainty": uncertainty, 'retrospective': retrospective,
+            'targeted': targeted}
 
 
 if __name__ == "__main__":
