@@ -681,5 +681,423 @@
       "annual_excess_neutralize_top5": -0.0053689834,
       "top5_share_of_positive_log_excess": 0.1899781553
     }
-  ]
+  ],
+  "retrospective": {
+    "first": "2014-10-31",
+    "last": "2026-11-25",
+    "expected_returns": 2933,
+    "replication": [
+      {
+        "variant": "previous_verified_events",
+        "basis": "total",
+        "returns": 2933,
+        "annual_tracking_error": 0.0018549949011931147,
+        "mean_abs_daily_bp": 0.3548319094571732,
+        "max_abs_daily_bp": 18.500274043903516,
+        "worst_day": "2015-06-24",
+        "cumulative_gap_pp": 0.6611317097538034
+      },
+      {
+        "variant": "corrected_official_events",
+        "basis": "total",
+        "returns": 2933,
+        "annual_tracking_error": 0.0016089477039343853,
+        "mean_abs_daily_bp": 0.324999221380665,
+        "max_abs_daily_bp": 18.500274043903516,
+        "worst_day": "2015-06-24",
+        "cumulative_gap_pp": 0.48570498697240794
+      }
+    ],
+    "enhancement": [
+      {
+        "window": "development_2020_2021",
+        "strategy": "cost_projected_tails",
+        "geometric_net_excess": 0.011629310656060106,
+        "tracking_error": 0.007638160923274767,
+        "active_sharpe": 1.4362654024847612,
+        "annual_one_way_turnover": 1.9304333312755355
+      },
+      {
+        "window": "development_2020_2021",
+        "strategy": "lagged_tails",
+        "geometric_net_excess": 0.008533964457491262,
+        "tracking_error": 0.00849811956813085,
+        "active_sharpe": 0.9335545305600722,
+        "annual_one_way_turnover": 3.392522253216209
+      },
+      {
+        "window": "development_2020_2021",
+        "strategy": "model_blend",
+        "geometric_net_excess": 0.011745960606571229,
+        "tracking_error": 0.009509933704080624,
+        "active_sharpe": 1.1462682094797223,
+        "annual_one_way_turnover": 3.0010704265394472
+      },
+      {
+        "window": "development_2020_2021",
+        "strategy": "smooth_two_weeks",
+        "geometric_net_excess": 0.01089770363926979,
+        "tracking_error": 0.009436516076411557,
+        "active_sharpe": 1.073779711313621,
+        "annual_one_way_turnover": 2.572098969099713
+      },
+      {
+        "window": "diagnostic_2022_2023",
+        "strategy": "cost_projected_tails",
+        "geometric_net_excess": 0.013461280867059914,
+        "tracking_error": 0.00554316176479501,
+        "active_sharpe": 2.4113006118307085,
+        "annual_one_way_turnover": 1.7031990068498037
+      },
+      {
+        "window": "diagnostic_2022_2023",
+        "strategy": "lagged_tails",
+        "geometric_net_excess": 0.00982118782096414,
+        "tracking_error": 0.006541229241848291,
+        "active_sharpe": 1.500930401726715,
+        "annual_one_way_turnover": 3.118780913787575
+      },
+      {
+        "window": "diagnostic_2022_2023",
+        "strategy": "model_blend",
+        "geometric_net_excess": 0.014912357481816066,
+        "tracking_error": 0.007679846590167998,
+        "active_sharpe": 1.919290967713201,
+        "annual_one_way_turnover": 2.859958907790592
+      },
+      {
+        "window": "diagnostic_2022_2023",
+        "strategy": "smooth_two_weeks",
+        "geometric_net_excess": 0.014766073770032709,
+        "tracking_error": 0.0069239149892878805,
+        "active_sharpe": 2.112134118184896,
+        "annual_one_way_turnover": 2.3624073429145653
+      },
+      {
+        "window": "diagnostic_2024",
+        "strategy": "cost_projected_tails",
+        "geometric_net_excess": 0.00500008734362288,
+        "tracking_error": 0.008020994898477822,
+        "active_sharpe": 0.6435097460251817,
+        "annual_one_way_turnover": 1.744106285036683
+      },
+      {
+        "window": "diagnostic_2024",
+        "strategy": "lagged_tails",
+        "geometric_net_excess": 0.00167355777399675,
+        "tracking_error": 0.00882460750870925,
+        "active_sharpe": 0.21045548777444667,
+        "annual_one_way_turnover": 2.880859399090368
+      },
+      {
+        "window": "diagnostic_2024",
+        "strategy": "model_blend",
+        "geometric_net_excess": 0.004211896822473107,
+        "tracking_error": 0.00976709877032683,
+        "active_sharpe": 0.43539721297690537,
+        "annual_one_way_turnover": 2.6424335870600326
+      },
+      {
+        "window": "diagnostic_2024",
+        "strategy": "smooth_two_weeks",
+        "geometric_net_excess": 0.007548340499119977,
+        "tracking_error": 0.009243132354315772,
+        "active_sharpe": 0.8330037618675831,
+        "annual_one_way_turnover": 2.1507206215749304
+      },
+      {
+        "window": "diagnostic_2022_2024",
+        "strategy": "cost_projected_tails",
+        "geometric_net_excess": 0.01063299743009,
+        "tracking_error": 0.006474259631263777,
+        "active_sharpe": 1.6420949481146367,
+        "annual_one_way_turnover": 1.71683476624543
+      },
+      {
+        "window": "diagnostic_2022_2024",
+        "strategy": "lagged_tails",
+        "geometric_net_excess": 0.007097973970888951,
+        "tracking_error": 0.007378868522117884,
+        "active_sharpe": 0.9709278453169627,
+        "annual_one_way_turnover": 3.039473742221839
+      },
+      {
+        "window": "diagnostic_2022_2024",
+        "strategy": "model_blend",
+        "geometric_net_excess": 0.011332928042425283,
+        "tracking_error": 0.008432143941958218,
+        "active_sharpe": 1.3334800814410535,
+        "annual_one_way_turnover": 2.7874504675470724
+      },
+      {
+        "window": "diagnostic_2022_2024",
+        "strategy": "smooth_two_weeks",
+        "geometric_net_excess": 0.012354435852365689,
+        "tracking_error": 0.00777049792298067,
+        "active_sharpe": 1.5849708538362524,
+        "annual_one_way_turnover": 2.2918451024680206
+      }
+    ],
+    "official_comparison": [
+      {
+        "window": "development_2020_2021",
+        "strategy": "cost_projected_tails",
+        "geometric_net_excess": 0.005136284223187136,
+        "tracking_error": 0.010182794036904284,
+        "active_sharpe": 0.43132183285694464,
+        "annual_one_way_turnover": 1.9304333312755355
+      },
+      {
+        "window": "development_2020_2021",
+        "strategy": "lagged_tails",
+        "geometric_net_excess": 0.002060805148350761,
+        "tracking_error": 0.010838333959648973,
+        "active_sharpe": 0.12502780814897113,
+        "annual_one_way_turnover": 3.392522253216209
+      },
+      {
+        "window": "development_2020_2021",
+        "strategy": "model_blend",
+        "geometric_net_excess": 0.005252185469401059,
+        "tracking_error": 0.011712100828130076,
+        "active_sharpe": 0.3690686972022252,
+        "annual_one_way_turnover": 3.0010704265394472
+      },
+      {
+        "window": "development_2020_2021",
+        "strategy": "smooth_two_weeks",
+        "geometric_net_excess": 0.0044093729419280615,
+        "tracking_error": 0.011594881396722921,
+        "active_sharpe": 0.3065468719871368,
+        "annual_one_way_turnover": 2.572098969099713
+      },
+      {
+        "window": "diagnostic_2022_2023",
+        "strategy": "cost_projected_tails",
+        "geometric_net_excess": 0.012571123595379425,
+        "tracking_error": 0.005739841623214364,
+        "active_sharpe": 2.1709385212159598,
+        "annual_one_way_turnover": 1.7031990068498037
+      },
+      {
+        "window": "diagnostic_2022_2023",
+        "strategy": "lagged_tails",
+        "geometric_net_excess": 0.00893422776594673,
+        "tracking_error": 0.006717549908075428,
+        "active_sharpe": 1.3267551244580678,
+        "annual_one_way_turnover": 3.118780913787575
+      },
+      {
+        "window": "diagnostic_2022_2023",
+        "strategy": "model_blend",
+        "geometric_net_excess": 0.014020925680536095,
+        "tracking_error": 0.00784291480376737,
+        "active_sharpe": 1.7639454808147392,
+        "annual_one_way_turnover": 2.859958907790592
+      },
+      {
+        "window": "diagnostic_2022_2023",
+        "strategy": "smooth_two_weeks",
+        "geometric_net_excess": 0.013874770454677396,
+        "tracking_error": 0.007138262829539968,
+        "active_sharpe": 1.9218752991417754,
+        "annual_one_way_turnover": 2.3624073429145653
+      },
+      {
+        "window": "diagnostic_2024",
+        "strategy": "cost_projected_tails",
+        "geometric_net_excess": 0.0034099041669460434,
+        "tracking_error": 0.008466246455499146,
+        "active_sharpe": 0.41438091909629804,
+        "annual_one_way_turnover": 1.744106285036683
+      },
+      {
+        "window": "diagnostic_2024",
+        "strategy": "lagged_tails",
+        "geometric_net_excess": 8.863807085086271e-05,
+        "tracking_error": 0.009255205390996911,
+        "active_sharpe": 0.022025408036705142,
+        "annual_one_way_turnover": 2.880859399090368
+      },
+      {
+        "window": "diagnostic_2024",
+        "strategy": "model_blend",
+        "geometric_net_excess": 0.0026229607773363903,
+        "tracking_error": 0.010190643267664227,
+        "active_sharpe": 0.2550604621059407,
+        "annual_one_way_turnover": 2.6424335870600326
+      },
+      {
+        "window": "diagnostic_2024",
+        "strategy": "smooth_two_weeks",
+        "geometric_net_excess": 0.005954125293641534,
+        "tracking_error": 0.009610930356650164,
+        "active_sharpe": 0.6290989941403714,
+        "annual_one_way_turnover": 2.1507206215749304
+      },
+      {
+        "window": "diagnostic_2022_2024",
+        "strategy": "cost_projected_tails",
+        "geometric_net_excess": 0.009508127661722111,
+        "tracking_error": 0.006770968575595465,
+        "active_sharpe": 1.3995997392468023,
+        "annual_one_way_turnover": 1.71683476624543
+      },
+      {
+        "window": "diagnostic_2022_2024",
+        "strategy": "lagged_tails",
+        "geometric_net_excess": 0.0059770388069025114,
+        "tracking_error": 0.007655328282917454,
+        "active_sharpe": 0.7850278280081442,
+        "annual_one_way_turnover": 3.039473742221839
+      },
+      {
+        "window": "diagnostic_2022_2024",
+        "strategy": "model_blend",
+        "geometric_net_excess": 0.010207279226878278,
+        "tracking_error": 0.00869549530805573,
+        "active_sharpe": 1.1603011044890088,
+        "annual_one_way_turnover": 2.7874504675470724
+      },
+      {
+        "window": "diagnostic_2022_2024",
+        "strategy": "smooth_two_weeks",
+        "geometric_net_excess": 0.011227650063004772,
+        "tracking_error": 0.008043847170131669,
+        "active_sharpe": 1.3875586285048382,
+        "annual_one_way_turnover": 2.2918451024680206
+      }
+    ],
+    "stress": [
+      {
+        "window": "development_2020_2021",
+        "strategy": "cost_projected_tails",
+        "geometric_net_excess": 0.009228788807967089,
+        "tracking_error": 0.007686459848446594,
+        "active_sharpe": 1.1167075780293272,
+        "annual_one_way_turnover": 1.9298961773335124
+      },
+      {
+        "window": "development_2020_2021",
+        "strategy": "lagged_tails",
+        "geometric_net_excess": 0.0030221017417913854,
+        "tracking_error": 0.008677693262378921,
+        "active_sharpe": 0.2796514166358321,
+        "annual_one_way_turnover": 3.3897368704363005
+      },
+      {
+        "window": "development_2020_2021",
+        "strategy": "model_blend",
+        "geometric_net_excess": 0.0069830864180807205,
+        "tracking_error": 0.009641521698989273,
+        "active_sharpe": 0.6388208182452128,
+        "annual_one_way_turnover": 2.998464426697234
+      },
+      {
+        "window": "development_2020_2021",
+        "strategy": "smooth_two_weeks",
+        "geometric_net_excess": 0.006971390816790542,
+        "tracking_error": 0.009544690969704468,
+        "active_sharpe": 0.6520065767473543,
+        "annual_one_way_turnover": 2.570327333480724
+      },
+      {
+        "window": "diagnostic_2022_2023",
+        "strategy": "cost_projected_tails",
+        "geometric_net_excess": 0.011146314452021489,
+        "tracking_error": 0.005597628754633137,
+        "active_sharpe": 1.9788993709206286,
+        "annual_one_way_turnover": 1.702656879026455
+      },
+      {
+        "window": "diagnostic_2022_2023",
+        "strategy": "lagged_tails",
+        "geometric_net_excess": 0.004775578975391418,
+        "tracking_error": 0.006721865954610089,
+        "active_sharpe": 0.7147184438497645,
+        "annual_one_way_turnover": 3.115575386389324
+      },
+      {
+        "window": "diagnostic_2022_2023",
+        "strategy": "model_blend",
+        "geometric_net_excess": 0.010186207816070074,
+        "tracking_error": 0.007831109094391829,
+        "active_sharpe": 1.2857439621619913,
+        "annual_one_way_turnover": 2.857106908361623
+      },
+      {
+        "window": "diagnostic_2022_2023",
+        "strategy": "smooth_two_weeks",
+        "geometric_net_excess": 0.01097796657215118,
+        "tracking_error": 0.007023841417381999,
+        "active_sharpe": 1.548941894663066,
+        "annual_one_way_turnover": 2.3604462547131826
+      },
+      {
+        "window": "diagnostic_2024",
+        "strategy": "cost_projected_tails",
+        "geometric_net_excess": 0.0026428482333218186,
+        "tracking_error": 0.008078803193887953,
+        "active_sharpe": 0.34847713950238796,
+        "annual_one_way_turnover": 1.7435538919236786
+      },
+      {
+        "window": "diagnostic_2024",
+        "strategy": "lagged_tails",
+        "geometric_net_excess": -0.0027801985477244264,
+        "tracking_error": 0.008972307371610942,
+        "active_sharpe": -0.2895086834912777,
+        "annual_one_way_turnover": 2.878162386327503
+      },
+      {
+        "window": "diagnostic_2024",
+        "strategy": "model_blend",
+        "geometric_net_excess": -1.6569124978778737e-05,
+        "tracking_error": 0.009900373423000236,
+        "active_sharpe": 0.0037568681854685043,
+        "annual_one_way_turnover": 2.640030060368257
+      },
+      {
+        "window": "diagnostic_2024",
+        "strategy": "smooth_two_weeks",
+        "geometric_net_excess": 0.004296938415617854,
+        "tracking_error": 0.009335868702947168,
+        "active_sharpe": 0.47861131870828383,
+        "annual_one_way_turnover": 2.149147396283886
+      },
+      {
+        "window": "diagnostic_2022_2024",
+        "strategy": "cost_projected_tails",
+        "geometric_net_excess": 0.008303842619401255,
+        "tracking_error": 0.006529204078650128,
+        "active_sharpe": 1.2747631497504364,
+        "annual_one_way_turnover": 1.7162892166588628
+      },
+      {
+        "window": "diagnostic_2022_2024",
+        "strategy": "lagged_tails",
+        "geometric_net_excess": 0.002250646800995794,
+        "tracking_error": 0.007543871779182593,
+        "active_sharpe": 0.30978443871946615,
+        "annual_one_way_turnover": 3.03643771970205
+      },
+      {
+        "window": "diagnostic_2022_2024",
+        "strategy": "model_blend",
+        "geometric_net_excess": 0.0067737678219765484,
+        "tracking_error": 0.00857479921779459,
+        "active_sharpe": 0.7842670269706258,
+        "annual_one_way_turnover": 2.7847479590305
+      },
+      {
+        "window": "diagnostic_2022_2024",
+        "strategy": "smooth_two_weeks",
+        "geometric_net_excess": 0.008746033380149681,
+        "tracking_error": 0.007866120352978092,
+        "active_sharpe": 1.111403322943079,
+        "annual_one_way_turnover": 2.290013301903417
+      }
+    ],
+    "selected_on_development": "cost_projected_tails"
+  }
 }
