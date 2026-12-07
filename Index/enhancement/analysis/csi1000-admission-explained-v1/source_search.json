@@ -1,0 +1,137 @@
+{
+  "checked_at_utc": "2026-12-07T04:42:40.670264+00:00",
+  "formal_admitted_before": 0,
+  "formal_admitted_after": 0,
+  "periods": 145,
+  "strategy_returns_replayed": false,
+  "upstream_export": {
+    "schema_url": "https://github.com/15002430024/index/blob/main/phase0_schema_report.json",
+    "export_url": "https://github.com/15002430024/index/blob/main/phase2_weight_snapshots.py",
+    "export_sha256": "6aad3e4e785ad1dff227dfe0b2eb2e87523c539388bd243be21e906fce848a3c",
+    "source_weight_columns": [
+      "ID",
+      "IndexCode",
+      "InnerCode",
+      "InfoSource",
+      "EndDate",
+      "Weight",
+      "UpdateTime",
+      "JSID"
+    ],
+    "selected_weight_columns": [
+      "IndexCode",
+      "InnerCode",
+      "EndDate",
+      "Weight"
+    ],
+    "source_membership_columns": [
+      "InDate",
+      "OutDate",
+      "Flag",
+      "XGRQ"
+    ],
+    "local_normalized_columns": [
+      "EndDate",
+      "InnerCode",
+      "SecuCode",
+      "SecuAbbr",
+      "weight_raw",
+      "weight_norm",
+      "is_stib",
+      "is_bse"
+    ],
+    "vendor_update_is_not_automatically_first_publication": true
+  },
+  "sources": [
+    {
+      "name": "CIIS / CSI fundamental data",
+      "url": "https://www.ciis.com.hk/hongkong/sc/idata/csifundamentaldata/index.shtml",
+      "documented_products": [
+        "close_weights",
+        "next_open_weights",
+        "corporate_actions",
+        "divisor"
+      ],
+      "access": "license_required",
+      "actual_000852_history_obtained": false,
+      "earliest_history_date_verified": false
+    },
+    {
+      "name": "DoltHub chenditc/investment_data",
+      "url": "https://www.dolthub.com/repositories/chenditc/investment_data",
+      "selected_monthly_periods": 129,
+      "raw_columns": [
+        "index_code",
+        "stock_code",
+        "trade_date",
+        "weight"
+      ],
+      "publication_field_present": false,
+      "current_ref_is_not_historical_availability": true,
+      "historical_version_feasibility": "tested_2026_10_30_public_version_has_zero_target_rows_current_has_1000",
+      "formal_new_periods_admitted": 0
+    },
+    {
+      "name": "Founder DataCube CSI1000 weights",
+      "url": "https://datacube.foundersc.com/document/2?doc_id=10862",
+      "interface": "aindex_csi1000weight",
+      "documented_fields": [
+        "trade_dt",
+        "s_con_windcode",
+        "shr_calculation",
+        "weightfactor",
+        "open_adjusted",
+        "mv_calculation",
+        "weight"
+      ],
+      "access": "token_required_not_configured",
+      "actual_000852_history_obtained": false,
+      "earliest_history_date_verified": false,
+      "historical_publication_times_verified": false
+    },
+    {
+      "name": "PandaData",
+      "url": "https://github.com/D-Asce/pandastocksdk",
+      "interface": "get_ch_zz1000_constituent_weight_history",
+      "documented_start": "2015-01",
+      "access": "not_in_public_test_account_allowlist",
+      "actual_000852_history_obtained": false,
+      "historical_publication_times_verified": false
+    }
+  ],
+  "official_url_probes": [
+    {
+      "url": "https://www.ciis.com.hk/fileserver/csi_sample/000852weight_combined.zip",
+      "retrieved_at_utc": "2026-12-07T04:24:19.743537+00:00",
+      "status": null,
+      "error": "URLError"
+    },
+    {
+      "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000852closeweight20261030.xls",
+      "retrieved_at_utc": "2026-12-07T04:24:19.744200+00:00",
+      "status": 404,
+      "error": "HTTPError"
+    },
+    {
+      "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/weight/000852weightnextday20261030.xls",
+      "retrieved_at_utc": "2026-12-07T04:24:19.744760+00:00",
+      "status": 404,
+      "error": "HTTPError"
+    }
+  ],
+  "interpretation": "145 complete archived baskets with usable valuation inputs; no period yet proves all four formal decision conditions. Missing evidence is not a finding that all baskets are wrong.",
+  "next_required_inputs": [
+    "original historical weight values and reference dates",
+    "effective membership intervals including removed stocks",
+    "documented publication/availability bounds or original delivery records",
+    "revision history or a justified point-in-time data contract"
+  ],
+  "export_template": "replication/queries/juyuan_csi1000_evidence.sql",
+  "selected_monthly_sources": {
+    "DoltHub": 129,
+    "archived_CSI_format_workbooks": 9,
+    "Juyuan_public_export": 7
+  },
+  "new_admissible_baskets_obtained": 0,
+  "public_version_probe": "public_version_probe.json"
+}

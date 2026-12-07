@@ -25,6 +25,10 @@ def blockers(path):
         lambda row: "|".join(states[key] for key in READINESS_FLAGS if not row[key]), axis=1)
     rows["admission_passed"] = rows[list(READINESS_FLAGS)].all(axis=1)
     summary = {"index_code": "000852", "periods": len(rows), "admitted": int(rows.admission_passed.sum()),
+               "archive_type": "month_end_research_anchors_not_official_review_events",
+               "complete_reconstruction_inputs": int((rows.complete_weight_snapshot & rows.price_checks_passed).sum()),
+               "formal_admission_requires": list(READINESS_FLAGS),
+               "auction_coverage_is_part_of_this_counter": False,
                "passed_by_condition": {label: int(rows[key].sum()) for key, label in READINESS_FLAGS.items()},
                "unmet_by_condition": {label: len(reasons[key]) for key, label in READINESS_FLAGS.items()},
                "historical_returns_replayed": False}

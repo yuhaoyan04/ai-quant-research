@@ -1,0 +1,1 @@
+{"query_execution_status":"Success","query_execution_message":"","repository_owner":"chenditc","repository_name":"investment_data","commit_ref":"master","sql_query":"SELECT COUNT(*) AS n FROM ts_index_weight AS OF '0tvihq3255pcvp8d9flugsulht959m54' WHERE index_code='000852.SH' AND trade_date='2026-10-30'","schema":[{"columnName":"n","columnType":"bigint"}],"rows":[{"n":"0"}]}

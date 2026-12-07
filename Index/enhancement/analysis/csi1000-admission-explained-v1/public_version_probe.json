@@ -1,0 +1,169 @@
+{
+  "index_code": "000852",
+  "reference_date": "2026-10-30",
+  "execution_date": "2026-11-02",
+  "cutoff": "2026-11-02T09:15:00+08:00",
+  "release_url": "https://github.com/chenditc/investment_data/releases/tag/2026-10-30",
+  "release_published_at": "2026-10-30T10:46:47Z",
+  "manifest_asset_created_at": "2026-10-30T10:47:17Z",
+  "manifest_asset_url": "https://github.com/chenditc/investment_data/releases/download/2026-10-30/qlib_bin.manifest.json",
+  "manifest_asset_sha256": "af3182f69e4913adf30f7012ef27de03e40b524710ebdb8ae0a852e441446fae",
+  "manifest": {
+    "release_tag": "2026-10-30",
+    "target_trade_date": "2026-10-30",
+    "future_start_date": "2026-11-02",
+    "future_end_date": "2026-12-31",
+    "dolt_commit": "0tvihq3255pcvp8d9flugsulht959m54",
+    "investment_data_commit": "b8c129b4d9b838f050eac8b1135111b3b79fc894",
+    "qlib_commit": "b87a2c294d364a33fb739359886acffe8ec907d1",
+    "image_digest": "sha256:499bf932b7b967b6e5a06d120577a3fbed9d4fcf851dc0f6a1564d052e129f4e",
+    "archive_size_bytes": 570126551,
+    "archive_sha256": "sha256:1765dadcb3a26a8ce5d6ece9ec9c6c23452ee968cdf0ff7346dcdf32cae8e512"
+  },
+  "pinned_version_target_rows": 0,
+  "current_version_target_rows": 1000,
+  "queries": {
+    "dolt-pinned-target-count.json": {
+      "sha256": "14d95759b92daba993dc96bafef9e633ec47bb886108e74171bff33ac5f1248a",
+      "response": {
+        "query_execution_status": "Success",
+        "query_execution_message": "",
+        "repository_owner": "chenditc",
+        "repository_name": "investment_data",
+        "commit_ref": "master",
+        "sql_query": "SELECT COUNT(*) AS n FROM ts_index_weight AS OF '0tvihq3255pcvp8d9flugsulht959m54' WHERE index_code='000852.SH' AND trade_date='2026-10-30'",
+        "schema": [
+          {
+            "columnName": "n",
+            "columnType": "bigint"
+          }
+        ],
+        "rows": [
+          {
+            "n": "0"
+          }
+        ]
+      },
+      "raw_file": "dolt-pinned-target-count.json"
+    },
+    "dolt-current-target-count.json": {
+      "sha256": "dff72ede40e0d39dacb5aa89e212d1f3bef4c0f2eb84cd8ddaa39be284b30c1e",
+      "response": {
+        "query_execution_status": "Success",
+        "query_execution_message": "",
+        "repository_owner": "chenditc",
+        "repository_name": "investment_data",
+        "commit_ref": "master",
+        "sql_query": "SELECT COUNT(*) AS n FROM ts_index_weight WHERE index_code='000852.SH' AND trade_date='2026-10-30'",
+        "schema": [
+          {
+            "columnName": "n",
+            "columnType": "bigint"
+          }
+        ],
+        "rows": [
+          {
+            "n": "1000"
+          }
+        ]
+      },
+      "raw_file": "dolt-current-target-count.json"
+    },
+    "dolt-pinned-control.json": {
+      "sha256": "6eb9a6db3f39e3da1698a062e75677d922b707b641b7570932a4ac6a442badd7",
+      "response": {
+        "query_execution_status": "Success",
+        "query_execution_message": "",
+        "repository_owner": "chenditc",
+        "repository_name": "investment_data",
+        "commit_ref": "master",
+        "sql_query": "SELECT index_code,trade_date FROM ts_index_weight AS OF '0tvihq3255pcvp8d9flugsulht959m54' LIMIT 5",
+        "schema": [
+          {
+            "columnName": "index_code",
+            "columnType": "varchar(100)"
+          },
+          {
+            "columnName": "trade_date",
+            "columnType": "date"
+          }
+        ],
+        "rows": [
+          {
+            "index_code": "000300.SH",
+            "trade_date": "2020-01-02"
+          },
+          {
+            "index_code": "000300.SH",
+            "trade_date": "2020-01-23"
+          },
+          {
+            "index_code": "000300.SH",
+            "trade_date": "2020-03-31"
+          },
+          {
+            "index_code": "000300.SH",
+            "trade_date": "2020-04-01"
+          },
+          {
+            "index_code": "000300.SH",
+            "trade_date": "2020-04-30"
+          }
+        ]
+      },
+      "raw_file": "dolt-pinned-control.json"
+    },
+    "dolt-pinned-any-csi1000.json": {
+      "sha256": "256dc6bcb4a221b1d828394d9ad9f143d3bb066f78b3a4e53ba9c748c9deed6e",
+      "response": {
+        "query_execution_status": "Success",
+        "query_execution_message": "",
+        "repository_owner": "chenditc",
+        "repository_name": "investment_data",
+        "commit_ref": "master",
+        "sql_query": "SELECT stock_code,trade_date FROM ts_index_weight AS OF '0tvihq3255pcvp8d9flugsulht959m54' WHERE index_code='000852.SH' LIMIT 1",
+        "schema": [
+          {
+            "columnName": "stock_code",
+            "columnType": "varchar(100)"
+          },
+          {
+            "columnName": "trade_date",
+            "columnType": "date"
+          }
+        ],
+        "rows": [
+          {
+            "stock_code": "000005.SZ",
+            "trade_date": "2016-12-30"
+          }
+        ]
+      },
+      "raw_file": "dolt-pinned-any-csi1000.json"
+    }
+  },
+  "official_file_cdx": [
+    [
+      "timestamp",
+      "original",
+      "digest"
+    ],
+    [
+      "20261107055830",
+      "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000852closeweight.xls",
+      "OGEYYAX6CD3NPAFGTJ4SJ3TA6AIKNQJD"
+    ],
+    [
+      "20261130145329",
+      "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000852closeweight.xls",
+      "OGEYYAX6CD3NPAFGTJ4SJ3TA6AIKNQJD"
+    ]
+  ],
+  "interpretation": "The public manifest predates the order cutoff, but its pinned database lacks the target weight snapshot. Current historical rows cannot be treated as evidence of prior availability. The first listed official-file capture is later than the cutoff; this does not establish its actual first publication time.",
+  "formal_flags_promoted": false,
+  "manifest_raw_file": "manifest-2026-10-30.json",
+  "selected_source_for_this_period": {
+    "name": "Archived CSI-format workbook",
+    "url": "https://web.archive.org/web/20261107055830id_/https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000852closeweight.xls"
+  }
+}

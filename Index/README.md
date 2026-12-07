@@ -16,6 +16,7 @@
 | 统一研究报告 | [PROJECT.md](PROJECT.md) |
 | 技术选型和替代方案 | [TECHNICAL_DESIGN.md](TECHNICAL_DESIGN.md) |
 | 时点、样本切分与实盘前准入 | [验证合同](VALIDATION.md) |
+| 为什么是 0/145、如何补证 | [数据准入说明与来源核查](DATA_ADMISSION.md) |
 | 交互证据看板 | [在线展示](https://yuhaoyan04.github.io/ai-quant-research/) · [源码与数据构建](dashboard/) |
 | 指数复现、规则和自编股票池 | [开发指南](replication/GUIDE.md) · [详细报告](replication/REPORT.md) |
 | 周频指增 | [规则与结果](PROJECT.md#3-从股票打分到周频目标) · [冻结规格](replication/src/index_build/weekly_enhancement.py) · [历史策略清单](STRATEGY_CATALOG.md) |

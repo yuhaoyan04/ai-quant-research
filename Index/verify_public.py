@@ -46,7 +46,7 @@ def main():
         raise ValueError("Dashboard readiness differs from the published archive ledger")
     run([sys.executable, "dashboard/build.py", "--check"], cwd=ROOT, check=True, env=env)
     inputs = [
-        "requirements.lock", "PROJECT.md", "TECHNICAL_DESIGN.md", "dashboard/evidence.json",
+        "requirements.lock", "PROJECT.md", "TECHNICAL_DESIGN.md", "DATA_ADMISSION.md", "dashboard/evidence.json",
         "enhancement/scripts/check_cost_aware_execution.py", "enhancement/scripts/study_index_execution.py",
         "enhancement/scripts/check_opening_capacity.py", "replication/src/index_build/opening_research.py",
         "enhancement/scripts/build_opening_auction.py", "enhancement/scripts/study_physical_weekly.py",
@@ -70,6 +70,15 @@ def main():
         "enhancement/analysis/csi1000-native-opening-v1/requested_deliveries.csv",
         "enhancement/analysis/csi1000-admission-blockers-v1/summary.json",
         "enhancement/analysis/csi1000-admission-blockers-v1/period_blockers.csv",
+        "enhancement/analysis/csi1000-admission-explained-v1/summary.json",
+        "enhancement/analysis/csi1000-admission-explained-v1/source_search.json",
+        "enhancement/analysis/csi1000-admission-explained-v1/public_version_probe.json",
+        "enhancement/analysis/csi1000-admission-explained-v1/manifest-2026-10-30.json",
+        "enhancement/analysis/csi1000-admission-explained-v1/dolt-pinned-target-count.json",
+        "enhancement/analysis/csi1000-admission-explained-v1/dolt-current-target-count.json",
+        "enhancement/analysis/csi1000-admission-explained-v1/dolt-pinned-control.json",
+        "enhancement/analysis/csi1000-admission-explained-v1/dolt-pinned-any-csi1000.json",
+        "replication/queries/juyuan_csi1000_evidence.sql",
         "enhancement/analysis/csi1000-seal-preflight-v1/preflight.json",
         "enhancement/analysis/csi1000-physical-weekly-v1/auction_coverage.json",
         "enhancement/analysis/csi1000-readiness-repair-v2/summary.json",

@@ -1,0 +1,27 @@
+{
+  "index_code": "000852",
+  "periods": 145,
+  "admitted": 0,
+  "archive_type": "month_end_research_anchors_not_official_review_events",
+  "complete_reconstruction_inputs": 145,
+  "formal_admission_requires": [
+    "complete_weight_snapshot",
+    "weight_publication_before_execution_verified",
+    "execution_membership_verified",
+    "price_checks_passed"
+  ],
+  "auction_coverage_is_part_of_this_counter": false,
+  "passed_by_condition": {
+    "weights_complete": 145,
+    "published_pre_order": 0,
+    "membership_verified": 0,
+    "valuation_verified": 145
+  },
+  "unmet_by_condition": {
+    "weights_complete": 0,
+    "published_pre_order": 145,
+    "membership_verified": 145,
+    "valuation_verified": 0
+  },
+  "historical_returns_replayed": false
+}
