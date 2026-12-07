@@ -162,7 +162,8 @@ def delisting_loss(holding, last_close, event):
     return float(holding.loc[event['outgoing']] * (terminal / previous - 1))
 
 
-def replay(label, dates, updates, prices, actions, capital, temporary, accounting, *, review_cap=None):
+def replay(label, dates, updates, prices, actions, capital, temporary, accounting, *, review_cap=None,
+           book_observer=None):
     book, last_close, anchor = None, pd.Series(dtype=float), None
     rows, targets = [], []
     updates = {update.day: update for update in updates}
@@ -183,7 +184,11 @@ def replay(label, dates, updates, prices, actions, capital, temporary, accountin
             ))
         if day == dates[0]:
             rows.append((day, label, np.nan, np.nan, anchor, 'initial_close', len(book), 0))
+            if book_observer is not None:
+                book_observer(day, book.copy(), 'close')
             continue
+        if book_observer is not None:
+            book_observer(day, book.copy(), 'reference_close')
         window = prices[(anchor, day)].reindex(book.index)
         returns, statuses, _ = accounting.constituent_returns(window, book.index)
         closes = window['close'].astype(float).where(window['close'].gt(0))
@@ -207,6 +212,8 @@ def replay(label, dates, updates, prices, actions, capital, temporary, accountin
         total_return = (1 + loss) * total_value / book.dot(total_base) - 1
         book = closing / total_value
         last_close = closes.combine_first(last_close).reindex(book.index)
+        if book_observer is not None:
+            book_observer(day, book.copy(), 'close')
         rows.append((day, label, price_return, total_return, anchor, update.source if update else 'drift',
                      len(book), loss))
     columns = ['trade_date', 'variant', 'price_return', 'total_return', 'last_update', 'update_type', 'members', 'delisting_loss']

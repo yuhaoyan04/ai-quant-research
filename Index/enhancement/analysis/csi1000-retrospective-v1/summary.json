@@ -1,0 +1,73 @@
+{
+  "scope": "retrospective_index_reconstruction",
+  "source_status": "reconstructed",
+  "first_close": "2014-10-31",
+  "last_close": "2026-11-25",
+  "expected_returns": 2933,
+  "old_review_events": 21,
+  "corrected_review_events": 22,
+  "temporary_events": 2,
+  "capital_source": {
+    "url": "https://www.tdx.com.cn/products/data/data/dbf/gbbq.zip",
+    "sha256": "b3ee45bdb73a480af36233cd13dd3e5ed1dedb182d2fb6ca9750c97522883225",
+    "file": "gbbq.zip"
+  },
+  "all_sessions_reconstructed": true,
+  "formal_trading_admission": false,
+  "weekly_target_dates": 257,
+  "future_weights_backfilled": false,
+  "official_returns_used_to_fit_weights": false,
+  "metrics": [
+    {
+      "variant": "previous_verified_events",
+      "basis": "price",
+      "returns": 2933,
+      "annual_tracking_error": 0.0018626085386880533,
+      "mean_abs_daily_bp": 0.35835696582095516,
+      "max_abs_daily_bp": 18.556810075558115,
+      "worst_day": "2015-06-24",
+      "cumulative_gap_pp": 0.7241027565944052
+    },
+    {
+      "variant": "corrected_official_events",
+      "basis": "price",
+      "returns": 2933,
+      "annual_tracking_error": 0.0016098710054871465,
+      "mean_abs_daily_bp": 0.3282877344685752,
+      "max_abs_daily_bp": 18.556810075558115,
+      "worst_day": "2015-06-24",
+      "cumulative_gap_pp": 0.5562597753471294
+    },
+    {
+      "variant": "previous_verified_events",
+      "basis": "total",
+      "returns": 2933,
+      "annual_tracking_error": 0.0018549949011931147,
+      "mean_abs_daily_bp": 0.3548319094571732,
+      "max_abs_daily_bp": 18.500274043903516,
+      "worst_day": "2015-06-24",
+      "cumulative_gap_pp": 0.6611317097538034
+    },
+    {
+      "variant": "corrected_official_events",
+      "basis": "total",
+      "returns": 2933,
+      "annual_tracking_error": 0.0016089477039343853,
+      "mean_abs_daily_bp": 0.324999221380665,
+      "max_abs_daily_bp": 18.500274043903516,
+      "worst_day": "2015-06-24",
+      "cumulative_gap_pp": 0.48570498697240794
+    }
+  ],
+  "outputs_sha256": {
+    "metrics.csv": "ed3df7f40cbd89ac2a8e5cc7317f49f4d4ca7e17a9ecf11c15370c251144ea2f",
+    "comparison.png": "57e528d6d02f1cd28bb26dda9c0a874898f60e4dc73a4a32b9ac7e9756e98733",
+    "weekly_benchmark.parquet": "01713a9586fed39d4fa90f15bd417cd282bfe179b09505bd33dd6964165a6c8f",
+    "rolling_te.csv": "95ad77fef579a349d4e2104ce12e3d13a0f77f3c64e28b22444ceec69ad49831",
+    "daily.csv": "ab3d214c7e5933749f9c88e1e321cd60cc007a8b3c60c40c17913b7b1d1e990d",
+    "official_event_checks.csv": "9f4b03ec57dd3f54635d249f2c8cf993d0ab402426b8de88d179279e8a3084aa",
+    "protocol.json": "7276ba1322198bd446d6a121d141b38ddd16c8022407d2493e29950798fdd574",
+    "error_attribution.csv": "a8b4faf1e333636952d4059fee55e305f9a7fdd694227c77a77182086ef852b0",
+    "event_targets.parquet": "8d5e82dac077ed751639584e9e087b85717436440456b97bd07b537307bd0925"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "technical_failures": [
+    {
+      "attempt": 1,
+      "scope": "conditional_retrospective_enhancement",
+      "error": "Unverified mark for a held position in cost_projected_tails on 2023-07-03",
+      "formal_trading_admission": false,
+      "holdout_accessed": false
+    },
+    {
+      "attempt": 2,
+      "scope": "conditional_retrospective_enhancement",
+      "error": "Unverified mark for a held position in cost_projected_tails on 2024-07-19",
+      "formal_trading_admission": false,
+      "holdout_accessed": false
+    },
+    {
+      "attempt": 3,
+      "scope": "conditional_retrospective_enhancement",
+      "error": "Unverified mark for held positions ['sh.600277'] in cost_projected_tails on 2024-07-19",
+      "formal_trading_admission": false,
+      "holdout_accessed": false
+    }
+  ],
+  "first_completed_attempt": 4,
+  "final_attempt": 6,
+  "candidate_set_changed_after_results": false,
+  "retention_parameter_changed_after_results": false,
+  "final_changes": [
+    "verified all relevant issuer delisting dates instead of dropping stranded holdings",
+    "use strictly previous-week scores at intraweek official events",
+    "serialize missing control Sharpe as JSON null"
+  ],
+  "later_windows_are_previously_viewed": true
+}

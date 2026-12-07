@@ -121,10 +121,15 @@ def read_auction_volume(path):
 
 
 def replay(weights, market, official, variant, bp, *, cost_model=None, prior_close_sizing=False,
-           overlay_penalty_bp=None, capital_cny=None, auction_volume=None):
+           overlay_penalty_bp=None, capital_cny=None, auction_volume=None, target_builder=None,
+           delisting_zero_marks=None):
     if (prior_close_sizing and (cost_model is None or variant != "open")
             or overlay_penalty_bp is not None and not prior_close_sizing):
         raise ValueError("The cost-aware comparison requires prior-close orders and funded opening execution")
+    if target_builder is not None and (not prior_close_sizing or auction_volume is not None):
+        raise ValueError("Dynamic research targets require the prior-close sizing model")
+    if delisting_zero_marks is not None and (not prior_close_sizing or auction_volume is not None):
+        raise ValueError("Conservative delisting marks are a conditional research valuation policy")
     instruments = pd.Index(sorted(weights["security_id"].unique()))
     targets = {d: part.pivot(index="security_id", columns="strategy", values="target_weight").reindex(instruments).fillna(0)
                for d, part in weights.groupby("trade_date")}
@@ -142,6 +147,7 @@ def replay(weights, market, official, variant, bp, *, cost_model=None, prior_clo
     fee = bp / 10000
     records = []
     component_records = []
+    write_down_records = []
     start = min(targets)
     days = market
     if cost_model is not None:
@@ -158,6 +164,13 @@ def replay(weights, market, official, variant, bp, *, cost_model=None, prior_clo
             continue
         rows = market[day]
         gross, before, after, buy, sell, missing = prepare_day(rows, instruments)
+        written_off = np.zeros(len(instruments), dtype=bool)
+        if delisting_zero_marks is not None:
+            written_off = np.array([day >= delisting_zero_marks.get(s, '9999-12-31') for s in instruments])
+            # Zero is a conservative valuation, never a fill or cash settlement.
+            gross[written_off] = 0.
+            missing[written_off] = False
+            buy[written_off] = sell[written_off] = False
         today = targets.get(day)
         if today is not None:
             for name in today.columns:
@@ -201,8 +214,13 @@ def replay(weights, market, official, variant, bp, *, cost_model=None, prior_clo
             before, after, buy, sell, valid_quote = price_split(rows, instruments, gross, variant)
             if variant == "tail_vwap":
                 capacity *= .10
+        if written_off.any():
+            before[written_off], after[written_off] = 0., 1.
+            capacity[written_off] = 0.
         for strategy in names:
             old = holding[strategy]
+            if delisting_zero_marks is not None:
+                write_down_records.append(float(old[written_off].sum()))
             nav = old.sum() + cash[strategy]
             turn, cost, desired_notional, missing_execution_notional = 0., 0., 0., 0.
             components = np.zeros(5)
@@ -213,11 +231,16 @@ def replay(weights, market, official, variant, bp, *, cost_model=None, prior_clo
             now = old * before
             funded = now
             if cost_model is not None and (old[missing] > 0).any():
-                raise ValueError(f"Unverified mark for a held position in {strategy} on {day}")
+                unresolved = instruments[missing & (old > 0)].tolist()
+                raise ValueError(f"Unverified mark for held positions {unresolved} in {strategy} on {day}")
             if countdown[strategy]:
                 open_nav = now.sum() + cash[strategy]
                 if prior_close_sizing:
-                    target = today[strategy].to_numpy()
+                    target = (today[strategy].to_numpy() if target_builder is None else
+                              np.asarray(target_builder(day, strategy, old.copy(), cash[strategy], instruments), dtype=float))
+                    if (target.shape != (len(instruments),) or not np.isfinite(target).all()
+                            or (target < 0).any() or abs(target.sum()-1) > 1e-8):
+                        raise ValueError(f"Invalid dynamic target for {strategy} on {day}")
                     if overlay_penalty_bp is not None and strategy == WEEKLY.primary_strategy:
                         passive = today[WEEKLY.passive_control].to_numpy()
                         scale, savings_bp = cost_aware_scale(
@@ -281,6 +304,8 @@ def replay(weights, market, official, variant, bp, *, cost_model=None, prior_clo
                    "estimated_cost_saved_bp", "overnight_pnl_cny", "intraday_pnl_cny",
                    "reserved_buy_fraction", *FILL_DIAGNOSTICS]
         daily[columns] = pd.DataFrame(component_records, columns=columns)
+    if delisting_zero_marks is not None:
+        daily['delisting_write_down_cny'] = write_down_records
     return daily
 
 

@@ -57,8 +57,26 @@ def build():
     ]
     if len({(r["window"], r["fee_bp"], r["block_sessions"]) for r in uncertainty}) != 12:
         raise ValueError("Incomplete paired uncertainty grid")
+    retro_root = INDEX / 'enhancement/analysis/csi1000-retrospective-v1'
+    retro_summary = json.loads((retro_root / 'summary.json').read_text())
+    recent_root = INDEX / 'enhancement/analysis/csi1000-retrospective-enhancement-v6'
+    recent_summary = json.loads((recent_root / 'summary.json').read_text())
+    fields = ['geometric_net_excess', 'tracking_error', 'active_sharpe', 'annual_one_way_turnover']
+
+    def current_metrics(filename):
+        rows = read((recent_root / filename).relative_to(INDEX))
+        return [{**{k: r[k] for k in ['window', 'strategy']}, **{k: float(r[k]) for k in fields}}
+                for r in rows if r['strategy'] not in {'passive_weekly', 'official_total_return'}]
+
+    retrospective = {'first': retro_summary['first_close'], 'last': retro_summary['last_close'],
+        'expected_returns': retro_summary['expected_returns'],
+        'replication': [r for r in retro_summary['metrics'] if r['basis'] == 'total'],
+        'enhancement': current_metrics('metrics.csv'),
+        'official_comparison': current_metrics('official_comparison.csv'),
+        'stress': current_metrics('cost_stress_metrics.csv'),
+        'selected_on_development': recent_summary['selected_on_development']}
     return {"replication": replication, "enhancement": enhancement, "readiness": readiness,
-            "timing": timing["lags"], "uncertainty": uncertainty}
+            "timing": timing["lags"], "uncertainty": uncertainty, 'retrospective': retrospective}
 
 
 if __name__ == "__main__":

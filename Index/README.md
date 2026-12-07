@@ -5,7 +5,7 @@
 
 一个项目覆盖历史指数复现、独立指数编制和指数增强。先复现可核验的被动基线，再比较信号、风险模型、配权、执行和成本。
 
-中证1000在已核验的近期全收益窗口内，年化跟踪误差为 **0.118%**。指数增强按周打分并调仓。2022–2024 年的历史周频双尾策略在单边 10 bp 下，对同日调仓的被动组合取得 **2.01** 主动 Sharpe。该回放包含月度更新日。两条指数合计 **404** 期月末研究档案，正式回放准入为 **0** 期。中证1000的 **145** 期估值均已通过，主要缺口是委托前权重回执和开盘生效名单。
+中证1000在 2014-10-31 至 2026-11-25 的 2,933 个日收益上，全收益年化跟踪误差从 **0.1855% 降到 0.1609%**；近期窗口为 **0.118%**。基于事后篮子的周频增强中，10 亿元成本约束配权在 2022–2024 年对同日被动账户的主动 Sharpe 为 **1.64**、几何年化净超额为 **+1.06%**；对官方全收益为 **1.40、+0.95%**。这些是条件研究结果。严格历史交易准入仍独立验收，0/145 不再阻止事后复现和条件策略比较。
 
 **面试展示路径。** 先看报告的指数误差修复，再在看板切换 2024 年和不同费率，最后用公开验证命令复跑合成账户。技术选型表可追到风险对照、成交假设和逐周回执实现。
 
@@ -14,6 +14,7 @@
 | 模块 | 入口 |
 | --- | --- |
 | 统一研究报告 | [PROJECT.md](PROJECT.md) |
+| 本轮指数修复与四组周频增强对照 | [设置、公式、结果与压力测试](RETROSPECTIVE_RESEARCH.md) |
 | 技术选型和替代方案 | [TECHNICAL_DESIGN.md](TECHNICAL_DESIGN.md) |
 | 时点、样本切分与实盘前准入 | [验证合同](VALIDATION.md) |
 | 为什么是 0/145、如何补证 | [数据准入说明与来源核查](DATA_ADMISSION.md) |
@@ -21,9 +22,9 @@
 | 指数复现、规则和自编股票池 | [开发指南](replication/GUIDE.md) · [详细报告](replication/REPORT.md) |
 | 周频指增 | [规则与结果](PROJECT.md#3-从股票打分到周频目标) · [冻结规格](replication/src/index_build/weekly_enhancement.py) · [历史策略清单](STRATEGY_CATALOG.md) |
 
-![指数研究证据看板预览](dashboard/preview.png)
+![四组周频增强的累计净超额与分段表现](enhancement/figures/retrospective_enhancement.png)
 
-**图 1｜公开看板的稳健性页。** 可切换历史区间与费用，并对照分块区间、最强五日的敏感性和周频时间证据。
+**图 1｜本轮周频条件研究。** 上图为四组策略相对同日被动账户的累计净超额，下图分别展示 2022–2023 与 2024 的年化净超额和主动 Sharpe；阴影为 2024 年。看板可切换区间，并查看官方对照与成本压力测试。
 
 ## 开发环境
 
@@ -56,6 +57,20 @@ SETUPTOOLS_USE_DISTUTILS=local .venv/bin/python -m pip install --no-build-isolat
 | 冻结的五日股票预测，仅用于信号迁移 | A-Share/data/processed/a_share_framework_transfer_scores_repaired_v24 |
 
 展示的业绩来自历史回放。历史分块和时点审计可分别用 `audit_weekly_evidence.py` 与 `audit_signal_clock.py` 生成，两者需要已查阅区间的本地数据。公开验证命令会复跑合成账户与看板，并写出环境和摘要清单。
+
+## 事后复现与条件指增
+
+使用正确参考日的历史权重继续研究，输出始终标记为条件结果。信号和风险仍限制为决策前信息，不将未来权重直接回填过去，不修改正式准入台账。四个候选共用周频日历、10 亿元资金、历史费用和市场冲击假设。
+
+~~~bash
+.venv/bin/python enhancement/scripts/study_retrospective_index.py \
+  --output enhancement/data/my-retrospective-index
+.venv/bin/python enhancement/scripts/study_retrospective_enhancement.py \
+  --baseline enhancement/data/my-retrospective-index \
+  --output enhancement/data/my-retrospective-enhancement
+~~~
+
+输出目录必须不存在，避免覆盖旧实验。完整步骤、数据依赖和当前结果见[本轮报告](RETROSPECTIVE_RESEARCH.md)。下面的严格历史委托入口继续保留时点门禁。
 
 ## 真实数据回放
 

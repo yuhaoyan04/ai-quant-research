@@ -1,0 +1,33 @@
+{
+  "scope": "retrospective_index_reconstruction",
+  "index_code": "000852",
+  "formal_trading_admission": false,
+  "future_weights_backfilled": false,
+  "official_returns_used_to_fit_weights": false,
+  "variants": [
+    "previous_verified_events",
+    "corrected_official_events"
+  ],
+  "annualization": 252,
+  "inputs_sha256": {
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/inception/20261125/manifest.json": "72c5792d5c85d58006afb6281c40bd55d0e7e744fdc154e5aad008538ad8c83e",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/inception/20261125/complete_weight_snapshots.parquet": "32c053004bdc64112d9a6f5e2ea36814ccf3fd7eda8746a0e766b43637ad14b6",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/inception/20261125/index_daily.csv": "5f2f8956ac3a9e069d76aa2603866d30f761b9d568f19dbbd2bb22025f2ea78d",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/inception/20261125/calendar.csv": "7250a6330cb2794a057105c8a26bb28abaa398966d1f67dffcfb3947f5c78f2e",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/inception/20261125/replication/official_regular_review_membership_checked.parquet": "cedb9b067dabda07a19ea86c0d9a19f6c0d55a15f742a368143c4ae96538a26e",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/inception/20261125/replication/official_regular_review_coverage.csv": "b310381b48c2dc83399dfd8c441d7c509e6bbf8b287ab9f74da0832ba949139a",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/inception/20261125/replication/official_regular_review_changes.csv": "c7b7f110c19bfa7511f1c3224e40dab0b3acc571c9469b78d76db2f935267719",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/A-Share/data/processed/daily_qfq_rebuilt_v1/manifest.json": "c80a33e4da350de3ae33a9f7a7527fb73bc1ecd4a0d352364f2d2b35594f9926",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/replication/data/benchmark_v1/csi1000_temporary_events.csv": "7e20dafc0235c8372b51c42542a5497b6e311963d2704e5317a79979f3423274",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/replication/data/official-csi-announcements-20261207/14234-0.xlsx": "044991397e1473502e95bc1d92855b40fffcb16d553ee407ddaff27d8fcb3ab8",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/replication/data/official-csi-announcements-20261207/14234.json": "64110a79f366522509c9e85a770ff7ca8c1a4b08b347680bbcd0106d3bc11690",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/replication/data/official-csi-announcements-20261207/14242-0.xlsx": "c78ff65d91623313ba5bd9486cb667b9db59cb5c603a341a2eb46c09418bb919",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/replication/data/official-csi-announcements-20261207/14242.json": "f6dc008c6acc0b507c9f616083d142d178caf8b11a22f1fc4fcc547396d11211",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/replication/data/official-csi-announcements-20261207/2998.json": "0353163cab3857707baebd135998d9cff617643f0203d2c86dbd3b372fcc3fe6",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/replication/data/official-csi-announcements-20261207/amendments.json": "6c29c162f2b26d43fbcf13ed10dba87b9dca0ca8032d1f1a9ee10ea723971706",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/replication/data/official-csi-announcements-20261207/catalog.json": "6472f139cac302aa7514712dd18c14f014c0c36a0ee4f700d9b5e7c13c18ba89",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/replication/data/official-csi-announcements-20261207/catalog_source.json": "808ca3970817f8bee939a7528d7ff98e747e364723c3721c34334dcd74f3c64c",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/study_retrospective_index.py": "29bad8be1b0d0432bd4241e59d92c9eb851f96e8edf90ff11477fd90d428d1ea",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/replicate_index_nav.py": "c5a021e11c3b99cd9601846d3c0ccc04f4b621d2fe8813f90fe75d7d8c7a3857"
+  }
+}

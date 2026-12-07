@@ -45,8 +45,14 @@ def main():
     if audit_archive(READINESS) != json.loads((ROOT / "dashboard/readiness.json").read_bytes()):
         raise ValueError("Dashboard readiness differs from the published archive ledger")
     run([sys.executable, "dashboard/build.py", "--check"], cwd=ROOT, check=True, env=env)
+    run([sys.executable, 'enhancement/scripts/check_retrospective_results.py'], cwd=ROOT, check=True, env=env)
     inputs = [
         "requirements.lock", "PROJECT.md", "TECHNICAL_DESIGN.md", "DATA_ADMISSION.md", "dashboard/evidence.json",
+        'RETROSPECTIVE_RESEARCH.md', 'AGENTS.md', 'VALIDATION.md',
+        'replication/src/index_build/retrospective.py', 'replication/src/index_build/csi1000_history.py',
+        'enhancement/scripts/study_retrospective_index.py', 'enhancement/scripts/study_retrospective_enhancement.py',
+        'enhancement/scripts/render_retrospective_research.py', 'enhancement/scripts/check_retrospective_results.py',
+        'dashboard/index.html', 'dashboard/app.js', 'dashboard/style.css', 'dashboard/build.py',
         "enhancement/scripts/check_cost_aware_execution.py", "enhancement/scripts/study_index_execution.py",
         "enhancement/scripts/check_opening_capacity.py", "replication/src/index_build/opening_research.py",
         "enhancement/scripts/build_opening_auction.py", "enhancement/scripts/study_physical_weekly.py",
@@ -89,6 +95,10 @@ def main():
         "../A-Share/config/intraday_backtest.yaml", "../A-Share/src/quant_research/intraday_backtest.py",
         "../A-Share/src/quant_research/physical_entitlements.py", "../A-Share/src/quant_research/rights_subscriptions.py",
     ]
+    for folder in ('csi1000-retrospective-v1', 'csi1000-retrospective-enhancement-v6'):
+        inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT / 'enhancement/analysis' / folder).glob('*'))
+                   if p.is_file()]
+    inputs += [f'enhancement/figures/retrospective_{name}.png' for name in ('replication', 'enhancement')]
     digests = {}
     for name in inputs:
         with (ROOT / name).open("rb") as file:

@@ -38,14 +38,28 @@ tabs.forEach((tab, index) => {
 
 function render(data) {
   const archive = data.readiness.indices;
-  const csi = data.replication.find((r) => r.code === "000852");
-  const weekly = data.enhancement.find((r) => r.id === "xgb_top_bottom" && r.cost_bp === 10 &&
-    r.start.startsWith("2022") && r.end.startsWith("2024"));
-  const ready = archive.reduce((n, r) => n + r.eligible, 0);
-  const scheduled = archive.reduce((n, r) => n + r.scheduled, 0);
-  node("headline").innerHTML = block("中证1000 · 年化跟踪误差", pct(csi.te), csi.start + " 起的核验窗口") +
-    block("周频 · 历史主动 Sharpe", ir(weekly.ir), "同调仓日对照 · 2022–2024 · 10 bp") +
-    block("正式回放 · 已通过窗口", ready + " / " + scheduled, ready === scheduled ? "证据已齐" : "归档准入受阻", ready < scheduled);
+  const retro = data.retrospective;
+  const current = retro.replication.find((r) => r.variant === "corrected_official_events");
+  const chosen = retro.enhancement.find((r) => r.strategy === retro.selected_on_development && r.window === "diagnostic_2022_2024");
+  node("headline").innerHTML = block("中证1000 · 长期年化跟踪误差", pct(current.annual_tracking_error), retro.first + " 至 " + retro.last) +
+    block("周频条件研究 · 主动 Sharpe", ir(chosen.active_sharpe), "10 亿元 · 2022–2024 · 同日被动对照") +
+    block("长期复现 · 日收益覆盖", current.returns + " / " + retro.expected_returns, "事后复现与历史交易准入分别记录");
+  node("retrospective-replication").innerHTML = table(["设置", "同窗日收益", "全收益年化跟踪误差"],
+    retro.replication.map((r) => row(r.variant === "corrected_official_events" ? "应用官方更新名单" : "旧事件回放",
+      [String(r.returns), pct(r.annual_tracking_error)])));
+
+  function showCurrentEnhancement() {
+    const window = node("research-window").value;
+    const names = {lagged_tails: "滞后双尾", model_blend: "模型融合", smooth_two_weeks: "两周信号平滑", cost_projected_tails: "成本约束配权"};
+    const rows = retro.enhancement.filter((r) => r.window === window);
+    const official = retro.official_comparison.find((r) => r.window === window && r.strategy === retro.selected_on_development);
+    const stress = retro.stress.find((r) => r.window === window && r.strategy === retro.selected_on_development);
+    node("current-enhancement").innerHTML = table(["候选", "年化净超额", "主动 Sharpe", "实现年化 TE", "年化单边换手"],
+      rows.map((r) => row(names[r.strategy], [pct(r.geometric_net_excess), ir(r.active_sharpe), pct(r.tracking_error),
+        r.annual_one_way_turnover.toFixed(2) + " 倍"]))) +
+      '<p class="note">开发期候选相对官方全收益：净超额 ' + pct(official.geometric_net_excess) + "，主动 Sharpe " + ir(official.active_sharpe) +
+      "。固定目标并将价差与冲击翻倍后，相对同日被动净超额 " + pct(stress.geometric_net_excess) + "，主动 Sharpe " + ir(stress.active_sharpe) + "。</p>";
+  }
 
   function showReplication() {
     const horizon = node("window").value;
@@ -113,10 +127,12 @@ function render(data) {
   selector.addEventListener("change", showReadiness);
   node("evidence-window").addEventListener("change", showUncertainty);
   node("evidence-fee").addEventListener("change", showUncertainty);
+  node("research-window").addEventListener("change", showCurrentEnhancement);
   showReplication();
   showEnhancement();
   showReadiness();
   showUncertainty();
+  showCurrentEnhancement();
 }
 
 fetch("evidence.json")

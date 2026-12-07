@@ -1,0 +1,123 @@
+"""Conditional historical research: constrained targets and paired, calendar-aligned metrics.
+
+This module never promotes reconstructed weights to point-in-time trading evidence.
+"""
+
+import clarabel
+import numpy as np
+import pandas as pd
+from scipy import sparse
+
+
+def cost_project_target(benchmark, desired_active, current, industry, beta, factor_root,
+                        specific_variance, trade_cost, *, retention_bp=3., risk_cap=.008):
+    """Convex projection retaining a signal while charging estimated absolute trade costs.
+
+    Minimize R * sum((a-a*)**2/b) / sum(a* **2/b) + c @ abs(b+a-current),
+    subject to the common long-only, name, exposure, active-share and risk limits.
+    R is a signal-retention budget, not a forecast of expected stock returns.
+    """
+    b, aim, now, h, beta, root, d, cost = map(
+        lambda x: np.asarray(x, dtype=float),
+        (benchmark, desired_active, current, industry, beta, factor_root, specific_variance, trade_cost))
+    n = len(b)
+    if (b.ndim != 1 or not n or any(x.shape != (n,) for x in (aim, now, beta, d, cost))
+            or h.ndim != 2 or h.shape[0] != n or root.ndim != 2 or root.shape[1] != n
+            or not all(np.isfinite(x).all() for x in (b, aim, now, h, beta, root, d, cost))
+            or (b <= 0).any() or abs(b.sum()-1) > 1e-8 or min(retention_bp, risk_cap) <= 0
+            or (d < 0).any() or (cost < 0).any() or (now < 0).any()):
+        raise ValueError('Finite, dated portfolio and positive benchmark weights are required')
+    denominator = np.sum(aim**2 / b)
+    if denominator < 1e-16:
+        return b.copy(), 'no_signal'
+    # Variables are active weights, absolute trades, absolute active weights.
+    eye = sparse.eye(n, format='csc')
+    one = sparse.csc_matrix(np.ones((1, n)))
+
+    def block(a, u=None, v=None):
+        empty = sparse.csc_matrix((a.shape[0], n))
+        return sparse.hstack([a, empty if u is None else u, empty if v is None else v], format='csc')
+
+    upper = np.minimum(np.maximum(.01, b)-b, .005)
+    lower = np.maximum(-b, -.005)
+    exposure = sparse.csc_matrix(np.vstack([h.T, beta]))
+    width = np.r_[np.repeat(.02, h.shape[1]), .05]
+    limits = sparse.vstack([
+        block(eye), block(-eye), block(exposure), block(-exposure),
+        block(eye, -eye), block(-eye, -eye), block(eye, v=-eye), block(-eye, v=-eye),
+        block(sparse.csc_matrix((1, n)), v=one),
+    ], format='csc')
+    x = now-b
+    rhs = np.r_[upper, -lower, width, width, x, -x, np.zeros(2*n), .10]
+    cone = sparse.vstack([
+        block(sparse.csc_matrix((1, n))), block(-sparse.diags(np.sqrt(d))), block(-sparse.csc_matrix(root)),
+    ], format='csc')
+    matrix = sparse.vstack([block(one), limits, cone], format='csc')
+    rhs = np.r_[0., rhs, risk_cap / np.sqrt(252), np.zeros(n+len(root))]
+    penalty = 2 * retention_bp / 1e4 / (denominator * b)
+    quadratic = sparse.diags(np.r_[penalty, np.zeros(2*n)], format='csc')
+    linear = np.r_[-penalty*aim, cost, np.zeros(n)]
+    settings = clarabel.DefaultSettings()
+    settings.verbose = False
+    settings.max_threads = 1
+    settings.max_iter = 150
+    settings.tol_feas = 1e-9
+    settings.tol_gap_abs = settings.tol_gap_rel = 1e-8
+    cones = [clarabel.ZeroConeT(1), clarabel.NonnegativeConeT(limits.shape[0]),
+             clarabel.SecondOrderConeT(1+n+len(root))]
+    result = clarabel.DefaultSolver(quadratic, 100*linear, matrix, 100*rhs, cones, settings).solve()
+    if str(result.status) not in {'Solved', 'AlmostSolved'}:
+        raise RuntimeError(f'Cost projection failed: {result.status}')
+    a = np.asarray(result.x[:n]) / 100
+    predicted = np.sqrt(252*(np.square(root @ a).sum() + d @ a**2))
+    if (abs(a.sum()) > 1e-7 or (a < lower-1e-7).any() or (a > upper+1e-7).any()
+            or (np.abs(exposure @ a) > width+1e-7).any() or np.abs(a).sum() > .10+1e-7
+            or predicted > risk_cap+1e-7):
+        raise RuntimeError('Cost projection violates the portfolio contract')
+    w = np.maximum(b+a, 0)
+    return w/w.sum(), str(result.status)
+
+
+def paired_metrics(daily, control, *, start, end, label):
+    """Active Sharpe = annual arithmetic excess / annualized daily excess volatility."""
+    part = daily.loc[daily.trade_date.between(start, end)]
+    wide = part.pivot(index='trade_date', columns='strategy', values='net_return')
+    if wide.empty or wide.isna().any(axis=None) or control not in wide:
+        raise ValueError('Every arm must have exactly the same finite return calendar')
+    if not np.isfinite(wide).all(axis=None) or (wide <= -1).any(axis=None):
+        raise ValueError('Invalid portfolio returns')
+    rng = np.random.default_rng(852)
+    n, block = len(wide), 20
+    starts = rng.integers(n, size=(2000, (n+block-1)//block))
+    bootstrap = (starts[:, :, None] + np.arange(block)).reshape(2000, -1)[:, :n] % n
+    out = []
+    for name in wide:
+        r, base = wide[name].to_numpy(), wide[control].to_numpy()
+        excess = r-base
+        logs = np.log1p(r)-np.log1p(base)
+        nav = np.r_[1., np.cumprod(1+r)]
+        max_dd = -np.min(nav/np.maximum.accumulate(nav)-1)
+        annual = np.expm1(252*np.log1p(r).mean())
+        volatility = r.std(ddof=1)*np.sqrt(252)
+        te = excess.std(ddof=1)*np.sqrt(252)
+        rows = part.loc[part.strategy.eq(name)]
+        worst_five = logs.copy()
+        worst_five[np.argsort(logs)[-min(5, n):]] = 0
+        draws = logs[bootstrap].mean(axis=1)
+        lo, hi = np.expm1(252*np.quantile(draws, [.025, .975]))
+        p = (1+(np.abs(draws-logs.mean()) >= abs(logs.mean())).sum()) / (1+len(draws))
+        out.append(dict(window=label, strategy=name, reference=control, first=wide.index[0], last=wide.index[-1],
+                        days=n, annual_return=annual, annual_volatility=volatility,
+                        sharpe_rf0=252*r.mean()/volatility if volatility else np.nan,
+                        max_drawdown=max_dd, calmar=annual/max_dd if max_dd else np.nan,
+                        geometric_net_excess=np.expm1(252*logs.mean()), tracking_error=te,
+                        active_sharpe=252*excess.mean()/te if te else np.nan,
+                        net_excess_ci_low=lo, net_excess_ci_high=hi, p_two_sided=p,
+                        top_five_zeroed_excess=np.expm1(252*worst_five.mean()),
+                        annual_one_way_turnover=252*rows.turnover_one_way.mean(),
+                        annual_cost_fraction=252*rows.cost_fraction.mean()))
+    result = pd.DataFrame(out)
+    pvals = result.loc[~result.strategy.eq(control), 'p_two_sided'].sort_values()
+    adjusted = np.minimum(1, np.maximum.accumulate(pvals.to_numpy()*(len(pvals)-np.arange(len(pvals)))))
+    result.loc[pvals.index, 'holm_p_within_this_experiment'] = adjusted
+    return result

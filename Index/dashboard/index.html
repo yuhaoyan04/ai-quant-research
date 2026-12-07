@@ -18,7 +18,7 @@
     <section class="hero" aria-labelledby="title">
       <p class="kicker">A 股宽基指数</p>
       <h1 id="title">指数研究证据看板</h1>
-      <p class="intro">跟踪误差、历史指增回放与正式回放准入。</p>
+      <p class="intro">先还原指数，再比较滞后信号、组合配权与交易成本。事后研究与历史交易准入分别记录。</p>
       <div id="headline" class="summary" aria-live="polite"></div>
     </section>
     <section class="workbench" aria-label="研究结果">
@@ -34,10 +34,30 @@
           <label>滚动窗口 <select id="window"><option value="63">63 个交易日</option><option value="126">126 个交易日</option></select></label>
         </div>
         <div id="replication"></div>
+        <h3>长期复现 · 应用官方更新名单</h3>
+        <div id="retrospective-replication"></div>
+        <figure class="research-figure">
+          <img src="retrospective_replication.png" alt="中证1000官方全收益、修复前后净值与累计偏离" loading="lazy">
+          <figcaption>图 1｜上图为起点 100 的全收益净值，下图为相对官方的累计偏离。2014-10-31 至 2026-11-25，完整保留 2,933 个日收益，不计基金交易费用；滚动窗口最高误差尚未全部低于 0.5%。</figcaption>
+        </figure>
       </div>
       <div id="panel-enhancement" role="tabpanel" aria-labelledby="tab-enhancement" hidden>
         <div class="section-head">
-          <div><h2>中证1000 · 历史主动 Sharpe</h2><p>按策略对应的调仓日配对被动组合。区间为 20 日配对分块抽样。</p></div>
+          <div><h2>本轮 · 10 亿元周频条件研究</h2><p>分数滞后两个交易日，计历史费用、价差与冲击；对照同日被动账户。</p></div>
+          <label>诊断区间 <select id="research-window">
+            <option value="diagnostic_2022_2024">2022–2024</option>
+            <option value="diagnostic_2022_2023">2022–2023</option>
+            <option value="diagnostic_2024">2024</option>
+          </select></label>
+        </div>
+        <div id="current-enhancement"></div>
+        <p class="note">表 1｜全部四个候选共用同一设置。成本约束按 2020–2021 年开发期选出。其余区间均已查阅，不作为新的独立验证。事后篮子的可得性及 ADV 成交近似仍需进一步验证。</p>
+        <figure class="research-figure">
+          <img src="retrospective_enhancement.png" alt="四种策略的累计净超额和分段主动Sharpe" loading="lazy">
+          <figcaption>图 2｜上图为扣费净值相对同日被动的累计超额，阴影为 2024 年；下图分别展示两个阶段的年化净超额与主动 Sharpe。两周信号平滑仍然每周调仓。</figcaption>
+        </figure>
+        <div class="section-head">
+          <div><h2>旧档案 · 历史主动 Sharpe</h2><p>不同资金与费用设置，保留作研究历史对照。区间为 20 日配对分块抽样。</p></div>
           <div class="filters">
             <label>历史区间 <select id="period">
               <option value="2022-2024">2022–2024</option><option value="2022-2023">2022–2023</option><option value="2024-2024">2024</option>
@@ -50,7 +70,7 @@
       </div>
       <div id="panel-readiness" role="tabpanel" aria-labelledby="tab-readiness" hidden>
         <div class="section-head">
-          <div><h2>正式回放准入</h2><p>按调仓日检查证据。所有条件通过的窗口才可进入正式流程。</p></div>
+          <div><h2>历史交易准入</h2><p>下单前信息可得性另行验收。这里的缺口不阻止事后指数复现和条件研究。</p></div>
           <label>指数 <select id="audit-index"></select></label>
         </div>
         <div id="readiness"></div>

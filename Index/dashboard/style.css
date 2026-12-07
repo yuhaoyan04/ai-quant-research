@@ -72,3 +72,7 @@ footer { color: var(--muted); font-size: 13px; padding-block: 22px; }
   .tabs { gap: 18px; padding-inline: 13px; }
   [role=tabpanel] { padding: 13px; }
 }
+/* Aggregate research figures have captions independent of the interactive tables. */
+.research-figure { margin: 1.5rem 0 2rem; }
+.research-figure img { display: block; width: 100%; height: auto; }
+.research-figure figcaption { margin-top: .6rem; color: #526171; font-size: .88rem; line-height: 1.65; }
