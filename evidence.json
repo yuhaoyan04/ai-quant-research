@@ -3907,6 +3907,392 @@
     },
     "exploratory_candidate": "equal_four_cost",
     "score_heads_are_independent_models": false,
+    "official": [
+      {
+        "window": "development_2020_2021",
+        "strategy": "cost_reference",
+        "active_sharpe": 0.43132183285694464,
+        "geometric_net_excess": 0.005136284223187136
+      },
+      {
+        "window": "development_2020_2021",
+        "strategy": "defensive_cost",
+        "active_sharpe": 0.35509317243779875,
+        "geometric_net_excess": 0.005082619098029385
+      },
+      {
+        "window": "development_2020_2021",
+        "strategy": "equal_four_cost",
+        "active_sharpe": 0.17780220576242994,
+        "geometric_net_excess": 0.002887114885118609
+      },
+      {
+        "window": "development_2020_2021",
+        "strategy": "equal_three_cost",
+        "active_sharpe": 0.12187411354553732,
+        "geometric_net_excess": 0.0021692542742370283
+      },
+      {
+        "window": "development_2020_2021",
+        "strategy": "momentum_neutral_cost",
+        "active_sharpe": 0.2322055197861454,
+        "geometric_net_excess": 0.0023757519322764624
+      },
+      {
+        "window": "development_2020_2021",
+        "strategy": "online_four_cost",
+        "active_sharpe": 0.33978317268127833,
+        "geometric_net_excess": 0.004693693631408589
+      },
+      {
+        "window": "development_2020_2021",
+        "strategy": "smooth_calibrated_cost",
+        "active_sharpe": 0.4053400040637147,
+        "geometric_net_excess": 0.0048745455269130055
+      },
+      {
+        "window": "development_2020_2021",
+        "strategy": "soft_risk_cost",
+        "active_sharpe": -0.044143313246429526,
+        "geometric_net_excess": 0.00013209290518789547
+      },
+      {
+        "window": "diagnostic_2022_2023",
+        "strategy": "cost_reference",
+        "active_sharpe": 2.1709385212159598,
+        "geometric_net_excess": 0.012571123595379425
+      },
+      {
+        "window": "diagnostic_2022_2023",
+        "strategy": "defensive_cost",
+        "active_sharpe": 2.1361572980732344,
+        "geometric_net_excess": 0.015870918158193376
+      },
+      {
+        "window": "diagnostic_2022_2023",
+        "strategy": "equal_four_cost",
+        "active_sharpe": 2.6717623319494486,
+        "geometric_net_excess": 0.019239157846189615
+      },
+      {
+        "window": "diagnostic_2022_2023",
+        "strategy": "equal_three_cost",
+        "active_sharpe": 2.541570212151382,
+        "geometric_net_excess": 0.017549093718725983
+      },
+      {
+        "window": "diagnostic_2022_2023",
+        "strategy": "momentum_neutral_cost",
+        "active_sharpe": 2.3237882708833477,
+        "geometric_net_excess": 0.010093975543073348
+      },
+      {
+        "window": "diagnostic_2022_2023",
+        "strategy": "online_four_cost",
+        "active_sharpe": 2.6352745705022076,
+        "geometric_net_excess": 0.020000341033550466
+      },
+      {
+        "window": "diagnostic_2022_2023",
+        "strategy": "smooth_calibrated_cost",
+        "active_sharpe": 2.400310708096844,
+        "geometric_net_excess": 0.015139756773561011
+      },
+      {
+        "window": "diagnostic_2022_2023",
+        "strategy": "soft_risk_cost",
+        "active_sharpe": 2.2930789485118606,
+        "geometric_net_excess": 0.008133828986498635
+      },
+      {
+        "window": "diagnostic_2022_2024",
+        "strategy": "cost_reference",
+        "active_sharpe": 1.3995997392468023,
+        "geometric_net_excess": 0.009508127661722111
+      },
+      {
+        "window": "diagnostic_2022_2024",
+        "strategy": "defensive_cost",
+        "active_sharpe": 1.592739068356159,
+        "geometric_net_excess": 0.013475403784822503
+      },
+      {
+        "window": "diagnostic_2022_2024",
+        "strategy": "equal_four_cost",
+        "active_sharpe": 2.0420794611163395,
+        "geometric_net_excess": 0.016139568164467783
+      },
+      {
+        "window": "diagnostic_2022_2024",
+        "strategy": "equal_three_cost",
+        "active_sharpe": 1.9103996506676655,
+        "geometric_net_excess": 0.014325054779032205
+      },
+      {
+        "window": "diagnostic_2022_2024",
+        "strategy": "momentum_neutral_cost",
+        "active_sharpe": 1.619079851889941,
+        "geometric_net_excess": 0.007759732515939915
+      },
+      {
+        "window": "diagnostic_2022_2024",
+        "strategy": "online_four_cost",
+        "active_sharpe": 1.9776955448186349,
+        "geometric_net_excess": 0.016697541912532175
+      },
+      {
+        "window": "diagnostic_2022_2024",
+        "strategy": "smooth_calibrated_cost",
+        "active_sharpe": 1.7349772530815868,
+        "geometric_net_excess": 0.01213824190674093
+      },
+      {
+        "window": "diagnostic_2022_2024",
+        "strategy": "soft_risk_cost",
+        "active_sharpe": 1.4770268913635654,
+        "geometric_net_excess": 0.005953150261896766
+      },
+      {
+        "window": "year_2020",
+        "strategy": "cost_reference",
+        "active_sharpe": 0.16793107665980958,
+        "geometric_net_excess": 0.0026396927416778497
+      },
+      {
+        "window": "year_2020",
+        "strategy": "defensive_cost",
+        "active_sharpe": -0.012785829187653376,
+        "geometric_net_excess": 0.0012159072725590003
+      },
+      {
+        "window": "year_2020",
+        "strategy": "equal_four_cost",
+        "active_sharpe": -0.3296522578865995,
+        "geometric_net_excess": -0.002776121382643722
+      },
+      {
+        "window": "year_2020",
+        "strategy": "equal_three_cost",
+        "active_sharpe": -0.4059788456827885,
+        "geometric_net_excess": -0.003779319257061332
+      },
+      {
+        "window": "year_2020",
+        "strategy": "momentum_neutral_cost",
+        "active_sharpe": -0.21765603842598133,
+        "geometric_net_excess": -0.0017145666997291655
+      },
+      {
+        "window": "year_2020",
+        "strategy": "online_four_cost",
+        "active_sharpe": -0.1442014801279294,
+        "geometric_net_excess": -0.0005971075610826101
+      },
+      {
+        "window": "year_2020",
+        "strategy": "smooth_calibrated_cost",
+        "active_sharpe": 0.09457586439265696,
+        "geometric_net_excess": 0.0019113013467043493
+      },
+      {
+        "window": "year_2020",
+        "strategy": "soft_risk_cost",
+        "active_sharpe": -0.4111812749328334,
+        "geometric_net_excess": -0.003413085207851272
+      },
+      {
+        "window": "year_2021",
+        "strategy": "cost_reference",
+        "active_sharpe": 0.7676631392312836,
+        "geometric_net_excess": 0.0076390922639157175
+      },
+      {
+        "window": "year_2021",
+        "strategy": "defensive_cost",
+        "active_sharpe": 0.8063673199761383,
+        "geometric_net_excess": 0.008964264226329486
+      },
+      {
+        "window": "year_2021",
+        "strategy": "equal_four_cost",
+        "active_sharpe": 0.8634248416111618,
+        "geometric_net_excess": 0.008582512682214721
+      },
+      {
+        "window": "year_2021",
+        "strategy": "equal_three_cost",
+        "active_sharpe": 0.8529429988554244,
+        "geometric_net_excess": 0.008153347573134346
+      },
+      {
+        "window": "year_2021",
+        "strategy": "momentum_neutral_cost",
+        "active_sharpe": 1.1637584945405588,
+        "geometric_net_excess": 0.006482830005974054
+      },
+      {
+        "window": "year_2021",
+        "strategy": "online_four_cost",
+        "active_sharpe": 0.9361317978178588,
+        "geometric_net_excess": 0.010012504125724157
+      },
+      {
+        "window": "year_2021",
+        "strategy": "smooth_calibrated_cost",
+        "active_sharpe": 0.8454727377640974,
+        "geometric_net_excess": 0.00784655377242339
+      },
+      {
+        "window": "year_2021",
+        "strategy": "soft_risk_cost",
+        "active_sharpe": 0.7822823884918301,
+        "geometric_net_excess": 0.003689882349628894
+      },
+      {
+        "window": "year_2022",
+        "strategy": "cost_reference",
+        "active_sharpe": 2.272064254167212,
+        "geometric_net_excess": 0.013022277304035589
+      },
+      {
+        "window": "year_2022",
+        "strategy": "defensive_cost",
+        "active_sharpe": 2.4929358511421285,
+        "geometric_net_excess": 0.018936411319304312
+      },
+      {
+        "window": "year_2022",
+        "strategy": "equal_four_cost",
+        "active_sharpe": 3.067933572009997,
+        "geometric_net_excess": 0.020713780721842115
+      },
+      {
+        "window": "year_2022",
+        "strategy": "equal_three_cost",
+        "active_sharpe": 2.8180172736399727,
+        "geometric_net_excess": 0.017795744080048467
+      },
+      {
+        "window": "year_2022",
+        "strategy": "momentum_neutral_cost",
+        "active_sharpe": 2.6401434120430527,
+        "geometric_net_excess": 0.011575225771930507
+      },
+      {
+        "window": "year_2022",
+        "strategy": "online_four_cost",
+        "active_sharpe": 2.9447681139992534,
+        "geometric_net_excess": 0.022108707793479888
+      },
+      {
+        "window": "year_2022",
+        "strategy": "smooth_calibrated_cost",
+        "active_sharpe": 3.037017374785585,
+        "geometric_net_excess": 0.01731293101729599
+      },
+      {
+        "window": "year_2022",
+        "strategy": "soft_risk_cost",
+        "active_sharpe": 2.527791130683927,
+        "geometric_net_excess": 0.00841001625112193
+      },
+      {
+        "window": "year_2023",
+        "strategy": "cost_reference",
+        "active_sharpe": 2.065320690699462,
+        "geometric_net_excess": 0.01212017080991458
+      },
+      {
+        "window": "year_2023",
+        "strategy": "defensive_cost",
+        "active_sharpe": 1.760110134855865,
+        "geometric_net_excess": 0.012814647602356349
+      },
+      {
+        "window": "year_2023",
+        "strategy": "equal_four_cost",
+        "active_sharpe": 2.3241483476215605,
+        "geometric_net_excess": 0.01776666535484902
+      },
+      {
+        "window": "year_2023",
+        "strategy": "equal_three_cost",
+        "active_sharpe": 2.3166115133953684,
+        "geometric_net_excess": 0.017302503130104552
+      },
+      {
+        "window": "year_2023",
+        "strategy": "momentum_neutral_cost",
+        "active_sharpe": 1.996738925828549,
+        "geometric_net_excess": 0.008614894309842604
+      },
+      {
+        "window": "year_2023",
+        "strategy": "online_four_cost",
+        "active_sharpe": 2.328581388758315,
+        "geometric_net_excess": 0.017896323331955524
+      },
+      {
+        "window": "year_2023",
+        "strategy": "smooth_calibrated_cost",
+        "active_sharpe": 1.8793272348526502,
+        "geometric_net_excess": 0.012971224844053683
+      },
+      {
+        "window": "year_2023",
+        "strategy": "soft_risk_cost",
+        "active_sharpe": 2.0861191818239986,
+        "geometric_net_excess": 0.007857717365119565
+      },
+      {
+        "window": "year_2024",
+        "strategy": "cost_reference",
+        "active_sharpe": 0.41438091909629804,
+        "geometric_net_excess": 0.0034099041669460434
+      },
+      {
+        "window": "year_2024",
+        "strategy": "defensive_cost",
+        "active_sharpe": 0.7915590871068341,
+        "geometric_net_excess": 0.008701308228274177
+      },
+      {
+        "window": "year_2024",
+        "strategy": "equal_four_cost",
+        "active_sharpe": 1.0731725658546467,
+        "geometric_net_excess": 0.009968638453034636
+      },
+      {
+        "window": "year_2024",
+        "strategy": "equal_three_cost",
+        "active_sharpe": 0.9231955008905137,
+        "geometric_net_excess": 0.007907590014404178
+      },
+      {
+        "window": "year_2024",
+        "strategy": "momentum_neutral_cost",
+        "active_sharpe": 0.5349912329878245,
+        "geometric_net_excess": 0.0031074167195448907
+      },
+      {
+        "window": "year_2024",
+        "strategy": "online_four_cost",
+        "active_sharpe": 0.9757475921705562,
+        "geometric_net_excess": 0.010123992800985967
+      },
+      {
+        "window": "year_2024",
+        "strategy": "smooth_calibrated_cost",
+        "active_sharpe": 0.7661023622806211,
+        "geometric_net_excess": 0.006161810123454211
+      },
+      {
+        "window": "year_2024",
+        "strategy": "soft_risk_cost",
+        "active_sharpe": 0.2985608853973922,
+        "geometric_net_excess": 0.0016059335869084502
+      }
+    ],
     "stress": [
       {
         "window": "development_2020_2021",
