@@ -4,6 +4,7 @@ import argparse
 from dataclasses import dataclass
 import json
 from pathlib import Path
+import re
 
 import pandas as pd
 
@@ -12,7 +13,7 @@ from check_historical_inputs import INCEPTION, file_hash, input_data, maintenanc
 from index_build.csi1000_history import load_event_inputs
 from index_build.csi_opening_delivery import read_deliveries
 from index_build.governance import READINESS_FLAGS, audit_archive, read_archive
-from index_build.readiness_evidence import apply_monthly_receipts
+from index_build.readiness_evidence import apply_monthly_receipts, checked_file
 from index_paths import REPLICATION, WORKSPACE
 
 
@@ -34,13 +35,42 @@ def selected_snapshots(weights):
     return {day: set(rows.instrument_id) for day, rows in weights.loc[weights.index_code.eq(CODE)].groupby("weight_as_of")}
 
 
-def event_inventory(directory, sessions, snapshots):
+def review_amendments(root, sessions):
+    if root is None:
+        return {}
+    root = root.resolve()
+    entries = json.loads((root / "amendments.json").read_bytes())["amendments"]
+    result = {}
+    for row in entries:
+        notice = checked_file(root, row["notice_file"], row["notice_sha256"])
+        appendix = checked_file(root, row["appendix_file"], row["appendix_sha256"])
+        data = json.loads(notice.read_bytes())["data"]
+        links = data["enclosureList"]
+        text = re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", data["content"]))
+        close = row["effective_close_date"]
+        year, month, day = map(int, close.split("-"))
+        effective = row["effective_date"]
+        if (str(data["id"]) != row["notice_id"] or data["publishDate"] != row["announcement_date"]
+                or not row["announcement_date"] <= close or close not in sessions
+                or sessions[sessions.get_loc(close) + 1] != effective
+                or f"{year}年{month}月{day}日收市后" not in text
+                or not any(link["fileUrl"] == row["appendix_url"] for link in links)
+                or effective in result or row["index_code"] != CODE):
+            raise ValueError(f"Conflicting official review amendment for {effective}")
+        result[effective] = {**row, **read_changes(appendix)}
+    return result
+
+
+def event_inventory(directory, sessions, snapshots, amendment_archive=None):
     reviews, coverage, temporary = load_event_inputs(directory, TEMP)
     manifest = json.loads((directory / "source/regular-rebalances/manifest.json").read_bytes())["source_files"]
     evidence_dir = directory / "source/regular-rebalances"
     changes = pd.read_csv(directory / "replication/official_regular_review_changes.csv", dtype=str)
     changes = changes.loc[changes.index_code.eq(CODE)]
     events, diagnostics = [], []
+    amended = review_amendments(amendment_archive, sessions)
+    if set(amended) - set(coverage.index):
+        raise ValueError("An amendment has no original regular-review event")
     for day, row in coverage.iterrows():
         ids = changes.loc[changes.effective_date.eq(day)]
         counts = {action: frozenset(ids.loc[ids.action.eq(action), "instrument_id"]) for action in ("add", "remove")}
@@ -48,12 +78,19 @@ def event_inventory(directory, sessions, snapshots):
             if pd.notna(filename) and file_hash(evidence_dir / filename) != manifest[filename]["sha256"]:
                 raise ValueError(f"Changed official evidence: {filename}")
         status = "announcement_without_csi1000_changes"
+        notice_id, announced = row.notice_id, row.announcement_date
         if pd.notna(row.appendix_filename):
             notice = json.loads((evidence_dir / f"{row.notice_id}.json").read_bytes())["data"]
             if notice["publishDate"] != row.announcement_date or day not in sessions or not counts["remove"]:
                 raise ValueError(f"Missing original effective-day evidence for {day}")
             if read_changes(evidence_dir / row.appendix_filename) != counts:
                 raise ValueError(f"Stored constituent deltas disagree with the official appendix on {day}")
+            if day in amended:
+                update = amended[day]
+                if update["prior_notice_id"] != row.notice_id or not row.announcement_date < update["announcement_date"]:
+                    raise ValueError(f"Amendment does not supersede the original review on {day}")
+                counts = {action: frozenset(update[action]) for action in ("add", "remove")}
+                notice_id, announced = update["notice_id"], update["announcement_date"]
             # The 2019 event also changes a security's ticker on the same day.
             if day == "2019-12-16":
                 filename = "2019-12-16-code-change.pdf"
@@ -70,8 +107,9 @@ def event_inventory(directory, sessions, snapshots):
             status = ("replay_matches_next_close_snapshot" if matches
                       else "replayed_basket_conflicts_with_next_close_snapshot")
             if matches:
-                events.append(Event(day, row.notice_id, row.announcement_date, **counts))
-        diagnostics.append({"effective_date": day, "notice_id": row.notice_id, "announcement_date": row.announcement_date,
+                events.append(Event(day, notice_id, announced, **counts))
+        diagnostics.append({"effective_date": day, "notice_id": notice_id, "announcement_date": announced,
+                            "prior_notice_id": row.notice_id if day in amended else None,
                             "kind": "regular", "membership_status": status,
                             "next_observed_close_date": row.post_effective_snapshot_date,
                             "next_open_weight_receipt_verified": False})
@@ -173,7 +211,7 @@ def audit_native_windows(ledger, native, events, close_snapshots, sessions, last
     return result, checks
 
 
-def repair(directory, source_release, archive_receipts, output, official_deliveries=None):
+def repair(directory, source_release, archive_receipts, output, official_deliveries=None, amendment_archive=None):
     daily = source_release.with_name("history.parquet")
     version = json.loads(source_release.read_bytes())
     daily_sha = file_hash(daily)
@@ -192,7 +230,7 @@ def repair(directory, source_release, archive_receipts, output, official_deliver
         raise ValueError("Selected weights and original readiness have different calendars")
     ledger["ready"] = ledger[list(READINESS_FLAGS)].all(axis=1)
     snapshots = selected_snapshots(weights)
-    events, public = event_inventory(directory, sessions, snapshots)
+    events, public = event_inventory(directory, sessions, snapshots, amendment_archive)
     segment = ledger.loc[ledger.index_code.eq(CODE)].sort_values("execution_date")
     next_rows = segment.shift(-1)
     repaired, remaining = [], []
@@ -242,6 +280,7 @@ def repair(directory, source_release, archive_receipts, output, official_deliver
               "before": original_counts, "after": after, "valuation_rechecks": repaired,
               "official_event_membership": public.membership_status.value_counts().to_dict(),
               "native_valuation_checks": native_checks,
+              "review_amendments_sha256": file_hash(amendment_archive / "amendments.json") if amendment_archive else None,
               "weekly_strategy_has_been_replayed": False}
     (output / "summary.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
     return result
@@ -253,10 +292,11 @@ def main():
     parser.add_argument("--release", type=Path, default=SOURCE / "release.json")
     parser.add_argument("--monthly-receipts", type=Path)
     parser.add_argument("--official-deliveries", type=Path, help="Original 000852 next-opening workbooks and receipts")
+    parser.add_argument("--review-amendments", type=Path, help="Hashed official corrections to a previously announced review")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     print(json.dumps(repair(args.inception, args.release, args.monthly_receipts, args.output,
-                            args.official_deliveries), ensure_ascii=False, indent=2))
+                            args.official_deliveries, args.review_amendments), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

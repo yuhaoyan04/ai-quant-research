@@ -54,9 +54,9 @@ def check(readiness, calendar, auctions, receipts, receipt_files):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--readiness", type=Path, default=ENHANCEMENT / "analysis/csi1000-readiness-repair-v1/readiness_calendar.csv")
+    parser.add_argument("--readiness", type=Path, default=ENHANCEMENT / "analysis/csi1000-readiness-repair-v2/readiness_calendar.csv")
     parser.add_argument("--calendar", type=Path, default=ENHANCEMENT / "data/inception/20261125/calendar.csv")
-    parser.add_argument("--auctions", type=Path, default=ENHANCEMENT / "analysis/csi1000-physical-weekly-v1/auction_coverage.json")
+    parser.add_argument("--auctions", type=Path, default=ENHANCEMENT / "analysis/csi1000-data-recovery-v2/snapshot/auction_coverage.json")
     parser.add_argument("--weekly-receipts", type=Path)
     parser.add_argument("--receipt-files", type=Path)
     parser.add_argument("--output", type=Path, required=True)

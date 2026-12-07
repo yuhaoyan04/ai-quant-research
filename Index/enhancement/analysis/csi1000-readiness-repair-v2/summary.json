@@ -1,0 +1,91 @@
+{
+  "old_readiness_sha256": "48b3a243658661e80e7cfbc1d04730187007086162fe9354571bfc30cc363b12",
+  "audited_history_sha256": "8598d3ff856b176870688de793d4ea4161ca82c4dd9e115847845142bcc38a14",
+  "before": [
+    {
+      "code": "000300",
+      "name": "沪深300",
+      "first_execution": "2005-05-09",
+      "last_execution": "2026-11-02",
+      "scheduled": 259,
+      "eligible": 0,
+      "status": "blocked",
+      "weights_complete": 259,
+      "published_pre_order": 0,
+      "membership_verified": 1,
+      "valuation_verified": 229
+    },
+    {
+      "code": "000852",
+      "name": "中证1000",
+      "first_execution": "2014-11-03",
+      "last_execution": "2026-11-02",
+      "scheduled": 145,
+      "eligible": 0,
+      "status": "blocked",
+      "weights_complete": 145,
+      "published_pre_order": 0,
+      "membership_verified": 0,
+      "valuation_verified": 143
+    }
+  ],
+  "after": [
+    {
+      "code": "000300",
+      "name": "沪深300",
+      "first_execution": "2005-05-09",
+      "last_execution": "2026-11-02",
+      "scheduled": 259,
+      "eligible": 0,
+      "status": "blocked",
+      "weights_complete": 259,
+      "published_pre_order": 0,
+      "membership_verified": 1,
+      "valuation_verified": 229
+    },
+    {
+      "code": "000852",
+      "name": "中证1000",
+      "first_execution": "2014-11-03",
+      "last_execution": "2026-11-02",
+      "scheduled": 145,
+      "eligible": 0,
+      "status": "blocked",
+      "weights_complete": 145,
+      "published_pre_order": 0,
+      "membership_verified": 0,
+      "valuation_verified": 145
+    }
+  ],
+  "valuation_rechecks": [
+    {
+      "signal_date": "2023-05-31",
+      "old_unresolved_rows": 1,
+      "new_unresolved_rows": 0,
+      "new_name_date_marks_verified": 1400,
+      "next_snapshot_membership_overlap": 1000,
+      "notice_ids": [
+        "14796"
+      ]
+    },
+    {
+      "signal_date": "2024-07-31",
+      "old_unresolved_rows": 18,
+      "new_unresolved_rows": 0,
+      "new_name_date_marks_verified": 25,
+      "next_snapshot_membership_overlap": 1000,
+      "notice_ids": [
+        "15342",
+        "15357"
+      ]
+    }
+  ],
+  "official_event_membership": {
+    "replay_matches_next_close_snapshot": 22,
+    "announcement_without_csi1000_changes": 2,
+    "official_changes_verified": 2
+  },
+  "native_valuation_checks": [],
+  "review_amendments_sha256": "6c29c162f2b26d43fbcf13ed10dba87b9dca0ca8032d1f1a9ee10ea723971706",
+  "weekly_strategy_has_been_replayed": false
+}

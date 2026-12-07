@@ -1,0 +1,47 @@
+{
+  "index_code": "000852",
+  "effective_date": "2022-06-13",
+  "initial_notice_id": "14223",
+  "initial_announcement_date": "2022-05-27",
+  "final_notice_id": "14234",
+  "final_announcement_date": "2022-05-31",
+  "initial_overlap": 999,
+  "final_overlap": 1000,
+  "constituents": 1000,
+  "first_version_only": [
+    "sz.002309"
+  ],
+  "next_snapshot_only": [
+    "sz.000931"
+  ],
+  "additional_official_removals": [
+    "sz.002309"
+  ],
+  "cancelled_official_removals": [
+    "sz.000931"
+  ],
+  "confirmation_snapshot": "2022-06-30",
+  "weights_reconstructed": false,
+  "historical_returns_replayed": false,
+  "formal_monthly_admission_changed": false,
+  "original_notice_url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=14223",
+  "amendment_evidence": {
+    "amendments": [
+      {
+        "index_code": "000852",
+        "effective_date": "2022-06-13",
+        "effective_close_date": "2022-06-10",
+        "prior_notice_id": "14223",
+        "notice_id": "14234",
+        "announcement_date": "2022-05-31",
+        "notice_file": "14234.json",
+        "notice_sha256": "64110a79f366522509c9e85a770ff7ca8c1a4b08b347680bbcd0106d3bc11690",
+        "notice_url": "https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=14234",
+        "appendix_file": "14234-0.xlsx",
+        "appendix_sha256": "044991397e1473502e95bc1d92855b40fffcb16d553ee407ddaff27d8fcb3ab8",
+        "appendix_url": "https://oss-ch.csindex.com.cn/notice%2F20220531185411-%E6%8C%87%E6%95%B0%E6%A0%B7%E6%9C%AC%E8%B0%83%E6%95%B4%E5%90%8D%E5%8D%95.xlsx"
+      }
+    ]
+  },
+  "catalog_sha256": "6472f139cac302aa7514712dd18c14f014c0c36a0ee4f700d9b5e7c13c18ba89"
+}

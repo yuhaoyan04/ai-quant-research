@@ -1,7 +1,8 @@
 """Summarize validated auction extracts and index archive gaps without strategy outcomes."""
 
 import argparse
-from hashlib import file_digest
+from hashlib import sha256
+from io import BytesIO
 import json
 from pathlib import Path
 
@@ -20,10 +21,10 @@ def collect(auction_dirs, calendar_path, readiness_ledger, entitlement_inventory
             raise ValueError("This audit expects only research data")
         quote_digests.add(manifest["daily_sha256"])
         path = root / "opening_auction.parquet"
-        with path.open("rb") as file:
-            if file_digest(file, "sha256").hexdigest() != manifest["matches_sha256"]:
-                raise ValueError(f"Changed auction extract under {root}")
-        matches = pd.read_parquet(path, columns=["trade_date", "auction_price", "auction_volume_shares"])
+        payload = path.read_bytes()
+        if sha256(payload).hexdigest() != manifest["matches_sha256"]:
+            raise ValueError(f"Changed auction extract under {root}")
+        matches = pd.read_parquet(BytesIO(payload), columns=["trade_date", "auction_price", "auction_volume_shares"])
         matches["cap"] = .05 * matches.auction_price * matches.auction_volume_shares
         for date, group in matches.groupby("trade_date"):
             details = next(d for d in manifest["days"] if d["trade_date"] == date)

@@ -16,6 +16,7 @@ import pyarrow.parquet as pq
 COLUMNS = ["wind_code", "date", "time", "trade_id", "trade_code", "price", "volume"]
 OPEN_BATCH_START, CONTINUOUS_START = 92500000, 93000000
 EXECUTION_CODES = ["F", "0X00", "0", "\0"]
+CANCELLATION_CODES = ["C", "4"]
 
 
 def matches(path, day, daily):
@@ -26,23 +27,29 @@ def matches(path, day, daily):
     pieces = []
     for batch in source.iter_batches(batch_size=250_000, columns=COLUMNS, use_threads=True):
         window = pc.and_(pc.greater_equal(batch["time"], OPEN_BATCH_START), pc.less(batch["time"], CONTINUOUS_START))
-        code_type = batch["trade_code"].type
-        executions = pc.is_in(pc.ascii_upper(batch["trade_code"]), pa.array(EXECUTION_CODES, type=code_type))
-        select = pc.and_(window, pc.and_(executions, pc.is_in(batch["wind_code"], symbols)))
-        selection = batch.filter(select).to_pandas()
+        select = pc.and_(window, pc.is_in(pc.ascii_upper(batch["wind_code"]), symbols))
+        selected = batch.filter(select)
+        selection = selected.to_pandas()
+        # Nullable UInt64 identifiers must not pass through a float64 round trip.
+        selection["trade_id"] = selected["trade_id"].to_pandas(types_mapper=pd.ArrowDtype)
         if not selection.empty:
             pieces.append(selection)
     if not pieces:
         raise ValueError(f"No opening matches in tape for {day}")
     ticks = pd.concat(pieces, ignore_index=True)
-    key = ["wind_code", "time", "trade_id"]
-    if not ticks.date.eq(int(day.replace("-", ""))).all() or ticks[key].isna().any(axis=None):
-        raise ValueError(f"Invalid tape date or execution identity on {day}")
+    ticks["wind_code"] = ticks.wind_code.str.upper()
     counts = ticks.groupby("wind_code").size()
+    types = ticks.trade_code.str.upper()
+    # Unknown types can hide executions. Do not certify a partial volume sum.
+    unknown = set(ticks.loc[~types.isin([*EXECUTION_CODES, *CANCELLATION_CODES]), "wind_code"])
+    ticks = ticks.loc[types.isin(EXECUTION_CODES)].copy()
+    key = ["wind_code", "time", "trade_id"]
+    if not ticks.date.eq(int(day.replace("-", ""))).all():
+        raise ValueError(f"Invalid tape date on {day}")
     duplicate = ticks.duplicated(key, keep=False)
     valid = np.isfinite(ticks[["price", "volume"]]).all(axis=1) & ticks.price.gt(0)
-    valid &= ticks.volume.gt(0) & ticks.volume.mod(1).eq(0) & ~duplicate
-    noisy = set(ticks.loc[~valid, "wind_code"])
+    valid &= ticks.volume.gt(0) & ticks.volume.mod(1).eq(0) & ~duplicate & ticks[key].notna().all(axis=1)
+    noisy = set(ticks.loc[~valid, "wind_code"]) | unknown
     grouped = ticks.loc[valid].groupby("wind_code").agg(
         price_min=("price", "min"), price_max=("price", "max"), shares=("volume", "sum"))
     frame = daily.assign(wind_code=instruments).merge(grouped, how="left", on="wind_code", validate="one_to_one")
@@ -56,6 +63,7 @@ def matches(path, day, daily):
     rows = rows.rename(columns={"shares": "auction_volume_shares"}).assign(trade_date=day)
     stats = {"trade_date": day, "observed_positive_daily_open": len(frame), "securities_with_tape_records": int(frame.matches.gt(0).sum()),
              "verified_opening_matches": len(rows), "unreconciled_tape_securities": int((frame.matches.gt(0) & ~reconciled).sum()),
+             "unknown_execution_code_securities": len(unknown), "invalid_execution_record_securities": len(noisy - unknown),
              "auction_share_of_day_median": float((frame.loc[reconciled, "shares"] / frame.loc[reconciled, "volume"]).median())}
     return rows, stats
 

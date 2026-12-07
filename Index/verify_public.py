@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent
 SYNTHETIC = ROOT / "enhancement/analysis/csi1000-weekly-cost-aware-v2/synthetic.csv"
 CAPACITY = ROOT / "enhancement/analysis/csi1000-opening-capacity-v1/synthetic_capacity.csv"
 PHYSICAL = ROOT / "enhancement/analysis/csi1000-physical-weekly-v1/synthetic_weekly.csv"
-READINESS = ROOT / "enhancement/analysis/csi1000-readiness-repair-v1/readiness_calendar.csv"
+READINESS = ROOT / "enhancement/analysis/csi1000-readiness-repair-v2/readiness_calendar.csv"
 
 
 def main():
@@ -55,6 +55,9 @@ def main():
         "replication/src/index_build/csi_opening_delivery.py",
         "enhancement/scripts/audit_admission_blockers.py",
         "enhancement/scripts/check_data_seal.py",
+        "enhancement/scripts/recover_weekly_auctions.py", "enhancement/scripts/summarize_auction_recovery.py",
+        "enhancement/scripts/fetch_review_amendments.py",
+        "enhancement/scripts/repair_csi1000_readiness.py", "replication/src/index_build/archive_download.py",
         "enhancement/scripts/check_physical_weekly.py", "replication/src/index_build/physical_weekly.py",
         "replication/src/index_build/execution_costs.py", "replication/src/index_build/decision_ledger.py",
         "enhancement/analysis/csi1000-paired-evidence-v1/paired_sensitivity.csv",
@@ -69,6 +72,11 @@ def main():
         "enhancement/analysis/csi1000-admission-blockers-v1/period_blockers.csv",
         "enhancement/analysis/csi1000-seal-preflight-v1/preflight.json",
         "enhancement/analysis/csi1000-physical-weekly-v1/auction_coverage.json",
+        "enhancement/analysis/csi1000-readiness-repair-v2/summary.json",
+        "enhancement/analysis/csi1000-readiness-repair-v2/official_membership_events.csv",
+        "enhancement/analysis/csi1000-readiness-repair-v2/supersession_audit.json",
+        "enhancement/analysis/csi1000-data-recovery-v2/snapshot/auction_coverage.json",
+        "enhancement/analysis/csi1000-data-recovery-v2/snapshot/preflight.json",
         "../A-Share/config/intraday_backtest.yaml", "../A-Share/src/quant_research/intraday_backtest.py",
         "../A-Share/src/quant_research/physical_entitlements.py", "../A-Share/src/quant_research/rights_subscriptions.py",
     ]

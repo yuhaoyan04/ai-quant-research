@@ -18,7 +18,7 @@
 | 时点、样本切分与实盘前准入 | [验证合同](VALIDATION.md) |
 | 交互证据看板 | [在线展示](https://yuhaoyan04.github.io/ai-quant-research/) · [源码与数据构建](dashboard/) |
 | 指数复现、规则和自编股票池 | [开发指南](replication/GUIDE.md) · [详细报告](replication/REPORT.md) |
-| 周频指增 | [规则与结果](PROJECT.md#3-从排序信号到周频持仓) · [冻结规格](replication/src/index_build/weekly_enhancement.py) · [历史策略清单](STRATEGY_CATALOG.md) |
+| 周频指增 | [规则与结果](PROJECT.md#3-从股票打分到周频目标) · [冻结规格](replication/src/index_build/weekly_enhancement.py) · [历史策略清单](STRATEGY_CATALOG.md) |
 
 ![指数研究证据看板预览](dashboard/preview.png)
 
@@ -61,7 +61,7 @@ SETUPTOOLS_USE_DISTUTILS=local .venv/bin/python -m pip install --no-build-isolat
 从 Index 目录执行。当前归档会在准入阶段返回退出码 2。通过后可使用同一份冻结目标分别运行主规格和成本约束候选。
 
 ~~~bash
-index_ledger=enhancement/analysis/csi1000-readiness-repair-v1/readiness_calendar.csv
+index_ledger=enhancement/analysis/csi1000-readiness-repair-v2/readiness_calendar.csv
 index_targets=enhancement/analysis/csi1000-weekly-v1-targets
 index_receipts=enhancement/data/weekly_receipts/receipts.csv
 index_receipt_files=enhancement/data/weekly_receipts/source
@@ -133,10 +133,19 @@ PYTHONPATH="../A-Share/src${PYTHONPATH:+:$PYTHONPATH}" \
 
 ### 修复月末归档准入
 
+先恢复公开修复记录对应的官方更新公告和附件，下载后逐项核对摘要。原始数据存入新目录。
+
+~~~bash
+.venv/bin/python enhancement/scripts/fetch_review_amendments.py \
+  --evidence enhancement/analysis/csi1000-readiness-repair-v2/supersession_audit.json \
+  --output replication/data/official-csi-announcements-20261207
+~~~
+
 从长期归档和中证指数公告重新核对成分路径，将修复结果输出到新目录。
 
 ~~~bash
 .venv/bin/python enhancement/scripts/repair_csi1000_readiness.py \
+  --review-amendments replication/data/official-csi-announcements-20261207 \
   --output enhancement/data/csi1000-monthly-readiness-v2
 ~~~
 
@@ -154,4 +163,19 @@ PYTHONPATH="../A-Share/src${PYTHONPATH:+:$PYTHONPATH}" \
   --output /tmp/index-data-preflight
 ~~~
 
-`inputs_ready_for_full_validation` 表示已具备进入逐订单、权益及冻结目标联合校验的前置数据。`data_sealed` 仅在完整验收后才能设为真。当前 [验收结果](enhancement/analysis/csi1000-seal-preflight-v1/preflight.json) 记录缺失的 251 个周频开盘竞价日期，以及历史篮子和逐周回执的阻塞原因。
+`inputs_ready_for_full_validation` 表示已具备进入逐订单、权益及冻结目标联合校验的前置数据。`data_sealed` 仅在完整验收后才能设为真。当前 [验收结果](enhancement/analysis/csi1000-data-recovery-v2/snapshot/preflight.json) 记录缺失的 232 个周频开盘竞价日期，以及历史篮子和逐周回执的阻塞原因。
+
+### 批量补取竞价数据
+
+`recover_weekly_auctions.py` 按研究交易日历补取缺失的周首开盘，限定 2020–2024 年。每份原始 Parquet 先固定仓库版本，再核对源站 SHA-256、分块范围和最终文件摘要；中断后复用已校验块。抽取结果另绑定解析代码摘要。未知成交类型、缺失成交标识或价格不一致的证券继续保留缺口，不按零成交填补。
+
+~~~bash
+.venv/bin/python enhancement/scripts/recover_weekly_auctions.py \
+  --coverage enhancement/analysis/csi1000-data-recovery-v2/auction_coverage_pilot.json \
+  --output enhancement/data/weekly-auction-recovery-full-v1 \
+  --file-workers 8 --range-workers 8
+~~~
+
+输出目录可用于断点续传，每次使用同一组输入；每个目录同时只运行一个任务。`progress.json` 区分成功与失败日期。取得文件后仍需逐证券核验，日期齐全不等于数据封板。官方调样更新的原始目录和摘要格式见[修复实例](enhancement/analysis/csi1000-readiness-repair-v2/supersession_audit.json)。
+
+后台补取的本地进度保存在 `enhancement/data/weekly-auction-recovery-full-v1/progress.json`，任务元数据在同目录的 `job.json`。可用 `summarize_auction_recovery.py --recovery ... --existing ... --output 新目录` 为已完成的提取生成不可覆盖的覆盖快照和前置验收。批量入口另支持 `--report-output 新目录 --base-auction-dirs 已有提取目录...`，完成后自动生成同样的检查；证据不足时退出码为 2。
