@@ -1,0 +1,40 @@
+version: long_only_controlled_iteration_v68
+research_end_exclusive: '2025-01-01'
+labels: [close5d, open5d]
+folds: [2020, 2021, 2022, 2023, 2024]
+capital_cny: 100000000
+reuse_accepted_predictions: true
+new_fitting_enabled: false
+holdout_accessed: false
+holdout_used_for_candidate_selection: false
+motivation: Long-only deployment preference; vary one portfolio setting per comparison.
+fixed:
+  signal: defensive_lowbeta
+  direction: long
+  weights: minvar_turnover
+  names_total: 200
+  retain_multiple: 2
+  resize_band: 0.1
+  adv_floor_cny: 50000000
+  turnover_cost: 0.0015
+  beta_cap: 0.65
+  stock_cap: 0.03
+variants:
+  control: {}
+  turnover_2x: {turnover_cost: 0.003}
+  retention_3x: {retain_multiple: 3}
+  compact_100: {names_total: 100}
+  beta_045: {beta_cap: 0.45}
+promotion_gate:
+  min_paired_sharpe_wins_per_label: 4
+  min_median_sharpe_gain: 0.05
+  max_median_drawdown_increase: 0.01
+  max_worst_cagr_decrease: 0.01
+  min_mean_long_exposure: 0.90
+  require_every_account_audited: true
+  automatic_production_promotion: false
+limitations:
+  - Five evaluation windows overlap and have been repeatedly used for selection.
+  - This research follows already observed reserved-period results; it is not independent confirmation.
+  - No further 2025/2026 outcomes or accounts are read or evaluated in this iteration.
+  - Passing the research gate nominates a candidate only; no restored holdout claim.
