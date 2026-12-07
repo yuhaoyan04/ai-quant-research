@@ -58,9 +58,11 @@ def main():
     zero_marks=dict(zip(zero.security_id,zero.delisting_date,strict=True))
     targets=pd.read_parquet(args.study/'targets.parquet')
     stock_rows=[]
+    tracked=[name for name in ['cost_reference','smooth_cost','smooth_calibrated_cost']
+             if name in set(daily.strategy)]
 
     def stock_observer(day,strategy,instruments,prior,pnl,cost):
-        if strategy in {'passive_weekly','cost_reference','smooth_cost','smooth_calibrated_cost'} and day.startswith('2024-10'):
+        if strategy in {'passive_weekly',*tracked} and day.startswith('2024-10'):
             active=(prior>0)|(pnl!=0)
             stock_rows.append(pd.DataFrame(dict(trade_date=day,strategy=strategy,security_id=instruments[active],
                                                prior_weight=prior[active],gross_contribution=pnl[active])))
@@ -73,8 +75,8 @@ def main():
     stock=pd.concat(stock_rows,ignore_index=True).groupby(['security_id','strategy']).agg(
         gross_contribution=('gross_contribution','sum'),mean_prior_weight=('prior_weight','mean'))
     stocks=stock.gross_contribution.unstack().fillna(0)
-    for name in ['cost_reference','smooth_cost','smooth_calibrated_cost']:stocks[name]-=stocks.passive_weekly
-    stocks[['cost_reference','smooth_cost','smooth_calibrated_cost']].to_csv(args.output/'october_stock_contributions.csv')
+    for name in tracked:stocks[name]-=stocks.passive_weekly
+    stocks[tracked].to_csv(args.output/'october_stock_contributions.csv')
     stressed=replay(targets,market,official,'open',0,
         cost_model=CostModel(add_exchange_fees=True,half_spread_bp=6.,impact_coefficient=1.),
         prior_close_sizing=True,capital_cny=1e9,delisting_zero_marks=zero_marks)

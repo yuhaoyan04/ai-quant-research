@@ -120,6 +120,18 @@ def run(inputs, output, spec_path=SPEC, risk_audit=None):
     if output.exists(): raise ValueError('Choose a new immutable experiment directory')
     output.mkdir(parents=True)
     spec = json.loads(spec_path.read_text())
+    defaults = {
+        'cost_reference':dict(aim='tail',calibrated=False),
+        'smooth_cost':dict(aim='smooth',calibrated=False),
+        'blend_cost':dict(aim='blend',calibrated=False),
+        'style_neutral_cost':dict(aim='tail',calibrated=False,neutral=['size','value','momentum']),
+        'regime_cost':dict(aim='tail',calibrated=False,root='regime'),
+        'calibrated_risk_cost':dict(aim='tail',calibrated=True),
+        'smooth_calibrated_cost':dict(aim='smooth',calibrated=True),
+    }
+    rules = spec.get('rules', defaults)
+    if set(spec['candidates']).difference(rules):
+        raise ValueError('Every candidate must have an explicit implementation rule')
     manifest = json.loads((inputs / 'manifest.json').read_text())
     if manifest['holdout_accessed'] or manifest['last'] > LAST:
         raise ValueError('Input cache crosses the research boundary')
@@ -134,7 +146,7 @@ def run(inputs, output, spec_path=SPEC, risk_audit=None):
     all_context = pd.read_parquet(inputs / 'contexts.parquet')
     contexts = dict(iter(all_context.groupby('trade_date',sort=True)))
     calibration=None
-    if any('calibrated' in name for name in spec['candidates']):
+    if any(rules[name].get('calibrated') for name in spec['candidates']):
         if risk_audit is None:raise ValueError('The calibrated candidate requires fixed-book risk observations')
         forecasts=pd.read_csv(risk_audit/'paired_forecasts.csv')
         forecasts=forecasts.loc[forecasts.model.eq('slow')]
@@ -163,12 +175,13 @@ def run(inputs, output, spec_path=SPEC, risk_audit=None):
         pos = instruments.get_indexer(ids)
         b, h = f.benchmark_weight.to_numpy(), h_by_day[day]
         d, beta = f.specific_variance.to_numpy(),f.raw_beta.to_numpy()
-        root_prefix = 'regime' if strategy == 'regime_cost' else 'slow'
+        rule=rules[strategy] if strategy!='passive_weekly' else dict(aim='tail',calibrated=False)
+        root_prefix = rule.get('root','slow')
         root = f[[c for c in f if c.startswith(root_prefix+'_root_')]].to_numpy().T
-        multiplier=float(calibration.at[day,'variance_multiplier']) if 'calibrated' in strategy else 1.
+        multiplier=float(calibration.at[day,'variance_multiplier']) if rule.get('calibrated') else 1.
         root=root*np.sqrt(multiplier)
         d=d*multiplier
-        key = {'smooth_cost':'smooth','smooth_calibrated_cost':'smooth','blend_cost':'blend'}.get(strategy,'tail')
+        key = rule['aim']
         aim = risk_bound(f[f'aim_{key}'].to_numpy(),b,h,beta,root,d)
         nav = holding.sum()+cash
         if strategy == 'passive_weekly': w,status=b,'passive'
@@ -180,9 +193,10 @@ def run(inputs, output, spec_path=SPEC, risk_audit=None):
             stamp,transfer=public_rates(day)
             costs=(model.effective_commission_bp(day)+model.half_spread_bp+transfer+stamp/2)/1e4
             costs=costs+model.impact_coefficient*np.nan_to_num(vol,nan=0)*np.sqrt(participation)
-            neutral=f[['size','value','momentum']].to_numpy() if strategy=='style_neutral_cost' else None
+            neutral=f[rule['neutral']].to_numpy() if rule.get('neutral') else None
             w,status=cost_project_target(b,aim,holding[pos]/nav,h,beta,root,d,costs,
-                retention_bp=spec['retention_bp'],neutral_exposure=neutral)
+                retention_bp=spec['retention_bp'],neutral_exposure=neutral,
+                risk_penalty_bp=rule.get('risk_penalty_bp',0.))
         a=w-b
         exposures=a @ f[['size','value','momentum']].to_numpy()
         audits.append(dict(trade_date=day,strategy=strategy,status=status,active_share=np.abs(a).sum()/2,

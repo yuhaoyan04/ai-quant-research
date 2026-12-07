@@ -40,10 +40,34 @@ function render(data) {
   const archive = data.readiness.indices;
   const current = data.targeted;
   const baseline = current.replication.find((r) => r.variant === "rule_inferred_early");
-  const chosen = current.enhancement.find((r) => r.strategy === current.exploratory_candidate && r.window === "diagnostic_2022_2024");
+  const stable = data.stability;
+  const chosen = stable.metrics.find((r) => r.strategy === stable.exploratory_candidate && r.window === "diagnostic_2022_2024");
   node("headline").innerHTML = block("中证1000 · 长期年化跟踪误差", pct(baseline.annual_tracking_error), "含两处日期规则推断 · 2014-10-31 至 2026-11-25") +
-    block("探索候选 · 主动 Sharpe", chosen.active_sharpe.toFixed(3), "10 亿元 · 2022–2024 · 同日被动 · 尚无独立验证") +
+    block("探索候选 · 主动 Sharpe", chosen.active_sharpe.toFixed(3), "四组分数等权 · 2022–2024 · 条件研究 · 未封板") +
     block("长期复现 · 日收益覆盖", baseline.returns + " / 2933", "严格日期方案 63 日峰值仍为 0.5103%");
+
+  function showStability() {
+    const window=node("stability-window").value;
+    const names={cost_reference:"原成本策略",smooth_calibrated_cost:"上一轮平滑＋校准",
+      momentum_neutral_cost:"只约束动量",soft_risk_cost:"软风险惩罚",equal_four_cost:"四组分数等权（探索）",
+      online_four_cost:"四组分数在线 NNLS",equal_three_cost:"原三模型加平滑",defensive_cost:"仅 XGB 防御分数"};
+    const rows=stable.metrics.filter((r)=>r.window===window);
+    node("stability-results").innerHTML=table(["方案","年化净超额","主动 Sharpe","年化 TE","年化费用"],
+      rows.map((r)=>row(names[r.strategy],[pct(r.geometric_net_excess),r.active_sharpe.toFixed(3),pct(r.tracking_error),pct(r.annual_cost_fraction)])));
+    const candidate=rows.find((r)=>r.strategy===stable.exploratory_candidate);
+    node("stability-uncertainty").innerHTML=table(["当前区间 · 探索候选","结果"],[
+      row("净超额 95% 分块区间",[pct(candidate.net_excess_ci_low)+" 至 "+pct(candidate.net_excess_ci_high)]),
+      row("置零最强五日对数超额",[pct(candidate.top_five_zeroed_excess)]),
+      row("封板状态",["未通过增量多重检验；未完成获授权的保留期验证"])]);
+  }
+  const yes=(v)=>v==="True"?"通过":"未通过";
+  node("stability-acceptance").innerHTML=table(["主窗口验收","四组分数等权"],
+    Object.entries({pooled_ir:"主动 Sharpe ≥2",positive_years:"分年净超额为正",cost_stress:"成本压力",
+      latest_top5:"最近一年极值敏感性",incremental_old:"相对原成本策略的增量检验",
+      incremental_previous:"相对上一轮候选的增量检验",independent_frozen_evaluation:"冻结后验证",research_sealed:"研究封板"})
+      .map(([key,label])=>row(label,[yes(stable.acceptance.find((r)=>r.strategy===stable.exploratory_candidate)[key])])));
+  node("stability-window").addEventListener("change",showStability);
+  showStability();
 
   function showCurrentReplication() {
     const horizon = Number(node("window").value);

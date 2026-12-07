@@ -98,9 +98,25 @@ def build():
         'selected_on_development': 'style_neutral_cost',
         'exploratory_candidate': 'smooth_calibrated_cost',
     }
+    stable_root='enhancement/analysis/csi1000-stability-evidence-v2'
+    metrics=read(f'{stable_root}/metrics.csv')
+    stable_names=['cost_reference','smooth_calibrated_cost','momentum_neutral_cost','soft_risk_cost',
+                  'equal_four_cost','online_four_cost','equal_three_cost','defensive_cost']
+    stability={
+        'metrics':[{**{k:r[k] for k in ['window','strategy']},**{k:float(r[k]) for k in metric_fields}}
+                   for r in metrics if r['strategy'] in stable_names],
+        'acceptance':read(f'{stable_root}/acceptance.csv'),
+        'summary':json.loads((INDEX/stable_root/'summary.json').read_text()),
+        'exploratory_candidate':'equal_four_cost',
+        'score_heads_are_independent_models':False,
+        'stress':[{**{k:r[k] for k in ['window','strategy']},
+                   'active_sharpe':float(r['active_sharpe']),
+                   'geometric_net_excess':float(r['geometric_net_excess'])}
+                  for r in read(f'{stable_root}/diagnostics/cost_stress_metrics.csv') if r['strategy'] in stable_names],
+    }
     return {"replication": replication, "enhancement": enhancement, "readiness": readiness,
             "timing": timing["lags"], "uncertainty": uncertainty, 'retrospective': retrospective,
-            'targeted': targeted}
+            'targeted': targeted, 'stability':stability}
 
 
 if __name__ == "__main__":

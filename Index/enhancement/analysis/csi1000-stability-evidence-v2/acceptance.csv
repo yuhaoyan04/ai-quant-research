@@ -1,0 +1,9 @@
+strategy,pooled_ir,positive_years,positive_pooled_ci,cost_stress,latest_top5,incremental_old,incremental_previous,independent_frozen_evaluation,historical_checks_passed,research_sealed,formal_trading_admission,active_sharpe,geometric_net_excess,latest_ir,old_holm_p,previous_holm_p
+cost_reference,False,True,True,False,False,False,False,False,False,False,False,1.6420949481145732,0.01063299743008957,0.643509746025066,,0.41379310344827586
+smooth_calibrated_cost,False,True,True,True,True,False,False,False,False,False,False,1.9871868331547307,0.013266042345917751,1.020260880811949,0.4347826086956522,
+momentum_neutral_cost,True,True,True,True,True,False,False,False,False,False,False,2.040863805931753,0.008882654091134805,0.9278915792595478,1.0,0.28785607196401797
+soft_risk_cost,True,True,True,True,False,False,False,False,False,False,False,2.0095490539406544,0.007074058807471623,0.7554594360813666,0.6271864067966016,0.02748625687156422
+equal_four_cost,True,True,True,True,True,False,False,False,False,False,False,2.286110007158141,0.017271827181854688,1.3193727526996564,0.07796101949025487,0.21989005497251374
+online_four_cost,True,True,True,True,True,False,False,False,False,False,False,2.212738449499979,0.017830422666171856,1.206452846730955,0.1699150424787606,0.41379310344827586
+equal_three_cost,True,True,True,True,True,False,False,False,False,False,False,2.15794189940755,0.015455291929337756,1.1781267399571658,0.1889055472263868,0.5257371314342829
+defensive_cost,False,True,True,True,True,False,False,False,False,False,False,1.8170265386153506,0.014604694190183542,1.014876798659463,0.9775112443778111,1.0

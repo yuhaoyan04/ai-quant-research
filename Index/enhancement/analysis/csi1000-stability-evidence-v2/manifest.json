@@ -1,0 +1,33 @@
+{
+  "scope": "public_derived_stability_evidence",
+  "files": {
+    "acceptance.csv": "d9935e3d3422020b349ae8ee774bdc52f3522572a152373b27dcf0156053b80d",
+    "all_daily.csv": "e59d882ed0886ddc59ebd32e39302dc3b3247c53eb9489830324ad1fbc6237b0",
+    "diagnostics/cost_stress_daily.csv": "04435bed0e309874f31ad18970b779a69bedfb0393839ca2e070c15a7935ba53",
+    "diagnostics/cost_stress_metrics.csv": "1134c8fda0d59e794b593bbf56990d294ba7ff6ba38982dbf0e4ac5bc29a069c",
+    "diagnostics/monthly_attribution.csv": "41b172ab3ad49d98e6a7b78e150c875bb34c6e26d7042b15a95aed58f42b1454",
+    "diagnostics/monthly_net_active.csv": "c938295c3d4fb40627dd772dbe5f0b447e4097b393e6add3fb912b59467c07ec",
+    "diagnostics/paired_improvement.csv": "cfc0af4b3694d2d49e6fa9d72ea8703657665eb4579924037a997287e66ff01a",
+    "diagnostics/risk_calibration_compare.csv": "e31424aad52a76b4393a42dfa9d3f5cb4637e3608923fdc8bc127fa7012057c4",
+    "diagnostics/summary.json": "3fcd924cb7851ac055f77ed793211d73bffa9f3f183a9aefdcb0ab171c1105e7",
+    "incremental_old.csv": "79a1b2208aa1714fd60fa785601a3b283e88d67aa1d1b1424a7dff8d26b8f249",
+    "incremental_previous.csv": "46c5a873856a656daf824ffa85c97fc68ce359618153d49f52e8e7fda819a2d5",
+    "metrics.csv": "f406c21cd06a2c49ae83aac0ae4a87aa44b51e13b0b031814544cc28c28532b4",
+    "online/blend_excluded.csv": "9da3e55496b8ecabb1c36c0a45d812fa7650bf42443a567d0785563777b71213",
+    "online/blend_observations.json": "4098ddba461312357c46938452bfec759d41426520e1dc1be07b567aaceeda13",
+    "online/blend_weights.csv": "44f6b1227db8db0f83b522f3d944ada476580ef8eb1503380f361e43da0be954",
+    "online/coverage.csv": "6c157308b77119222c46823c6f748cb12a9fc05a7cfb959402d187bb1eca6a51",
+    "online/manifest.json": "d863790583c815694bca400f10bdd8e6484f852ac635c8ed93bff23b11c5062b",
+    "phase_history.json": "b9dc0def70a89ac9da9134f396358d3bb6cbb8eb725be33783f678388382568c",
+    "previously_seen_periods.csv": "2b964ab38653d6f5b569efc7006f4cfc0ea3037613789649c2a174ad92d10580",
+    "rolling_active_ir.csv": "36ab2221a22e47b487c6972fd7ba5009d751578144fc44817029df074caecfd0",
+    "score_semantics.json": "b40d9258e12849516893356035da410224448f0e414e29169bca8ba782100ead",
+    "study/metrics.csv": "512b7fb6d5532e9c7965d747306e9eb7613544850d533520fa10fb3041f19ca9",
+    "study/official_metrics.csv": "4b53d70b43832ece370970def5ff070fa8d8fbddd5266cc376848247ea53b9c1",
+    "study/protocol.json": "473f832f9683b6987343ec83a896b0634365e91d5a640c515c63ba37b0d6faff",
+    "study/risk_calibration.csv": "5b436d01ae840a1877fb88822866697d7ba3439f8888f62932cfcdb5ee4b9c1b",
+    "study/summary.json": "5d109a7589431ab8805d4335f1b134e063d2409fbc40341e0b10ab75d770bb5b",
+    "study/target_audit.csv": "4d3b00dc1c3db921884392b281e2baf5942499c4c0140610c21faea3b7707374",
+    "summary.json": "1538f3e06d554b785cd888baf48b4ae5c2233d86304b757e6697ee579f8e8747"
+  }
+}

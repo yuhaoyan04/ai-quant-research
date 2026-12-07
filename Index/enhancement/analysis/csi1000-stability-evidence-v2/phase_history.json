@@ -1,0 +1,10 @@
+{
+  "first_spec": "enhancement/config/stability-20261207.json",
+  "first_spec_committed_before_evaluation": "68e9f3e",
+  "ablation_spec": "enhancement/config/stability-ablation-20261207.json",
+  "ablation_spec_commit": "bfde707",
+  "ablation_after_first_results_viewed": true,
+  "first_stage_summary_sha256": "bc151ee57aee88f84f6ff850d4f6b233c7b4b190491855f6f18bfdebe71d2d6f",
+  "no_independent_out_of_sample_claim": true,
+  "previous_period_metadata_is_not_new_holdout_materialization": true
+}

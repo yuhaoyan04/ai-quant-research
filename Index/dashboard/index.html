@@ -44,7 +44,22 @@
       </div>
       <div id="panel-enhancement" role="tabpanel" aria-labelledby="tab-enhancement" hidden>
         <div class="section-head">
-          <div><h2>本轮 · 10 亿元周频条件研究</h2><p>分数滞后两个交易日，计历史费用、价差与冲击；对照同日被动账户。</p></div>
+          <div><h2>最新 · 稳定性验收</h2><p>三类底层模型、四组分数；每周调仓。保留全部机制和消融对照。</p></div>
+          <label>样本 <select id="stability-window"><option value="diagnostic_2022_2024">2022–2024</option><option value="year_2024">2024</option><option value="all_viewed_2020_2024">全部 2020–2024</option></select></label>
+        </div>
+        <div id="stability-results"></div>
+        <p class="note">表 A｜八个候选的扣费结果。防御分数由同一 XGBoost 叠加低风险倾向生成，并非第四个独立模型。按开发期规则选出的是只约束动量方案，等权融合为探索候选。</p>
+        <div id="stability-uncertainty"></div>
+        <p class="note">表 B｜固定候选的分块区间与极值敏感性。全期 Sharpe、滚动结果和增量检验共同约束结论，不按看到的 p 值删除方案。</p>
+        <div id="stability-acceptance"></div>
+        <p class="note">表 C｜研究未封板。13 个已记录候选统一检验后，等权融合相对原成本策略 p=0.078，相对上一轮 p=0.220；仍非全项目所有探索的完整校正。</p>
+        <figure class="research-figure">
+          <img src="stability_mechanisms.png" alt="八个机制候选的主动Sharpe、代表净超额曲线与增量区间" loading="lazy">
+          <figcaption>图 A｜上图为代表方案相对同日被动的累计净超额；左下为全部八个候选的三年与 2024 主动 Sharpe，红线为 2；右下为相对上一轮候选的增量与未作多重校正的 95% 区间。</figcaption>
+        </figure>
+        <a href="https://github.com/yuhaoyan04/ai-quant-research/blob/main/Index/STABILITY_RESEARCH.md">稳定性研究、全部结果与冻结候选 ↗</a>
+        <div class="section-head">
+          <div><h2>上一轮 · 平滑与风险校准</h2><p>分数滞后两个交易日，计历史费用、价差与冲击；对照同日被动账户。</p></div>
           <label>诊断区间 <select id="research-window">
             <option value="diagnostic_2022_2024">2022–2024</option>
             <option value="year_2024">2024</option>

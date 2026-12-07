@@ -1,0 +1,22 @@
+{
+  "source_manifest_sha256": "35c184330e04dd87b007930150bb74ac706a412e5e2b07596b5a7dd6a60b387e",
+  "runner_sha256": "f874af8f5916ea1d7ec63d23c2b2c4e7eae166b692ca6c89584d6e45c7ba5d12",
+  "source_runner_matches_fitted_manifest": true,
+  "underlying_models": [
+    "XGBoost",
+    "RandomForest",
+    "Ridge"
+  ],
+  "score_heads": [
+    "xgboost_plain_score",
+    "xgboost_defensive_score",
+    "rf_plain_score",
+    "ridge_plain_score"
+  ],
+  "defensive_formula": "rank(XGBoost prediction) - 0.65 * mean(rankx(volatility_60d), rankx(downside_volatility_60d), rankx(market_residual_vol_60d))",
+  "defensive_is_independent_model": false,
+  "coefficient_0_65_retuned_in_this_study": false,
+  "original_supervision": "vwap5d, 14:50 to 14:55 window",
+  "online_stacking_supervision": "five-session open-to-open ranks",
+  "source_reference": "A-Share/scripts/fit_framework_transfer.py:191-206"
+}

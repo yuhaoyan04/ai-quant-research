@@ -29,13 +29,14 @@ def expanding_variance_calibration(forecasts,requests):
 
 def cost_project_target(benchmark, desired_active, current, industry, beta, factor_root,
                         specific_variance, trade_cost, *, retention_bp=3., risk_cap=.008,
-                        neutral_exposure=None):
+                        neutral_exposure=None, risk_penalty_bp=0.):
     """Convex projection retaining a signal while charging estimated absolute trade costs.
 
     Minimize R * sum((a-a*)**2/b) / sum(a* **2/b) + c @ abs(b+a-current),
     subject to the common long-only, name, exposure, active-share and risk limits.
     R is a signal-retention budget, not a forecast of expected stock returns.
     Optional neutral_exposure columns impose exact zero active style exposures.
+    Optional soft variance penalty is normalized by the existing annual risk budget.
     """
     b, aim, now, h, beta, root, d, cost = map(
         lambda x: np.asarray(x, dtype=float),
@@ -47,6 +48,7 @@ def cost_project_target(benchmark, desired_active, current, industry, beta, fact
             or not all(np.isfinite(x).all() for x in (b, aim, now, h, beta, root, d, cost))
             or (b <= 0).any() or abs(b.sum()-1) > 1e-8 or min(retention_bp, risk_cap) <= 0
             or neutral.ndim != 2 or neutral.shape[0] != n or not np.isfinite(neutral).all()
+            or not np.isfinite(risk_penalty_bp) or risk_penalty_bp < 0
             or (d < 0).any() or (cost < 0).any() or (now < 0).any()):
         raise ValueError('Finite, dated portfolio and positive benchmark weights are required')
     denominator = np.sum(aim**2 / b)
@@ -75,11 +77,23 @@ def cost_project_target(benchmark, desired_active, current, industry, beta, fact
         block(sparse.csc_matrix((1, n))), block(-sparse.diags(np.sqrt(d))), block(-sparse.csc_matrix(root)),
     ], format='csc')
     equality = block(sparse.vstack([one, sparse.csc_matrix(neutral.T)], format='csc'))
-    matrix = sparse.vstack([equality, limits, cone], format='csc')
-    rhs = np.r_[np.zeros(1+neutral.shape[1]), rhs, risk_cap / np.sqrt(252), np.zeros(n+len(root))]
     penalty = 2 * retention_bp / 1e4 / (denominator * b)
     quadratic = sparse.diags(np.r_[penalty, np.zeros(2*n)], format='csc')
     linear = np.r_[-penalty*aim, cost, np.zeros(n)]
+    if risk_penalty_bp:
+        # Introduce k factor-return variables instead of forming a dense n x n covariance.
+        k = len(root)
+        empty = lambda rows: sparse.csc_matrix((rows, k))
+        extra = sparse.hstack([block(sparse.csc_matrix(root)), -sparse.eye(k)], format='csc')
+        equality = sparse.vstack([sparse.hstack([equality, empty(equality.shape[0])]), extra], format='csc')
+        limits = sparse.hstack([limits, empty(limits.shape[0])], format='csc')
+        cone = sparse.hstack([cone, empty(cone.shape[0])], format='csc')
+        coefficient = risk_penalty_bp / 1e4 * 252 / risk_cap**2
+        quadratic = sparse.diags(np.r_[penalty+2*coefficient*d, np.zeros(2*n),
+                                       np.full(k, 2*coefficient)], format='csc')
+        linear = np.r_[linear, np.zeros(k)]
+    matrix = sparse.vstack([equality, limits, cone], format='csc')
+    rhs = np.r_[np.zeros(equality.shape[0]), rhs, risk_cap / np.sqrt(252), np.zeros(n+len(root))]
     settings = clarabel.DefaultSettings()
     settings.verbose = False
     settings.max_threads = 1

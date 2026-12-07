@@ -1,0 +1,50 @@
+{
+  "state": "AWAITING_EXPLICIT_RESERVED_PERIOD_AUTHORIZATION",
+  "candidate": "equal_four_cost",
+  "research_status": "exploratory_challenger_not_sealed",
+  "source_spec_sha256": "a8ecf062a8d298cbc19870250982c7d1c20058db5dd7274f74550c7993fc1872",
+  "research_evidence_sha256": "14af3f5d1da19548636e6c732bca6c44dc8e86c82edcd85b416def0a5bfa8fc0",
+  "rules": {
+    "aim": "equal_four",
+    "calibrated": true
+  },
+  "score_heads": [
+    "xgboost_plain_score",
+    "xgboost_defensive_score",
+    "rf_plain_score",
+    "ridge_plain_score"
+  ],
+  "rank_smoothing": "current and previous trading-week ranks equally weighted",
+  "parameters": {
+    "tail_threshold": 0.6,
+    "retention_bp": 3.0,
+    "capital_cny": 1000000000,
+    "score_lag_sessions": 2,
+    "risk_lag_sessions": 1,
+    "risk_cap_annual": 0.008
+  },
+  "proposed_reserved_period": [
+    "2025-01-01",
+    "2026-11-25"
+  ],
+  "reserved_period_outcome_access_authorized": false,
+  "pristine_independent_holdout_claim": false,
+  "formal_trading_admission": false,
+  "no_refitting_or_selection_after_reserved_outcomes": true,
+  "fixed_controls": [
+    "passive_weekly",
+    "cost_reference",
+    "smooth_calibrated_cost"
+  ],
+  "policy_source": "../A-Share/config/research_access_policy.yaml",
+  "policy_rule": "Only after final protocol confirmation and explicit user instruction; elapsed time is not approval.",
+  "acceptance": {
+    "pooled_active_sharpe_min": 2.0,
+    "all_diagnostic_year_net_excess_positive": true,
+    "pooled_net_excess_ci_low_positive": true,
+    "stress_active_sharpe_min": 1.5,
+    "latest_year_top_five_zeroed_excess_positive": true,
+    "incremental_holm_p_max": 0.05,
+    "independent_frozen_evaluation_passed": true
+  }
+}

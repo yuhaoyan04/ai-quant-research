@@ -47,6 +47,7 @@ def main():
     run([sys.executable, "dashboard/build.py", "--check"], cwd=ROOT, check=True, env=env)
     run([sys.executable, 'enhancement/scripts/check_retrospective_results.py'], cwd=ROOT, check=True, env=env)
     run([sys.executable, 'enhancement/scripts/check_targeted_results.py'], cwd=ROOT, check=True, env=env)
+    run([sys.executable, 'enhancement/scripts/check_stability_results.py'], cwd=ROOT, check=True, env=env)
     inputs = [
         "requirements.lock", "PROJECT.md", "TECHNICAL_DESIGN.md", "DATA_ADMISSION.md", "dashboard/evidence.json",
         'RETROSPECTIVE_RESEARCH.md', 'AGENTS.md', 'VALIDATION.md',
@@ -110,6 +111,15 @@ def main():
     inputs += [p.relative_to(ROOT).as_posix() for p in sorted(
         (ROOT/'enhancement/analysis/csi1000-targeted-iteration-v2').rglob('*')) if p.is_file()]
     inputs += [f'enhancement/figures/targeted_{name}.png' for name in ('replication','enhancement','risk')]
+    inputs += ['STABILITY_RESEARCH.md', 'replication/src/index_build/online_blend.py',
+               'replication/tests/test_online_blend.py', 'enhancement/figures/stability_mechanisms.png']
+    inputs += [f'enhancement/scripts/{name}.py' for name in (
+        'prepare_online_stability','evaluate_stability','finalize_stability_evidence',
+        'check_stability_results','render_stability')]
+    inputs += [f'enhancement/config/{name}.json' for name in (
+        'stability-20261207','stability-ablation-20261207','frozen-stability-challenger-20261207')]
+    inputs += [p.relative_to(ROOT).as_posix() for p in sorted(
+        (ROOT/'enhancement/analysis/csi1000-stability-evidence-v2').rglob('*')) if p.is_file()]
     digests = {}
     for name in inputs:
         with (ROOT / name).open("rb") as file:

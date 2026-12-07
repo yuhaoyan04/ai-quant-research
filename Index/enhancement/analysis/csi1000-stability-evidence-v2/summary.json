@@ -1,0 +1,23 @@
+{
+  "scope": "exploratory_stability_mechanism_tests",
+  "formal_trading_admission": false,
+  "holdout_accessed": false,
+  "independent_evaluation_passed": false,
+  "selected_on_development": "momentum_neutral_cost",
+  "current_unique_candidates": 13,
+  "holm_scope": "13 distinct candidates from the targeted and stability rounds; not the complete historical search",
+  "requires_increment_over": [
+    "cost_reference",
+    "smooth_calibrated_cost"
+  ],
+  "research_sealed": false,
+  "historical_checks_passed": [],
+  "previous_period_metadata_records": 1880,
+  "input_sha256": {
+    "enhancement/data/csi1000-stability-study-v2/summary.json": "5d109a7589431ab8805d4335f1b134e063d2409fbc40341e0b10ab75d770bb5b",
+    "enhancement/data/csi1000-stability-diagnostics-v2/summary.json": "3fcd924cb7851ac055f77ed793211d73bffa9f3f183a9aefdcb0ab171c1105e7",
+    "enhancement/data/csi1000-stability-inputs-v2/manifest.json": "d863790583c815694bca400f10bdd8e6484f852ac635c8ed93bff23b11c5062b",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/analysis/csi1000-targeted-iteration-v2/strategy/summary.json": "d433a6e158be0342681b6c27b6cc78a1bd7f9d280fdce150a67f4372c5d24629",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/evaluate_stability.py": "3360eb126fe7a25bc7ebbc4af8451bceb84055eb3076d94abb94e6b05f6fbf44"
+  }
+}
