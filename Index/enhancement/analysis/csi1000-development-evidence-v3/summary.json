@@ -1,0 +1,26 @@
+{
+  "scope": "exploratory_stability_mechanism_tests",
+  "formal_trading_admission": false,
+  "holdout_accessed": false,
+  "independent_evaluation_passed": false,
+  "selected_on_development": "factor_allocation_cost",
+  "current_unique_candidates": 36,
+  "acceptance_covers_entire_retained_family": true,
+  "holm_scope": "36 distinct candidates from the targeted and stability rounds; not the complete historical search",
+  "requires_increment_over": [
+    "cost_reference",
+    "smooth_calibrated_cost"
+  ],
+  "research_sealed": false,
+  "development_gate_passed": false,
+  "test_data_remain_sealed": true,
+  "historical_checks_passed": [],
+  "previous_period_metadata_records": 637,
+  "input_sha256": {
+    "enhancement/data/csi1000-risk-allocation-study-v2/summary.json": "36269a6b5246102b2bff202cd65e9a8a4e0ea8a273f6ec811544fc1aa147ddc5",
+    "enhancement/data/csi1000-risk-allocation-diagnostics-v2/summary.json": "5b309ba57cb08151a564d3e8fea705ea647865e94ff247cb3c8e40111f93a28f",
+    "enhancement/data/csi1000-risk-allocation-inputs-v2/manifest.json": "3e9d255f1837274a21b670d53945197ce9b7541d1f3c285ade8cf59954c279b5",
+    "enhancement/analysis/csi1000-joint-projection-evidence-v1/all_daily.csv": "d3fc0aae0669438af0dfec8bca290e2d4a3074cfdc52a2367303577763471674",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/evaluate_stability.py": "d85ccc409a2c90054f05984427fd0ad9b43fbe24037d5d0efdc7cbd7888e77e8"
+  }
+}

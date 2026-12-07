@@ -1,0 +1,31 @@
+{
+  "failed_runs": [
+    {
+      "run": "csi1000-price-impact-study-v2",
+      "trade_date": "2020-03-16",
+      "strategy": "equal_four_exact_impact",
+      "error": "Cost projection failed: InsufficientProgress",
+      "failure_sha256": "7b9a5403eebe8ea3f4ac55d625583a4170b62540d40d9d136d4213ba814d2c13"
+    },
+    {
+      "run": "csi1000-price-impact-study-v3",
+      "trade_date": "2021-03-22",
+      "strategy": "equal_four_exact_impact",
+      "error": "Cost projection failed: InsufficientProgress",
+      "failure_sha256": "9937a8cf8224a2bdd28728d17e261e4067eab54229d3f1125f753ea0ad540e5a"
+    }
+  ],
+  "final_exact_impact_status_counts": {
+    "Solved": 247,
+    "Solved_power_retry_1": 4,
+    "AlmostSolved": 4,
+    "no_signal": 2
+  },
+  "recovery": "scale the power epigraph by benchmark weights; fixed retries on identical matrices",
+  "residual_max": 1e-07,
+  "duality_gap_relative_max": 1e-06,
+  "skipped_target_dates": 0,
+  "risk_constraints_relaxed": false,
+  "allocation_preflight_failure": "v1 omitted long-only/name clipping before risk_bound; fixed in immutable v2 cache before any return table was generated",
+  "cumulative_export_failure": "v2 lacked a synthetic official control arm; preserved locally, fixed in v3 without changing any portfolio returns"
+}

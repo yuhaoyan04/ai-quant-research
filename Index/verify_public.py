@@ -48,6 +48,7 @@ def main():
     run([sys.executable, 'enhancement/scripts/check_retrospective_results.py'], cwd=ROOT, check=True, env=env)
     run([sys.executable, 'enhancement/scripts/check_targeted_results.py'], cwd=ROOT, check=True, env=env)
     run([sys.executable, 'enhancement/scripts/check_stability_results.py'], cwd=ROOT, check=True, env=env)
+    run([sys.executable, 'enhancement/scripts/check_development_results.py'], cwd=ROOT, check=True, env=env)
     inputs = [
         "requirements.lock", "PROJECT.md", "TECHNICAL_DESIGN.md", "DATA_ADMISSION.md", "dashboard/evidence.json",
         'RETROSPECTIVE_RESEARCH.md', 'AGENTS.md', 'VALIDATION.md',
@@ -120,6 +121,18 @@ def main():
         'stability-20261207','stability-ablation-20261207','frozen-stability-challenger-20261207')]
     inputs += [p.relative_to(ROOT).as_posix() for p in sorted(
         (ROOT/'enhancement/analysis/csi1000-stability-evidence-v2').rglob('*')) if p.is_file()]
+    inputs += ['DEVELOPMENT_RESEARCH.md','enhancement/config/research-stage.json','ci/index-public.yml','ci/README.md']
+    for name in ['signal_transforms','training_clock','risk_direction','development_gate']:
+        inputs += [f'replication/src/index_build/{name}.py',f'replication/tests/test_{name}.py']
+    inputs += ['replication/tests/test_exact_impact.py','replication/tests/test_joint_risk_projection.py']
+    inputs += [f'enhancement/scripts/{name}.py' for name in (
+        'prepare_signal_alignment','prepare_price_sleeves','fit_open_aligned_models','prepare_risk_allocation',
+        'check_development_results','finalize_development','render_development','reproduce_development')]
+    inputs += [f'enhancement/config/{name}-20261207.json' for name in (
+        'signal-alignment','price-impact','open-aligned-models','open-aligned-verified','joint-projection','risk-allocation')]
+    inputs += [p.relative_to(ROOT).as_posix() for p in sorted(
+        (ROOT/'enhancement/analysis/csi1000-development-evidence-v3').rglob('*')) if p.is_file()]
+    inputs += [f'enhancement/figures/development_{name}.png' for name in ('all_candidates','mechanisms')]
     digests = {}
     for name in inputs:
         with (ROOT / name).open("rb") as file:

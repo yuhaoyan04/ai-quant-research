@@ -118,9 +118,43 @@ def build():
                    'geometric_net_excess':float(r['geometric_net_excess'])}
                   for r in read(f'{stable_root}/diagnostics/cost_stress_metrics.csv') if r['strategy'] in stable_names],
     }
+    dev_root='enhancement/analysis/csi1000-development-evidence-v3'
+    development={
+        'metrics':[{**{k:r[k] for k in ['window','strategy']},**{k:float(r[k]) for k in metric_fields}}
+                   for r in read(f'{dev_root}/metrics.csv') if r['strategy']!='passive_weekly'],
+        'acceptance':read(f'{dev_root}/acceptance.csv'),
+        'summary':json.loads((INDEX/dev_root/'summary.json').read_text()),
+        'stage':json.loads((INDEX/'enhancement/config/research-stage.json').read_text()),
+        'quality':read(f'{dev_root}/training/open_label_audit.csv'),
+        'families':{'previous':['cost_reference','smooth_cost','blend_cost','style_neutral_cost','regime_cost',
+                               'calibrated_risk_cost','smooth_calibrated_cost','momentum_neutral_cost','soft_risk_cost',
+                               'equal_four_cost','online_four_cost','equal_three_cost','defensive_cost']},
+        'labels':{},
+    }
+    for phase in json.loads((INDEX/dev_root/'phase_history.json').read_text())['phases']:
+        development['families'][phase['label']]=[n for n in phase['candidates'] if n not in development['families']['previous']]
+    development['labels']={
+        'cost_reference':'原成本策略','smooth_calibrated_cost':'平滑＋风险校准','equal_four_cost':'旧四组等权',
+        'pooled_rerank_cost':'融合后全池重排','industry_rerank_cost':'融合后行业重排','risk_component_cost':'拆出低风险分量',
+        'industry_stack_cost':'行业内成熟标签 NNLS','equal_four_exact_impact':'精确凸冲击','momentum20_cost':'20日动量',
+        'reversal5_cost':'5日反转','ensemble_momentum20_cost':'原融合＋20日动量','ensemble_reversal5_cost':'原融合＋5日反转',
+        'open_ridge_static_cost':'开盘 Ridge 静态','open_ridge_rolling_cost':'开盘 Ridge 滚动',
+        'open_hgb_static_cost':'开盘 HGB 静态','open_hgb_rolling_cost':'开盘 HGB 滚动',
+        'ensemble_open_ridge_rolling_cost':'原融合＋滚动 Ridge','ensemble_open_hgb_rolling_cost':'原融合＋滚动 HGB',
+        'open_ridge_static_joint_cost':'静态 Ridge 联合投影','open_ridge_rolling_joint_cost':'滚动 Ridge 联合投影',
+        'open_hgb_static_joint_cost':'静态 HGB 联合投影','open_hgb_rolling_joint_cost':'滚动 HGB 联合投影',
+        'verified_preference_cost':'已核验窗口的旧偏好','equal_active_cost':'个股等强度','diagonal_allocation_cost':'逆特异风险',
+        'factor_allocation_cost':'逆完整风险','smooth_cost':'只平滑','blend_cost':'原模型融合',
+        'style_neutral_cost':'三风格中性','regime_cost':'快速因子波动','calibrated_risk_cost':'只校准风险',
+        'momentum_neutral_cost':'只约束动量','soft_risk_cost':'软风险惩罚','online_four_cost':'在线 NNLS',
+        'equal_three_cost':'原三模型平滑','defensive_cost':'仅防御分数',
+    }
+    names={r['strategy'] for r in development['acceptance']}
+    if names!=set(development['labels']):raise ValueError('Every development candidate needs a display label')
+    if development['stage']['test_access_authorized']:raise ValueError('This dashboard expects sealed development research')
     return {"replication": replication, "enhancement": enhancement, "readiness": readiness,
             "timing": timing["lags"], "uncertainty": uncertainty, 'retrospective': retrospective,
-            'targeted': targeted, 'stability':stability}
+            'targeted': targeted, 'stability':stability,'development':development}
 
 
 if __name__ == "__main__":

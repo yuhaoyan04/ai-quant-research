@@ -1,0 +1,9 @@
+{
+  "state": "DEVELOPMENT_ONLY",
+  "passing_candidates": [],
+  "development_gate_passed": false,
+  "may_prepare_reserved_protocol": false,
+  "test_data_remain_sealed": true,
+  "test_access_authorized": false,
+  "independent_evaluation_required_after_freeze": true
+}

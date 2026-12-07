@@ -22,6 +22,12 @@ def main():
     parser.add_argument('--diagnostics',type=Path,required=True)
     parser.add_argument('--inputs',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--prior-bundle',type=Path,
+                        help='Cumulative earlier public development results; all returns must end by 2024')
+    parser.add_argument('--training-dataset',type=Path,
+                        help='Optional verified pre-2024 model-training cache for public lineage audits')
+    parser.add_argument('--history-bundle',type=Path,nargs='*',default=[],
+                        help='Earlier aggregate bundles supplying stress returns for the entire retained family')
     args=parser.parse_args()
     if args.output.exists():parser.error('Use a new evidence directory')
     args.output.mkdir(parents=True)
@@ -31,7 +37,10 @@ def main():
         for name,expected in summary['files'].items():
             if (folder/name).is_file():assert digest(folder/name)==expected,name
     previous=ENHANCEMENT/'analysis/csi1000-targeted-iteration-v2/strategy'
-    old=pd.read_csv(previous/'daily.csv');new=pd.read_csv(args.study/'daily.csv')
+    prior_daily=args.prior_bundle/'all_daily.csv' if args.prior_bundle else previous/'daily.csv'
+    old=pd.read_csv(prior_daily);new=pd.read_csv(args.study/'daily.csv')
+    if old.trade_date.max()>'2024-12-31' or new.trade_date.max()>'2024-12-31':
+        raise ValueError('Development evaluation cannot access test returns')
     shared=set(old.strategy)&set(new.strategy)
     for name in shared:
         a=old.loc[old.strategy.eq(name)].set_index('trade_date').net_return
@@ -61,8 +70,39 @@ def main():
     metrics,old_increment,new_increment=all_metrics
     spec=json.loads((args.study/'protocol.json').read_text())
     stress=pd.read_csv(args.diagnostics/'cost_stress_metrics.csv')
+    acceptance_names=spec['candidates']
+    if args.history_bundle:
+        frames=[]
+        for bundle in args.history_bundle:
+            manifest=json.loads((bundle/'manifest.json').read_text())
+            relative='diagnostics/cost_stress_daily.csv';path=bundle/relative
+            if digest(path)!=manifest['files'][relative]:raise ValueError(f'Changed stress evidence: {path}')
+            frame=pd.read_csv(path)
+            if frame.trade_date.max()>'2024-12-31':raise ValueError('Stress evidence crosses the test boundary')
+            frames.append(frame)
+        frames.append(pd.read_csv(args.diagnostics/'cost_stress_daily.csv'))
+        accumulated=frames[0]
+        for frame in frames[1:]:
+            common=set(accumulated.strategy)&set(frame.strategy)
+            for name in common:
+                left=accumulated.loc[accumulated.strategy.eq(name)].set_index('trade_date').net_return
+                right=frame.loc[frame.strategy.eq(name)].set_index('trade_date').net_return
+                pd.testing.assert_index_equal(left.index,right.index)
+                np.testing.assert_allclose(left,right,atol=2e-12,rtol=0)
+            accumulated=pd.concat([accumulated.loc[~accumulated.strategy.isin(common)],frame],ignore_index=True)
+        if set(accumulated.strategy)!=set(union.strategy):raise ValueError('Every retained candidate needs stress evidence')
+        accumulated.sort_values(['trade_date','strategy']).to_csv(args.output/'all_stress_daily.csv',index=False)
+        stress=pd.concat([paired_metrics(accumulated,'passive_weekly',start=a,end=z,label=k)
+                          for k,(a,z) in windows.items()])
+        stress.to_csv(args.output/'all_stress_metrics.csv',index=False)
+        official_arm=union.groupby('trade_date',as_index=False).official_return.first().rename(columns={'official_return':'net_return'})
+        official_arm=official_arm.assign(strategy='official',turnover_one_way=0.,cost_fraction=0.)
+        with_official=pd.concat([union,official_arm],ignore_index=True)
+        official=pd.concat([paired_metrics(with_official,'official',start=a,end=z,label=k) for k,(a,z) in windows.items()])
+        official.to_csv(args.output/'all_official_metrics.csv',index=False)
+        acceptance_names=sorted(set(union.strategy)-{'passive_weekly'})
     limits=spec['research_seal_requirements'];checks=[]
-    for name in spec['candidates']:
+    for name in acceptance_names:
         pooled=metrics.loc[metrics.strategy.eq(name)&metrics.window.eq('diagnostic_2022_2024')].iloc[0]
         year=metrics.loc[metrics.strategy.eq(name)&metrics.window.isin(['year_2022','year_2023','year_2024'])]
         latest=year.loc[year.window.eq('year_2024')].iloc[0]
@@ -89,9 +129,19 @@ def main():
         ('study',args.study,['protocol.json','summary.json','metrics.csv','official_metrics.csv','target_audit.csv','risk_calibration.csv']),
         ('diagnostics',args.diagnostics,['summary.json','cost_stress_metrics.csv','cost_stress_daily.csv','monthly_attribution.csv',
           'monthly_net_active.csv','paired_improvement.csv','risk_calibration_compare.csv']),
-        ('online',args.inputs,['blend_weights.csv','blend_observations.json','blend_excluded.csv','coverage.csv','manifest.json'])]:
+        ('online',args.inputs,['blend_weights.csv','blend_observations.json','blend_excluded.csv','coverage.csv','manifest.json']+
+         [n for n in ['industry_blend_weights.csv','industry_blend_observations.json','signal_breadth.csv',
+                       'price_signal_coverage.csv','risk_allocation_coverage.csv'] if (args.inputs/n).is_file()])]:
         target=args.output/section;target.mkdir()
         for name in files:copy2(folder/name,target/name)
+    if args.training_dataset is not None:
+        training=args.output/'training';training.mkdir()
+        dataset_manifest=json.loads((args.training_dataset/'manifest.json').read_text())
+        if dataset_manifest['holdout_accessed']:raise ValueError('Training cache crosses the test boundary')
+        for name in ['annual_fit_audit.csv','prediction_audit.csv','open_label_audit.csv','fit_protocol.json']:
+            copy2(args.inputs/name,training/name)
+        for name in ['price_link_events.csv','price_calendar.csv','manifest.json']:
+            copy2(args.training_dataset/name,training/name)
     observations=json.loads((args.inputs/'blend_observations.json').read_text())
     for row in observations:
         assert row['trade_date']<row['label_end']<row['available_date']<='2024-12-31'
@@ -101,28 +151,24 @@ def main():
     repeated['last_label_available']=repeated.last_label_available.fillna('')
     requests['last_label_available']=requests.last_label_available.fillna('')
     pd.testing.assert_frame_equal(repeated,requests,atol=1e-13,rtol=0)
-    seen=[]
-    for path in sorted((ENHANCEMENT/'analysis').rglob('metrics.csv')):
-        if path.is_relative_to(args.output):continue
-        with path.open(newline='') as file:
-            reader=csv.DictReader(file)
-            for row in reader:
-                last=row.get('last',row.get('end',''));first=row.get('first',row.get('start',''))
-                if last[:4] in {'2025','2026'}:
-                    seen.append(dict(source=str(path.relative_to(ENHANCEMENT)),strategy=row.get('strategy',''),
-                                     first=first,last=last,scope='previously_generated_index_research_metadata'))
-    pd.DataFrame(seen).drop_duplicates().to_csv(args.output/'previously_seen_periods.csv',index=False)
+    # Only reuse the earlier dates-only disclosure. Do not inspect test-period outcome tables.
+    metadata=ENHANCEMENT/'analysis/csi1000-stability-evidence-v2/previously_seen_periods.csv'
+    copy2(metadata,args.output/'previously_seen_periods.csv')
+    seen=pd.read_csv(metadata)
     summary=dict(scope='exploratory_stability_mechanism_tests',formal_trading_admission=False,
         holdout_accessed=False,independent_evaluation_passed=False,
         selected_on_development=json.loads((args.study/'summary.json').read_text())['selected_on_development'],
         current_unique_candidates=int(union.strategy.nunique()-1),
+        acceptance_covers_entire_retained_family=bool(args.history_bundle),
         holm_scope=f'{union.strategy.nunique()-1} distinct candidates from the targeted and stability rounds; not the complete historical search',
         requires_increment_over=['cost_reference','smooth_calibrated_cost'],
         research_sealed=any(c['research_sealed'] for c in checks),
+        development_gate_passed=any(c['historical_checks_passed'] for c in checks),
+        test_data_remain_sealed=True,
         historical_checks_passed=[c['strategy'] for c in checks if c['historical_checks_passed']],
         previous_period_metadata_records=len(seen),
         input_sha256={str(p):digest(p) for p in [args.study/'summary.json',args.diagnostics/'summary.json',
-                                                args.inputs/'manifest.json',previous/'summary.json',Path(__file__)]})
+                                                args.inputs/'manifest.json',prior_daily,Path(__file__)]})
     (args.output/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     files={str(p.relative_to(args.output)):digest(p) for p in sorted(args.output.rglob('*')) if p.is_file()}
     (args.output/'manifest.json').write_text(json.dumps(dict(scope='public_derived_stability_evidence',files=files),indent=2)+'\n')

@@ -182,7 +182,8 @@ def run(inputs, output, spec_path=SPEC, risk_audit=None):
         root=root*np.sqrt(multiplier)
         d=d*multiplier
         key = rule['aim']
-        aim = risk_bound(f[f'aim_{key}'].to_numpy(),b,h,beta,root,d)
+        raw_aim=f[f'aim_{key}'].to_numpy()
+        aim=raw_aim if rule.get('joint_risk') else risk_bound(raw_aim,b,h,beta,root,d)
         nav = holding.sum()+cash
         if strategy == 'passive_weekly': w,status=b,'passive'
         else:
@@ -192,11 +193,24 @@ def run(inputs, output, spec_path=SPEC, risk_audit=None):
             participation=np.divide(q,adv,out=np.zeros(len(b)),where=np.isfinite(adv)&(adv>0))
             stamp,transfer=public_rates(day)
             costs=(model.effective_commission_bp(day)+model.half_spread_bp+transfer+stamp/2)/1e4
-            costs=costs+model.impact_coefficient*np.nan_to_num(vol,nan=0)*np.sqrt(participation)
+            impact=None
+            if rule.get('exact_impact'):
+                ratio=np.divide(nav,adv,out=np.zeros(len(b)),where=np.isfinite(adv)&(adv>0))
+                impact=model.impact_coefficient*np.nan_to_num(vol,nan=0)*np.sqrt(ratio)
+                costs=np.full(len(b),costs)
+            else:
+                costs=costs+model.impact_coefficient*np.nan_to_num(vol,nan=0)*np.sqrt(participation)
             neutral=f[rule['neutral']].to_numpy() if rule.get('neutral') else None
-            w,status=cost_project_target(b,aim,holding[pos]/nav,h,beta,root,d,costs,
-                retention_bp=spec['retention_bp'],neutral_exposure=neutral,
-                risk_penalty_bp=rule.get('risk_penalty_bp',0.))
+            try:
+                w,status=cost_project_target(b,aim,holding[pos]/nav,h,beta,root,d,costs,
+                    retention_bp=spec['retention_bp'],neutral_exposure=neutral,
+                    risk_penalty_bp=rule.get('risk_penalty_bp',0.),impact_cost=impact)
+            except RuntimeError as error:
+                np.savez(output/'failed_target.npz',benchmark=b,aim=aim,current=holding[pos]/nav,
+                         industry=h,beta=beta,root=root,specific=d,cost=costs,
+                         impact=np.zeros(len(b)) if impact is None else impact)
+                write_json(output/'failure.json',dict(trade_date=day,strategy=strategy,error=str(error)))
+                raise RuntimeError(f'{day} {strategy}: {error}') from error
         a=w-b
         exposures=a @ f[['size','value','momentum']].to_numpy()
         audits.append(dict(trade_date=day,strategy=strategy,status=status,active_share=np.abs(a).sum()/2,

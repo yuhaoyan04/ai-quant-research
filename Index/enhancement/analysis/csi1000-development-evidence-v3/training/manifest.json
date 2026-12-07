@@ -1,0 +1,50 @@
+{
+  "scope": "all_market_development_open_lag2_labels",
+  "holdout_accessed": false,
+  "entry_lag_sessions": 2,
+  "horizon_sessions": 5,
+  "availability_lag_sessions": 1,
+  "features": [
+    "momentum_5d",
+    "momentum_20d",
+    "momentum_60d",
+    "momentum_120d",
+    "momentum_252d_skip21d",
+    "momentum_accel_20_60d",
+    "volatility_20d",
+    "volatility_60d",
+    "downside_volatility_60d",
+    "market_beta_60d",
+    "market_residual_vol_60d",
+    "max_return_20d",
+    "amihud_20d",
+    "amount_mean_20d",
+    "turnover_surprise_20d",
+    "reversal_overnight_1d",
+    "reversal_intraday_1d",
+    "momentum_quality_60d"
+  ],
+  "source_sha256": {
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/A-Share/data/processed/a_share_seasoned_inputs_repaired_v24/manifest.json": "edb51293663ef7046027096d4677a01a328f149645b08704effeb41d109e2e4b",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/A-Share/data/processed/a_share_audited_research_v60/release.json": "fb92ef581cc859f2c65acbef143bd21b7349c671ecfc11683988b6313844d83d",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/A-Share/data/processed/a_share_seasoned_inputs_repaired_v24/features/rankx/year=2017/data.parquet": "444e2fb57622266b53b944e45a2da9794f1c13c306e4a7a97bc40c9f60e364a4",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/A-Share/data/processed/a_share_seasoned_inputs_repaired_v24/features/rankx/year=2018/data.parquet": "bd7e85ecc16e2f1fc33471b787224ade656022b975a97725c51b5cb717e4a75f",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/A-Share/data/processed/a_share_seasoned_inputs_repaired_v24/features/rankx/year=2019/data.parquet": "8fb4a903053e4851fd96e394953aa53eb794536e83db3bdab3d9414d0f8ab63f",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/A-Share/data/processed/a_share_seasoned_inputs_repaired_v24/features/rankx/year=2020/data.parquet": "fb838a642f70ffabc0aa296e895809c4de9508185c41f63a0fe9661c834cccf2",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/A-Share/data/processed/a_share_seasoned_inputs_repaired_v24/features/rankx/year=2021/data.parquet": "aa163155379acf706a14f31efde90c4dd03d0bd704d1b84c878cff808b1f3c4a",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/A-Share/data/processed/a_share_seasoned_inputs_repaired_v24/features/rankx/year=2022/data.parquet": "93774fc5461fdd6547fb9898b93eb1080c58bb8b877803a79ed299f53142e612",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/A-Share/data/processed/a_share_seasoned_inputs_repaired_v24/features/rankx/year=2023/data.parquet": "005482ad096b5574eed33b4df65d0f04cc04cf9deeb3b7214d19b4e19da17ea7"
+  },
+  "files": {
+    "2017.parquet": "07fbc10db8df69a45d5c61c717f3cf207df609745fbe2607b28ec849e8aedaca",
+    "2018.parquet": "0b96538e9721c1dac2c747d2a9079d8051c856c439ed843e92c69557e7351db1",
+    "2019.parquet": "6476d438a8706efc93327a95b5ff919216876ae289c25f9667ffb9c39c13d14c",
+    "2020.parquet": "f458c5411e1d3b6ea5f7221ac4322eaafe937724cebe46918fffaba6988f7093",
+    "2021.parquet": "66a3f2c356ab3d924fb54110d325646ca1336c74698c7d8ac2d1a33b4651d644",
+    "2022.parquet": "0a1383010b561c723b8ea1345c83dcde92deb719f4d001049e846f4b0c8e35f2",
+    "2023.parquet": "a64c601a9a49b017f6c0151161a277348b07ecd6723220a3c3a316b17d0831c5",
+    "label_audit.csv": "7630b95d61d5a48753982891d8a4d88af0b37d0ae614cc1b7f0f559da2f5a11a",
+    "price_calendar.csv": "362a37690e4a9b46a5becfc7b918aae530f5214c3ed71d64bd0928499aff0019",
+    "price_link_events.csv": "4ad21bf40eb51e201e9a8f4103af0d9f28f2421867811518cdf62033c51ac6b1"
+  }
+}

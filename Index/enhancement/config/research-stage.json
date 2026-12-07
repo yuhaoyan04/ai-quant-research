@@ -1,0 +1,26 @@
+{
+  "state": "DEVELOPMENT_ONLY",
+  "passing_candidates": [],
+  "development_gate_passed": false,
+  "may_prepare_reserved_protocol": false,
+  "test_data_remain_sealed": true,
+  "test_access_authorized": false,
+  "independent_evaluation_required_after_freeze": true,
+  "evidence_bundle": "enhancement/analysis/csi1000-development-evidence-v3",
+  "evidence_manifest_sha256": "2e4d4095f99a750179b215ebbfe0ce439ac224e4e3410c18582cdf7fb2004c75",
+  "active_development_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "reserved_years": [
+    2025,
+    2026
+  ],
+  "latest_user_constraint": "Keep iterating in development; do not open reserved outcomes until development acceptance passes",
+  "supersedes_active_status_of": "frozen-stability-challenger-20261207.json",
+  "old_candidate_protocol_retained_as_history": true,
+  "formal_trading_admission": false
+}

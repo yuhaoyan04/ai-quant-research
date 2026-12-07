@@ -1,0 +1,103 @@
+{
+  "phases": [
+    {
+      "label": "signal_alignment",
+      "spec_file": "enhancement/config/signal-alignment-20261207.json",
+      "spec_sha256": "816ddf488525d01acee8903cd0c24e4542d7c08b444667b2d5625ce2c29a602d",
+      "spec_commit_before_outcome_evaluation": "7d484b9",
+      "source_study": "enhancement/data/csi1000-signal-alignment-study-v1",
+      "summary_sha256": "3e9043bc3ff0a5050f88379face9e518e2aafe6ca5dcdbcbb1559ec71393d63b",
+      "candidates": [
+        "cost_reference",
+        "smooth_calibrated_cost",
+        "equal_four_cost",
+        "pooled_rerank_cost",
+        "industry_rerank_cost",
+        "risk_component_cost",
+        "industry_stack_cost"
+      ],
+      "holdout_accessed": false
+    },
+    {
+      "label": "price_and_impact",
+      "spec_file": "enhancement/config/price-impact-20261207.json",
+      "spec_sha256": "3c0bfd2040359d5a6e2beb1b75f398a363ec55bd924718a74dc923045ddd6cd1",
+      "spec_commit_before_outcome_evaluation": "3dea7e8",
+      "source_study": "enhancement/data/csi1000-price-impact-study-v4",
+      "summary_sha256": "0afd8cede366682860a7fa5ab1c94a3738c6f3a848e6f37ed1cf7c996f114005",
+      "candidates": [
+        "cost_reference",
+        "smooth_calibrated_cost",
+        "equal_four_cost",
+        "equal_four_exact_impact",
+        "momentum20_cost",
+        "reversal5_cost",
+        "ensemble_momentum20_cost",
+        "ensemble_reversal5_cost"
+      ],
+      "holdout_accessed": false
+    },
+    {
+      "label": "verified_open_models",
+      "spec_file": "enhancement/config/open-aligned-verified-20261207.json",
+      "spec_sha256": "29675c63859aab7c4ecb91d1372669c38c8791b07e2330ee4312d5ea05e36a57",
+      "spec_commit_before_outcome_evaluation": "6a6dde0",
+      "source_study": "enhancement/data/csi1000-open-aligned-study-v2",
+      "summary_sha256": "be13bf6146e26f72237bd78b501a7bdb9d802b5de0a182aa7a1355073c8149c0",
+      "candidates": [
+        "cost_reference",
+        "smooth_calibrated_cost",
+        "equal_four_cost",
+        "open_ridge_static_cost",
+        "open_ridge_rolling_cost",
+        "open_hgb_static_cost",
+        "open_hgb_rolling_cost",
+        "ensemble_open_ridge_rolling_cost",
+        "ensemble_open_hgb_rolling_cost"
+      ],
+      "holdout_accessed": false
+    },
+    {
+      "label": "joint_projection",
+      "spec_file": "enhancement/config/joint-projection-20261207.json",
+      "spec_sha256": "a351387427bf52bcd51d31ffbf1cd9f28b365adb1ba43c5bf03abb770f65cb56",
+      "spec_commit_before_outcome_evaluation": "1dc0278",
+      "source_study": "enhancement/data/csi1000-joint-projection-study-v1",
+      "summary_sha256": "ca6502bd11c7c30f13482e2ddfbc0b17a74db92068a2a5646af783ca8d173177",
+      "candidates": [
+        "cost_reference",
+        "smooth_calibrated_cost",
+        "equal_four_cost",
+        "open_ridge_static_joint_cost",
+        "open_ridge_rolling_joint_cost",
+        "open_hgb_static_joint_cost",
+        "open_hgb_rolling_joint_cost"
+      ],
+      "holdout_accessed": false
+    },
+    {
+      "label": "risk_allocation",
+      "spec_file": "enhancement/config/risk-allocation-20261207.json",
+      "spec_sha256": "e2d4092209c727eccf5a00773899a7e29ff210efd774cc2deb5c7d27cea59d0c",
+      "spec_commit_before_outcome_evaluation": "e0fa6e1",
+      "source_study": "enhancement/data/csi1000-risk-allocation-study-v2",
+      "summary_sha256": "36269a6b5246102b2bff202cd65e9a8a4e0ea8a273f6ec811544fc1aa147ddc5",
+      "candidates": [
+        "cost_reference",
+        "smooth_calibrated_cost",
+        "equal_four_cost",
+        "verified_preference_cost",
+        "equal_active_cost",
+        "diagonal_allocation_cost",
+        "factor_allocation_cost"
+      ],
+      "holdout_accessed": false
+    }
+  ],
+  "additional_completed_candidates": 23,
+  "total_retained_candidates": 36,
+  "old_failed_candidates_retained": true,
+  "thresholds_changed": false,
+  "numerical_failures_not_financial_hypotheses": true,
+  "new_independent_out_of_sample_claim": false
+}

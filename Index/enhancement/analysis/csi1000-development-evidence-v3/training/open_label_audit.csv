@@ -1,0 +1,8 @@
+year,source_feature_rows,feature_rows,excluded_uncertain_history,securities,finite_labels,last_label_known,features_normalized_before_new_label_filter,training_universe
+2017,721984,634712,87272,2985,604499,2017-12-29,True,historical_all_market_not_future_index_members
+2018,797836,735356,62480,3410,703106,2018-12-28,True,historical_all_market_not_future_index_members
+2019,852950,823473,29477,3493,794288,2019-12-31,True,historical_all_market_not_future_index_members
+2020,895534,831547,63987,3623,801736,2020-12-31,True,historical_all_market_not_future_index_members
+2021,1003377,893842,109535,3987,861225,2021-12-31,True,historical_all_market_not_future_index_members
+2022,1102031,1004725,97306,4455,968364,2022-12-30,True,historical_all_market_not_future_index_members
+2023,1174234,1101990,72244,4792,1063419,2023-12-29,True,historical_all_market_not_future_index_members

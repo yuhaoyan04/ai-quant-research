@@ -1,0 +1,18 @@
+{
+  "prototype_spec_commit": "c58ffa3",
+  "verified_spec_commit": "6a6dde0",
+  "prototype_outcomes_inspected_before_revision": false,
+  "prototype_study_not_used_for_strategy_selection": true,
+  "reason": "Unconfirmed historical price links in old prepared feature windows; verification is incomplete, not proof of incorrect prices",
+  "uncertain_same_day_feature_rows_2019": 6,
+  "excluded_past252_feature_rows_2019": 29477,
+  "preliminary_incomplete_calendar_count_2019": 29420,
+  "corrected_calendar_first": "2015-01-05",
+  "maximum_feature_lookback_sessions": 252,
+  "only_events_on_or_before_feature_day_used": true,
+  "reranked_before_forward_label_filter": true,
+  "source_dataset_manifest_sha256": "a45a2dd2708f711212a3333951feee04d6f2d903d85270572b1e2c0406f5a31a",
+  "archived_score_training_refitted": false,
+  "archived_score_training_fully_reverified": false,
+  "archived_score_filter_does_not_repair_original_training": true
+}

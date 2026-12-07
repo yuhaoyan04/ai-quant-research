@@ -1,0 +1,138 @@
+{
+  "scope": "conditional_retrospective_research",
+  "stage": "allocation controls with verified archived preferences and unchanged constraints",
+  "candidates": [
+    "cost_reference",
+    "smooth_calibrated_cost",
+    "equal_four_cost",
+    "verified_preference_cost",
+    "equal_active_cost",
+    "diagonal_allocation_cost",
+    "factor_allocation_cost"
+  ],
+  "rules": {
+    "cost_reference": {
+      "aim": "tail",
+      "calibrated": false
+    },
+    "smooth_calibrated_cost": {
+      "aim": "smooth",
+      "calibrated": true
+    },
+    "equal_four_cost": {
+      "aim": "equal_four",
+      "calibrated": true
+    },
+    "verified_preference_cost": {
+      "aim": "verified_preference",
+      "calibrated": true
+    },
+    "equal_active_cost": {
+      "aim": "equal_active",
+      "calibrated": true
+    },
+    "diagonal_allocation_cost": {
+      "aim": "diagonal_allocation",
+      "calibrated": true
+    },
+    "factor_allocation_cost": {
+      "aim": "factor_allocation",
+      "calibrated": true
+    }
+  },
+  "control": "passive_weekly",
+  "selection": "maximum development-period active Sharpe, deterministic name tie break",
+  "development": [
+    "2020-01-01",
+    "2021-12-31"
+  ],
+  "diagnostics": [
+    "2022-01-01",
+    "2024-12-31"
+  ],
+  "all_diagnostic_years_previously_viewed": true,
+  "formal_trading_admission": false,
+  "holdout_accessed": false,
+  "new_independent_out_of_sample_claim": false,
+  "tail_threshold": 0.6,
+  "retention_bp": 3.0,
+  "capital_cny": 1000000000,
+  "score_lag_sessions": 2,
+  "risk_lag_sessions": 1,
+  "parameter_grid_search": false,
+  "online_stack": "nonnegative least squares of four frozen ranks versus five-session open-to-open return ranks; equally weighted completed cross sections, no hyperparameter search",
+  "online_label_cutoff": "available_date strictly before the previous-session risk date",
+  "research_seal_requirements": {
+    "pooled_active_sharpe_min": 2.0,
+    "all_diagnostic_year_net_excess_positive": true,
+    "pooled_net_excess_ci_low_positive": true,
+    "stress_active_sharpe_min": 1.5,
+    "latest_year_top_five_zeroed_excess_positive": true,
+    "incremental_holm_p_max": 0.05,
+    "independent_frozen_evaluation_passed": true
+  },
+  "formal_execution_gate_separate": true,
+  "user_constraint": "Do not access 2025/2026 test outcomes before the development gate passes",
+  "pretest_gate_excludes_independent_test_result": true,
+  "thresholds_changed": false,
+  "comparison_family": "all distinct prior saved candidates plus all current candidates, without dropping failed variants",
+  "prior_bundle": "enhancement/analysis/csi1000-joint-projection-evidence-v1",
+  "open_aligned_models": {
+    "features": [
+      "momentum_5d",
+      "momentum_20d",
+      "momentum_60d",
+      "momentum_120d",
+      "momentum_252d_skip21d",
+      "momentum_accel_20_60d",
+      "volatility_20d",
+      "volatility_60d",
+      "downside_volatility_60d",
+      "market_beta_60d",
+      "market_residual_vol_60d",
+      "max_return_20d",
+      "amihud_20d",
+      "amount_mean_20d",
+      "turnover_surprise_20d",
+      "reversal_overnight_1d",
+      "reversal_intraday_1d",
+      "momentum_quality_60d"
+    ],
+    "label": "rank of audited total-return open(t+2) to open(t+7), available on t+8",
+    "training_universe": "historical all-market seasoned feature cohorts, including subsequent delistings; never future index membership",
+    "feature_preprocessing": "reuse verified daily rankX transformed before new forward-label filtering",
+    "fit_schedule": "Jan 1 of each order year; static reuses Jan 1 2020 model, rolling uses previous three calendar years",
+    "weights": "each completed daily cross section has equal total training weight",
+    "ridge_penalty_per_unit_weight": 0.01,
+    "hgb": {
+      "max_iter": 100,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 512,
+      "max_bins": 128,
+      "learning_rate": 0.05,
+      "l2_regularization": 1.0,
+      "early_stopping": false,
+      "random_state": 852
+    }
+  },
+  "test_data_remain_sealed": true,
+  "feature_quality": {
+    "lookback_sessions": 252,
+    "basis": "longest selected feature uses close.shift(252)",
+    "reject": "any unconfirmed price link in the feature-day past window",
+    "future_events_affect_earlier_features": false,
+    "normalization": "rerank the verified all-market feature cohort before new forward-label filtering",
+    "prototype_model_outcomes_inspected_before_revision": false
+  },
+  "preference_definition": "archived two-week active preference divided by its contemporaneous benchmark weight; zero when either contributing feature window has an uncertain price link; not a calibrated monetary return forecast",
+  "covariance_direction": "industry-neutral Sigma inverse preference, using Woodbury on factor root plus diagonal specific risk",
+  "exposure_and_cost_budgets_changed": false,
+  "spec_sha256": "e2d4092209c727eccf5a00773899a7e29ff210efd774cc2deb5c7d27cea59d0c",
+  "risk_audit_sha256": "4bf3f2b19d79e591deaac5a8e707c62d9450a64f46ef62473e12551395b1766e",
+  "inputs_manifest_sha256": "3e9d255f1837274a21b670d53945197ce9b7541d1f3c285ade8cf59954c279b5",
+  "code_sha256": {
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/study_targeted_iteration.py": "a93e04c7157d4b7159219d4099bfda3e394c425d35284a51e134473494697b3c",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/replication/src/index_build/retrospective.py": "2e5420fcda5d53b99cb303e62a1bb6fc62c07dd0e2428e500e46b85d4c49d3ce",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/study_index_execution.py": "ecb535cf00a147d4347cd883253cdc86fc0424794a02b50d2d5db469b8484c7e"
+  }
+}
