@@ -55,10 +55,13 @@ function render(data) {
     node("stability-results").innerHTML=table(["方案","年化净超额","主动 Sharpe","年化 TE","年化费用"],
       rows.map((r)=>row(names[r.strategy],[pct(r.geometric_net_excess),r.active_sharpe.toFixed(3),pct(r.tracking_error),pct(r.annual_cost_fraction)])));
     const candidate=rows.find((r)=>r.strategy===stable.exploratory_candidate);
+    const official=stable.official.find((r)=>r.window===window && r.strategy===stable.exploratory_candidate);
     node("stability-uncertainty").innerHTML=table(["当前区间 · 探索候选","结果"],[
       row("净超额 95% 分块区间",[pct(candidate.net_excess_ci_low)+" 至 "+pct(candidate.net_excess_ci_high)]),
       row("置零最强五日对数超额",[pct(candidate.top_five_zeroed_excess)]),
-      row("封板状态",["未通过增量多重检验；未完成获授权的保留期验证"])]);
+      row("封板状态",["未通过增量多重检验；未完成获授权的保留期验证"])])+
+      (official?'<p class="note">对官方全收益：主动 Sharpe '+official.active_sharpe.toFixed(3)+
+        '，年化净超额 '+pct(official.geometric_net_excess)+'。</p>':'');
   }
   const yes=(v)=>v==="True"?"通过":"未通过";
   node("stability-acceptance").innerHTML=table(["主窗口验收","四组分数等权"],

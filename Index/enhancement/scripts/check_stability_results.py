@@ -29,6 +29,7 @@ def main():
         check_metrics(rows,pd.read_csv(ROOT/filename),control)
     check_metrics(pd.read_csv(ROOT/'diagnostics/cost_stress_daily.csv'),
                   pd.read_csv(ROOT/'diagnostics/cost_stress_metrics.csv'),'passive_weekly')
+    check_metrics(rows,pd.read_csv(ROOT/'study/official_metrics.csv'),'official')
     audit=pd.read_csv(ROOT/'study/target_audit.csv')
     assert audit.groupby('strategy').size().eq(257).all()
     assert audit.predicted_te.max()<=.008+1e-7 and audit.active_share.max()<=.05+1e-7

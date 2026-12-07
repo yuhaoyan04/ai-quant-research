@@ -109,6 +109,10 @@ def build():
         'summary':json.loads((INDEX/stable_root/'summary.json').read_text()),
         'exploratory_candidate':'equal_four_cost',
         'score_heads_are_independent_models':False,
+        'official':[{**{k:r[k] for k in ['window','strategy']},
+                     'active_sharpe':float(r['active_sharpe']),
+                     'geometric_net_excess':float(r['geometric_net_excess'])}
+                    for r in read(f'{stable_root}/study/official_metrics.csv') if r['strategy'] in stable_names],
         'stress':[{**{k:r[k] for k in ['window','strategy']},
                    'active_sharpe':float(r['active_sharpe']),
                    'geometric_net_excess':float(r['geometric_net_excess'])}
