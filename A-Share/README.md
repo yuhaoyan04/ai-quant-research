@@ -1,12 +1,10 @@
 # A股截面选股研究平台
 
-活动报告：[PROJECT.md](PROJECT.md)；带预渲染公式与内嵌图表的阅读版：[docs/PROJECT.html](docs/PROJECT.html)。活动协议以`config/current_research.yaml`为准。
+当前策略：[PROJECT.md](PROJECT.md)；带预渲染公式和内嵌图表的阅读版：[docs/PROJECT.html](docs/PROJECT.html)。正文只维护已确定方案，不追加实验日志。活动设置以`config/current_research.yaml`的`selected_strategy`为准。
 
-最新研究见报告第11–16节，累计340组已验收研究账户、80个新拟合；均在2010–2024，冻结测试期未重跑。第9节事后归因只读取已封板账本，不重训或运行新回测。当前采用Data60的61个已核验基础因子、六列收益标签。研究期958组审核拟合及600组持仓/融资账户确定规则后，单独在2025-01-02至2026-11-25运行4组固定验证：只多/多空 × close5d/open5d。模型只用2025之前已经成熟的标签拟合，验证期不重训、不调参，四组结果完整展示。只多加入满额风险与换手约束，多空逐股记录融券利息、毛股息补偿、送转/配股/换股债务及逾期费用。精确结果见报告，不把可借券条件成绩当作实盘保证。
+当前为Data60的61因子、RankX、RF/ExtraTrees、质量/低风险混合评分、1亿元只多五袖、原价权益账本。2010–2024用于研究，2006–2009仅预热。2025–2026已按冻结方案验证并归档，本轮不新增评估；历史已查看，不能再声称独立未见验证。只多偏好也不是事前择优证明。
 
-固定边界：2006–2009只预热，2010–2024研究与选型；用户授权后一次性验证2025-01-02至2026-11-25，并封存结论。默认研究入口仍拒绝2025之后数据，验证使用独立有界协议。五截止年2020至2024评估到2024年底，区间重叠且反复研究，不是五个独立验证集。因子t日收盘后可得，最早t+1交易，五日标签到t+6，保守t+7成熟并按成熟日期purge。1亿元、五目标袖、真实成交与原价权益账本；复权价仅用于因子/标签。
-
-## 环境
+## 环境与测试
 
 ```bash
 cd A-Share
@@ -16,47 +14,28 @@ SETUPTOOLS_USE_DISTUTILS=local python -m pip install -c requirements-dev.lock -e
 PYTHONPATH=src:scripts PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q
 ```
 
-公告转文本需要`pdftotext`；扫描件OCR可选本地独立环境，不上传PDF。分钟下载使用免费公开源；融券市场归档来自上交所、深交所免费历史接口，只有市场已借存量，没有券商新借库存与逐股历史合同费率。
+公告文本处理需要`pdftotext`。代码仓库不含行情、PDF、训练表、模型、预测或明细账本；完整数值复现依赖本地数据和不可变快照。
 
-## 复现与核验
-
-完整复现依赖本地行情、公告及父版不可变快照。代码仓库不含行情、训练表、模型、预测或明细账本，仅克隆仓库不能复核全部数值。
+## 核验入口
 
 ```bash
 export PYTHONPATH=src:scripts
-python scripts/run_forest_objective_v73.py --phase audit
+python scripts/run_account_risk_v74.py --phase audit
 python scripts/run_final_evaluation_v66.py --verify
 ```
 
-已有联合封板时，正式入口只核验，避免覆盖过去报告或重跑不同来源的结果。不要绕过正式入口调用技术接入脚本重新拼装测试。未封板时按data、prepare、fit、execution、audit、analysis顺序执行。当前研究复用已经由Data60重训并核验的拟合，持仓/融资变化单独建快照；新科学设置须新建版本。
+完成封板的入口只核验，不覆盖旧结果或重跑测试。新研究按独立协议、预先声明对照、全部账户审核的流程进行，证据位于`data/processed/a_share_account_risk_v74/`；未达升级门槛不替换当前策略，不写入主报告。旧实验保存在各版本不可变快照，代码保留用于核验，不能将历史候选当当前配置。
 
-主要入口：
+关键资产：`a_share_audited_research_v60/`为原价、因子和标签，`a_share_end_to_end_v60/`为训练链，`a_share_final_holdout_v66/`为四组已冻结历史验证。均位于本地`data/processed/`。
 
-- Data60：`scripts/run_final_research_v60.py`，已封板的原始数据、因子、标签和拟合链。
-- 真实权益与借券成本：`scripts/run_strategy_study_v63.py`、`config/strategy_optimization_v63.yaml`。
-- 融券存量规模压力：`scripts/run_strategy_study_v64.py`、`config/strategy_capacity_v64.yaml`。
-- 多头侧风险配对：`scripts/run_strategy_study_v65.py`、`config/strategy_long_leg_v65.yaml`。
-- 来源：`scripts/collect_share_exchange_v63.py`、`scripts/collect_borrow_market_v63.py`；已封板档案只校验，不重新覆盖下载。
-- 最终保留期：`scripts/run_final_evaluation_v66.py --verify`、`config/final_holdout_v66.yaml`。
-- 历史研究封板：`scripts/seal_strategy_v65.py --verify`；最终验证封板：`scripts/seal_final_holdout_v66.py --verify`。
-
-本地目录：`data/processed/a_share_audited_research_v60/`为原价/因子/标签，`a_share_end_to_end_v60/prepared_daily/`为直接训练表，`a_share_strategy_v63/`、`a_share_strategy_v64/`、`a_share_strategy_v65/`为活动研究快照与逐股账本。`a_share_final_holdout_v66/`保存最终尾部数据、4个冻结模型、预测、实际权益和四组账户。版本66的`delivery_release.json`联合绑定最终输入、代码、结果及报告，并保留版本65历史研究封板。
-
-报告公式预渲染：
+## 报告与公开范围
 
 ```bash
 npm install --prefix /tmp/quant-report-math markdown-it markdown-it-texmath katex
-node scripts/render_forest_objective_v73.js /tmp/quant-report-math/node_modules
-```
-
-## 公开范围与边界
-
-```bash
+python scripts/publish_current_strategy_v74.py
 python scripts/export_public_project.py --destination /tmp/a-share-public
 ```
 
-仅导出代码、配置、合成测试、报告和汇总图。目的目录必须独立且为空；本地数据、PDF、模型、预测、账本、日志不上传。只多未含投资者特定股息税；开盘竞价容量、实际借券供应/费率、配股空头补偿与违约费仍含明确情景假设。旧项目曾看过部分历史留出结果，因此这次只能称为历史保留期验证，不是从未见过的独立验证。封板后若改策略，这段数据也应视为已经用于研究。
+报告上限240行、15000字符，发布时检查公式、连续编号、图表、活动策略及证据，禁止自动追加实验章节。仅导出代码、配置、合成测试、当前报告和汇总图，本地数据不上传。已封板后请使用正式入口核验；直接改写报告需新建版本，不能覆写封板档案。
 
-
-
-第16节新增训练池×收益秩目标×评分占比的80账户，以及60个全研究期森林拟合。本轮连续研究累计340账户、80个新拟合；均未新增2025–2026评估，已有封板入口仅校验。
+财报available date为供应商假设，开盘容量、滑点、特殊权益及股息税存在报告中的明确边界；结果尚非稳定alpha或可部署承诺。

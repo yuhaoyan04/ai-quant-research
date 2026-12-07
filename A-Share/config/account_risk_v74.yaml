@@ -1,0 +1,47 @@
+version: conditional_whole_account_risk_v74
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+new_fitting_enabled: false
+labels: [close5d, open5d]
+folds: [2020, 2021, 2022, 2023, 2024]
+fixed:
+  signal: defensive_lowbeta
+  direction: long
+  weights: minvar_turnover
+  names_total: 200
+  retain_multiple: 2
+  resize_band: 0.1
+  resize_basis: old_target
+  adv_floor_cny: 50000000
+  turnover_cost: 0.0015
+  beta_cap: 0.65
+  stock_cap: 0.03
+  cost_reference: old_target
+  account_risk: false
+  account_beta_cap: false
+variants:
+  control: {}
+  actual_net: {cost_reference: actual_net}
+  account_risk: {account_risk: true}
+  account_net: {account_risk: true, cost_reference: actual_net}
+  account_cap: {account_risk: true, cost_reference: actual_net, account_beta_cap: true}
+paired_reference:
+  actual_net: control
+  account_risk: control
+  account_net: actual_net
+  account_cap: account_net
+promotion_gate:
+  require_also_beats_original_control: true
+  min_paired_sharpe_wins_per_label: 4
+  min_median_sharpe_gain: 0.05
+  max_median_drawdown_increase: 0.01
+  max_worst_cagr_decrease: 0.01
+  min_mean_long_exposure: 0.90
+  require_every_account_audited: true
+  automatic_production_promotion: false
+limits:
+  - Conditional optimization of one refreshing sleeve; four other actual sleeves are fixed.
+  - Other holdings use known planning marks; unavailable prior-day risk exposures use beta 1 and are reported.
+  - Aggregate beta is a pre-order projection, not a guarantee after fills or price changes.
+  - All forecasts, matching, shareholder accounting, fees and capacity rules remain unchanged.
+  - No new evaluation of 2025-2026 or claim of independent validation.
