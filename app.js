@@ -38,28 +38,47 @@ tabs.forEach((tab, index) => {
 
 function render(data) {
   const archive = data.readiness.indices;
-  const retro = data.retrospective;
-  const current = retro.replication.find((r) => r.variant === "corrected_official_events");
-  const chosen = retro.enhancement.find((r) => r.strategy === retro.selected_on_development && r.window === "diagnostic_2022_2024");
-  node("headline").innerHTML = block("中证1000 · 长期年化跟踪误差", pct(current.annual_tracking_error), retro.first + " 至 " + retro.last) +
-    block("周频条件研究 · 主动 Sharpe", ir(chosen.active_sharpe), "10 亿元 · 2022–2024 · 同日被动对照") +
-    block("长期复现 · 日收益覆盖", current.returns + " / " + retro.expected_returns, "事后复现与历史交易准入分别记录");
-  node("retrospective-replication").innerHTML = table(["设置", "同窗日收益", "全收益年化跟踪误差"],
-    retro.replication.map((r) => row(r.variant === "corrected_official_events" ? "应用官方更新名单" : "旧事件回放",
-      [String(r.returns), pct(r.annual_tracking_error)])));
+  const current = data.targeted;
+  const baseline = current.replication.find((r) => r.variant === "rule_inferred_early");
+  const chosen = current.enhancement.find((r) => r.strategy === current.exploratory_candidate && r.window === "diagnostic_2022_2024");
+  node("headline").innerHTML = block("中证1000 · 长期年化跟踪误差", pct(baseline.annual_tracking_error), "含两处日期规则推断 · 2014-10-31 至 2026-11-25") +
+    block("探索候选 · 主动 Sharpe", chosen.active_sharpe.toFixed(3), "10 亿元 · 2022–2024 · 同日被动 · 尚无独立验证") +
+    block("长期复现 · 日收益覆盖", baseline.returns + " / 2933", "严格日期方案 63 日峰值仍为 0.5103%");
+
+  function showCurrentReplication() {
+    const horizon = Number(node("window").value);
+    const names = {previous_verified_events:"旧事件回放",corrected_official_events:"上轮官方更正",
+      exact_provider_early:"新增日期一致证据",rule_inferred_early:"另含两处规则推断"};
+    node("retrospective-replication").innerHTML = table(
+      ["设置","全期年化 TE",horizon + " 日峰值","超 0.5% 窗口","末日净值偏离"],
+      current.replication.filter((r) => r.rolling_sessions === horizon).map((r) => row(names[r.variant],
+        [pct(r.annual_tracking_error),pct(r.maximum_rolling_te),String(r.windows_above_0_5pct),pct(r.ending_relative_gap)])));
+  }
 
   function showCurrentEnhancement() {
     const window = node("research-window").value;
-    const names = {lagged_tails: "滞后双尾", model_blend: "模型融合", smooth_two_weeks: "两周信号平滑", cost_projected_tails: "成本约束配权"};
-    const rows = retro.enhancement.filter((r) => r.window === window);
-    const official = retro.official_comparison.find((r) => r.window === window && r.strategy === retro.selected_on_development);
-    const stress = retro.stress.find((r) => r.window === window && r.strategy === retro.selected_on_development);
-    node("current-enhancement").innerHTML = table(["候选", "年化净超额", "主动 Sharpe", "实现年化 TE", "年化单边换手"],
+    const names = {cost_reference:"原成本配权",smooth_cost:"只加信号平滑",blend_cost:"只加模型融合",
+      style_neutral_cost:"三风格中性（开发期胜出）",regime_cost:"更快因子波动",
+      calibrated_risk_cost:"只加因果风险校准",smooth_calibrated_cost:"平滑 + 校准（探索）"};
+    const rows = current.enhancement.filter((r) => r.window === window);
+    const official = current.official_comparison.find((r) => r.window === window && r.strategy === current.exploratory_candidate);
+    const stress = current.stress.find((r) => r.window === window && r.strategy === current.exploratory_candidate);
+    const combo = rows.find((r) => r.strategy === current.exploratory_candidate);
+    node("current-enhancement").innerHTML = table(["候选", "年化净超额", "主动 Sharpe", "实现年化 TE", "年化单边换手", "年化费用"],
       rows.map((r) => row(names[r.strategy], [pct(r.geometric_net_excess), ir(r.active_sharpe), pct(r.tracking_error),
-        r.annual_one_way_turnover.toFixed(2) + " 倍"]))) +
-      '<p class="note">开发期候选相对官方全收益：净超额 ' + pct(official.geometric_net_excess) + "，主动 Sharpe " + ir(official.active_sharpe) +
+        r.annual_one_way_turnover.toFixed(2) + " 倍",pct(r.annual_cost_fraction)]))) +
+      '<p class="note">平滑加校准相对官方全收益：净超额 ' + pct(official.geometric_net_excess) + "，主动 Sharpe " + ir(official.active_sharpe) +
       "。固定目标并将价差与冲击翻倍后，相对同日被动净超额 " + pct(stress.geometric_net_excess) + "，主动 Sharpe " + ir(stress.active_sharpe) + "。</p>";
+    node("current-uncertainty").innerHTML = table(["探索候选的限制","当前区间结果"],[
+      row("净超额 95% 分块区间",[pct(combo.net_excess_ci_low)+" 至 "+pct(combo.net_excess_ci_high)]),
+      row("最强五日对数超额置零",[pct(combo.top_five_zeroed_excess)]),
+      row("选型状态",["开发期选择为风格中性；平滑加校准未自动晋升冻结策略"])]);
   }
+
+  node("current-risk").innerHTML = table(["年份","原 120 日 QLIKE","快速波动 QLIKE","因果校准 QLIKE"],
+    ["2020","2021","2022","2023","2024"].map((year) => row(year,
+      ["slow","regime","calibrated_expanding"].map((model) =>
+        current.risk.find((r) => r.year === year && r.model === model).mean_qlike.toFixed(3)))));
 
   function showReplication() {
     const horizon = node("window").value;
@@ -121,7 +140,7 @@ function render(data) {
   node("timing").innerHTML = data.timing.map((r) => block("使用前 " + r.lag_sessions + " 个交易日的分数",
     r.weeks_with_all_rows_prior + " / " + r.weeks, "全部归档行的可用日期早于下单日",
     r.weeks_with_all_rows_prior < r.weeks)).join("");
-  node("window").addEventListener("change", showReplication);
+  node("window").addEventListener("change", () => {showReplication();showCurrentReplication();});
   node("fee").addEventListener("change", showEnhancement);
   node("period").addEventListener("change", showEnhancement);
   selector.addEventListener("change", showReadiness);
@@ -133,6 +152,7 @@ function render(data) {
   showReadiness();
   showUncertainty();
   showCurrentEnhancement();
+  showCurrentReplication();
 }
 
 fetch("evidence.json")
