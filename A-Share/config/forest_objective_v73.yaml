@@ -1,0 +1,40 @@
+version: forest_training_pool_and_rank_objective_v73
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+new_fitting_enabled: true
+labels: [close5d, open5d]
+folds: [2020, 2021, 2022, 2023, 2024]
+models: [rf, extratrees]
+new_fit_recipes:
+- [broad, rank]
+- [liquid, median]
+- [liquid, rank]
+reused_recipe: [broad, median]
+training:
+  first: '2010-01-01'
+  threads_per_fit: 8
+  x: rank
+  feature_count: 61
+  parameters: fixed_Data60_forests
+  sample_weight: equal_date_then_equal_stock_within_training_pool
+  maturity_rule: known5_strictly_before_cutoff
+  search: false
+liquid_training_pool:
+  source: unfilled_raw_audited_daily_amount_mean_20d_at_signal_close
+  threshold_cny: 50000000
+  nan_and_inf: excluded_from_liquid_training_not_imputed
+  prediction_pool: full_original_signal_day_pool
+targets:
+  median: original_daily_return_minus_broad_cross_section_median
+  rank: original_broad_signal_cross_section_symmetric_average_rank
+  normalization_universe_changes_with_training_pool: false
+  missing_targets: never_imputed
+portfolio:
+  model_shares: [0.2, 1.0]
+  base_cost_reference: actual_net_v69
+  execution: unchanged_strict
+limitations:
+  - Rank-target MSE is a surrogate, not direct Sharpe or exact Spearman optimization.
+  - Liquidity filtering changes sample composition and number; fixed min-leaf size is retained.
+  - Supplier financial availability assumption remains in the 61-column models.
+  - No further 2025/2026 outcomes are used.

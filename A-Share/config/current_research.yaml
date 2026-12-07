@@ -1,8 +1,8 @@
-version: long_only_research_iteration_v68
-status: research_candidates_only_frozen_test_unchanged
+version: forest_pool_and_ordinal_objective_v73
+status: research_only_frozen_evaluation_unchanged
 access_policy: config/research_access_policy.yaml
-active_research_entry: scripts/run_long_only_v68.py
-active_execution_entry: scripts/run_long_only_v68.py
+active_research_entry: scripts/run_forest_objective_v73.py
+active_execution_entry: scripts/run_forest_objective_v73.py
 active_research_protocol: config/end_to_end_v60.yaml
 active_research_evidence: data/processed/a_share_end_to_end_v60
 daily: data/processed/a_share_audited_research_v60/daily
@@ -34,12 +34,12 @@ labels:
 - open5d
 production_approved: false
 report: PROJECT.md
-report_publisher: scripts/publish_long_only_v68.py
+report_publisher: scripts/publish_forest_objective_v73.py
 report_reading_copy: docs/PROJECT.html
-report_evidence: data/processed/a_share_long_only_v68/snapshot_3c64361986143560
+report_evidence: data/processed/a_share_forest_objective_v73/snapshot_b4c66b362d2e6da2
 release: data/processed/a_share_audited_research_v60/release.json
 logical_data_release: data/processed/a_share_end_to_end_v60/data_release.json
-delivery_release: data/processed/a_share_long_only_v68/delivery_release.json
+delivery_release: data/processed/a_share_forest_objective_v73/delivery_release.json
 minute_quality_release: data/processed/a_share_full_rebuild_v60/minute_quality_release.json
 pending_data_revision:
   required: false
@@ -94,7 +94,7 @@ execution_rebuild:
   current_borrow_scale_snapshot: data/processed/a_share_strategy_v64/snapshot_9967d4f0f352dbae
   parent_physical_accounts: 638
 active_borrow_capacity_entry: scripts/run_strategy_study_v64.py
-report_renderer: scripts/render_long_only_v68.js
+report_renderer: scripts/render_forest_objective_v73.js
 strategy_optimization:
   protocol: config/strategy_optimization_v63.yaml
   source_data_and_fit_version: Data60
@@ -160,3 +160,42 @@ long_only_iteration:
   new_holdout_evaluations: 0
 deployment_preference: long_only
 short_research_only: true
+deep_long_iteration:
+  protocols:
+  - config/actual_inventory_v69.yaml
+  - config/long_signal_v70.yaml
+  - config/finance_dependence_v71.yaml
+  - config/finance_portfolio_v71.yaml
+  accounts: 200
+  new_research_fits: 20
+  candidates:
+    inventory: []
+    signal: []
+    finance: []
+  production_promoted: false
+  frozen_strategy_changed: false
+  new_holdout_evaluations: 0
+liquidity_impact_iteration:
+  protocol: config/liquidity_impact_v72.yaml
+  accounts: 60
+  research_candidates: []
+  optimizer_eta_levels:
+  - 0
+  - 0.25
+  - 0.5
+  actual_execution_impact_coefficient: 0.5
+  new_holdout_evaluations: 0
+  frozen_strategy_changed: false
+  production_promoted: false
+forest_objective_iteration:
+  protocols:
+  - config/forest_objective_v73.yaml
+  - config/forest_objective_portfolio_v73.yaml
+  accounts: 80
+  new_research_fits: 60
+  research_candidates: []
+  combined_current_accounts: 340
+  combined_new_fits: 80
+  production_promoted: false
+  new_holdout_evaluations: 0
+  frozen_strategy_changed: false

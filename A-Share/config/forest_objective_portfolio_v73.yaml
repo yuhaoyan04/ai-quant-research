@@ -1,0 +1,51 @@
+version: forest_pool_target_and_signal_share_accounts_v73
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+new_fitting_enabled: false
+labels: [close5d, open5d]
+folds: [2020, 2021, 2022, 2023, 2024]
+fixed:
+  signal: defensive_lowbeta
+  direction: long
+  weights: minvar_turnover
+  names_total: 200
+  retain_multiple: 2
+  resize_band: 0.1
+  resize_basis: old_target
+  adv_floor_cny: 50000000
+  turnover_cost: 0.0015
+  beta_cap: 0.65
+  stock_cap: 0.03
+  cost_reference: actual_net
+  fit_pool: broad
+  target_recipe: median
+  model_share: 0.2
+variants:
+  control: {}
+  base_model: {model_share: 1.0}
+  rank20: {target_recipe: rank}
+  rank_model: {target_recipe: rank, model_share: 1.0}
+  liquid20: {fit_pool: liquid}
+  liquid_model: {fit_pool: liquid, model_share: 1.0}
+  liqrank20: {fit_pool: liquid, target_recipe: rank}
+  liqrank_model: {fit_pool: liquid, target_recipe: rank, model_share: 1.0}
+paired_reference:
+  base_model: control
+  rank20: control
+  rank_model: base_model
+  liquid20: control
+  liquid_model: base_model
+  liqrank20: liquid20
+  liqrank_model: liquid_model
+promotion_gate:
+  require_also_beats_original_control: true
+  min_paired_sharpe_wins_per_label: 4
+  min_median_sharpe_gain: 0.05
+  max_median_drawdown_increase: 0.01
+  max_worst_cagr_decrease: 0.01
+  min_mean_long_exposure: 0.90
+  require_every_account_audited: true
+  automatic_production_promotion: false
+fit_protocol: config/forest_objective_v73.yaml
+normalization_universe: fixed_broad_signal_day
+prediction_universe: unchanged_full_signal_day

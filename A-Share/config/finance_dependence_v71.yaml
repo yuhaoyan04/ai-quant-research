@@ -1,0 +1,49 @@
+version: financial_input_and_quality_prior_2x2_v71
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+new_fitting_enabled: true
+model_fitting_period: research_only
+labels: [close5d, open5d]
+folds: [2020, 2021, 2022, 2023, 2024]
+models: [rf, extratrees]
+training:
+  first: '2010-01-01'
+  cutoff: per_fold_january_1
+  label: median
+  x: rank
+  maturity_rule: known5_strictly_before_cutoff
+  sample_weight: equal_signal_date_then_equal_stock
+  parameters: exact_Data60_forest_recipe_except_parallel_thread_count
+  threads_per_fit: 8
+  search: false
+removed_columns:
+- earnings_yield_ttm
+- book_to_price_mrq
+- sales_yield_ttm
+- net_cashflow_yield_ttm
+- roe_proxy
+- net_margin_proxy
+- net_cashflow_margin_proxy
+- net_cashflow_to_earnings_proxy
+factorial_cases:
+  full_quality: {model_inputs: 61, quality_prior: true}
+  full_noquality: {model_inputs: 61, quality_prior: false}
+  price_quality: {model_inputs: 53, quality_prior: true}
+  price_noquality: {model_inputs: 53, quality_prior: false}
+portfolio:
+  parent: actual_net_v69
+  model_share: 0.2
+  quality_weight: 0.25_or_zero
+  volatility_weight: -0.25
+  beta_weight: -0.3
+  capital_cny: 100000000
+  sleeves: 5
+  names_per_sleeve: 200
+purpose:
+  - Separate financial information inside fitted forests from the explicit quality prior.
+  - Quantify sensitivity to the supplier financial PIT assumption; do not claim to verify it.
+  - Removing eight columns leaves all other preprocessing and labels unchanged.
+promotion:
+  reuse_thresholds: config/actual_inventory_v69.yaml
+  require_both_clocks_and_original_baseline: true
+  automatic_production_promotion: false

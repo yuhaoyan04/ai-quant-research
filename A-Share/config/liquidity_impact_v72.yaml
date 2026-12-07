@@ -1,0 +1,58 @@
+version: causal_tail_liquidity_and_convex_impact_v72
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+new_fitting_enabled: false
+labels: [close5d, open5d]
+folds: [2020, 2021, 2022, 2023, 2024]
+fixed:
+  signal: defensive_lowbeta
+  direction: long
+  weights: minvar_turnover
+  names_total: 200
+  retain_multiple: 2
+  resize_band: 0.1
+  resize_basis: old_target
+  adv_floor_cny: 50000000
+  turnover_cost: 0.0015
+  beta_cap: 0.65
+  stock_cap: 0.03
+  cost_reference: actual_net
+  optimizer_impact_eta: 0.0
+  impact_coefficient: 0.5
+  participation: 0.05
+variants:
+  control: {}
+  impact025: {optimizer_impact_eta: 0.25}
+  impact05: {optimizer_impact_eta: 0.5}
+  model_control: {signal: forest_rank}
+  model_impact025: {signal: forest_rank, optimizer_impact_eta: 0.25}
+  model_impact05: {signal: forest_rank, optimizer_impact_eta: 0.5}
+paired_reference:
+  impact025: control
+  impact05: control
+  model_control: control
+  model_impact025: model_control
+  model_impact05: model_control
+promotion_gate:
+  require_also_beats_original_control: true
+  min_paired_sharpe_wins_per_label: 4
+  min_median_sharpe_gain: 0.05
+  max_median_drawdown_increase: 0.01
+  max_worst_cagr_decrease: 0.01
+  min_mean_long_exposure: 0.90
+  require_every_account_audited: true
+  automatic_production_promotion: false
+liquidity:
+  execution_windows: match_each_clock
+  rolling_observed_sessions: 20
+  minimum_prior_observations: 5
+  current_window_allowed: false
+  fallback: known_prior_daily_ADV_divided_by_48
+  amount_floor_cny: 10000
+impact_objective: eta * prior_sigma * sqrt(sleeve_budget/estimated_window_amount) * abs(w-net_inventory_center)**1.5
+limitations:
+  - Estimated liquidity is a planning forecast; real five-minute fills remain unchanged.
+  - Opening uses prior first-five-minute turnover as an auction proxy, not tail turnover.
+  - First-five-minute capacity is not observed auction inventory.
+  - Costs for names outside the refreshed sleeve are conditional constants.
+  - Impact coefficient is an assumption; two declared levels are sensitivity cases, not a search.

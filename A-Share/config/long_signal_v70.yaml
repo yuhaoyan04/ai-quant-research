@@ -1,0 +1,64 @@
+version: fixed_forecast_and_economic_prior_ablation_v70
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+new_fitting_enabled: false
+labels: [close5d, open5d]
+folds: [2020, 2021, 2022, 2023, 2024]
+fixed:
+  signal: defensive_lowbeta
+  direction: long
+  weights: minvar_turnover
+  names_total: 200
+  retain_multiple: 2
+  resize_band: 0.1
+  resize_basis: old_target
+  adv_floor_cny: 50000000
+  turnover_cost: 0.0015
+  beta_cap: 0.65
+  stock_cap: 0.03
+  cost_reference: actual_net
+  model_source: forest
+  model_share: 0.2
+  disagreement_penalty: 0.0
+variants:
+  control: {}
+  prior_only: {model_share: 0.0}
+  model50: {model_share: 0.5}
+  model_only: {model_share: 1.0}
+  rf20: {model_source: rf}
+  et20: {model_source: extratrees}
+  xgb20: {model_source: xgb}
+  diverse20: {model_source: diverse}
+  disagreement20: {disagreement_penalty: 0.25}
+paired_reference:
+  prior_only: control
+  model50: control
+  model_only: control
+  rf20: control
+  et20: control
+  xgb20: control
+  diverse20: control
+  disagreement20: control
+promotion_gate:
+  require_also_beats_original_control: true
+  min_paired_sharpe_wins_per_label: 4
+  min_median_sharpe_gain: 0.05
+  max_median_drawdown_increase: 0.01
+  max_worst_cagr_decrease: 0.01
+  min_mean_long_exposure: 0.90
+  require_every_account_audited: true
+  automatic_production_promotion: false
+ensemble:
+  forest: [rf, extratrees]
+  diverse: [rf, extratrees, xgb, catboost, ridge]
+  weighting: fixed_equal_daily_symmetric_ranks
+prior:
+  normalized: 0.3125*quality - 0.3125*volatility - 0.375*beta
+  information: signal_day_only
+  directions: fixed_economic_prior_not_evaluation_IC
+limitations:
+  - All forecasts reuse maturity-purged Data60 fits, not new fitted models.
+  - Disagreement is a heuristic proxy, not calibrated predictive uncertainty.
+  - Actual-net cost optimizer is a conditional framework, not an adopted performance improvement.
+  - Candidate acceptance must beat both same-framework control and frozen original long baseline.
+  - Research dates have been repeatedly used; no independent generalization claim.
