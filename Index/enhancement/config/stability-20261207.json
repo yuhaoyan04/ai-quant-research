@@ -1,0 +1,39 @@
+{
+  "scope": "conditional_retrospective_research",
+  "stage": "fixed mechanism tests for stability, without searching for a target Sharpe",
+  "candidates": ["cost_reference", "smooth_calibrated_cost", "momentum_neutral_cost", "soft_risk_cost", "equal_four_cost", "online_four_cost"],
+  "rules": {
+    "cost_reference": {"aim": "tail", "calibrated": false},
+    "smooth_calibrated_cost": {"aim": "smooth", "calibrated": true},
+    "momentum_neutral_cost": {"aim": "smooth", "calibrated": true, "neutral": ["momentum"]},
+    "soft_risk_cost": {"aim": "smooth", "calibrated": true, "risk_penalty_bp": 3.0},
+    "equal_four_cost": {"aim": "equal_four", "calibrated": true},
+    "online_four_cost": {"aim": "online_four", "calibrated": true}
+  },
+  "control": "passive_weekly",
+  "selection": "maximum development-period active Sharpe, deterministic name tie break",
+  "development": ["2020-01-01", "2021-12-31"],
+  "diagnostics": ["2022-01-01", "2024-12-31"],
+  "all_diagnostic_years_previously_viewed": true,
+  "formal_trading_admission": false,
+  "holdout_accessed": false,
+  "new_independent_out_of_sample_claim": false,
+  "tail_threshold": 0.6,
+  "retention_bp": 3.0,
+  "capital_cny": 1000000000,
+  "score_lag_sessions": 2,
+  "risk_lag_sessions": 1,
+  "parameter_grid_search": false,
+  "online_stack": "nonnegative least squares of four frozen ranks versus five-session open-to-open return ranks; equally weighted completed cross sections, no hyperparameter search",
+  "online_label_cutoff": "available_date strictly before the previous-session risk date",
+  "research_seal_requirements": {
+    "pooled_active_sharpe_min": 2.0,
+    "all_diagnostic_year_net_excess_positive": true,
+    "pooled_net_excess_ci_low_positive": true,
+    "stress_active_sharpe_min": 1.5,
+    "latest_year_top_five_zeroed_excess_positive": true,
+    "incremental_holm_p_max": 0.05,
+    "independent_frozen_evaluation_passed": true
+  },
+  "formal_execution_gate_separate": true
+}
