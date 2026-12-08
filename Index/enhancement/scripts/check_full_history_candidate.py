@@ -31,7 +31,35 @@ def check(root,output):
     a=h.loc[h.observed_trade].copy().reset_index(drop=True)
     cols=['security_id','trade_date','instrument_id','open','high','low','close','volume','amount','observed_trade','trade_status','is_st']
     original=pd.read_parquet(SOURCE/'history.parquet',columns=cols).sort_values(['security_id','trade_date']).reset_index(drop=True)
-    pd.testing.assert_frame_equal(h[cols],original,check_exact=True);del original
+    status_meta=raw_meta.get('status_proofs_manifest_sha256')
+    calendar_rows=0;reconstructed_status_rows=0
+    if status_meta:
+        from audit_full_history import validate_files
+        proofs=root/'status_proofs';validate_files(proofs)
+        if digest(proofs/'manifest.json')!=status_meta:raise ValueError('Status evidence changed')
+        original_rows=h.loc[h.source_original_row,cols].copy().reset_index(drop=True)
+        original_rows['is_st']=h.loc[h.source_original_row,'reported_is_st'].to_numpy()
+        pd.testing.assert_frame_equal(original_rows,original,check_exact=True,check_dtype=False)
+        added=h.loc[~h.source_original_row].copy()
+        ledger=pd.read_csv(proofs/'verified_halt_days.csv');ledger['trade_date']=pd.to_datetime(ledger.trade_date)
+        actual=pd.MultiIndex.from_frame(added[['security_id','trade_date']])
+        expected=pd.MultiIndex.from_frame(ledger[['security_id','trade_date']])
+        if len(actual)!=len(expected) or not actual.isin(expected).all():raise ValueError('Calendar rows differ from proved halt days')
+        quote_cols=['open','high','low','close','pre_close','pct_chg','volume','amount','qfq_return_1d']
+        if not added[quote_cols].isna().all().all() or added.observed_trade.any() or not added.trade_status.eq(0).all():
+            raise ValueError('Synthetic quotes or executable halt rows')
+        scope=json.loads((proofs/'normal_status_scope.json').read_text())
+        if scope['classification']!='retrospectively_reconstructed_normal' or scope['original_point_in_time_receipt_proved']:
+            raise ValueError('Retrospective status provenance changed')
+        mask=h.exchange.eq('bj')&h.reported_is_st.isna()&h.trade_date.ge(pd.Timestamp('2021-11-15'))&h.trade_date.lt(pd.Timestamp('2025-01-01'))
+        if not h.loc[mask,'is_st'].eq(0).all() or not h.loc[mask,'status_provenance'].eq(scope['classification']).all():
+            raise ValueError('Invalid reconstructed BSE status')
+        pd.testing.assert_series_equal(h.loc[~mask,'is_st'],h.loc[~mask,'reported_is_st'],check_names=False)
+        calendar_rows=len(added);reconstructed_status_rows=int(mask.sum())
+        if calendar_rows!=raw_meta['calendar_only_rows'] or reconstructed_status_rows!=raw_meta['reconstructed_status_rows']:
+            raise ValueError('Status reconstruction count changed')
+    else:pd.testing.assert_frame_equal(h[cols],original,check_exact=True)
+    del original
     source_ids=pd.Index(h.security_id.unique());mapping={v:i for i,v in enumerate(source_ids)}
     hkeys=h.security_id.map(mapping).to_numpy(int)*width+h.session_id.to_numpy(int)
     if not (np.diff(hkeys)>0).all():raise ValueError('Ambiguous canonical history')
@@ -104,7 +132,8 @@ def check(root,output):
     receipt=dict(scope='all_repaired_native_history_and_derived_partitions',arithmetic_passed=True,rows=len(h),
         daily_rows=sum(x['rows'] for x in years),years=15,all_factors_checked=61,all_labels_checked=6,
         action_repairs=raw_meta['repair_count'],remaining_unknown_connections=int(a.qfq_status.eq('unconfirmed_action_break').sum()),
-        original_ohlcv_status_unchanged=True,independent_scale_max_error=log_error,
+        original_reported_ohlcv_status_unchanged=True,calendar_only_rows=calendar_rows,
+        reconstructed_status_rows=reconstructed_status_rows,independent_scale_max_error=log_error,
         global_complete_history_sealed=False,holdout_rows_decoded=0,new_fits=0,new_backtests=0,
         candidate_manifest_sha256=digest(root/'manifest.json'),source_code_sha256=digest(Path(__file__)))
     write(output/'summary.json',receipt);write(output/'manifest.json',dict(files={p.name:digest(p) for p in output.iterdir() if p.is_file()}))

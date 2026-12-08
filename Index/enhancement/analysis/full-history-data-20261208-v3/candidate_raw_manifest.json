@@ -1,0 +1,14 @@
+{
+  "scope": "all_native_history_with_validated_reference_repairs",
+  "rows": 13916396,
+  "history_sha256": "c8f85f78f174e48412ab7ee5c77242d550f1634c51fae42ba634fa5cbbb9ac7c",
+  "parent_release_sha256": "fb92ef581cc859f2c65acbef143bd21b7349c671ecfc11683988b6313844d83d",
+  "repair_audit_sha256": "c1bba0cf494a9acd1acc1dec8ca6d2edb8dfeb93e7adf99031d45c459da85f60",
+  "repair_count": 13598,
+  "status_proofs_manifest_sha256": "4500f055c65d73aaa1aeada1e883499e77971fe87c325524f846626ce4dc0985",
+  "calendar_only_rows": 88,
+  "reconstructed_status_rows": 137096,
+  "initial_seed_classification_corrected": true,
+  "originals_overwritten": false,
+  "holdout_accessed": false
+}

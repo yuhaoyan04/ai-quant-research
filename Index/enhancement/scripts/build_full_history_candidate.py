@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 
 from index_build.history_repair import rebuild_reference_chain
+from index_build.history_status import apply_historical_status
 from index_build.sources import digest
 from index_paths import WORKSPACE
 from build_clean_features import SOURCE,checked_release,write
@@ -24,7 +25,7 @@ def calendar():
     return pd.DatetimeIndex(pd.to_datetime(c.loc[c.is_open.astype(str).eq('1'),'cal_date'])).sort_values()
 
 
-def history(audit,output):
+def history(audit,output,status_proofs=None):
     if output.exists():raise ValueError('Use a new candidate output root')
     checked_release();validate_files(audit);output.mkdir(parents=True)
     patch=pd.read_parquet(audit/'validated_reference_repairs.parquet')
@@ -37,6 +38,13 @@ def history(audit,output):
     f.loc[positions,'pre_close']=patch.new_pre_close.to_numpy()
     f.loc[positions,'pct_chg']=patch.new_pct_chg.to_numpy()
     f.loc[positions,'action_evidence']=patch.kind.to_numpy()
+    if status_proofs:
+        from shutil import copytree
+        validate_files(status_proofs)
+        halt_days=pd.read_csv(status_proofs/'verified_halt_days.csv')
+        scope=json.loads((status_proofs/'normal_status_scope.json').read_text())
+        f=apply_historical_status(f,calendar(),halt_days,scope)
+        copytree(status_proofs,output/'status_proofs')
     f=rebuild_reference_chain(f)
     if f.trade_date.max()>=pd.Timestamp('2025-01-01'):raise ValueError('Reserved observations forbidden')
     f.to_parquet(output/'history.parquet',index=False)
@@ -44,6 +52,9 @@ def history(audit,output):
     write(output/'raw_manifest.json',dict(scope='all_native_history_with_validated_reference_repairs',rows=len(f),
         history_sha256=digest(output/'history.parquet'),parent_release_sha256=digest(SOURCE/'release.json'),
         repair_audit_sha256=digest(audit/'manifest.json'),repair_count=len(patch),
+        status_proofs_manifest_sha256=digest(status_proofs/'manifest.json') if status_proofs else None,
+        calendar_only_rows=int((~f.source_original_row).sum()) if status_proofs else 0,
+        reconstructed_status_rows=int(f.status_provenance.eq('retrospectively_reconstructed_normal').sum()) if status_proofs else 0,
         initial_seed_classification_corrected=True,originals_overwritten=False,holdout_accessed=False))
     write(output/'build_protocol.json',dict(source_sha256=digest(Path(__file__)),
         chain_sha256=digest(Path(__import__('index_build.history_repair',fromlist=['x']).__file__)),
@@ -63,7 +74,7 @@ def factors(output):
     for year in range(2010,2025):
         part=f.loc[f.trade_date.dt.year.eq(year)].sort_values(['trade_date','security_id'])
         old=pd.read_parquet(SOURCE/f'daily/year={year}/data.parquet',columns=['security_id','trade_date',*FACTORS])
-        aligned=part[['security_id','trade_date']].merge(old,on=['security_id','trade_date'],validate='one_to_one')
+        aligned=part[['security_id','trade_date']].merge(old,on=['security_id','trade_date'],how='left',validate='one_to_one')
         for name in FACTORS:
             changes.append(dict(year=year,factor=name,changed=int((~np.isclose(part[name],aligned[name],atol=1e-8,rtol=1e-6,equal_nan=True)).sum()),
                                 missing=int(part[name].isna().sum()),infinite=int(np.isinf(part[name]).sum())))
@@ -109,6 +120,7 @@ def labels(output):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--audit',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--status-proofs',type=Path)
     p.add_argument('--stage',choices=['history','factors','labels','all'],default='all');a=p.parse_args()
     for name in (['history','factors','labels'] if a.stage=='all' else [a.stage]):
-        history(a.audit,a.output) if name=='history' else globals()[name](a.output)
+        history(a.audit,a.output,a.status_proofs) if name=='history' else globals()[name](a.output)

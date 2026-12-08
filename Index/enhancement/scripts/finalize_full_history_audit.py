@@ -14,9 +14,9 @@ from build_clean_features import write
 from audit_full_history import validate_files
 
 
-def finalize(root,candidate,primary,output,activate):
+def finalize(root,candidate,primary,output,activate,row_name='row_audit-v6',independent_name='independent_candidate-v2'):
     if output.exists():raise ValueError('Use a new immutable public evidence directory')
-    row=root/'row_audit-v6';independent=root/'independent_candidate-v2';reserved=root/'reserved_metadata'
+    row=root/row_name;independent=root/independent_name;reserved=root/'reserved_metadata'
     for folder in [row,independent,primary,reserved]:validate_files(folder)
     arithmetic=json.loads((independent/'summary.json').read_text());inventory=json.loads((row/'summary.json').read_text())
     metadata=json.loads((reserved/'summary.json').read_text());levels=json.loads((primary/'summary.json').read_text())
@@ -24,6 +24,15 @@ def finalize(root,candidate,primary,output,activate):
     missing_status=status.is_st.isna().groupby(status.exchange).agg(['size','sum']).reset_index()
     missing_status.columns=['exchange','rows','missing_status_rows']
     inventory['missing_status_rows']=int(status.is_st.isna().sum())
+    native_missing_sessions=inventory['internal_missing_sessions']
+    calendar_only_rows=arithmetic.get('calendar_only_rows',0)
+    status_proofs=candidate/'status_proofs'
+    if status_proofs.exists():
+        validate_files(status_proofs)
+        halt_meta=json.loads((status_proofs/'summary.json').read_text())
+        if halt_meta['verified_missing_sessions']!=calendar_only_rows or halt_meta['unexplained_missing_sessions']!=0:
+            raise ValueError('Halt evidence and candidate differ')
+        inventory['internal_missing_sessions']=native_missing_sessions-calendar_only_rows
     if arithmetic['remaining_unknown_connections']!=inventory['remaining_unconfirmed']:raise ValueError('Repair candidate and audit differ')
     gate=full_history_decision(arithmetic,inventory,metadata)
     release=candidate/'release.json'
@@ -38,6 +47,10 @@ def finalize(root,candidate,primary,output,activate):
         production_approved=False,new_fits=0,new_backtests=0))
     output.mkdir(parents=True)
     missing_status.to_csv(output/'status_coverage.csv',index=False)
+    if status_proofs.exists():
+        (output/'status_proofs').mkdir()
+        for name in ['verified_halt_intervals.csv','verified_halt_days.csv','normal_status_scope.json','summary.json','scan_review.json']:
+            copy2(status_proofs/name,output/'status_proofs'/name)
     for name in ['native_inventory_by_year.csv','internal_session_gaps.csv','unresolved_by_year.csv','rights_formula_and_primary_proof.csv']:
         copy2(row/name,output/name)
     for name in ['summary.json','history_acceptance.json','daily_matrix_acceptance.json','index_wrapper.json']:
@@ -67,13 +80,21 @@ def finalize(root,candidate,primary,output,activate):
         unexpected_live_payload='Tencent historical endpoint probe returned no historical bars and a live quote section; rejected, never admitted to the dataset or strategy evaluation',
         ambiguous_schemas='31 ambiguous required rows remain rejected rather than choosing the closest reference',
         date_key_attempt='Rejected: string dates and Timestamp keys falsely appeared different; rerun after normalization, with regression test',
+        historical_bse_notice_query='Original codes returned empty lists; current normalized codes locate the archive, original PDF codes independently checked. Empty lists were not treated as proof of no event',
+        scanned_resumption_pdf='Tonghui original PDF has no text layer; two pages visually checked and transcription pinned to its SHA-256, not silently treated as an empty notice',
+        bse_status_reconstruction='Explicit first-market-warning report plus two issuer effective-date notices support retrospective classification only; original vendor nulls and lack of historical receipt proof preserved',
         reserved_history_panels_decoded=0,new_strategy_tests=0))
     summary=dict(scope='full_local_historical_stock_data_repair',first=inventory['first'],last=inventory['last'],
-        history_rows=inventory['rows'],daily_factor_label_rows=arithmetic['daily_rows'],securities=inventory['securities'],
+        history_rows=arithmetic['rows'],original_native_rows=inventory['rows'],
+        calendar_only_rows=calendar_only_rows,reconstructed_status_rows=arithmetic.get('reconstructed_status_rows',0),
+        reserved_corporate_event_metadata_inspected=status_proofs.exists(),
+        status_basis='retrospective reconstruction; original vendor nulls and no historical receipt proof retained' if status_proofs.exists() else 'native status with unresolved nulls',
+        daily_factor_label_rows=arithmetic['daily_rows'],securities=inventory['securities'],
         initial_unknown_connections=inventory['initial_unconfirmed'],validated_repairs=inventory['validated_repairs'],
         remaining_unknown_connections=arithmetic['remaining_unknown_connections'],
         first_observation_flags_corrected=inventory['initial_observations_misclassified_as_actions'],
-        internal_missing_sessions=inventory['internal_missing_sessions'],internal_gap_intervals=len(pd.read_csv(row/'internal_session_gaps.csv')),
+        internal_missing_sessions=inventory['internal_missing_sessions'],original_internal_missing_sessions=native_missing_sessions,
+        verified_halt_sessions=calendar_only_rows,internal_gap_intervals=len(pd.read_csv(row/'internal_session_gaps.csv')),
         source_instruments_absent_native=inventory['source_instruments_absent_native'],
         missing_historical_st_status_rows=inventory['missing_status_rows'],
         all_native_factors_rebuilt_and_checked=61,all_native_label_columns_rebuilt_and_checked=6,
@@ -103,4 +124,6 @@ def finalize(root,candidate,primary,output,activate):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for name in ['root','candidate','primary','output']:p.add_argument('--'+name,type=Path,required=True)
-    p.add_argument('--activate',action='store_true');a=p.parse_args();finalize(a.root,a.candidate,a.primary,a.output,a.activate)
+    p.add_argument('--row-name',default='row_audit-v6');p.add_argument('--independent-name',default='independent_candidate-v2')
+    p.add_argument('--activate',action='store_true');a=p.parse_args()
+    finalize(a.root,a.candidate,a.primary,a.output,a.activate,a.row_name,a.independent_name)

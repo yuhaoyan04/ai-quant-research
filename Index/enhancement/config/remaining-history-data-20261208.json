@@ -1,0 +1,13 @@
+{
+  "scope": "remaining_full_history_evidence_repair_data_only",
+  "parent_candidate": "full-history-candidate-20261208-v2",
+  "end_exclusive": "2025-01-01",
+  "preserve_originals": true,
+  "halt_rows": "Only exact issuer halt/resumption intervals; no invented quotes, returns or executions",
+  "status_reconstruction": "BSE 2021-11-15..2024-12-31 only, using explicit market-wide first-warning reporting corroborated by issuer notices; keep reported_is_st and retrospective provenance",
+  "status_is_original_pit_receipt": false,
+  "rights_proofs": "Allow separately dated original issuer share-base and final-allocation notices, all dated on or before the event date; reject cancelled notices",
+  "model_fitting_enabled": false,
+  "performance_evaluation_enabled": false,
+  "final_test_access_authorized": false
+}

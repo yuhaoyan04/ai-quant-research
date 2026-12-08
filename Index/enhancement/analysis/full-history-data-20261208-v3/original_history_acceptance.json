@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "rows": 13916308,
+  "observed_rows": 13379303,
+  "linked_rows": 13359730,
+  "dated_terms_checked": 41923,
+  "ordinary_open_gaps_preserved": 215165,
+  "unproved_links": 0,
+  "max_independent_log_error": 1.8107737531636303e-12,
+  "holdout_rows_decoded": 0,
+  "financial_pit": "ASSUMPTION_not_independently_proved"
+}

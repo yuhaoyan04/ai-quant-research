@@ -1,0 +1,14 @@
+{
+  "verified_halt_intervals": 13,
+  "verified_missing_sessions": 88,
+  "unexplained_missing_sessions": 0,
+  "observed_quotes_created": 0,
+  "final_strategy_test_access_authorized": false,
+  "status_classification": "retrospectively_reconstructed_normal",
+  "formal_trading_admission": false,
+  "new_fits": 0,
+  "new_backtests": 0,
+  "reserved_market_panels_decoded": 0,
+  "issuer_evidence_manifest_sha256": "7a4722efced45a48eed081f8b7a63dfc11ec27f7b57f5883efd3ec589d27484f",
+  "implementation_sha256": "af6268dc6733e14947e827c40687bce29cd2baa68c832856b944b468fb2dd56a"
+}

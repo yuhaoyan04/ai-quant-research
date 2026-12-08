@@ -1,0 +1,21 @@
+{
+  "scope": "all_repaired_native_history_and_derived_partitions",
+  "arithmetic_passed": true,
+  "rows": 13916396,
+  "daily_rows": 12448181,
+  "years": 15,
+  "all_factors_checked": 61,
+  "all_labels_checked": 6,
+  "action_repairs": 13598,
+  "remaining_unknown_connections": 333,
+  "original_reported_ohlcv_status_unchanged": true,
+  "calendar_only_rows": 88,
+  "reconstructed_status_rows": 137096,
+  "independent_scale_max_error": 1.8107737531636303e-12,
+  "global_complete_history_sealed": false,
+  "holdout_rows_decoded": 0,
+  "new_fits": 0,
+  "new_backtests": 0,
+  "candidate_manifest_sha256": "8dedf9fb0092ab193b95afab10d0ac15bf5fcd6dd50d6739f413907c9aab18a1",
+  "source_code_sha256": "1dcb0932e557c376ccc42ae41b443fad5bd791310132386399340f5f9911f7c9"
+}

@@ -149,15 +149,15 @@ def main():
         'data-integrity','data-integrity-price-risk','native-execution-data-audit','native-development-evaluation')]
     for folder in ['csi1000-clean-data-seal-20261208-v2','csi1000-native-development-20261208-v2']:
         inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'enhancement/analysis'/folder).rglob('*')) if p.is_file()]
-    inputs += ['FULL_HISTORY_DATA.md','enhancement/config/full-history-data-20261208.json']
-    for name in ['history_quality','history_repair','history_seal','history_keys','history_terms']:
+    inputs += ['FULL_HISTORY_DATA.md','enhancement/config/full-history-data-20261208.json','enhancement/config/history-scan-review-20261208.json','enhancement/config/remaining-history-data-20261208.json']
+    for name in ['history_quality','history_repair','history_seal','history_keys','history_terms','history_status']:
         inputs += [f'replication/src/index_build/{name}.py',f'replication/tests/test_{name}.py']
     inputs += [f'enhancement/scripts/{name}.py' for name in (
         'collect_full_history_evidence','audit_full_history','build_full_history_candidate','check_full_history_candidate',
         'collect_reference_crosschecks','catalog_primary_references','audit_reserved_file_metadata','audit_reserved_keys',
         'collect_rights_result_proofs','merge_history_repairs','finalize_full_history_audit','check_full_history_evidence',
-        'audit_native_foundation','reproduce_full_history_data')]
-    inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'enhancement/analysis/full-history-data-20261208-v2').rglob('*')) if p.is_file()]
+        'audit_native_foundation','reproduce_full_history_data','collect_remaining_history_notices','audit_history_status_proofs')]
+    inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'enhancement/analysis/full-history-data-20261208-v3').rglob('*')) if p.is_file()]
     digests = {}
     for name in inputs:
         with (ROOT / name).open("rb") as file:

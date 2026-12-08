@@ -11,7 +11,7 @@ from index_build.sources import digest
 from index_paths import INDEX,ENHANCEMENT
 
 
-ROOT=ENHANCEMENT/'analysis/full-history-data-20261208-v2'
+ROOT=ENHANCEMENT/'analysis/full-history-data-20261208-v3'
 
 
 def verify(root):
@@ -22,9 +22,10 @@ def verify(root):
     if not arithmetic['arithmetic_passed'] or arithmetic['all_factors_checked']!=61 or arithmetic['all_labels_checked']!=6:
         raise ValueError('Incomplete independent arithmetic coverage')
     annual=[json.loads((root/f'independent_candidate/year-{y}.json').read_text()) for y in range(2010,2025)]
-    if sum(r['rows'] for r in annual)!=12448093 or any(r['status']!='PASS' or len(r['factor_max_errors'])!=61 or len(r['finite_labels'])!=6 for r in annual):
+    calendar_rows=summary.get('calendar_only_rows',0)
+    if sum(r['rows'] for r in annual)!=12448093+calendar_rows or any(r['status']!='PASS' or len(r['factor_max_errors'])!=61 or len(r['finite_labels'])!=6 for r in annual):
         raise ValueError('Missing annual factor or label checks')
-    if summary['history_rows']!=13916308 or summary['validated_repairs']+summary['remaining_unknown_connections']!=summary['initial_unknown_connections']:
+    if summary['history_rows']!=13916308+calendar_rows or summary['validated_repairs']+summary['remaining_unknown_connections']!=summary['initial_unknown_connections']:
         raise ValueError('Incomplete full-history accounting')
     remaining=pd.read_csv(root/'remaining_connections.csv')
     if remaining.duplicated(['security_id','trade_date']).any() or len(remaining)!=summary['remaining_unknown_connections']:
@@ -32,11 +33,35 @@ def verify(root):
     byyear=pd.read_csv(root/'unresolved_by_year.csv')
     if byyear.rows.sum()!=len(remaining):raise ValueError('Unresolved count differs from annual inventory')
     gaps=pd.read_csv(root/'internal_session_gaps.csv')
-    if gaps.missing_sessions.sum()!=summary['internal_missing_sessions']:raise ValueError('Missing session accounting changed')
+    if gaps.missing_sessions.sum()!=summary['internal_missing_sessions']+calendar_rows:raise ValueError('Missing session accounting changed')
+    if calendar_rows:
+        intervals=pd.read_csv(root/'status_proofs/verified_halt_intervals.csv')
+        halt=pd.read_csv(root/'status_proofs/verified_halt_days.csv')
+        if len(halt)!=calendar_rows or halt.duplicated(['security_id','trade_date']).any() or not halt.evidence_verified.all():
+            raise ValueError('Proved halt ledger changed')
+        if halt.observed_quote.any() or halt.execution_allowed.any() or intervals.missing_sessions.sum()!=len(halt):
+            raise ValueError('Halt days became observations or executions')
+        expected=[]
+        # Rebuild each missing-day count from the recorded interval boundaries.
+        for gap in gaps.itertuples(index=False):
+            proof=intervals.loc[intervals.security_id.eq(gap.security_id)&intervals.resume.eq(gap.trade_date)]
+            if len(proof)!=1 or int(proof.missing_sessions.item())!=int(gap.missing_sessions):
+                raise ValueError('Missing interval not covered exactly once')
+            selected=halt.loc[halt.security_id.eq(gap.security_id)&halt.trade_date.ge(proof.first_missing.item())&halt.trade_date.lt(gap.trade_date)]
+            if len(selected)!=int(gap.missing_sessions):raise ValueError('Halt ledger does not match interval')
+            expected.extend(selected.index)
+        if sorted(expected)!=list(range(len(halt))):raise ValueError('Unexpected halt ledger days')
+        scope=json.loads((root/'status_proofs/normal_status_scope.json').read_text())
+        if scope['classification']!='retrospectively_reconstructed_normal' or scope['original_point_in_time_receipt_proved'] or scope['formal_trading_admission']:
+            raise ValueError('Reconstructed status upgraded to original point-in-time proof')
+        if scope['start']!='2021-11-15' or scope['end_exclusive']!='2025-01-01' or scope['first_warning_effective']!='2025-05-06':
+            raise ValueError('Risk-warning reconstruction escaped its historical scope')
+        if len(scope['warning_notices'])!=2 or any(r['effective_date']!='2025-05-06' for r in scope['warning_notices']):
+            raise ValueError('First-warning issuer evidence changed')
     status=pd.read_csv(root/'status_coverage.csv')
     if status.missing_status_rows.sum()!=summary['missing_historical_st_status_rows']:raise ValueError('Status gaps changed')
     native=pd.read_csv(root/'native_inventory_by_year.csv')
-    if native.rows.sum()!=summary['history_rows'] or set(native.year)!=set(range(2006,2025)):raise ValueError('Native history range incomplete')
+    if native.rows.sum()+calendar_rows!=summary['history_rows'] or set(native.year)!=set(range(2006,2025)):raise ValueError('Native history range incomplete')
     levels=pd.read_csv(root/'explicit_primary_reference_levels.csv')
     if len(levels[['instrument_id','trade_date']].drop_duplicates())!=summary['primary_reference_levels_separate_from_entitlements']:
         raise ValueError('Primary reference count changed')
@@ -52,8 +77,9 @@ def verify(root):
     gate=full_history_decision(arithmetic,inventory,reserved)
     if gate!=json.loads((root/'decision.json').read_text()):raise ValueError('Full-history gate does not match the evidence')
     stage=json.loads((ENHANCEMENT/'config/research-stage.json').read_text())
-    if stage['full_history_evidence_sha256']!=digest(root/'manifest.json') or INDEX/stage['full_history_evidence_bundle']!=root:
-        raise ValueError('Active full-history evidence changed')
+    if root.resolve()==ROOT.resolve():
+        if stage['full_history_evidence_sha256']!=digest(root/'manifest.json') or (INDEX/stage['full_history_evidence_bundle']).resolve()!=root.resolve():
+            raise ValueError('Active full-history evidence changed')
     if stage['test_access_authorized'] or not stage['test_data_remain_sealed']:raise ValueError('Final-test gate changed')
     if any(summary[k]!=0 for k in ['new_fits','new_backtests','reserved_strategy_outcomes_evaluated']):raise ValueError('Data-only scope changed')
     print('All historical years, native formulas, repair accounting, unresolved rows and separate full-history gate verified')
