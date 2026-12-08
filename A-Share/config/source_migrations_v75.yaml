@@ -1,0 +1,13 @@
+version: explicit_historical_source_locations_v75
+scope: Python source only; never redirect market data or result payloads
+migrations:
+- path: scripts/run_current_research.py
+  legacy_sha256: edf45b9c665457fb07b0684a4aeaa7ac642f73f09c1b335bf91dd6d0781bdaa3
+  archive: scripts/legacy/v74/run_current_research.py
+  reason: Bug fix to the active entry/checksum verifier; preserve exact historical
+    source bytes.
+- path: scripts/seal_account_risk_v74.py
+  legacy_sha256: bf89f5bc5c8281438e3ce6622e0f0bbdb7e75493b60050d302e3eb077c45930b
+  archive: scripts/legacy/v74/seal_account_risk_v74.py
+  reason: Bug fix to the active entry/checksum verifier; preserve exact historical
+    source bytes.

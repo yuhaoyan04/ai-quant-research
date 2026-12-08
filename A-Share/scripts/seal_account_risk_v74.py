@@ -14,20 +14,18 @@ def read(path):return json.loads(Path(path).read_text())
 
 
 def verify():
-    r=read(BASE/'delivery_release.json')
-    def check(item):
-        name,sha=item
-        assert digest(ROOT/name)==sha,name
-    with ThreadPoolExecutor(max_workers=12) as pool:list(pool.map(check,r['files'].items()))
+    from quant_research.strict_integrity import verify_release
     current=yaml.safe_load((ROOT/'config/current_research.yaml').read_text())
-    if current.get('delivery_release')==str((BASE/'delivery_release.json').relative_to(ROOT)):
-        for live,archive in r['publication'].items():assert digest(ROOT/live)==digest(ROOT/archive),live
-    print('Verified:50 audited account-risk controls; concise accepted strategy; no new reserved-period evaluation.',flush=True)
+    active=current.get('delivery_release')==str((BASE/'delivery_release.json').relative_to(ROOT))
+    result=verify_release(ROOT,BASE/'delivery_release.json',check_live=active)
+    print('Verified historical v74 release with explicit checksum checks:',result,flush=True)
 
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--verify',action='store_true');args=p.parse_args()
     if args.verify or (BASE/'delivery_release.json').exists():verify();return
+    import sys
+    if sys.flags.optimize:raise RuntimeError('Legacy sealing cannot run with disabled assertions; use the current strict audit.')
     snapshot=Path(read(BASE/'active_snapshot.json')['path']);plan=read(snapshot/'experiment_plan.json')
     accepted=read(snapshot/'analysis/acceptance.json');pub=read(BASE/'publication_evidence.json')
     assert accepted['accounts']==50 and accepted['all_audited'] and accepted['all_long_only']

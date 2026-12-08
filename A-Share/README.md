@@ -2,7 +2,7 @@
 
 当前策略：[PROJECT.md](PROJECT.md)；带预渲染公式和内嵌图表的阅读版：[docs/PROJECT.html](docs/PROJECT.html)。正文只维护已确定方案，不追加实验日志。活动设置以`config/current_research.yaml`的`selected_strategy`为准。
 
-当前为Data60的61因子、RankX、RF/ExtraTrees、质量/低风险混合评分、1亿元只多五袖、原价权益账本。2010–2024用于研究，2006–2009仅预热。2025–2026已按冻结方案验证并归档，本轮不新增评估；历史已查看，不能再声称独立未见验证。只多偏好也不是事前择优证明。
+当前先审核数据与代码闭环，暂停真实模型拟合、策略搜索和回测；活动入口拒绝fit/execution请求。原策略保持Data60的61因子、RankX、RF/ExtraTrees、质量/低风险混合评分、1亿元只多五袖、原价权益账本。2010–2024用于研究，2006–2009仅预热。2025–2026已按冻结方案验证并归档，本轮不新增评估；历史已查看，不能再声称独立未见验证。只多偏好也不是事前择优证明。
 
 ## 环境与测试
 
@@ -20,11 +20,21 @@ PYTHONPATH=src:scripts PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q
 
 ```bash
 export PYTHONPATH=src:scripts
-python scripts/run_account_risk_v74.py --phase audit
-python scripts/run_final_evaluation_v66.py --verify
+python scripts/run_current_research.py --phase audit
+python scripts/verify_historical_release_v75.py --manifest data/processed/a_share_final_holdout_v66/delivery_release.json
 ```
 
-完成封板的入口只核验，不覆盖旧结果或重跑测试。新研究按独立协议、预先声明对照、全部账户审核的流程进行，证据位于`data/processed/a_share_account_risk_v74/`；未达升级门槛不替换当前策略，不写入主报告。旧实验保存在各版本不可变快照，代码保留用于核验，不能将历史候选当当前配置。
+完成封板的入口只核验，不覆盖旧结果或重跑测试。新研究按独立协议、预先声明对照、全部账户审核的流程进行，证据位于`data/processed/a_share_data_integrity_v75/`；未达升级门槛不替换当前策略，不写入主报告。旧实验保存在各版本不可变快照，代码保留用于核验，不能将历史候选当当前配置。
+
+无需本地行情即可执行合成数据闭环：
+
+```bash
+PYTHONPATH=src:scripts python scripts/demo_data_contract_v75.py --output /tmp/a-share-data-demo
+# 故意改坏标签，下列命令必须以非零状态退出：
+PYTHONPATH=src:scripts python scripts/demo_data_contract_v75.py --output /tmp/a-share-data-demo-bad --corrupt-label
+```
+
+该样例只验证公司行动尺度、61因子、六标签及截面处理，不训练研究模型、不产生收益成绩。旧源码按原哈希保存在`scripts/legacy/v74/`，不是活动入口；`config/source_migrations_v75.yaml`只允许历史Python源码定位，不允许重定向数据或账本。当前审核使用显式异常，`python -O`不能跳过校验。历史成绩与新审核分别封板。
 
 关键资产：`a_share_audited_research_v60/`为原价、因子和标签，`a_share_end_to_end_v60/`为训练链，`a_share_final_holdout_v66/`为四组已冻结历史验证。均位于本地`data/processed/`。
 
@@ -32,7 +42,7 @@ python scripts/run_final_evaluation_v66.py --verify
 
 ```bash
 npm install --prefix /tmp/quant-report-math markdown-it markdown-it-texmath katex
-python scripts/publish_current_strategy_v74.py
+python scripts/run_data_integrity_v75.py --phase publication
 python scripts/export_public_project.py --destination /tmp/a-share-public
 ```
 

@@ -32,6 +32,13 @@ def main():
     p.add_argument("--workers", type=int, default=48)
     a = p.parse_args()
     current = yaml.safe_load((ROOT / "config/current_research.yaml").read_text())
+    active=current.get('active_research_entry')
+    if active in {'scripts/run_data_integrity_v75.py','scripts/run_account_risk_v74.py'}:
+        allowed={'data','audit','analysis','all'} if active.endswith('v75.py') else {'execution','audit','analysis','all'}
+        if a.phase not in allowed:
+            p.error('The active data-audit chain does not enable fitting or strategy evaluation')
+        subprocess.run([sys.executable,str(ROOT/active),'--phase',a.phase,'--workers',str(a.workers)],cwd=ROOT,check=True)
+        return
     if current.get("active_research_entry") in {"scripts/run_strategy_research_v64.py", "scripts/run_strategy_research_v65.py"}:
         if a.phase not in {"data", "prepare", "fit", "execution", "audit", "analysis", "all"}:
             p.error("Active strategy study supports data/prepare/fit/execution/audit/analysis/all")

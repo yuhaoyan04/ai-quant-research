@@ -1,0 +1,18 @@
+version: data_and_trustworthy_research_loop_v75
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+model_fitting_enabled: false
+performance_evaluation_enabled: false
+strategy_changes_enabled: false
+parent_delivery: data/processed/a_share_account_risk_v74/delivery_release.json
+source_migrations: config/source_migrations_v75.yaml
+daily: data/processed/a_share_audited_research_v60
+matrices: data/processed/a_share_end_to_end_v60/inputs
+minute_parent: data/processed/a_share_research_20060104_20261125_v1/five_minute
+output: data/processed/a_share_data_integrity_v75
+stages: [integrity, daily, matrices, labels, minute_sources, contracts]
+financial_pit: ASSUMPTION_vendor_available_date_not_independently_proved
+unconfirmed_actions: Explicit_segment_breaks_not_synthetic_distributions
+minute_volume_tolerance: Diagnostic_only_unless_invalid_units_or_fields
+minute_semantics: Full_raw_partition_inventory_plus_selected_effective_conflict_checks
+scope: Arithmetic_alignment_provenance_and_failure_detection_not_alpha_or_deployment_certification
