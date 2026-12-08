@@ -6,8 +6,8 @@
   "test_data_remain_sealed": true,
   "test_access_authorized": false,
   "independent_evaluation_required_after_freeze": true,
-  "evidence_bundle": "enhancement/analysis/csi1000-development-evidence-v3",
-  "evidence_manifest_sha256": "2e4d4095f99a750179b215ebbfe0ce439ac224e4e3410c18582cdf7fb2004c75",
+  "evidence_bundle": "enhancement/analysis/csi1000-native-development-20261208-v2",
+  "evidence_manifest_sha256": "8a07497d92feb0746eb4d8eab93570f01007de159407eaa232319b5a68c9598e",
   "active_development_years": [
     2020,
     2021,
@@ -19,8 +19,35 @@
     2025,
     2026
   ],
-  "latest_user_constraint": "Keep iterating in development; do not open reserved outcomes until development acceptance passes",
+  "latest_user_constraint": "Seal data and frozen order coverage first; final strategy testing remains gated",
   "supersedes_active_status_of": "frozen-stability-challenger-20261207.json",
   "old_candidate_protocol_retained_as_history": true,
-  "formal_trading_admission": false
+  "formal_trading_admission": false,
+  "data_state": "SEALED_CONDITIONAL_DEVELOPMENT_INPUTS_2020_2024",
+  "data_evidence_bundle": "enhancement/analysis/csi1000-clean-data-seal-20261208-v2",
+  "data_evidence_sha256": "65cb518dbc4b86e16f9dfa7def5a8bf8eff4387a7312692ee2b53b12b95dc907",
+  "current_data_component_manifests": {
+    "features": "4fefeebb9b2b46d2a6da6f80d510211de7c22ff6198dc3654b0a8baf4e19c7e0",
+    "risk": "18ef6e60e5f8b23c6b63334f5baf0954c70f9253ad30b596ded4a5db683ee00d",
+    "benchmark": "64f7cece7be9877de6abe6d3aeca7ea4d9736186ea647cb41626c4e84a50ef15",
+    "portfolio": "a4e7c96a82b273a0878aedd2e8638e14caf5f7660308e6d266a8a3489416fac0"
+  },
+  "current_version_strategy_performance_evaluated": true,
+  "old_strategy_evidence_is_legacy": true,
+  "final_test_gate": {
+    "data_release_passed": true,
+    "current_version_development_passed": false,
+    "frozen_development_orders_passed": true,
+    "may_prepare_final_test_protocol": false,
+    "test_data_remain_sealed": true,
+    "test_access_authorized": false,
+    "blocking_reasons": [
+      "current data version strategy acceptance failed"
+    ]
+  },
+  "current_development_bundle": "enhancement/analysis/csi1000-native-development-20261208-v2",
+  "current_development_manifest_sha256": "8a07497d92feb0746eb4d8eab93570f01007de159407eaa232319b5a68c9598e",
+  "current_version_development_passed": false,
+  "legacy_strategy_evidence_bundle": "enhancement/analysis/csi1000-development-evidence-v3",
+  "legacy_strategy_evidence_manifest_sha256": "2e4d4095f99a750179b215ebbfe0ce439ac224e4e3410c18582cdf7fb2004c75"
 }

@@ -1,0 +1,33 @@
+{
+  "scope": "public_native_data_seal_evidence",
+  "holdout_accessed": false,
+  "files": {
+    "summary.json": "4aad5d37342e8b7f4abed679c825bf2343970ac1a0af06250c6138cff8ec5472",
+    "final_test_gate.json": "ef945feb916c12d4dd140bde7ec8e929722d4323064811a20f04914124bfeafb",
+    "revision_history.json": "2ee4c68213a485ba3b6f8b0a7c8302f83b305932184e85762d21292cbf240705",
+    "execution/annual_fit_audit.csv": "27244757c243c8146592c7f948d31a3736f099493fd81a54528604a3d6c63301",
+    "execution/execution_input_block_examples.csv": "6ccf499a2621e5389e9c7401eb8f66ace53aaf79b86992cc3cca91d6822b1abe",
+    "execution/receipt.json": "b295a46637ea8bf944995e21dcc4549ee55495e7997335feeef459668843e366",
+    "execution/prediction_audit.csv": "632e883019e23db31093dab7d030a5b320b2ba5170e4e04c0f469a5ef25fa639",
+    "execution/protocol.json": "baa4adea093fb9ac2b5a662e15d489e8ea4620f69775e0de535626d30ea60b04",
+    "execution/target_audit.csv": "04b10078f9104d5ab8c7be6452d11f58b051bc938a821c76995dc6ab4ba50acd",
+    "execution/source_manifest.json": "f3e7f59a884e0784df9898db37791d37d0f74335f08b3c7947c38b4008103af3",
+    "execution/valuation_coverage.csv": "b6537c31e70ed34d7ee882dd20e41428263e55749ea89ee2e99ec4b6e97d6b28",
+    "static/training_cutoff_audit.csv": "54a154a41682203ef5cf32cc07d31db44a95576d6d7fb25f634b36cc745f3670",
+    "static/portfolio_market_quote_audit.csv": "f04af8a4eea698e98d527e6bd5b9d358e7b326cf5d4447d6f11c60b3c70f0dbb",
+    "static/features_missing_label_reasons.csv": "83f2602283ba3b2fb2d773ea03ea04c3392ab9b6f1fcc06d6ce2223d53c9b9bf",
+    "static/manifest.json": "7f8496be896728e7c1f0d391d6c59895e2690b07298f8db396bb1e5e5ab4e7ce",
+    "static/native_rank_audit.csv": "65bd5316c3867e404acc9bdc1feb08c891df69626fac7096f0c9697a84500a0e",
+    "static/features_label_audit.csv": "4980bd7187bc3406272a4651076fe2105bcdc22db44ddc4130c546cd99b5d981",
+    "static/benchmark_legacy_weight_difference.csv": "6ed585e6e391549b33c78389e3ddc5539aadafd98d28058b57f974e7eaf10b6f",
+    "static/receipt.json": "de328d8063e0d076d7ad78c729726559d62250f3296a1cce703818a03be4b961",
+    "static/independent_label_audit.csv": "077a9f256b78cfd97dc7233903b835b7882d993e9e1255a95e84d4700133ce5e",
+    "static/recovered_security_examples.csv": "68c9a9cc4f9731f50cfabf8d442ad9e6db0fd231909cd1382941c5c761542c8f",
+    "static/risk_input_quality.csv": "e4ffd34e87b9c417d9ea5467aee9f23f1dd46e7992f2d576f31ac9cc70793185",
+    "static/features_cross_year_audit.csv": "c8a069e4e7d7adcd276bece3729bd175f262658bb55606cb42091e351b13a9f6",
+    "static/portfolio_coverage.csv": "53a2b6bc717080c86c00b1c0b9db58456b2e7b97c78c1cb6d4688deac382a092",
+    "static/risk_clock_audit.csv": "e100478fa27b05b888d853f64c8a90caee32decef6a90aebf369b9edd58d8fe6",
+    "models/open_fit_protocol.json": "e66f8d53eec39f0836df3b55e0787d7ff314fc34ca135e9e958893c63b224efc",
+    "models/close_fit_protocol.json": "883c9f80d2beec2738ee27de7f637df08bd5c1e5cbd0f947b86a3b63770378ef"
+  }
+}

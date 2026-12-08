@@ -95,8 +95,12 @@ def main():
         stage_path=ENHANCEMENT/'config/research-stage.json'
         if stage_path.is_file() and root.resolve()==(ENHANCEMENT/'analysis/csi1000-development-evidence-v3').resolve():
             stage=json.loads(stage_path.read_text())
-            assert stage['evidence_manifest_sha256']==digest(root/'manifest.json')
-            assert all(stage[key]==value for key,value in decision.items())
+            if stage.get('old_strategy_evidence_is_legacy'):
+                assert stage['legacy_strategy_evidence_manifest_sha256']==digest(root/'manifest.json')
+                assert stage['test_data_remain_sealed'] and not stage['test_access_authorized']
+            else:
+                assert stage['evidence_manifest_sha256']==digest(root/'manifest.json')
+                assert all(stage[key]==value for key,value in decision.items())
         assert set(accepted.strategy)==set(daily.strategy)-{'passive_weekly'}
         pooled=pd.read_csv(root/'metrics.csv').query("window == 'diagnostic_2022_2024'").set_index('strategy')
         stress=pd.read_csv(root/'all_stress_metrics.csv').query("window == 'diagnostic_2022_2024'").set_index('strategy')

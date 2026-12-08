@@ -1,0 +1,11 @@
+{
+  "data_release_passed": true,
+  "current_version_development_passed": false,
+  "frozen_development_orders_passed": true,
+  "may_prepare_final_test_protocol": false,
+  "test_data_remain_sealed": true,
+  "test_access_authorized": false,
+  "blocking_reasons": [
+    "development acceptance missing or based on a different data version"
+  ]
+}

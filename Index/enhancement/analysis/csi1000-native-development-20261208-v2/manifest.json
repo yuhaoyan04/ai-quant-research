@@ -1,0 +1,18 @@
+{
+  "scope": "public_native_development_results",
+  "holdout_accessed": false,
+  "files": {
+    "summary.json": "fce4edc7c3ef0add9e25dc0d05adc75be8dd0a2be2c47c2a1016fbe83abf95c6",
+    "stress_current_daily.csv": "cc661d6b3e4c1fceae9edc97c527aa12d1e0e0c10276f1ab39e772d476034d90",
+    "metrics.csv": "49c4cf3b0b894eb72e66c1b5af62934b25cd12575da7178a5cea2435b5c049e1",
+    "official_metrics.csv": "5b0ab36a99f3a05058d21008b11d598877aca9565528a9146a138a6a70969097",
+    "current_daily.csv": "ad2d468986c456aec457ee0dce127bef81cf37dc831b260fbba85c4a8115dba8",
+    "decision.json": "6ccdcec454231038297dde3737fe510e98cf046fb66d6e8006cb2482e6eb53c2",
+    "incremental_previous.csv": "21f1df7f15a72ba955e0c3d7b9f470472e0301ceb55f751811a7b789f1cd85d8",
+    "final_test_gate.json": "cf7220d39dacec5e8d900f90f6de46e039239245f93cc44121d9a1d2157eb909",
+    "incremental_old.csv": "86b52da24323bd2ae8a8914ec4df120b9158d0bbf1cfb596c30b47df8c817c05",
+    "protocol.json": "03bfb12b86e2d176fb9304e5cc3c6bbf3d5e3727818f49d5dca236721624e9b0",
+    "stress_metrics.csv": "db07549ed31c8c168bacfe58652e72bab2f26edc5eba180a662fbb0e9cd00d12",
+    "acceptance.csv": "2f14e2f3a3336fbe70173a71f13a2b34ad435759fa1737354531da16fba83fbe"
+  }
+}

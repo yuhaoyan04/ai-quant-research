@@ -1,0 +1,64 @@
+{
+  "scope": "conditional_native_development_evaluation",
+  "data_seal_required": true,
+  "development_only": true,
+  "first": "2020-01-02",
+  "last": "2024-12-31",
+  "primary_window": [
+    "2022-01-01",
+    "2024-12-31"
+  ],
+  "selection": "maximum 2020-2021 active Sharpe within the eight frozen native candidates; deterministic name tie break",
+  "current_candidates": [
+    "open_ridge_static",
+    "open_ridge_rolling",
+    "open_hgb_static",
+    "open_hgb_rolling",
+    "close_ridge_static",
+    "close_ridge_rolling",
+    "close_hgb_static",
+    "close_hgb_rolling"
+  ],
+  "legacy_candidates_retained": 36,
+  "legacy_candidates_eligible_for_final_test": false,
+  "holm_family_total": 44,
+  "comparisons": [
+    "passive_weekly",
+    "official",
+    "cost_reference",
+    "smooth_calibrated_cost"
+  ],
+  "legacy_return_streams": "previously published development results retained for cumulative exploratory comparisons; not new-version admissible strategies",
+  "source_release": "native_v60",
+  "financial_style_used": false,
+  "parameter_search": false,
+  "stress": {
+    "half_spread_bp": 6,
+    "impact_coefficient": 1.0,
+    "frozen_targets": true
+  },
+  "acceptance": {
+    "pooled_active_sharpe_min": 2.0,
+    "all_diagnostic_year_net_excess_positive": true,
+    "pooled_net_excess_ci_low_positive": true,
+    "stress_active_sharpe_min": 1.5,
+    "latest_year_top_five_zeroed_excess_positive": true,
+    "incremental_holm_p_max": 0.05,
+    "independent_frozen_evaluation_passed": true
+  },
+  "current_data_version_binding_required": true,
+  "holdout_accessed": false,
+  "test_data_remain_sealed": true,
+  "pristine_independent_holdout_claim": false,
+  "formal_trading_admission": false,
+  "spec_sha256": "d014976fa4d743d6aea6c458adf0b229a55ed1bde2a0c28cc018574011b4d752",
+  "data_release_sha256": "f837a44825a82e316b98440a8aaffdb7057e97b56ca020dfedf006d5267766e0",
+  "frozen_orders_receipt_sha256": "b295a46637ea8bf944995e21dcc4549ee55495e7997335feeef459668843e366",
+  "implementation_sha256": "14bdafcf90cc7875b56b327842e14645ab2d74ad4eec442fcc8d9a4f58a6d6d6",
+  "data_component_manifests": {
+    "features": "4fefeebb9b2b46d2a6da6f80d510211de7c22ff6198dc3654b0a8baf4e19c7e0",
+    "risk": "18ef6e60e5f8b23c6b63334f5baf0954c70f9253ad30b596ded4a5db683ee00d",
+    "benchmark": "64f7cece7be9877de6abe6d3aeca7ea4d9736186ea647cb41626c4e84a50ef15",
+    "portfolio": "a4e7c96a82b273a0878aedd2e8638e14caf5f7660308e6d266a8a3489416fac0"
+  }
+}

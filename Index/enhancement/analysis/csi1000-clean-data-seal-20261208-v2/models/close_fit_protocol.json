@@ -1,0 +1,52 @@
+{
+  "spec_sha256": "1b6b7edc4960c239e71d993901cd9b92185a54991588fba1bb2f017ea54a4c35",
+  "dataset_manifest_sha256": "4fefeebb9b2b46d2a6da6f80d510211de7c22ff6198dc3654b0a8baf4e19c7e0",
+  "prepared_manifest_sha256": "4fefeebb9b2b46d2a6da6f80d510211de7c22ff6198dc3654b0a8baf4e19c7e0",
+  "native_v60_inputs": true,
+  "label_target": "close",
+  "runner_sha256": "c69c6fe45228761b47402beda7ac6753292cc854ed387d2bd6fecf5d7ec2245d",
+  "code_sha256": {
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/replication/src/index_build/training_clock.py": "8febc0c812a4dabeafdd723b0af00102b30d90285399728756da61603609f7ab",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/replication/src/index_build/signal_transforms.py": "3d3dae920f06726842598c5bba37c1ceef180ac6cb3b07b40c6a05fd390985e1",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/replication/src/index_build/online_blend.py": "13a22a331fc0633d48107cb9192d895c524ad733662bb9471431da576aaaf060"
+  },
+  "model_settings": {
+    "features": [
+      "momentum_5d",
+      "momentum_20d",
+      "momentum_60d",
+      "momentum_120d",
+      "momentum_252d_skip21d",
+      "momentum_accel_20_60d",
+      "volatility_20d",
+      "volatility_60d",
+      "downside_volatility_60d",
+      "market_beta_60d",
+      "market_residual_vol_60d",
+      "max_return_20d",
+      "amihud_20d",
+      "amount_mean_20d",
+      "turnover_surprise_20d",
+      "reversal_overnight_1d",
+      "reversal_intraday_1d",
+      "momentum_quality_60d"
+    ],
+    "label": "rank of audited total-return open(t+2) to open(t+7), available on t+8",
+    "training_universe": "historical all-market seasoned feature cohorts, including subsequent delistings; never future index membership",
+    "feature_preprocessing": "reuse verified daily rankX transformed before new forward-label filtering",
+    "fit_schedule": "Jan 1 of each order year; static reuses Jan 1 2020 model, rolling uses previous three calendar years",
+    "weights": "each completed daily cross section has equal total training weight",
+    "ridge_penalty_per_unit_weight": 0.01,
+    "hgb": {
+      "max_iter": 100,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 512,
+      "max_bins": 128,
+      "learning_rate": 0.05,
+      "l2_regularization": 1.0,
+      "early_stopping": false,
+      "random_state": 852
+    }
+  },
+  "holdout_accessed": false
+}

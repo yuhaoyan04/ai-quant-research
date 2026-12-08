@@ -152,9 +152,26 @@ def build():
     names={r['strategy'] for r in development['acceptance']}
     if names!=set(development['labels']):raise ValueError('Every development candidate needs a display label')
     if development['stage']['test_access_authorized']:raise ValueError('This dashboard expects sealed development research')
+    clean_root=INDEX/'enhancement/analysis/csi1000-clean-data-seal-20261208-v2'
+    native_root='enhancement/analysis/csi1000-native-development-20261208-v2'
+    clean_data=json.loads((clean_root/'summary.json').read_text())
+    native_summary=json.loads((INDEX/native_root/'summary.json').read_text())
+    native={
+        'summary':native_summary,
+        'metrics':[{**{k:r[k] for k in ['window','strategy']},**{k:float(r[k]) for k in metric_fields}}
+                   for r in read(f'{native_root}/metrics.csv') if r['strategy'] in native_summary['current_candidates']],
+        'stress':[{**{k:r[k] for k in ['window','strategy']},**{k:float(r[k]) for k in metric_fields}}
+                   for r in read(f'{native_root}/stress_metrics.csv') if r['strategy'] in native_summary['current_candidates']],
+        'acceptance':[r for r in read(f'{native_root}/acceptance.csv') if r['strategy'] in native_summary['current_candidates']],
+        'labels':{f'{target}_{model}_{mode}':f'{target.title()} {model.upper() if model=="hgb" else "Ridge"} {"静态" if mode=="static" else "滚动"}'
+                  for target in ['open','close'] for model in ['ridge','hgb'] for mode in ['static','rolling']},
+    }
+    assert clean_data['research_data_sealed'] and len(native['acceptance'])==8
+    assert native_summary['data_component_manifests']==clean_data['data_component_manifests']
     return {"replication": replication, "enhancement": enhancement, "readiness": readiness,
             "timing": timing["lags"], "uncertainty": uncertainty, 'retrospective': retrospective,
-            'targeted': targeted, 'stability':stability,'development':development}
+            'targeted': targeted, 'stability':stability,'development':development,
+            'clean_data':clean_data,'native':native}
 
 
 if __name__ == "__main__":

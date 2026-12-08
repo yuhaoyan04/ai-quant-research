@@ -1,0 +1,38 @@
+{
+  "scope": "static_conditional_research_input_release",
+  "research_inputs_sealed": true,
+  "formal_trading_admission": false,
+  "production_approved": false,
+  "holdout_accessed": false,
+  "strategy_outcomes_read": false,
+  "test_data_remain_sealed": true,
+  "source_release_sha256": "fb92ef581cc859f2c65acbef143bd21b7349c671ecfc11683988b6313844d83d",
+  "component_manifests": {
+    "features": "4fefeebb9b2b46d2a6da6f80d510211de7c22ff6198dc3654b0a8baf4e19c7e0",
+    "risk": "18ef6e60e5f8b23c6b63334f5baf0954c70f9253ad30b596ded4a5db683ee00d",
+    "benchmark": "64f7cece7be9877de6abe6d3aeca7ea4d9736186ea647cb41626c4e84a50ef15",
+    "portfolio": "a4e7c96a82b273a0878aedd2e8638e14caf5f7660308e6d266a8a3489416fac0"
+  },
+  "feature_rows": 7186183,
+  "paired_labels": 7129366,
+  "factor_count": 25,
+  "minimum_factor_eigenvalue": 3.755127471909528e-20,
+  "risk_stock_rows": 6500650,
+  "target_stock_rows": 257000,
+  "unverified_required_benchmark_prices": 0,
+  "minimum_feature_coverage": 0.959,
+  "source_unconfirmed_connections_retained": 13931,
+  "value_style_excluded_for_missing_PIT_proof": true,
+  "legacy_results_are_current_validation": false,
+  "fresh_models_required": true,
+  "frozen_strategy_valuation_coverage_verified": false,
+  "final_strategy_test_allowed": false,
+  "remaining_before_final_strategy_test": [
+    "retrain on this sealed version",
+    "verify frozen orders and carried-position valuations",
+    "pass development strategy acceptance",
+    "freeze final protocol and follow reserved-period access policy"
+  ],
+  "source_accounting_basis": "Dated issuer-corroborated reference-return reinvestment proxy; physical entitlements/rights subscription are not synthesized from reference-price ratios.",
+  "checker_sha256": "a7726cfea6d0674f60d9cd95889ad3889488c6ea6a95e3c462b79195005fee08"
+}

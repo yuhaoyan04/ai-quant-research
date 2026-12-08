@@ -17,6 +17,7 @@ from index_build.sources import digest
 from index_build.online_blend import open_horizon_return
 from index_build.signal_transforms import centered_ranks
 from index_build.training_clock import training_mask,verified_price_history
+from index_build.data_release import require_native_release
 from enhancement_families import active_weights,exposures_capped
 from index_paths import INDEX,ENHANCEMENT
 
@@ -115,13 +116,20 @@ def prepare(output):
         source_sha256=sources,files={p.name:digest(p) for p in sorted(output.glob('*')) if p.is_file()}))
 
 
-def fit(dataset,inputs,output,spec):
+def fit(dataset,inputs,output,spec,target='open'):
     if output.exists():raise ValueError('Use a new model/input directory')
-    output.mkdir(parents=True);m=source_manifest();d=json.loads((dataset/'manifest.json').read_text())
+    d=json.loads((dataset/'manifest.json').read_text());native=d.get('feature_value_source')=='native_v60'
+    if target!='open' and not native:raise ValueError('Close labels require the sealed native paired-label dataset')
+    if native:
+        require_native_release(dataset,inputs)
+    m=None if native else source_manifest()
+    output.mkdir(parents=True)
     if d['holdout_accessed']:raise ValueError('Test data are forbidden')
     for name,expected in d['files'].items():
         if digest(dataset/name)!=expected:raise ValueError(f'Changed training cache {name}')
     cfg=json.loads(spec.read_text());parent=json.loads((inputs/'manifest.json').read_text())
+    if native and any(parent.get(key)!=d.get(key) for key in ['source_release_sha256','raw_source_manifest_sha256']):
+        raise ValueError('Native features, risk and execution inputs must use one release')
     if cfg['open_aligned_models']['features']!=FEATURES:raise ValueError('Configured feature order differs')
     events=pd.read_csv(dataset/'price_link_events.csv')
     price_calendar=pd.read_csv(dataset/'price_calendar.csv').trade_date.to_numpy()
@@ -130,7 +138,8 @@ def fit(dataset,inputs,output,spec):
         if digest(inputs/name)!=expected:raise ValueError(f'Changed research cache {name}')
         if name!='contexts.parquet':copy2(inputs/name,output/name)
     write(output/'fit_protocol.json',dict(spec_sha256=digest(spec),dataset_manifest_sha256=digest(dataset/'manifest.json'),
-        prepared_manifest_sha256=digest(PREPARED/'manifest.json'),runner_sha256=digest(Path(__file__)),
+        prepared_manifest_sha256=digest(dataset/'manifest.json') if native else digest(PREPARED/'manifest.json'),
+        native_v60_inputs=native,label_target=target,runner_sha256=digest(Path(__file__)),
         code_sha256={str(path):digest(path) for path in [
             Path(__import__('index_build.training_clock',fromlist=['x']).__file__),
             Path(__import__('index_build.signal_transforms',fromlist=['x']).__file__),
@@ -143,8 +152,9 @@ def fit(dataset,inputs,output,spec):
     for year in range(2020,2025):
         cutoff=f'{year}-01-01';past=pd.concat([train[y] for y in range(year-3,year)],ignore_index=True)
         mask=training_mask(past.trade_date,past.label_known_date,past.available_date,past.entry_date,cutoff)
-        mask &= past.rank_label.notna().to_numpy()
-        sample=past.loc[mask];x=sample[FEATURES].to_numpy(dtype=float);y=sample.rank_label.to_numpy()
+        target_column='rank_label' if target=='open' else 'rank_close_label'
+        mask &= past[target_column].notna().to_numpy()
+        sample=past.loc[mask];x=sample[FEATURES].to_numpy(dtype=float);y=sample[target_column].to_numpy()
         weight=sample.trade_date.map(1/sample.groupby('trade_date').size()).to_numpy()
         models={'ridge':Ridge(alpha=cfg['open_aligned_models']['ridge_penalty_per_unit_weight']*weight.sum()),
                 'hgb':HistGradientBoostingRegressor(**cfg['open_aligned_models']['hgb'])}
@@ -152,25 +162,26 @@ def fit(dataset,inputs,output,spec):
             for name,model in models.items():
                 model.fit(x,y,sample_weight=weight)
                 if year==2020:static[name]=model
-                target=output/'models'/f'{name}-{year}.joblib';joblib.dump(model,target)
+                model_path=output/'models'/f'{name}-{year}.joblib';joblib.dump(model,model_path)
                 fit_audit.append(dict(model=name,fit_date=cutoff,first_feature=sample.trade_date.min(),
                     last_feature=sample.trade_date.max(),last_label_known=sample.label_known_date.max(),
                     last_feature_available=sample.available_date.max(),rows=len(sample),
-                    dates=int(sample.trade_date.nunique()),securities=int(sample.security_id.nunique()),model_sha256=digest(target)))
+                    dates=int(sample.trade_date.nunique()),securities=int(sample.security_id.nunique()),model_sha256=digest(model_path)))
                 print(f'Fitted {name} at {cutoff}: {len(sample):,} rows, last label known {sample.label_known_date.max()}',flush=True)
         requests=coverage.loc[coverage.trade_date.str.startswith(str(year))]
         feature_parts=[]
         for signal_year in sorted(requests.signal_date.str[:4].unique()):
-            path=feature_path(m,int(signal_year))
-            stamps=[pd.Timestamp(s).date() for s in requests.signal_date if s.startswith(signal_year)]
+            path=dataset/f'{signal_year}.parquet' if native else feature_path(m,int(signal_year))
+            stamps=[s if native else pd.Timestamp(s).date() for s in requests.signal_date if s.startswith(signal_year)]
             feature_parts.append(pd.read_parquet(path,columns=['security_id','trade_date','available_date',*FEATURES],
                                                  filters=[('trade_date','in',stamps)]))
         features=pd.concat(feature_parts,ignore_index=True)
         features['trade_date']=features.trade_date.astype(str);features['available_date']=features.available_date.astype(str)
-        verified=verified_price_history(features.security_id,features.trade_date,events,price_calendar,252)
-        features=features.loc[verified].copy()
-        ranks=features.groupby('trade_date')[FEATURES].rank(pct=True)
-        features[FEATURES]=2*(ranks-ranks.groupby(features.trade_date).transform('mean'))
+        if not native:
+            verified=verified_price_history(features.security_id,features.trade_date,events,price_calendar,252)
+            features=features.loc[verified].copy()
+            ranks=features.groupby('trade_date')[FEATURES].rank(pct=True)
+            features[FEATURES]=2*(ranks-ranks.groupby(features.trade_date).transform('mean'))
         for request in requests.itertuples(index=False):
             f=features.loc[features.trade_date.eq(request.signal_date)].set_index('security_id',verify_integrity=True)
             f=f.loc[f.available_date.lt(request.trade_date)]
@@ -195,13 +206,13 @@ def fit(dataset,inputs,output,spec):
         before=history[max(earlier)].reindex(q.index).fillna(0) if earlier else q
         smooth=(q.to_numpy()+before.to_numpy())/2;history.setdefault(week,q)
         b=f.benchmark_weight.to_numpy();g=f.industry.to_numpy();h=g[:,None]==np.unique(g);beta=f.raw_beta.to_numpy()
-        ready=(coverage.loc[coverage.trade_date.eq(day),'minimum_score_coverage'].item()>=.8
+        ready=(coverage.loc[coverage.trade_date.eq(day),'minimum_feature_coverage' if native else 'minimum_score_coverage'].item()>=.8
                and np.isfinite(forecasts[day]).mean().min()>=.8)
         for i,name in enumerate(q.columns):
             value=smooth[:,i];tail=np.sign(value)*np.maximum(np.abs(value)-.6,0.)
             aim=exposures_capped(active_weights(tail,b,g),h,beta) if ready else np.zeros(len(b))
-            f[f'aim_open_{name}']=aim
-            if name.endswith('rolling'):
+            f[f'aim_{target}_{name}']=aim
+            if name.endswith('rolling') and not native:
                 f[f'aim_ensemble_open_{name}']=exposures_capped((f.aim_equal_four.to_numpy()+aim)/2,h,beta)
         panels.append(f)
     pd.concat(panels,ignore_index=True).to_parquet(output/'contexts.parquet',index=False)
@@ -209,7 +220,7 @@ def fit(dataset,inputs,output,spec):
     pd.DataFrame(prediction_audit).to_csv(output/'prediction_audit.csv',index=False)
     copy2(dataset/'label_audit.csv',output/'open_label_audit.csv')
     model_hashes={str(p.relative_to(output)):digest(p) for p in (output/'models').glob('*')}
-    write(output/'manifest.json',{**parent,'scope':'open_lag2_annual_price_models','holdout_accessed':False,
+    write(output/'manifest.json',{**parent,'scope':f'{target}_lag2_annual_price_models','label_target':target,'holdout_accessed':False,
         'parent_manifest_sha256':digest(inputs/'manifest.json'),'training_dataset_sha256':digest(dataset/'manifest.json'),
         'models':model_hashes,'files':{p.name:digest(p) for p in sorted(output.glob('*')) if p.is_file()}})
 
@@ -217,6 +228,6 @@ def fit(dataset,inputs,output,spec):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--prepare',action='store_true')
     p.add_argument('--dataset',type=Path);p.add_argument('--inputs',type=Path);p.add_argument('--spec',type=Path)
-    p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    p.add_argument('--output',type=Path,required=True);p.add_argument('--target',choices=['open','close'],default='open');a=p.parse_args()
     if a.prepare:prepare(a.output)
-    else:fit(a.dataset,a.inputs,a.output,a.spec)
+    else:fit(a.dataset,a.inputs,a.output,a.spec,a.target)

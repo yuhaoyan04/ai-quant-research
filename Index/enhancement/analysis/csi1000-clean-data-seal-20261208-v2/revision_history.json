@@ -1,0 +1,27 @@
+{
+  "data_contract_commit": "397c838",
+  "financial_exclusion_commit": "568c2c3",
+  "model_coverage_plan_commit": "338c2ae",
+  "strategy_performance_inspected_before_revisions": false,
+  "native_source_restores_600387": true,
+  "old_download_truncated_at_rows": 2000,
+  "previous_rank_values_not_reused": true,
+  "year_boundary_fixed_without_reading_2025_prices": true,
+  "rejected_model_attempts": [
+    "open-models",
+    "close-models"
+  ],
+  "rejected_model_reason": "label name shadowed by model path; invalid manifests; rejected before coverage replay",
+  "accepted_models": [
+    "open-models-v2",
+    "close-models-v2"
+  ],
+  "rejected_reference_attempts": [
+    "benchmark: metadata hash key mismatch",
+    "benchmark-v2: missing temporary-event capture date"
+  ],
+  "accepted_reference": "benchmark-v3",
+  "old_financial_risk_retained_as_unsealed_control": "risk",
+  "accepted_price_risk": "risk-v2",
+  "original_data_overwritten": false
+}

@@ -1,0 +1,13 @@
+{
+  "scope": "development_data_coverage_only",
+  "holdout_accessed": false,
+  "files": {
+    "annual_fit_audit.csv": "27244757c243c8146592c7f948d31a3736f099493fd81a54528604a3d6c63301",
+    "receipt.json": "b295a46637ea8bf944995e21dcc4549ee55495e7997335feeef459668843e366",
+    "prediction_audit.csv": "632e883019e23db31093dab7d030a5b320b2ba5170e4e04c0f469a5ef25fa639",
+    "protocol.json": "baa4adea093fb9ac2b5a662e15d489e8ea4620f69775e0de535626d30ea60b04",
+    "target_audit.csv": "04b10078f9104d5ab8c7be6452d11f58b051bc938a821c76995dc6ab4ba50acd",
+    "valuation_coverage.csv": "b6537c31e70ed34d7ee882dd20e41428263e55749ea89ee2e99ec4b6e97d6b28",
+    "frozen_targets.parquet": "7505f744bdfc6b61bedda9e467d647852f4befd7d4f5d749359d5e31998e14b7"
+  }
+}

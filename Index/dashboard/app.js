@@ -42,12 +42,44 @@ function render(data) {
   const baseline = current.replication.find((r) => r.variant === "rule_inferred_early");
   const stable = data.stability;
   const dev=data.development;
+  const native=data.native,clean=data.clean_data;
+  const nativeBest=native.metrics.find((r)=>r.window==="diagnostic_2022_2024" && r.strategy===native.summary.exploratory_best_main);
   const chosen=dev.metrics.filter((r)=>r.window==="diagnostic_2022_2024")
     .sort((a,b)=>b.active_sharpe-a.active_sharpe || a.strategy.localeCompare(b.strategy))[0];
   const passed=dev.acceptance.filter((r)=>r.historical_checks_passed==="True").length;
   node("headline").innerHTML = block("中证1000 · 长期年化跟踪误差", pct(baseline.annual_tracking_error), "含两处日期规则推断 · 2014-10-31 至 2026-11-25") +
-    block("开发期最高点估计 · 主动 Sharpe", chosen.active_sharpe.toFixed(3), "2022–2024 · 全部五年仅 1.760 · 条件研究") +
-    block("开发验收 · 测试保持封存", passed+" / "+dev.acceptance.length, "增量检验未通过 · 未开放2025–2026测试收益",true);
+    block("同版开发最高点 · 主动 Sharpe", nativeBest.active_sharpe.toFixed(3), "2022–2024诊断值 · 条件研究 · 旧版2.288已归档") +
+    block("开发验收 · 测试保持封存", native.summary.passing_candidates.length+" / 8", "数据与冻结持仓已通过 · 策略尚未达标",true);
+
+  function showNative() {
+    const window=node("native-window").value;
+    const stress=node("native-cost").value==="stress";
+    const rows=(stress?native.stress:native.metrics).filter((r)=>r.window===window);
+    node("native-results").innerHTML=table(["方案","年化净超额","主动 Sharpe","年化 TE","年化费用"],
+      rows.map((r)=>row(native.labels[r.strategy]+(r.strategy===native.summary.selected_on_development?" · 事前规则所选":""),
+        [pct(r.geometric_net_excess),r.active_sharpe.toFixed(3),pct(r.tracking_error),pct(r.annual_cost_fraction)])));
+  }
+  node("native-window").addEventListener("change",showNative);
+  node("native-cost").addEventListener("change",showNative);showNative();
+  const nativeSelector=node("native-candidate");
+  Object.entries(native.labels).forEach(([id,label])=>nativeSelector.add(new Option(label,id)));
+  nativeSelector.value=native.summary.selected_on_development;
+  function showNativeGate() {
+    const r=native.acceptance.find((x)=>x.strategy===nativeSelector.value);
+    const checks={pooled_ir:"三年主动 Sharpe ≥2",positive_years:"2022／2023／2024净超额均为正",
+      positive_pooled_ci:"三年净超额区间下界为正",cost_stress:"固定目标成本压力",latest_top5:"最近一年极值敏感性",
+      incremental_old:"对原成本策略正增量且 Holm p≤0.05",incremental_previous:"对平滑校准策略正增量且 Holm p≤0.05"};
+    node("native-gate").innerHTML=table(["同版开发门槛",native.labels[r.strategy]],
+      Object.entries(checks).map(([key,label])=>row(label,[r[key]==="True"?"通过":"未通过"])));
+  }
+  nativeSelector.addEventListener("change",showNativeGate);showNativeGate();
+  node("clean-data").innerHTML=table(["数据层级","核验结果"],[
+    row("统一数据源",["v60 原生X/Y、F/D、Beta、流动性与基准行情"]),
+    row("X / 配对标签 / 风险记录",[[clean.feature_rows,clean.paired_labels,clean.risk_stock_rows].map((x)=>x.toLocaleString()).join(" / ")]),
+    row("冻结配置、拟合与估值",["8种主动＋被动；20次拟合；每种1212日；未核验持仓报价数0"]),
+    row("条件研究数据封板",["已通过 · 2020–2024；原始待核验连接保留，不伪造Y或成交"]),
+    row("同版策略 / 最终测试",["0/8通过；44个累计探索比较；2025–2026测试继续封存"]),
+    row("正式实盘证据",["单独验收；事后篮子、权益再投资代理与ADV容量近似继续披露"])]);
 
   function showDevelopment() {
     const family=node("development-family").value,window=node("development-window").value;
@@ -70,7 +102,7 @@ function render(data) {
       '<p class="note">累计36个候选校正后的 p 值：'+
       (r.old_holm_p!=="" && Number.isFinite(Number(r.old_holm_p))?Number(r.old_holm_p).toFixed(3):"不适用")+' / '+
       (r.previous_holm_p!=="" && Number.isFinite(Number(r.previous_holm_p))?Number(r.previous_holm_p).toFixed(3):"不适用")+
-      '。开发未通过则测试保持封存；通过后还需冻结协议并验证。当前没有候选通过全部开发条件。</p>';
+      '。这是旧数据36候选档案，不具备新版最终测试准入资格；当前累计44个比较见上方同版验收。</p>';
   }
   node("development-family").addEventListener("change",showDevelopment);
   node("development-window").addEventListener("change",showDevelopment);

@@ -1,0 +1,19 @@
+{
+  "scope": "public_derived_data_integrity_evidence",
+  "holdout_accessed": false,
+  "files": {
+    "training_cutoff_audit.csv": "54a154a41682203ef5cf32cc07d31db44a95576d6d7fb25f634b36cc745f3670",
+    "portfolio_market_quote_audit.csv": "f04af8a4eea698e98d527e6bd5b9d358e7b326cf5d4447d6f11c60b3c70f0dbb",
+    "features_missing_label_reasons.csv": "83f2602283ba3b2fb2d773ea03ea04c3392ab9b6f1fcc06d6ce2223d53c9b9bf",
+    "native_rank_audit.csv": "65bd5316c3867e404acc9bdc1feb08c891df69626fac7096f0c9697a84500a0e",
+    "features_label_audit.csv": "4980bd7187bc3406272a4651076fe2105bcdc22db44ddc4130c546cd99b5d981",
+    "benchmark_legacy_weight_difference.csv": "6ed585e6e391549b33c78389e3ddc5539aadafd98d28058b57f974e7eaf10b6f",
+    "receipt.json": "de328d8063e0d076d7ad78c729726559d62250f3296a1cce703818a03be4b961",
+    "independent_label_audit.csv": "077a9f256b78cfd97dc7233903b835b7882d993e9e1255a95e84d4700133ce5e",
+    "recovered_security_examples.csv": "68c9a9cc4f9731f50cfabf8d442ad9e6db0fd231909cd1382941c5c761542c8f",
+    "risk_input_quality.csv": "e4ffd34e87b9c417d9ea5467aee9f23f1dd46e7992f2d576f31ac9cc70793185",
+    "features_cross_year_audit.csv": "c8a069e4e7d7adcd276bece3729bd175f262658bb55606cb42091e351b13a9f6",
+    "portfolio_coverage.csv": "53a2b6bc717080c86c00b1c0b9db58456b2e7b97c78c1cb6d4688deac382a092",
+    "risk_clock_audit.csv": "e100478fa27b05b888d853f64c8a90caee32decef6a90aebf369b9edd58d8fe6"
+  }
+}

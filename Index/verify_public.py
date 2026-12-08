@@ -49,6 +49,8 @@ def main():
     run([sys.executable, 'enhancement/scripts/check_targeted_results.py'], cwd=ROOT, check=True, env=env)
     run([sys.executable, 'enhancement/scripts/check_stability_results.py'], cwd=ROOT, check=True, env=env)
     run([sys.executable, 'enhancement/scripts/check_development_results.py'], cwd=ROOT, check=True, env=env)
+    run([sys.executable, 'enhancement/scripts/check_clean_evidence.py'], cwd=ROOT, check=True, env=env)
+    run([sys.executable, 'enhancement/scripts/check_native_development.py'], cwd=ROOT, check=True, env=env)
     inputs = [
         "requirements.lock", "PROJECT.md", "TECHNICAL_DESIGN.md", "DATA_ADMISSION.md", "dashboard/evidence.json",
         'RETROSPECTIVE_RESEARCH.md', 'AGENTS.md', 'VALIDATION.md',
@@ -133,6 +135,19 @@ def main():
     inputs += [p.relative_to(ROOT).as_posix() for p in sorted(
         (ROOT/'enhancement/analysis/csi1000-development-evidence-v3').rglob('*')) if p.is_file()]
     inputs += [f'enhancement/figures/development_{name}.png' for name in ('all_candidates','mechanisms')]
+    inputs += ['DATA_RELEASE.md','README.md','enhancement/figures/native_development.png',
+               'dashboard/native_development.png','replication/tests/test_native_fit_targets.py']
+    for name in ['clean_inputs','data_release']:
+        inputs += [f'replication/src/index_build/{name}.py',f'replication/tests/test_{name}.py']
+    inputs += [f'enhancement/scripts/{name}.py' for name in (
+        'build_clean_features','build_clean_risk','build_clean_benchmark','bind_clean_inputs',
+        'check_clean_data','audit_clean_execution_data','export_execution_input_blocks',
+        'finalize_clean_data','check_clean_evidence','reproduce_clean_data',
+        'evaluate_clean_development','finalize_clean_development','check_native_development','render_native_development')]
+    inputs += [f'enhancement/config/{name}-20261208.json' for name in (
+        'data-integrity','data-integrity-price-risk','native-execution-data-audit','native-development-evaluation')]
+    for folder in ['csi1000-clean-data-seal-20261208-v2','csi1000-native-development-20261208-v2']:
+        inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'enhancement/analysis'/folder).rglob('*')) if p.is_file()]
     digests = {}
     for name in inputs:
         with (ROOT / name).open("rb") as file:

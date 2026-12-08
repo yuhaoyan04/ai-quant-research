@@ -5,7 +5,7 @@
 
 一个项目覆盖历史指数复现、独立指数编制和指数增强。先复现可核验的被动基线，再比较信号、风险模型、配权、执行和成本。
 
-中证1000在 2014-10-31 至 2026-11-25 的 2,933 个日收益上，仅用日期一致的新增证据，年化 TE 降至 **0.1471%**，63 日峰值 **0.5103%**；另含两处退出日期的规则推断后为 **0.1326%、0.3631%**。增强最新一轮新增 23 个候选，累计保留 36 个：三年主动 Sharpe 最高 **2.288**、年化净超额 **+1.724%**，但全部五年仅 **1.760**，增量检验仍未通过，**开发验收 0/36**。测试期保持封存，研究尚未封板；严格历史交易准入继续单独验收。
+中证1000在 2014-10-31 至 2026-11-25 的 2,933 个日收益上，仅用日期一致的新增证据，年化 TE 降至 **0.1471%**，63 日峰值 **0.5103%**；另含两处退出日期的规则推断后为 **0.1326%、0.3631%**。本轮统一 v60 原生 X/Y、风险、流动性和基准，**2020–2024 条件研究数据已封板**，八种冻结配置均通过持仓数据核验。重训后八个方案的三年主动 Sharpe 最高 **1.826**，开发验收 **0/8**；最终测试仍封存。旧版 2.288 已归档，不能替代当前数据的结果。正式历史交易准入继续单独验收。
 
 **面试展示路径。** 先看报告的指数误差修复，再在看板切换 2024 年和不同费率，最后用公开验证命令复跑合成账户。技术选型表可追到风险对照、成交假设和逐周回执实现。
 
@@ -14,7 +14,8 @@
 | 模块 | 入口 |
 | --- | --- |
 | 统一研究报告 | [PROJECT.md](PROJECT.md) |
-| 最新：开盘标签、数据质量与配权迭代 | [23 个新增候选、累计 36 个验收与测试门禁](DEVELOPMENT_RESEARCH.md) |
+| 最新：同版数据封板与八个开发方案 | [数据修复、逐步算法与当前验收](DATA_RELEASE.md) |
+| 旧版：开盘标签、数据质量与配权迭代 | [23 个新增候选、累计 36 个验收与测试门禁](DEVELOPMENT_RESEARCH.md) |
 | 上轮：分数融合与稳定性验收 | [八个候选、滚动结果与未封板原因](STABILITY_RESEARCH.md) |
 | 上轮：早期换样补证、平滑与因果风险校准 | [设置、七个候选、反证与复跑命令](TARGETED_RESEARCH.md) |
 | 第一轮：官方更正与成本配权 | [原始对照和执行细节](RETROSPECTIVE_RESEARCH.md) |
@@ -25,9 +26,9 @@
 | 指数复现、规则和自编股票池 | [开发指南](replication/GUIDE.md) · [详细报告](replication/REPORT.md) |
 | 周频指增 | [规则与结果](PROJECT.md#3-从股票打分到周频目标) · [冻结规格](replication/src/index_build/weekly_enhancement.py) · [历史策略清单](STRATEGY_CATALOG.md) |
 
-![开发期净超额与策略增量的不确定性](enhancement/figures/development_mechanisms.png)
+![同版开发净值、相对收益和模型对照](enhancement/figures/native_development.png)
 
-**图 1｜开发期机制对照。** 上图展示代表方案相对同日被动的累计净超额，保留 2020–2024 全部历史；下图为对平滑校准策略的增量及未作多重校正的 95% 分块区间。全部 36 个方案仍未通过完整开发门槛。
+**图 1｜同版数据的开发回放。** 依次为官方／被动／所选策略净值、主动相对净值和八个模型的跨窗口 Sharpe。最高点仅作诊断；八个方案全部未通过完整开发门槛，不包含最终测试收益。
 
 ## 开发环境
 
@@ -56,10 +57,11 @@ SETUPTOOLS_USE_DISTUTILS=local .venv/bin/python -m pip install --no-build-isolat
 | 输入 | 从工作区根目录定位 |
 | --- | --- |
 | 历史指数收益、月末篮子、交易日历 | Index/enhancement/data/baseline 和 Index/enhancement/data/inception |
-| 因子风险和个股特异方差 | Index/enhancement/data/risk |
+| 当前同版 X/Y、风险、流动性、模型和目标 | Index/enhancement/data/csi1000-clean-inputs-20261208-v1；从 v60 重建，详见 [复现入口](DATA_RELEASE.md#6-复现与公开检查) |
+| 旧版因子风险和个股特异方差 | Index/enhancement/data/risk |
 | 其他宽基篮子、事件、股本 | Index/replication/data |
 | A 股原始行情与点时因子 | A-Share/data/processed 下的对应版本 |
-| 冻结的五日股票预测，仅用于信号迁移 | A-Share/data/processed/a_share_framework_transfer_scores_repaired_v24 |
+| 旧版冻结五日预测，仅作历史迁移对照 | A-Share/data/processed/a_share_framework_transfer_scores_repaired_v24 |
 
 展示的业绩来自历史回放。历史分块和时点审计可分别用 `audit_weekly_evidence.py` 与 `audit_signal_clock.py` 生成，两者需要已查阅区间的本地数据。公开验证命令会复跑合成账户与看板，并写出环境和摘要清单。
 
