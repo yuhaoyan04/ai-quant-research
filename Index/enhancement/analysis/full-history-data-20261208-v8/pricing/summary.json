@@ -1,0 +1,26 @@
+{
+  "target_connections": 329,
+  "statuses": {
+    "PRIMARY_PRICING_CLAUSE_EXPLAINS_REFERENCE": 288,
+    "NO_UNAMBIGUOUS_COMPLETE_PRICING_EQUATION": 38,
+    "NO_LOCAL_IMPLEMENTATION_ORIGINAL": 2,
+    "CONFLICTING_ISSUER_PRICING_CLAUSES_REQUIRE_REVIEW": 1
+  },
+  "original_documents": 510,
+  "primary_clauses": 445,
+  "physical_entitlements_not_inferred_from_reference": true,
+  "stock_or_portfolio_returns_computed": 0,
+  "factor_or_label_columns_decoded": 0,
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_test_state": "SEALED",
+  "source_reconciled_manifest_sha256": "d5cd54674a9c78c484255c3b75b44b1a0e56bbd939e324a0ed91b0f526fe2cbc",
+  "authorization_sha256": "9853aa4d2439643fa7a3edf799e54293f5881f41f415ecfaa38d33a4b0f71ad9",
+  "supplemental_source_manifests": {
+    "Index/enhancement/data/additional-distribution-review-originals-20261208-v1": "d6f01b1c8d3037121e6bf7ca1ed436b50699468f8e7bb011280a235f1c0c2ee6",
+    "Index/enhancement/data/bse-distribution-implementation-originals-20261208-v1": "07fe773eb29efd3fa89e7321712f97a46e9c21fd403ac767ffb4ed8a63ad8c79",
+    "Index/enhancement/data/omitted-distribution-title-originals-20261208-v1": "4855e9a48ad01347f6798d80a3cb663b397a92bebf93ee0f12b34df193a2dfaf"
+  },
+  "source_code_sha256": "ed994e0e1600d9e0189e488063f487916e2b7104f39eb7ea695821f08c8bbcae",
+  "parser_sha256": "63981655805ebee41e8e0228d14bfbac2edc424245a013b4f7ba3705f2e761e3"
+}

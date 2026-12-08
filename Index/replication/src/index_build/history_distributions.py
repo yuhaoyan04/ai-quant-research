@@ -9,7 +9,7 @@ def cash_per_share_from_explicit_clause(clause):
     """Read one actual allocation statement; reject competing numeric clauses."""
     s=re.sub(r'\s+','',unicodedata.normalize('NFKC',clause));number=r'\d+(?:\.\d+)?'
     if any(k in s for k in ['虚拟','折算','摊薄','税后','扣税','美元','港元']):return None
-    ten=list(re.finditer(rf'每10股(?:合并)?派(?:发|送)?(?:现金(?:红利|股利))?(?:人民币)?({number})元',s))
+    ten=list(re.finditer(rf'每10股(?:合并)?派(?:发|送)?(?:现金(?:红利|股利|分红))?(?:人民币)?({number})(?:元|(?=人民币现金))',s))
     one=list(re.finditer(rf'每股(?:(?:派发|派送|派)(?:现金(?:红利|股利))|现金(?:红利|股利))(?:人民币)?({number})元',s))
     values=[Decimal(m[1])/10 for m in ten]+[Decimal(m[1]) for m in one]
     return values[0] if len(values)==1 else None

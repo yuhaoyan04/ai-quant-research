@@ -1,0 +1,152 @@
+{
+  "protocol": "full_native_history_reference_repair_candidate",
+  "rows": 12448181,
+  "start_date": "2010-01-04",
+  "end_date": "2024-12-31",
+  "holdout_accessed": false,
+  "factor_columns": [
+    "float_mcap_est",
+    "log_float_mcap",
+    "log_float_shares",
+    "float_mcap_change_20d",
+    "momentum_5d",
+    "momentum_20d",
+    "momentum_60d",
+    "momentum_120d",
+    "momentum_252d_skip21d",
+    "momentum_240d",
+    "momentum_126d_skip21d",
+    "momentum_accel_20_60d",
+    "trend_slope_60d",
+    "trend_r2_60d",
+    "up_day_ratio_60d",
+    "market_relative_momentum_20d",
+    "volatility_20d",
+    "volatility_60d",
+    "downside_volatility_60d",
+    "amplitude_20d",
+    "parkinson_volatility_20d",
+    "volatility_120d",
+    "volatility_ratio_20_60d",
+    "max_drawdown_60d",
+    "garman_klass_volatility_20d",
+    "max_return_20d",
+    "market_beta_60d",
+    "market_residual_vol_60d",
+    "ma_gap_20d",
+    "ma_gap_60d",
+    "rsi_14d",
+    "macd_12_26_pct",
+    "macd_signal_9_pct",
+    "macd_hist_pct",
+    "bollinger_pct_b_20d",
+    "atr_14d_pct",
+    "amount_mean_20d",
+    "turnover_mean_20d",
+    "amihud_20d",
+    "volume_ratio_5_20d",
+    "amount_mean_60d",
+    "turnover_std_20d",
+    "turnover_surprise_20d",
+    "volume_surprise_20d",
+    "zero_return_share_20d",
+    "reversal_1d",
+    "reversal_5d",
+    "reversal_10d",
+    "reversal_20d",
+    "reversal_overnight_1d",
+    "reversal_intraday_1d",
+    "up_volume_share_20d",
+    "momentum_quality_60d",
+    "earnings_yield_ttm",
+    "book_to_price_mrq",
+    "sales_yield_ttm",
+    "net_cashflow_yield_ttm",
+    "roe_proxy",
+    "net_margin_proxy",
+    "net_cashflow_margin_proxy",
+    "net_cashflow_to_earnings_proxy"
+  ],
+  "partitions": {
+    "2010": {
+      "path": "daily/year=2010/data.parquet",
+      "rows": 452712,
+      "sha256": "b5e334d9dac4d97948bbbba74b90278530f038c7d8f0718ebcd706a6cc1cbf3e"
+    },
+    "2011": {
+      "path": "daily/year=2011/data.parquet",
+      "rows": 536606,
+      "sha256": "00fc42e93f4f014ba01accf3ea197930842e24f2ecae3f5166855981b1e9978f"
+    },
+    "2012": {
+      "path": "daily/year=2012/data.parquet",
+      "rows": 586712,
+      "sha256": "77f4758a6ab285b7041c1ee40fc08ea944e53e4b56229e9b249722c800a2a20b"
+    },
+    "2013": {
+      "path": "daily/year=2013/data.parquet",
+      "rows": 587580,
+      "sha256": "ec2f8901dcdd7664f087608512bd134213b4a90920bc1657e2f28bfaa098e935"
+    },
+    "2014": {
+      "path": "daily/year=2014/data.parquet",
+      "rows": 620068,
+      "sha256": "258465bb3775c580e84265acfe1f0e69ea3d18f58e4e18720d2533c1442e53ec"
+    },
+    "2015": {
+      "path": "daily/year=2015/data.parquet",
+      "rows": 665185,
+      "sha256": "72634ec92f2f7a51e9c57d2b2fc097f1132b1e7f2b2ca2b9272b2a5196a65de5"
+    },
+    "2016": {
+      "path": "daily/year=2016/data.parquet",
+      "rows": 704146,
+      "sha256": "399d5a7a0e0025a334e748b0d012ec7455cafce8d4ce2327f12a6bf608848eaf"
+    },
+    "2017": {
+      "path": "daily/year=2017/data.parquet",
+      "rows": 799069,
+      "sha256": "93bde452bb2b1ac000bd7a59355ed725268c27a913d4db9f8fa0b618b47754c0"
+    },
+    "2018": {
+      "path": "daily/year=2018/data.parquet",
+      "rows": 856805,
+      "sha256": "0384e64bc56d34acedc902525a9008b44ebdc7b00559c98c71552978815658ce"
+    },
+    "2019": {
+      "path": "daily/year=2019/data.parquet",
+      "rows": 890262,
+      "sha256": "7b1e2fe29dc823122111707055428e63ffaf0f1d2d33da28475522b31b42c527"
+    },
+    "2020": {
+      "path": "daily/year=2020/data.parquet",
+      "rows": 952002,
+      "sha256": "2368219d2c87abaffa2b220cdb6602b332fd59fa410a25434ec48863b9801649"
+    },
+    "2021": {
+      "path": "daily/year=2021/data.parquet",
+      "rows": 1065148,
+      "sha256": "abaa16540ede27ccace295162851d2caf00cab88f09bfa3a3d330099145ae021"
+    },
+    "2022": {
+      "path": "daily/year=2022/data.parquet",
+      "rows": 1174062,
+      "sha256": "be362cb612e17c706682630ee89978377a2307dc55059cb945a550b5be7f9739"
+    },
+    "2023": {
+      "path": "daily/year=2023/data.parquet",
+      "rows": 1261029,
+      "sha256": "14f3319101ed90ee692f104c38c96108fdb7118cd54af97816a30ba3122448a4"
+    },
+    "2024": {
+      "path": "daily/year=2024/data.parquet",
+      "rows": 1296795,
+      "sha256": "f6b6a586096d128a5d021c876075c977048fdddeb310c7bd53ab1bb6f69c577b"
+    }
+  },
+  "accounting_basis": "Verified reference-return proxy; not physical entitlement accounting",
+  "raw_manifest_sha256": "74912cdfd2be56843bf97781e8e71767777796622d700ed49a9b65294c9a7d56",
+  "raw_window_sha256": "ce1dcc98b1fc4343074fd88a3d28bc909aac80f110682ee79e4e76b091719ccb",
+  "source_code_sha256": "f333fccab372c751a2af8e2c49724f0cafc427f7df666d311757a56afad44c43",
+  "timeline_sha256": "6a2369f138fd8006058e48278faec2509f6631a81a9132e020e28a0b85e11a59"
+}

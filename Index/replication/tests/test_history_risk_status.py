@@ -244,3 +244,32 @@ def test_date_can_precede_explicit_stock_subject_after_a_comma():
     from index_build.history_risk_status import risk_status_events
     r=risk_status_events('证券代码：600319。2016年3月29日，公司股票被实施退市风险警示，股票简称变为“*ST亚星”。','2016-03-30')
     assert any(p['effective_date']=='2016-03-29' and p['is_st']==1 for p in r)
+
+
+def test_same_notice_operating_clause_and_normal_name_resolve_only_ambiguous_table_label():
+    t=('关于撤销退市风险警示及其他风险警示的公告。本公司保证。'
+       '撤销退市风险警示及其他风险警示起始日：2015年2月10日。股票简称由“*ST测试”变更为“测试”。'
+       '一、股票种类与简称及股票代码等基本信息，股票为人民币普通股，股票代码不变。'
+       '撤销退市风险警示及实施其他风险警示的起始日：2015年2月10日。'
+       '公司股票于2015年2月9日继续停牌一天，2月10日开市起撤销退市风险警示及其他风险警示。')
+    events=risk_status_events(t,'2015-02-09')
+    assert {r['is_st'] for r in events if r['controlling_for_document_day']}=={0}
+    assert any(r.get('source_internal_table_label_superseded') for r in events)
+    events=risk_status_events(t+'公司股票自2015年2月10日起继续实施其他风险警示。','2015-02-09')
+    assert {r['is_st'] for r in events if r['controlling_for_document_day']}=={0,1}
+
+
+def test_added_warning_can_observe_existing_unchanged_ST_but_not_a_new_transition():
+    from index_build.history_risk_status import continuing_status_observation as observe
+    text='证券简称：测试。公司股票被叠加实施其他风险警示，本次叠加后公司股票简称仍为“ST测试”，本次公司股票不停牌。'
+    r=observe(text,'关于股票被叠加实施其他风险警示的公告','2024-08-15')
+    assert r['is_st']==1 and not r['new_effective_event_inferred']
+    assert observe(text.replace('仍为','变更为'),'关于股票被叠加实施其他风险警示的公告','2024-08-15') is None
+
+
+def test_non_transition_letters_and_corrections_cannot_cancel_or_date_a_warning():
+    from index_build.history_risk_status import non_effective_status_notice as classify
+    assert classify('影响消除的公告','公司股票不会因该行政处罚被实施退市风险警示及暂停上市。')=='EXPLICIT_NO_NEW_WARNING_IMPLEMENTATION'
+    assert classify('监管工作函的公告','公司应当做好公司股票实施退市风险警示有关工作。')=='REGULATORY_WORK_REQUEST_WITHOUT_EFFECTIVE_DATE'
+    assert classify('更正公告','现更正为：2023年度净资产为负值。特此公告。')=='DISCLOSURE_CORRECTION_WITHOUT_NEW_EFFECTIVE_DATE'
+    assert classify('更正公告','现更正为：公司股票自2024年5月6日起实施其他风险警示。特此公告。') is None

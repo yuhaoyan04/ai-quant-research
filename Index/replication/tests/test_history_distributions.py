@@ -98,5 +98,3 @@ def test_actual_cash_clause_keeps_per_share_and_per_ten_units():
     assert read('中小股东每股派发现金红利0.4598元')==Decimal('.4598')
     assert read('每10股派1元，每10股派2元') is None
     assert read('虚拟每股现金红利0.41元') is None
-
-

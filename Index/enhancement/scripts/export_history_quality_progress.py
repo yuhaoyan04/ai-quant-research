@@ -41,8 +41,9 @@ def run(output,activate,overrides=None):
     repairs=arithmetic['action_repairs']+restored
     if repairs+alias_unknown+unknown!=native['initial_unconfirmed']:raise ValueError('Unknown-link accounting does not close')
     decisions=census['decisions'];open_census=sum(n for kind,n in decisions.items() if kind not in ['MATCH','OUTSIDE_NATIVE_COVERAGE'])
+    linked_open=sum(n for kind,n in census.get('linked_document_fact_state_decisions',{}).items() if kind!='MATCH')
     inventory=dict(internal_missing_sessions=0,source_instruments_absent_native=0,missing_status_rows=0,
-        independent_status_census_open_cases=open_census+census['unread_or_unverified_documents']+census['no_effective_event_parsed'])
+        independent_status_census_open_cases=open_census+linked_open+census['unread_or_unverified_documents']+census['no_effective_event_parsed'])
     reserved_gate=dict(files=[],market_data_quality_certified=False,
         operational_quality_checks_passed=reserve['operational_quality_checks_passed'],
         company_action_chain_certified=False,strategy_test_state='SEALED')
@@ -67,8 +68,14 @@ def run(output,activate,overrides=None):
         ('candidate','label_coverage.csv','candidate_label_coverage.csv')]
     for key,name,target in copies:copy2(roots[key]/name,output/target)
     for name in ['non_stock_status_originals_excluded.csv','non_effective_notices.csv','existing_status_observations.csv',
-        'unavailable_originals_with_alternate_issuer_evidence.csv','no_effective_event_parsed.csv']:
+        'unavailable_originals_with_alternate_issuer_evidence.csv','no_effective_event_parsed.csv',
+        'supplement_implementation_dependencies.csv','undated_notice_retrospective_date_evidence.csv']:
         if (roots['census']/name).exists():copy2(roots['census']/name,output/'census'/name)
+    superseded=roots['census']/'superseded_in_document_event_interpretations.csv'
+    if superseded.exists():
+        pd.read_csv(superseded).drop(columns=['snippet'],errors='ignore').to_csv(output/'census'/superseded.name,index=False)
+    for key in ['share_ratios','primary_levels']:
+        if key in roots:copy2(roots[key]/'connection_decisions.csv',output/key/'connection_decisions.csv')
     extras={}
     if 'distributions' in roots:
         dist=read('distributions');d=pd.read_csv(roots['distributions']/'connection_decisions.csv')
@@ -122,6 +129,7 @@ def run(output,activate,overrides=None):
         certified_changed_bars=canonical['certified_changed_bars'],restored_traded_rows=canonical['restored_traded_rows'],
         native_ST_transitions_reviewed=read('status')['native_transitions'],native_ST_transitions_unproved=read('status')['unproved_transitions'],
         independent_ST_date_or_state_cases_open=open_census,independent_ST_unparsed_documents=census['no_effective_event_parsed'],
+        independent_ST_linked_fact_cases_open=linked_open,
         reserved_market_quality_scope='isolated OHLCV/status/calendar QA only; corporate-action chain still unproved',
         reserved_missing_days_proved=read('halts')['verified_missing_sessions'],reserved_ST_original_nulls_reconstructed=135080,
         reserved_corporate_action_connections=read('actions')['nonidentity_reference_connections'],
@@ -147,6 +155,7 @@ def run(output,activate,overrides=None):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--activate',action='store_true')
-    for name in ['census','actions','distributions','pricing','volume-format','reviewed-actual']:p.add_argument('--'+name,type=Path)
-    a=p.parse_args();overrides={k.replace('-','_'):getattr(a,k.replace('-','_')) for k in ['census','actions','distributions','pricing','volume-format','reviewed-actual'] if getattr(a,k.replace('-','_')) is not None}
+    names=['census','actions','distributions','pricing','volume-format','reviewed-actual','entitlements','share-ratios','primary-levels']
+    for name in names:p.add_argument('--'+name,type=Path)
+    a=p.parse_args();overrides={k.replace('-','_'):getattr(a,k.replace('-','_')) for k in names if getattr(a,k.replace('-','_')) is not None}
     run(a.output,a.activate,overrides)

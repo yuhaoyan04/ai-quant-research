@@ -20,7 +20,7 @@ def run(source,candidate,output,supplements=(),reserved_market=None,authorizatio
     if output.exists():raise ValueError('Use a fresh independent status-event audit')
     validate_files(source);output.mkdir(parents=True)
     notices=pd.read_csv(source/'notices.csv');cache={};events=[];unread=[];other=[];no_event=[];cancelled=[];excluded=[];continuing=[];non_effective=[]
-    replacements=[];alternate_notices=[];alternate_uses=[]
+    replacements=[];alternate_notices=[];alternate_uses=[];contexts={};superseded=[]
     for root in alternate_originals:
         validate_files(root);extra=pd.read_csv(root/'notices.csv');extra['alternate_root']=str(root);alternate_notices.append(extra)
     alternate=pd.concat(alternate_notices,ignore_index=True) if alternate_notices else pd.DataFrame()
@@ -73,7 +73,14 @@ def run(source,candidate,output,supplements=(),reserved_market=None,authorizatio
         if not re.search(r'(?<!\d)'+n.instrument_id[3:]+r'(?!\d)',first):
             unread.append(dict(instrument_id=n.instrument_id,article_code=n.article_code,reason='no_verified_issuer_code_on_first_page'));continue
         if used_alternate:alternate_uses.append(alternate_use)
-        parsed=[p for p in risk_status_events(content,n.notice_date) if p['controlling_for_document_day']]
+        compact=re.sub(r'\s+','',unicodedata.normalize('NFKC',content))
+        number=re.search(r'公告编号[:：]?(?:临[-－]?)?(\d{4}[-－]\d+)',re.sub(r'\s+','',first))
+        contexts[(n.instrument_id,n.article_code)]=dict(body=compact,notice_date=n.notice_date,title=n.title,
+            announcement_no=number[1].replace('－','-') if number else None,document_sha256=sha,text_sha256=m.text_sha256)
+        all_interpretations=risk_status_events(content,n.notice_date)
+        parsed=[p for p in all_interpretations if p['controlling_for_document_day']]
+        superseded.extend(dict(instrument_id=n.instrument_id,article_code=n.article_code,notice_date=n.notice_date,
+            document_sha256=sha,text_sha256=m.text_sha256,**p) for p in all_interpretations if not p['controlling_for_document_day'])
         if not parsed:
             observation=continuing_status_observation(content,n.title,n.notice_date)
             if observation:
@@ -90,6 +97,46 @@ def run(source,candidate,output,supplements=(),reserved_market=None,authorizatio
             # Retrospective facts remain in their own ledger. This comparison
             # uses contemporaneous implementation notices, not annual-report dates.
             (events if 0<=distance<=14 else other).append(r)
+    # A halt-only addendum or an explanatory supplement can refer to a dated
+    # original already in this independent census. Require its exact issuer
+    # announcement number and a uniquely declared effective event. No candidate
+    # flag supplies the reference, date or state.
+    linked=[];retrospective_links=[];pending=[]
+    for r in no_event:
+        key=(r['instrument_id'],r['article_code']);context=contexts[key];body=context['body']
+        references=set(re.findall(r'(?:详见公司|公告编号[:：]?)(\d{4}[-－]\d+)',body))
+        references={v.replace('－','-') for v in references if v.replace('－','-')!=context['announcement_no']}
+        supplement=('补充' in r['title'] or ('停牌' in r['title'] and '风险警示' in r['title']))
+        anchors=[]
+        if supplement and references:
+            for (code,article),c in contexts.items():
+                if code!=r['instrument_id'] or c['announcement_no'] not in references:continue
+                distance=(pd.Timestamp(context['notice_date'])-pd.Timestamp(c['notice_date'])).days
+                if not 0<=distance<=14:continue
+                anchors.extend(e for e in events if e['instrument_id']==code and e['article_code']==article and e['is_st']==1)
+        anchor_dates={e['effective_date'] for e in anchors}
+        if len(anchor_dates)==1:
+            linked.append(dict(**r,referenced_announcement_numbers=';'.join(sorted(references)),
+                anchor_article_codes=';'.join(sorted({e['article_code'] for e in anchors})),effective_date=next(iter(anchor_dates)),is_st=1,
+                source_document_sha256=context['document_sha256'],anchor_document_sha256=';'.join(sorted({e['document_sha256'] for e in anchors})),
+                basis='supplement_exactly_identifies_verified_dated_issuer_implementation_original',new_effective_date_inferred=False));continue
+        # An undated current implementation can be factually dated by a later
+        # issuer's explicit history. Keep its later availability visible; it is
+        # never promoted to proof of a decision-day signal or historical receipt.
+        present=bool(re.search(r'公司股票(?:交易)?(?:实行|实施)["“]?退市风险警示',body))
+        later=[e for e in other if e['instrument_id']==r['instrument_id'] and e['effective_date']==context['notice_date'] and
+            e['is_st']==1 and e['notice_date']>context['notice_date']]
+        if present and later:
+            retrospective_links.append(dict(**r,effective_date=context['notice_date'],is_st=1,
+                source_document_sha256=context['document_sha256'],anchor_article_codes=';'.join(sorted({e['article_code'] for e in later})),
+                anchor_available_dates=';'.join(sorted({e['notice_date'] for e in later})),
+                anchor_document_sha256=';'.join(sorted({e['document_sha256'] for e in later})),
+                basis='undated_current_notice_corroborated_by_later_explicit_issuer_history',
+                contemporaneous_effective_date_receipt_proved=False,may_use_as_contemporaneous_signal_proof=False));continue
+        pending.append(r)
+    no_event=pending
+    pd.DataFrame(linked).to_csv(output/'supplement_implementation_dependencies.csv',index=False)
+    pd.DataFrame(retrospective_links).to_csv(output/'undated_notice_retrospective_date_evidence.csv',index=False)
     e=pd.DataFrame(events);e.to_csv(output/'parsed_contemporaneous_events.csv',index=False)
     pd.DataFrame(other).to_csv(output/'retrospective_or_distant_event_dates.csv',index=False)
     pd.DataFrame(unread).to_csv(output/'unread_or_unverified.csv',index=False)
@@ -97,6 +144,7 @@ def run(source,candidate,output,supplements=(),reserved_market=None,authorizatio
     pd.DataFrame(excluded).to_csv(output/'non_stock_status_originals_excluded.csv',index=False)
     pd.DataFrame(non_effective).to_csv(output/'non_effective_notices.csv',index=False)
     pd.DataFrame(cancelled).to_csv(output/'cancelled_source_versions.csv',index=False)
+    pd.DataFrame(superseded).to_csv(output/'superseded_in_document_event_interpretations.csv',index=False)
     pd.DataFrame(replacements).to_csv(output/'source_version_overlays.csv',index=False)
     pd.DataFrame(alternate_uses).to_csv(output/'unavailable_originals_with_alternate_issuer_evidence.csv',index=False)
     h=pd.read_parquet(candidate/'history.parquet',columns=['instrument_id','trade_date','is_st','observed_trade','trade_status'])
@@ -116,6 +164,13 @@ def run(source,candidate,output,supplements=(),reserved_market=None,authorizatio
     h.trade_date=h.trade_date.dt.strftime('%Y-%m-%d');h=h.set_index(['instrument_id','trade_date'])
     calendar=pd.read_parquet(WORKSPACE/'A-Share/data/a_share_full/calendar.parquet',columns=['cal_date','is_open'])
     days=pd.Index(pd.to_datetime(calendar.loc[calendar.is_open.astype(str).eq('1'),'cal_date']).dt.strftime('%Y-%m-%d')).sort_values()
+    for r in [*linked,*retrospective_links]:
+        at=days.searchsorted(r['effective_date']);day=str(days[at]) if at<len(days) else None
+        key=(r['instrument_id'],day);actual=h.loc[key] if key in h.index else None
+        r.update(first_open_effective_date=day,native_is_st=int(actual.is_st) if actual is not None else None,
+            status='OUTSIDE_NATIVE_COVERAGE' if actual is None else 'MATCH' if int(actual.is_st)==r['is_st'] else 'NATIVE_STATUS_MISMATCH')
+    pd.DataFrame(linked).to_csv(output/'supplement_implementation_dependencies.csv',index=False)
+    pd.DataFrame(retrospective_links).to_csv(output/'undated_notice_retrospective_date_evidence.csv',index=False)
     rows=[]
     for (code,declared),group in e.groupby(['instrument_id','effective_date']):
         state,latest=latest_contemporaneous_states(group.to_dict('records'),declared)
@@ -139,6 +194,12 @@ def run(source,candidate,output,supplements=(),reserved_market=None,authorizatio
     write(output/'summary.json',dict(scope='independent_exchange_wide_contemporaneous_ST_event_comparison',selected_notices=len(notices),
         contemporaneous_event_dates=len(d),decisions=d.status.value_counts().to_dict(),unread_or_unverified_documents=len(unread),
         no_effective_event_parsed=len(no_event),parser_sha256=PARSER_SHA,source_code_sha256=digest(Path(__file__)),
+        supplements_linked_to_exact_dated_implementation_original=len(linked),
+        undated_notices_with_later_explicit_issuer_date_evidence=len(retrospective_links),
+        retrospective_date_links_are_not_contemporaneous_signal_proof=True,
+        linked_document_fact_state_decisions=pd.Series([r['status'] for r in [*linked,*retrospective_links]],dtype=str).value_counts().to_dict(),
+        superseded_interpretations_retained=len(superseded),
+        superseded_internal_table_label_interpretations=sum(bool(r.get('source_internal_table_label_superseded')) for r in superseded),
         cancelled_source_versions_excluded=len(cancelled),
         non_stock_status_originals_excluded=len(excluded),non_stock_exclusion_reasons=pd.Series([r['reason'] for r in excluded],dtype=str).value_counts().to_dict(),
         continuing_state_observations=len(continuing),continuing_state_decisions=pd.Series([r['status'] for r in continuing],dtype=str).value_counts().to_dict(),

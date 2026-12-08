@@ -27,13 +27,20 @@ def continuing_status_observation(text,title,publication_date):
     security name are required. A pending implementation alone is insufficient.
     """
     title=unicodedata.normalize('NFKC',title)
-    continuation=r'(?:继续|仍将|叠加)(?:被)?(?:实施|实行)(?:财务类)?(?:其他|退市)?(?:风险(?:风险)?警示|特别处理)'
+    continuation=r'(?:继续|仍将|叠加)(?:被)?(?:实施|实行)(?:财务类)?(?:其他|退市)?(?:风险(?:风险)?警示|特别处理)|实施(?:其他|退市)?风险警示叠加'
     explicit=bool(re.search(continuation,title)) or bool(re.search(r'不能撤销股票交易其他风险警示',title))
     first=re.sub(r'\s+','',unicodedata.normalize('NFKC',text.split('\f',1)[0]))
     name=re.search(r'(?:证券|股票)(?:简称|名称)[:：](G?(?:S)?[\*★☆]?ST[\u4e00-\u9fffA-Z0-9]{1,12})',first)
-    if name is None:return None
+    body=re.sub(r'\s+','',unicodedata.normalize('NFKC',text))
+    # An additional warning leaves an existing ST name unchanged even when
+    # the announcement header copied the old normal name. Require all three
+    # facts from the issuer: an added warning, unchanged ST name, and no halt.
+    unchanged=re.search(r'(?:公司)?股票简称仍为[“\"](G?(?:S)?[\*★☆]?ST[^”\"]+)[”\"]',body)
+    if name is None:
+        if not (unchanged and '叠加' in title and '股票不停牌' in body):return None
+        name=unchanged
+    if re.search(r'公司股票(?:交易)?(?:目前)?已被(?:实施|实行)(?:退市|其他)?风险警示',body):explicit=True
     if not explicit:
-        body=re.sub(r'\s+','',unicodedata.normalize('NFKC',text))
         clauses=re.split('[。；]',body)
         explicit=any(re.search(continuation,c) and '股票' in c and not any(v in c for v in ['若','如果','可能','申请']) for c in clauses)
     if not explicit:return None
@@ -44,6 +51,20 @@ def continuing_status_observation(text,title,publication_date):
 def non_effective_status_notice(title,text):
     """Classify forecasts or unapproved requests; assert no risk-status value."""
     s=re.sub(r'\s+','',unicodedata.normalize('NFKC',text))
+    # These categories describe this document only. They neither cancel an
+    # existing warning nor establish its effective date.
+    has_effective=bool(risk_status_events(text))
+    if not has_effective:
+        if '影响消除' in title and re.search(r'公司股票不会因[^。]{0,120}被实施退市风险警示',s):
+            return 'EXPLICIT_NO_NEW_WARNING_IMPLEMENTATION'
+        if '监管工作函' in title and re.search(r'做好公司股票实施退市风险警示有关工作',s):
+            return 'REGULATORY_WORK_REQUEST_WITHOUT_EFFECTIVE_DATE'
+        if '补充' in title and re.search(r'预计公司[^。]{0,100}年度财务报表披露后将触及',s):
+            return 'FORECAST_PENDING_ANNUAL_DISCLOSURE_WITHOUT_EFFECTIVE_TRANSITION'
+        if '更正' in title:
+            changed=re.findall(r'(?:现更正为|更正后内容)[:：](.*?)(?=\d+[.、]原公告披露|特此公告|除上述更正内容|$)',s)
+            if changed and not any(re.search(DATE+'|'+PARTIAL_DATE,c) for c in changed):
+                return 'DISCLOSURE_CORRECTION_WITHOUT_NEW_EFFECTIVE_DATE'
     if any(k in title for k in ['业绩预亏','业绩预告','业绩快报']):
         # An actual dated implementation takes precedence over a forecast title.
         has_dated_action=bool(re.search(r'(?:起始日|实施日)[:：]?'+DATE,s) or
@@ -54,7 +75,7 @@ def non_effective_status_notice(title,text):
     if any(k in title for k in ['不用被实行','免于被实施']):return 'EXPLICIT_NO_NEW_WARNING_IMPLEMENTATION'
     if re.search(r'待(?:本公司|公司)?股票(?:恢复上市|复牌)(?:首日|之日)',s):
         return 'IMPLEMENTATION_CONDITIONAL_ON_FUTURE_RESUMPTION_DATE_NOT_DECLARED'
-    if any(k in title for k in ['补充','更正']) and '其他内容不变' in s:
+    if any(k in title for k in ['补充','更正']) and any(k in s for k in ['其他内容不变','其它内容不变']):
         tail=re.split(r'补充公告如下[:：]|更正如下[:：]|现更正为[:：]',s,maxsplit=1)
         if len(tail)==2:
             changed=tail[1].split('特此公告',1)[0]
@@ -199,4 +220,17 @@ def risk_status_events(text,publication_date=None):
         weak=event['basis']=='issuer_notice_heading_and_explicit_resumption_date' or event['partial_withdrawal_only']
         strong=[r for r in out if r['effective_date']==event['effective_date'] and r['basis']!='issuer_notice_heading_and_explicit_resumption_date' and not r['partial_withdrawal_only']]
         event['controlling_for_document_day']=not (weak and len({r['is_st'] for r in strong})==1)
+        # A broad table label can contain a copied "及实施其他" while the
+        # same document's operative dated clause withdraws both warnings.
+        # Only that specific ambiguity can be resolved by the full-withdrawal
+        # heading AND an explicit new normal name AND the dated operative
+        # withdrawal. Two conflicting operative clauses remain unresolved.
+        same_day=[r for r in out if r['effective_date']==event['effective_date']]
+        normal_name=any(r['is_st']==0 and r['basis']=='effective_new_name_in_original_issuer_notice' for r in same_day)
+        full_withdrawal=any(r['is_st']==0 and r['basis']=='explicit_warning_withdrawal' and
+            re.search(r'开市起撤销退市风险警示(?:及|和)其他风险警示',r['snippet']) for r in same_day)
+        if (full_withdrawal_heading and normal_name and full_withdrawal and event['is_st']==1 and
+            event['basis']=='continued_warning_in_effective_date_label'):
+            event['controlling_for_document_day']=False
+            event['source_internal_table_label_superseded']=True
     return out

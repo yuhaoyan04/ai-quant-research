@@ -56,6 +56,23 @@ def verify_quality_progress(root,summary):
             if meta['new_fits'] or meta['new_backtests'] or meta['strategy_test_state']!='SEALED' or meta.get('factor_or_label_columns_decoded',0) or meta.get('stock_or_portfolio_returns_computed',0) or meta.get('strategy_returns_computed',0):
                 raise ValueError('Company-action audit decoded strategy outcomes')
         if summary['reserved_company_action_chain_certified'] or summary['physical_entitlements_certified']:raise ValueError('Field checks falsely became full physical-account certification')
+    if (root/'census/supplement_implementation_dependencies.csv').exists():
+        census=json.loads((root/'census/summary.json').read_text())
+        linked=pd.read_csv(root/'census/supplement_implementation_dependencies.csv')
+        later=pd.read_csv(root/'census/undated_notice_retrospective_date_evidence.csv')
+        if len(linked)!=census['supplements_linked_to_exact_dated_implementation_original'] or len(later)!=census['undated_notices_with_later_explicit_issuer_date_evidence']:
+            raise ValueError('Linked ST original accounting changed')
+        if later.may_use_as_contemporaneous_signal_proof.any() or later.contemporaneous_effective_date_receipt_proved.any():raise ValueError('Retrospective ST fact became a historical signal receipt')
+        linked_states=pd.concat([linked.status,later.status]).value_counts().to_dict()
+        if linked_states!=census['linked_document_fact_state_decisions'] or sum(n for k,n in linked_states.items() if k!='MATCH')!=summary['independent_ST_linked_fact_cases_open']:
+            raise ValueError('Linked ST state comparisons changed')
+        old=pd.read_csv(root/'census/superseded_in_document_event_interpretations.csv')
+        if len(old)!=census['superseded_interpretations_retained'] or old.controlling_for_document_day.any():raise ValueError('Superseded source interpretations were dropped or readmitted')
+    for key in ['share_ratios','primary_levels']:
+        if (root/key/'summary.json').exists():
+            meta=json.loads((root/key/'summary.json').read_text());rows=pd.read_csv(root/key/'connection_decisions.csv')
+            if rows.status.value_counts().to_dict()!=meta['statuses'] or meta['new_fits'] or meta['new_backtests'] or meta['strategy_test_state']!='SEALED':raise ValueError('Primary-source field audit changed scope or accounting')
+            if meta.get('full_physical_account_admission',False) or meta.get('original_prices_changed',False) or meta.get('automatic_reference_overrides',0):raise ValueError('Primary field statements became automatic quote or account admission')
     inputs=json.loads((root/'acceptance_inputs.json').read_text())
     gate=full_history_decision(**inputs)
     if gate!=json.loads((root/'decision.json').read_text()):raise ValueError('Completion gate disagrees with evidence')

@@ -36,3 +36,20 @@ def test_current_summary_sums_parallel_owned_shares_and_excludes_equivalence_and
     t='股权分置改革实施公告。重要提示：股权分置改革的方案为流通股股东每持有10股获得1股股份，同时获得4股转增股份，相当于流通股股东每10股获得2.5股。复牌日：2007年2月26日。'
     assert current_reform_summary(t)['actual_bonus']==pytest.approx(.5)
     assert current_reform_summary(t.replace('方案为','调整前原方案为')) is None
+
+
+def test_summary_keeps_both_consideration_and_directed_reserve_shares():
+    from index_build.history_entitlements import current_reform_summary
+    t='股权分置改革实施公告。重要提示：股权分置改革方案为流通股股东每10股获得非流通股股东支付的1.5股股份对价和资本公积金定向转增6股股份。复牌日：2006年8月10日。'
+    assert current_reform_summary(t)['actual_bonus']==pytest.approx(.75)
+    assert current_reform_summary(t.replace('和资本公积金定向转增','和其他未说明的权利')) is None
+
+
+def test_explicit_current_total_requires_the_two_components_to_add_up():
+    from index_build.history_entitlements import current_reform_summary
+    t=('股权分置改革实施公告。重要内容提示：本公司股权分置改革方案为：'
+       '以现有流通股为基数向方案实施股权登记日登记在册的全体流通股股东转增，流通股股东每持有10股流通股将获得3股的转增股份。'
+       '非流通股股东向全体流通股股东每10股送出0.6股股份。'
+       '本方案实施完毕后，以流通股股东持有的股份为基础，流通股股东每10股增加3.6股，相当于流通股股东每10股获得1.85股。复牌日：2006年8月10日。')
+    assert current_reform_summary(t)['actual_bonus']==pytest.approx(.36)
+    assert current_reform_summary(t.replace('增加3.6','增加3.8')) is None
