@@ -86,6 +86,8 @@ function render(data) {
     row("派生数据",[full.daily_factor_label_rows.toLocaleString()+"行；61因子、六标签重建并独立核对"]),
     row("参考价连接",[full.initial_unknown_connections.toLocaleString()+" → "+full.remaining_unknown_connections+"待核验；已证明"+full.validated_repairs.toLocaleString()+"条，另归档"+full.unknown_links_archived_as_proved_duplicate_identities+"条重复身份连接"]),
     ...(full.additional_historical_reference_certificates===undefined?[]:[row("新增历史证明",[full.additional_historical_reference_certificates+"条分派方案、发行人公式或交易所年鉴证据；原始报价未改写，实股权益另验"])]),
+    ...(full.independent_raw_OHLC_control_fields===undefined?[]:[row("独立原价复查",[full.independent_raw_OHLC_control_connections+"个事件的前序与目标日，共"+full.independent_raw_OHLC_control_fields+"个OHLC字段一致；参考价由公告另证"])]),
+    ...(full.explicit_reference_event_windows_independently_rechecked===undefined?[]:[row("公告价格日期窗口",[full.explicit_reference_event_windows_independently_rechecked+"个价格点已重新核对；明确除权日与后来的复牌日分别记录"])]),
     row("首日分类",[full.first_observation_flags_corrected.toLocaleString()+"条改为历史起点；首日收益留缺"]),
     row("停牌日历",[full.verified_halt_sessions+"日获原始公告支持；无报价、不可成交；未解释"+full.internal_missing_sessions+"日"]),
     row("历史ST状态",[full.reconstructed_status_rows.toLocaleString()+"行事后重建；独立公告普查仍有"+full.independent_ST_date_or_state_cases_open+"个日期或状态疑点"]),
@@ -95,7 +97,7 @@ function render(data) {
     row("公司行动参考价",[full.reserved_connections_explained_by_actual_terms===undefined?"继续核验":full.reserved_connections_explained_by_actual_terms.toLocaleString()+"条实际条款＋"+full.reserved_connections_explained_by_distinct_primary_pricing_terms+"条分派公式＋"+(full.reserved_connections_explained_by_nonordinary_primary_pricing||0)+"条重整／配股参考价可解释；"+full.reserved_reference_connections_still_requiring_review+"条待核，完整账户权益另验"]),
     row("实际分配字段",[full.reviewed_primary_actual_distribution_cases===undefined?"继续核验":full.reviewed_primary_actual_distribution_cases+"件原文核对；余"+full.reserved_actual_field_cases_after_primary_review+"件字段及"+full.reserved_no_action_record_not_zero_proof+"件无常规日历记录待专项核验；完整实股账户未通过"]),
     row("成交量单位",[full.reserved_volume_formats_independently_resolved===undefined?"继续核验":full.reserved_volume_formats_independently_resolved+"组整手舍入格式已核对；保留本地股数，不以舍入量覆盖"]),
-    row("全历史封板",[full.complete_global_history_sealed?"已通过":"未通过；收益连接、独立ST普查和公司行动仍有待核项"]),
+    row("全历史封板",[full.complete_global_history_sealed?"已通过":"未通过；参考价待核"+full.remaining_unknown_connections+"条，ST待核"+full.independent_ST_date_or_state_cases_open+"项，公司行动账户权益另验"]),
     row("最终测试",["继续封存；本轮模型拟合0、策略回测0；新候选未替换旧输入"])]);
 
   function showDevelopment() {
