@@ -1,0 +1,75 @@
+protocol: final_audited_strategy_replay_v78
+output: data/processed/a_share_final_replay_v78
+authorization:
+  state: AUTHORIZED_EVALUATION
+  user_instruction: 如果所有可以审计检查的部分都已经通过验收了，那么可以固定好我们的最终策略然后进行封板的测试评估工作，整理这个研究项目
+  authorized_on: '2026-12-08'
+  model_selection_enabled: false
+  holdout_label_fitting_enabled: false
+training_start_inclusive: '2010-01-01'
+training_cutoff_exclusive: '2025-01-01'
+evaluation_start_inclusive: '2025-01-01'
+evaluation_end_exclusive: '2027-01-01'
+end_policy: Earliest common frozen daily/minute data endpoint; determine from metadata
+  before outcome evaluation, never performance.
+parent_delivery: data/processed/a_share_remaining_audit_v77/delivery_release.json
+primary_label: close5d
+secondary_label: open5d
+primary_accounts:
+- long_close5d
+diagnostic_accounts:
+- long_open5d
+recipe_selection_after_holdout: false
+capital_cny_per_account: 100000000
+model_families:
+- rf
+- extratrees
+training: Fit once on pre2025 matured Data60 rows with known_date strictly before
+  cutoff; freeze weights throughout reserved period.
+model_parameters_source: config/end_to_end_v60.yaml
+features: Same61 audited factors, same signal-day eligibility/imputation/RankX; no
+  factor selection.
+target: close5d or open5d return from t+1 to t+6; training target minus same-day cross-sectional
+  median.
+long_recipe:
+  signal: defensive_lowbeta
+  weights: minvar_turnover
+  names_total: 200
+  retain_multiple: 2
+  resize_band: 0.1
+  adv_floor_cny: 50000000
+long_short_recipe:
+  variant: lowbeta_minvar
+  long_signal: defensive_lowbeta
+  long_weights: minvar_turnover
+  short_signal: forest_rank
+  short_weights: proximal
+  names_total: 100
+  retain_multiple: 3
+  resize_band: 0.2
+  borrow_fraction: 0.05
+  borrow_lag: 1
+  borrow_rate: 0.08
+  capacity_enabled: true
+  historical_broker_inventory_observed: false
+execution: Preserve v63/v65 raw-price physical ledger, five sleeves, historical costs,
+  T+1, limits, partial fills, 5percent minute participation, spread and sqrt impact,
+  actual dated entitlements and borrow dividends.
+initialization: Empty account at first reserved-period session; first postclose signal
+  trades next session, no annual reset, no force liquidation at final mark.
+risk_updates: Only observations already available at each signal/decision time; no
+  target-based refitting.
+statistics: Full fixed interval plus nonoverlapping calendar-year diagnostics; Sharpe
+  zeroRf252, CAGR actual calendar span, Calmar CAGR/maxdrawdown; cash baseline zero
+  return, index comparisons explicitly price-only.
+integrity: Freeze source manifests, code, model receipts and final four-account results;
+  retain every failure; no tune-and-retest.
+historical_disclosure: Previous project saw some reserved-period outcomes; this is
+  authorized historical reserved-period verification, not pristine independent validation.
+conditional_controls:
+- long_short_close5d
+- long_short_open5d
+historical_replay_not_independent_test: true
+reuse_pre2025_frozen_models: true
+new_models_fitted: 0
+new_hyperparameter_search: false

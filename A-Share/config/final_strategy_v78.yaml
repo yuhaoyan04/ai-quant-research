@@ -1,0 +1,95 @@
+version: final_audited_long_strategy_v78
+status: FROZEN_FOR_AUTHORIZED_HISTORICAL_REPLAY
+selected_strategy:
+  status: unchanged_frozen_long_recipe
+  protocol: config/final_holdout_v66.yaml
+  signal: defensive_lowbeta
+  models:
+  - rf
+  - extratrees
+  x: rank
+  y: median
+  risk_reference: individual_refreshing_sleeve
+  cost_reference: old_target
+  new_research_variants_adopted: false
+  long_recipe:
+    signal: defensive_lowbeta
+    weights: minvar_turnover
+    names_total: 200
+    retain_multiple: 2
+    resize_band: 0.1
+    adv_floor_cny: 50000000
+research_period:
+  history_start: '2006-01-01'
+  training_start: '2010-01-01'
+  training_cutoff_exclusive: '2025-01-01'
+  require_label_known_strictly_before_cutoff: true
+factors:
+  count: 61
+  columns: config/final_factor_columns_v32.yaml
+  fill: same-signal-day finite median; all missing zero
+  x: symmetric average cross-sectional rank in [-1,1]
+  financial_pit: supplier assumption
+models:
+  families:
+  - rf
+  - extratrees
+  trees: 128
+  max_depth: 12
+  min_samples_leaf: 256
+  max_features: 0.5
+  bootstrap: true
+  max_samples: 0.1
+  seed: 42
+  date_weighting: equal date sampling in expectation
+  refit_during_evaluation: false
+  parameter_search: false
+targets:
+  primary: close5d
+  control: open5d
+  entry: signal t+1
+  exit: signal t+6
+  training_y: return minus same-day valid target median
+  known_date: signal t+7; conservative
+score:
+  model_rank_ensemble: 0.2
+  quality_rank: 0.25
+  volatility_rank: -0.25
+  beta_rank: -0.3
+portfolio:
+  capital_cny: 100000000
+  long_budget: 0.99
+  sleeves: 5
+  names_per_refresh: 200
+  retain_rank: 400
+  resize_band: 0.1
+  adv_floor_cny: 50000000
+  risk_reference: refreshing sleeve
+  cost_reference: old target
+  stock_cap_per_sleeve: 0.03
+  beta_cap: 0.65
+  turnover_penalty: 0.0015
+execution:
+  primary: 14:50-14:55 raw VWAP plus adverse spread/impact
+  control: official open plus adverse spread/impact; auction volume proxy
+  participation: 0.05
+  impact_coefficient: 0.5
+  historical_fees: config/intraday_backtest.yaml
+  shareholder_book: raw prices, actual shares and dated cash/stock/rights; no adjusted-return
+    double counting
+  partial_orders: carry net remaining target
+  shorting: not used in primary; conditional controls only
+  dated_exchange_rules: config/execution_rules_v78.yaml
+  mandatory_amendment: Main-board ST band changes5percent to10percent on2026-07-06;
+    selection/model weights unchanged
+evaluation:
+  first: '2025-01-02'
+  last: '2026-11-25'
+  sessions: 459
+  empty_initial_account: true
+  first_fill_after_first_signal_day: true
+  calendar_resets: false
+  force_end_liquidation: false
+  pristine_independent_validation: false
+  production_approved: false
+protocol: config/final_replay_v78.yaml

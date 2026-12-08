@@ -33,6 +33,11 @@ def main():
     a = p.parse_args()
     current = yaml.safe_load((ROOT / "config/current_research.yaml").read_text())
     active=current.get('active_research_entry')
+    if active=='scripts/run_final_replay_v78.py':
+        if a.phase not in {'audit','analysis','execution','all'}:
+            p.error('Final fixed-strategy replay does not permit fitting or strategy search')
+        subprocess.run([sys.executable,str(ROOT/active),'--phase',a.phase,'--workers',str(a.workers)],cwd=ROOT,check=True)
+        return
     if active=='scripts/run_remaining_audit_v77.py':
         if a.phase not in {'audit','analysis','all'}:
             p.error('The remaining-audit entry does not enable strategy fitting or new portfolio evaluation')

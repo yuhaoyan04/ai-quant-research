@@ -34,7 +34,7 @@ def inside(root,name):
 
 def source_migrations(root):
     # Explicit additive registries: never rewrite the older frozen registry.
-    paths=[Path(root)/f'config/source_migrations_v{version}.yaml' for version in (75,76,77)]
+    paths=[Path(root)/f'config/source_migrations_v{version}.yaml' for version in (75,76,77,78)]
     rows=[];out={}
     for path in paths:
         if path.exists():rows.extend(yaml.safe_load(path.read_text())['migrations'])

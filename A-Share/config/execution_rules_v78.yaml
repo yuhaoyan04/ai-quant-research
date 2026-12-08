@@ -1,0 +1,12 @@
+scope: Mandatory dated exchange-rule correction, not a strategy parameter comparison
+effective: '2026-07-06'
+main_board_risk_warning_limit:
+  before: 0.05
+  after: 0.10
+  exchanges: [sh, sz]
+  excluded_boards: [STAR, ChiNext, BSE]
+  new_st_entries: remain_forbidden
+sources:
+  sse: https://www.sse.com.cn/lawandrules/sselawsrules2025/stocks/exchange/c/c_20260424_10816482.shtml
+  szse: https://www.szse.cn/lawrules/service/member/t20260630_621404.html
+selection_policy: Use legally effective rule regardless of performance

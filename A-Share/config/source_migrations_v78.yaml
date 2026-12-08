@@ -1,0 +1,12 @@
+version: source_locations_v78
+migrations:
+- path: scripts/run_current_research.py
+  legacy_sha256: 39f45c08cbe7896d7cb015ad021d7567d68b8071415aa3c7544ba53abec0bc40
+  archive: scripts/legacy/v77/run_current_research.py
+  reason: Final authorized fixed-strategy replay routing; retain exact historical
+    verifier bytes.
+- path: src/quant_research/strict_integrity.py
+  legacy_sha256: c8b89a71e186443dbf79d96c9a9c2ceb42448f0c7824c35d6156569c9674f384
+  archive: scripts/legacy/v77/strict_integrity.py
+  reason: Final authorized fixed-strategy replay routing; retain exact historical
+    verifier bytes.
