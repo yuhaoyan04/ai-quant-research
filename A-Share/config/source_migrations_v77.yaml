@@ -1,0 +1,17 @@
+version: source_locations_v77
+migrations:
+- path: scripts/run_current_research.py
+  legacy_sha256: 745a06b8ec515edc9eb9ac074998d30256a93ad584408e685744771f51f4b14e
+  archive: scripts/legacy/v76/run_current_research.py
+  reason: Remaining-audit entry and finite optimizer controls; exact prior source
+    preserved.
+- path: src/quant_research/strict_integrity.py
+  legacy_sha256: 5c1538456797db48e13ed10cd5024a68c6acabebcb06ad6a70fb0452fcda4e71
+  archive: scripts/legacy/v76/strict_integrity.py
+  reason: Remaining-audit entry and finite optimizer controls; exact prior source
+    preserved.
+- path: src/quant_research/convex_risk_weights.py
+  legacy_sha256: 25cee74ea8fa308664c32a54fe72ec768ce3a8b5bb67599eff6466eed2995547
+  archive: scripts/legacy/v76/convex_risk_weights.py
+  reason: Remaining-audit entry and finite optimizer controls; exact prior source
+    preserved.

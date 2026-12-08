@@ -24,9 +24,9 @@ python scripts/run_current_research.py --phase audit
 python scripts/verify_historical_release_v75.py --manifest data/processed/a_share_final_holdout_v66/delivery_release.json
 ```
 
-完成封板的入口只核验，不覆盖旧结果或重跑测试。新研究按独立协议、预先声明对照、全部账户审核的流程进行，证据位于`data/processed/a_share_model_integrity_v76/`；未达升级门槛不替换当前策略，不写入主报告。旧实验保存在各版本不可变快照，代码保留用于核验，不能将历史候选当当前配置。
+完成封板的入口只核验，不覆盖旧结果或重跑测试。新研究按独立协议、预先声明对照、全部账户审核的流程进行，证据位于`data/processed/a_share_remaining_audit_v77/`；未达升级门槛不替换当前策略，不写入主报告。旧实验保存在各版本不可变快照，代码保留用于核验，不能将历史候选当当前配置。
 
-本轮核对958份保存训练与预测，六套日级统计独立复算；不重新训练、回测或查看新留出成绩。森林按日期权重抽样，单树日期权重只在期望上相等。
+审核已覆盖958份预测的全量数值重放、1,110份研究期账本、25份重点权益账户和1,846,777笔成交；另完成10次直接加权OLS数值诊断。修复优化器非有限控制参数绕过检查；未修改当前策略或新增留出期成绩。外部事实缺口记录在本地resolution_register.json，不能标成已证实。
 
 无需本地行情即可执行合成数据闭环：
 
@@ -36,7 +36,7 @@ PYTHONPATH=src:scripts python scripts/demo_data_contract_v75.py --output /tmp/a-
 PYTHONPATH=src:scripts python scripts/demo_data_contract_v75.py --output /tmp/a-share-data-demo-bad --corrupt-label
 ```
 
-该样例只验证公司行动尺度、61因子、六标签及截面处理，不训练研究模型、不产生收益成绩。旧源码按原哈希保存在`scripts/legacy/v74/`和`scripts/legacy/v75/`，不是活动入口；`config/source_migrations_v75.yaml`及`config/source_migrations_v76.yaml`只允许历史Python源码定位，不允许重定向数据或账本。当前审核使用显式异常，`python -O`不能跳过校验。历史成绩与新审核分别封板。
+该样例只验证公司行动尺度、61因子、六标签及截面处理，不训练研究模型、不产生收益成绩。旧源码按原哈希保存在`scripts/legacy/v74/`、`scripts/legacy/v75/`和`scripts/legacy/v76/`，不是活动入口；`config/source_migrations_v75.yaml`、`config/source_migrations_v76.yaml`及`config/source_migrations_v77.yaml`只允许历史Python源码定位，不允许重定向数据或账本。当前审核使用显式异常，`python -O`不能跳过校验。历史成绩与新审核分别封板。
 
 关键资产：`a_share_audited_research_v60/`为原价、因子和标签，`a_share_end_to_end_v60/`为训练链，`a_share_final_holdout_v66/`为四组已冻结历史验证。均位于本地`data/processed/`。
 
@@ -44,7 +44,7 @@ PYTHONPATH=src:scripts python scripts/demo_data_contract_v75.py --output /tmp/a-
 
 ```bash
 npm install --prefix /tmp/quant-report-math markdown-it markdown-it-texmath katex
-python scripts/run_model_integrity_v76.py --phase analysis
+python scripts/run_remaining_audit_v77.py --phase analysis
 python scripts/export_public_project.py --destination /tmp/a-share-public
 ```
 

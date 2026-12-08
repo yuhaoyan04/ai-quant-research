@@ -1,0 +1,23 @@
+version: remaining_research_loop_audit_v77
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+model_fitting_enabled: false
+strategy_changes_enabled: false
+performance_evaluation_enabled: false
+parent_delivery: data/processed/a_share_model_integrity_v76/delivery_release.json
+account_manifest: data/processed/a_share_account_risk_v74/delivery_release.json
+output: data/processed/a_share_remaining_audit_v77
+scope:
+  - Full_numerical_replay_of_all_958_saved_prediction_vectors
+  - Ten_weighted_design_QR_SVD_OLS_diagnostics_without_promotion
+  - All_1110_sealed_research_account_ledgers_independent_reconciliation
+  - Current_long_and_conditional_short_entitlements_and_execution_detail
+  - Historical_cost_formula_and_metric_recomputation
+  - Optimizer_boundary_rejection_and_finite_input_invariance
+  - Research_only_model_increment_attribution_with_fixed_existing_controls
+  - Explicit_resolution_register_for_nonprovable_external_assumptions
+diagnostic_linear_solves: 10
+new_selected_model_fits: 0
+new_strategy_backtests: 0
+new_holdout_evaluations: 0
+no_alpha_or_deployment_certificate: true

@@ -1,0 +1,23 @@
+scope: Historical research fee references, not a broker contract certification
+checked_on: '2026-12-08'
+sources:
+  stamp_reduction:
+    url: https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211343/content.html
+    effective: '2023-08-28'
+    authority: State Taxation Administration
+  sse_handling:
+    url: https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20230818_5725378.shtml
+    effective: '2023-08-28'
+    authority: Shanghai Stock Exchange
+  szse_handling:
+    url: https://www.szse.cn/disclosure/notice/t20230818_602805.html
+    effective: '2023-08-28'
+    authority: Shenzhen Stock Exchange
+  transfer_investor_education:
+    url: https://www.investor.org.cn/xxzx/tjzl/tjnrgmjytx/bk/kj/jyxl_3798/202311/P020231123537311936830.pdf
+    effective: '2022-04-29'
+    authority: Investor service education
+contract_assumptions:
+  broker_net_bps: 2.313
+  minimum_per_actual_submitted_order_cny: 5
+  investor_specific_dividend_tax: not_included

@@ -9,6 +9,9 @@ from scipy.stats import rankdata
 
 
 def minimum_beta(beta,cap):
+    beta=np.asarray(beta,float)
+    if beta.ndim!=1 or not len(beta) or not np.isfinite(beta).all() or not np.isfinite(cap) or not 0<cap<=1:
+        raise ValueError('Invalid beta feasibility inputs')
     remaining=1.;value=0.
     for b in np.sort(beta):
         q=min(remaining,cap);value+=q*b;remaining-=q
@@ -21,8 +24,11 @@ def risk_weights(score,beta,residual_sigma,market_sigma,previous,*,risk_aversion
                  turnover_cost=.0015,beta_cap=.65,name_cap=.03):
     n=len(score)
     if not n:return np.array([]),dict()
+    controls=[market_sigma,risk_aversion,alpha_scale,turnover_cost,beta_cap,name_cap]
+    if not np.isfinite(controls).all() or market_sigma<0:
+        raise ValueError('Nonfinite/invalid portfolio controls')
     arrays=[np.asarray(a,float) for a in (score,beta,residual_sigma,previous)]
-    if not all(len(a)==n and np.isfinite(a).all() for a in arrays):raise ValueError('Invalid known portfolio inputs')
+    if not all(a.ndim==1 and len(a)==n and np.isfinite(a).all() for a in arrays):raise ValueError('Invalid known portfolio inputs')
     if risk_aversion<=0 or alpha_scale<=0 or turnover_cost<0 or not 0<name_cap<=1:
         raise ValueError('Invalid convex portfolio settings')
     s,b,r,p=arrays;b=np.clip(b,-1,3);r=np.clip(r,.005,.15);p=np.maximum(p,0)
