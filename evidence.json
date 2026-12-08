@@ -8632,7 +8632,7 @@
         2025,
         2026
       ],
-      "latest_user_constraint": "Seal data and frozen order coverage first; final strategy testing remains gated",
+      "latest_user_constraint": "Audit and close full local historical data before final strategy testing; no candidate promotion or reserved outcome access",
       "supersedes_active_status_of": "frozen-stability-challenger-20261207.json",
       "old_candidate_protocol_retained_as_history": true,
       "formal_trading_admission": false,
@@ -8662,7 +8662,13 @@
       "current_development_manifest_sha256": "8a07497d92feb0746eb4d8eab93570f01007de159407eaa232319b5a68c9598e",
       "current_version_development_passed": false,
       "legacy_strategy_evidence_bundle": "enhancement/analysis/csi1000-development-evidence-v3",
-      "legacy_strategy_evidence_manifest_sha256": "2e4d4095f99a750179b215ebbfe0ce439ac224e4e3410c18582cdf7fb2004c75"
+      "legacy_strategy_evidence_manifest_sha256": "2e4d4095f99a750179b215ebbfe0ce439ac224e4e3410c18582cdf7fb2004c75",
+      "full_history_evidence_bundle": "enhancement/analysis/full-history-data-20261208-v2",
+      "full_history_evidence_sha256": "b35fbdc53ba0f3a35fad81b2b3ea681d4a91f991f05e669c3947c38e9bdb8ffa",
+      "full_history_data_state": "ARITHMETIC_VERIFIED_REPAIRED_CANDIDATE_WITH_OPEN_CONNECTIONS",
+      "complete_global_history_sealed": false,
+      "full_history_candidate_promoted": false,
+      "final_test_requires_complete_history": true
     },
     "quality": [
       {
@@ -10602,6 +10608,68 @@
       "close_ridge_rolling": "Close Ridge 滚动",
       "close_hgb_static": "Close HGB 静态",
       "close_hgb_rolling": "Close HGB 滚动"
+    }
+  },
+  "full_history": {
+    "summary": {
+      "scope": "full_local_historical_stock_data_repair",
+      "first": "2006-01-04",
+      "last": "2024-12-31",
+      "history_rows": 13916308,
+      "daily_factor_label_rows": 12448093,
+      "securities": 5635,
+      "initial_unknown_connections": 13931,
+      "validated_repairs": 13594,
+      "remaining_unknown_connections": 337,
+      "first_observation_flags_corrected": 5631,
+      "internal_missing_sessions": 88,
+      "internal_gap_intervals": 13,
+      "source_instruments_absent_native": 0,
+      "missing_historical_st_status_rows": 137008,
+      "all_native_factors_rebuilt_and_checked": 61,
+      "all_native_label_columns_rebuilt_and_checked": 6,
+      "arithmetic_passed": true,
+      "primary_reference_levels_separate_from_entitlements": 24,
+      "complete_global_history_sealed": false,
+      "pre2025_history_complete": false,
+      "candidate_promoted_to_active_research": false,
+      "current_strategy_results_reused_for_candidate": false,
+      "originals_overwritten": false,
+      "new_fits": 0,
+      "new_backtests": 0,
+      "reserved_history_panels_decoded": 0,
+      "reserved_strategy_outcomes_evaluated": 0,
+      "test_data_remain_sealed": true,
+      "financial_pit_proved": false,
+      "physical_entitlements_certified": false,
+      "formal_trading_admission": false,
+      "candidate_manifest_sha256": "9bb12fa173631d9cbf8386fa3fb11dd035aeba9cd0681486d1863bb8757a170d",
+      "private_row_audit_manifest_sha256": "b37cc38bb72ab6d2281c9296c43d9b90f2c6b2c4b5c6b51c5d25c39fbf81ff1f",
+      "candidate_release_sha256": "7c1608c6c189f93e3b50271b9265a7a1cac07dbe20c8e83800a8a2908e91bd31",
+      "independent_manifest_sha256": "4810967e84d5eddf942cbfca0824e84358187afc65db8a3bb7d8b3a1afbc4745"
+    },
+    "decision": {
+      "scope": "complete_local_historical_stock_inputs",
+      "checks": {
+        "historical_arithmetic": true,
+        "all_required_connections_proved": false,
+        "all_internal_sessions_explained": false,
+        "all_local_source_securities_present": true,
+        "historical_risk_warning_status": false,
+        "reserved_market_quality": false
+      },
+      "complete_global_history_sealed": false,
+      "pre2025_history_complete": false,
+      "reserved_metadata_passed": true,
+      "blocked_by": [
+        "all_required_connections_proved",
+        "all_internal_sessions_explained",
+        "historical_risk_warning_status",
+        "reserved_market_quality"
+      ],
+      "final_strategy_test_access_authorized": false,
+      "test_data_remain_sealed": true,
+      "formal_trading_admission": false
     }
   }
 }
