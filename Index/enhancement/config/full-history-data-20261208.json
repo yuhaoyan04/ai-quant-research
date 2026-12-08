@@ -1,0 +1,18 @@
+{
+  "scope": "all_local_historical_stock_inputs_data_only",
+  "source_release": "a_share_audited_research_v60",
+  "history_start": "2006-01-04",
+  "end_exclusive": "2025-01-01",
+  "markets": ["sh", "sz", "bj"],
+  "factor_start": "2010-01-04",
+  "reserved_period": "2025-2026: operational file metadata/checksums only; no decoded price observations or strategy outcomes",
+  "preserve_originals": true,
+  "model_fitting_enabled": false,
+  "performance_evaluation_enabled": false,
+  "repair_reference": "A bounded dated raw quote with matching OHLC, plus independent dated action terms for nonidentity references; never infer a distribution from an opening gap",
+  "rights_ratio": "Actual issued shares divided by pre-issue total shares, supported by published allocation records; nominal subscription entitlement is a separate field",
+  "bse_reference": "close minus published same-day change, only after date/key/OHLC and percentage consistency checks; missing reference and unknown action remain separate",
+  "unknowns": "Retain each unresolved row and reject global complete-history sealing while any required reference/action/identity/coverage evidence is unresolved",
+  "source_action_admission_is_not_trade_entitlement_admission": true,
+  "final_test_access_authorized": false
+}
