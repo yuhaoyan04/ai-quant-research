@@ -1,0 +1,18 @@
+{
+  "scope": "retrospective_explicit_exchange_status_dates_only",
+  "cases": 11,
+  "statuses": {
+    "NO_UNIQUE_OFFICIAL_IMPLEMENTATION_COLUMN": 7,
+    "EXPLICIT_EXCHANGE_IMPLEMENTATION_DATE_FOUND": 4
+  },
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_test_state": "SEALED",
+  "native_flags_not_used_to_select_official_dates": true,
+  "administrative_dates_not_inferred_from_name_change": true,
+  "source_manifest_sha256": "74caff70145f80b234741e3c0868907472003f822c1b09a6a302a5a6f7552e5d",
+  "census_manifest_sha256": "0378cc88781acf63d855507028fd0240d3eb82c01d3369cdec194fd15e1f6f95",
+  "source_root": "Index/enhancement/data/official-status-factbooks-20261208-v1",
+  "source_code_sha256": "2db80c6e14c19164bc127441646d61d72516b41fbbdfb518da0c994362945f0e",
+  "parser_sha256": "5f7172ec9c054edd63c013e94a798c8cebe24edeaa834a8e3bfd56360b5ff412"
+}

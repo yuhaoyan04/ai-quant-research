@@ -11,7 +11,7 @@ from index_build.sources import digest
 from index_paths import ENHANCEMENT
 
 
-def run(output,activate,overrides=None):
+def run(output,activate,overrides=None,reference_packets=()):
     output=output.resolve()
     if output.exists():raise ValueError('Use a fresh public progress bundle')
     data=ENHANCEMENT/'data'
@@ -27,6 +27,7 @@ def run(output,activate,overrides=None):
     read=lambda key:json.loads((roots[key]/'summary.json').read_text())
     arithmetic=read('independent');canonical=read('canonical');census=read('census');reserve=read('reserve')
     if arithmetic['candidate_manifest_sha256']!=digest(roots['candidate']/'manifest.json'):raise ValueError('Changed candidate manifest')
+    if census['candidate_history_sha256']!=canonical['candidate_history_sha256']:raise ValueError('ST census is bound to another candidate history')
     if not arithmetic['arithmetic_passed'] or arithmetic['all_factors_checked']!=61 or arithmetic['all_labels_checked']!=6:raise ValueError('Incomplete independent arithmetic')
     unknown=arithmetic['remaining_unknown_connections']
     if canonical['remaining_unproved_connections']!=unknown:raise ValueError('Independent reference counts disagree')
@@ -69,7 +70,7 @@ def run(output,activate,overrides=None):
     for key,name,target in copies:copy2(roots[key]/name,output/target)
     for name in ['non_stock_status_originals_excluded.csv','non_effective_notices.csv','existing_status_observations.csv',
         'unavailable_originals_with_alternate_issuer_evidence.csv','no_effective_event_parsed.csv',
-        'supplement_implementation_dependencies.csv','undated_notice_retrospective_date_evidence.csv']:
+        'supplement_implementation_dependencies.csv','undated_notice_retrospective_date_evidence.csv','explicit_exchange_date_adjudications.csv']:
         if (roots['census']/name).exists():copy2(roots['census']/name,output/'census'/name)
     superseded=roots['census']/'superseded_in_document_event_interpretations.csv'
     if superseded.exists():
@@ -77,6 +78,37 @@ def run(output,activate,overrides=None):
     for key in ['share_ratios','primary_levels']:
         if key in roots:copy2(roots[key]/'connection_decisions.csv',output/key/'connection_decisions.csv')
     extras={}
+    if reference_packets:
+        admitted=pd.read_parquet(roots['candidate']/'reference_repairs.parquet').set_index(['instrument_id','trade_date'])
+        public_rows=[];packet_hashes={}
+        folder=output/'historical_reference_certificates';folder.mkdir()
+        public_fields=['instrument_id','trade_date','kind','proof_mode','reference_basis','notice_date','source_publication_year',
+            'quote_sha256','pdf_sha256','text_sha256','source_pdf_sha256','source_text_sha256','pdf_url','official_source_url','article_code',
+            'physical_entitlement_certified','contemporaneous_download_receipt_proved']
+        for packet in reference_packets:
+            validate_files(packet);meta=json.loads((packet/'summary.json').read_text())
+            if any(meta.get(k) is not False for k in ['original_prices_changed','physical_entitlements_certified','formal_trading_admission']):
+                raise ValueError('Historical quotation certificate exceeded reference-only scope')
+            rows=pd.read_parquet(packet/'additional_reference_repairs.parquet')
+            if len(rows)!=meta['certified']:raise ValueError('Historical certificate packet count changed')
+            for row in rows.itertuples(index=False):
+                final=admitted.loc[(row.instrument_id,row.trade_date)]
+                if any(final[k]!=getattr(row,k) for k in ['kind','proof_mode','old_pre_close','new_pre_close','old_pct_chg','new_pct_chg']):
+                    raise ValueError('Published certificate differs from materialized candidate proof')
+            public_rows.append(rows[[c for c in public_fields if c in rows]].assign(source_packet=packet.name))
+            copy2(packet/'summary.json',folder/f'{packet.name}.json');packet_hashes[packet.name]=digest(packet/'manifest.json')
+        ledger=pd.concat(public_rows,ignore_index=True)
+        if ledger.duplicated(['instrument_id','trade_date']).any() or len(ledger)!=arithmetic['action_repairs']-native['validated_repairs']:
+            raise ValueError('Additional historical certificates do not close the repair count')
+        ledger.to_csv(folder/'reference_only_certificates.csv',index=False)
+        write(folder/'source_manifest_hashes.json',packet_hashes)
+        extras.update(additional_historical_reference_certificates=len(ledger),historical_certificate_scope='quotation_reference_only_not_holder_wealth')
+    if 'official_status_dates' in roots:
+        copy2(roots['official_status_dates']/'official_effective_date_adjudications.csv',output/'official_status_dates/official_effective_date_adjudications.csv')
+        extras['ST_cases_adjudicated_by_explicit_exchange_implementation_column']=census.get('explicit_exchange_date_cases_adjudicated',0)
+    if 'official_name_changes' in roots:
+        copy2(roots['official_name_changes']/'official_name_changes.csv',output/'official_name_changes/official_name_changes.csv')
+        extras['independent_official_ST_name_dates_corroborated']=read('official_name_changes')['records']
     if 'distributions' in roots:
         dist=read('distributions');d=pd.read_csv(roots['distributions']/'connection_decisions.csv')
         if len(d)!=read('actions')['nonidentity_reference_connections']:raise ValueError('Corporate-action cohort differs')
@@ -121,7 +153,7 @@ def run(output,activate,overrides=None):
         volume=read('volume_format');v=pd.read_csv(roots['volume_format']/'format_decisions.csv')
         if v.automatic_bar_override.any() or volume['candidate_changed']:raise ValueError('Rounded independent volumes replaced exact native data')
         copy2(roots['volume_format']/'format_decisions.csv',output/'volume_format'/'format_decisions.csv')
-        extras=dict(reserved_distribution_events_checked=dist['events'],reserved_distribution_events_crosschecked_complete=dist['event_statuses'].get('CROSS_CHECKED_COMPLETE_DATED_FIELDS',0),
+        extras.update(dict(reserved_distribution_events_checked=dist['events'],reserved_distribution_events_crosschecked_complete=dist['event_statuses'].get('CROSS_CHECKED_COMPLETE_DATED_FIELDS',0),
             reserved_connections_explained_by_actual_terms=int(d.status.eq('CROSS_CHECKED_TERMS_EXPLAIN_REFERENCE').sum()),
             reserved_connections_explained_by_distinct_primary_pricing_terms=int(p.status.eq('PRIMARY_PRICING_CLAUSE_EXPLAINS_REFERENCE').sum()),
             reserved_connections_explained_by_nonordinary_primary_pricing=special_matches,
@@ -130,14 +162,14 @@ def run(output,activate,overrides=None):
             reviewed_primary_actual_distribution_additional_cases=added,reviewed_primary_fields_applied_to_book=primary_applied,
             reserved_no_action_record_not_zero_proof=int(d.status.eq('NO_ACTION_RECORD_NOT_ZERO_PROOF').sum()),
             reserved_volume_formats_independently_resolved=int(v.status.eq('UNIQUE_UNIT_AND_WHOLE_LOT_QUANTIZATION_VERIFIED').sum()),
-            reserved_company_action_chain_certified=False)
+            reserved_company_action_chain_certified=False))
     copytree(roots['candidate']/'status_proofs',output/'status_proofs',ignore=lambda path,names:[n for n in names if n.endswith('.html') or n=='manifest.json'])
     (output/'reserved_halts').mkdir()
     for name in ['summary.json','verified_halt_intervals.csv','verified_halt_days.csv']:
         copy2(roots['halts']/name,output/'reserved_halts'/name)
     remaining=pd.read_csv(output/'remaining_connections.csv');remaining['year']=remaining.trade_date.str[:4].astype(int)
     remaining.groupby('year').size().rename('rows').reset_index().to_csv(output/'unresolved_by_year.csv',index=False)
-    summary=dict(bundle_schema_version=5 if extras else 4,scope='full_local_history_data_quality_progress',first=native['first'],last=native['last'],
+    summary=dict(bundle_schema_version=5 if 'distributions' in roots else 4,scope='full_local_history_data_quality_progress',first=native['first'],last=native['last'],
         original_native_rows=canonical['original_rows_preserved_exactly'],history_rows=arithmetic['rows'],
         provider_alias_original_rows_archived=canonical['original_provider_alias_rows_archived'],
         calendar_only_rows=arithmetic['calendar_only_rows'],daily_factor_label_rows=arithmetic['daily_rows'],
@@ -164,6 +196,7 @@ def run(output,activate,overrides=None):
     write(output/'summary.json',summary);write(output/'acceptance_inputs.json',dict(arithmetic=arithmetic,inventory=inventory,reserved=reserved_gate))
     write(output/'decision.json',gate)
     write(output/'manifest.json',dict(bundle_schema_version=summary['bundle_schema_version'],source_manifests={key:digest(root/'manifest.json') for key,root in roots.items()},
+        historical_reference_packet_manifests={p.name:digest(p/'manifest.json') for p in reference_packets},
         source_code_sha256=digest(Path(__file__)),files={str(p.relative_to(output)):digest(p) for p in output.rglob('*') if p.is_file()}))
     if activate:
         path=ENHANCEMENT/'config/research-stage.json';stage=json.loads(path.read_text())
@@ -176,7 +209,8 @@ def run(output,activate,overrides=None):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--activate',action='store_true')
-    names=['census','actions','distributions','pricing','volume-format','reviewed-actual','entitlements','share-ratios','primary-levels','nonordinary-pricing','rights-pricing']
+    names=['candidate','canonical','independent','status','census','actions','distributions','pricing','volume-format','reviewed-actual','entitlements','share-ratios','primary-levels','nonordinary-pricing','rights-pricing','official-status-dates','official-name-changes']
     for name in names:p.add_argument('--'+name,type=Path)
+    p.add_argument('--historical-reference-packet',type=Path,action='append',default=[])
     a=p.parse_args();overrides={k.replace('-','_'):getattr(a,k.replace('-','_')) for k in names if getattr(a,k.replace('-','_')) is not None}
-    run(a.output,a.activate,overrides)
+    run(a.output,a.activate,overrides,a.historical_reference_packet)

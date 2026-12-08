@@ -30,6 +30,25 @@ def verify_quality_progress(root,summary):
     if len(bars)!=summary['certified_changed_bars'] or bars.duplicated(['security_id','trade_date']).any():raise ValueError('Certified bar accounting changed')
     raw=json.loads((root/'candidate_raw_manifest.json').read_text())
     if raw['history_sha256']!=c['candidate_history_sha256'] or raw['rows']!=a['rows']:raise ValueError('Candidate lineage changed')
+    census=json.loads((root/'census/summary.json').read_text())
+    if census['candidate_history_sha256']!=raw['history_sha256']:raise ValueError('Independent ST census refers to another candidate')
+    if 'additional_historical_reference_certificates' in summary:
+        folder=root/'historical_reference_certificates';proofs=pd.read_csv(folder/'reference_only_certificates.csv')
+        packets=json.loads((folder/'source_manifest_hashes.json').read_text())
+        count=sum(json.loads((folder/f'{name}.json').read_text())['certified'] for name in packets)
+        if len(proofs)!=count or count!=summary['additional_historical_reference_certificates'] or proofs.duplicated(['instrument_id','trade_date']).any():
+            raise ValueError('Additional quotation certificate accounting changed')
+        if not proofs.physical_entitlement_certified.eq(False).all() or not proofs.contemporaneous_download_receipt_proved.eq(False).all():
+            raise ValueError('Retrospective quote certificates became holder or order-time evidence')
+        if pd.MultiIndex.from_frame(proofs[['instrument_id','trade_date']]).isin(pd.MultiIndex.from_frame(remaining[['instrument_id','trade_date']])).any():
+            raise ValueError('A certified quotation key also remains unresolved')
+    if (root/'official_status_dates/summary.json').exists():
+        reviewed=pd.read_csv(root/'census/explicit_exchange_date_adjudications.csv')
+        cases=len(reviewed[['instrument_id','original_effective_date']].drop_duplicates())
+        if cases!=census['explicit_exchange_date_cases_adjudicated'] or cases!=summary['ST_cases_adjudicated_by_explicit_exchange_implementation_column']:
+            raise ValueError('Explicit exchange implementation-date review accounting changed')
+        if reviewed.native_flag_consulted.any() or reviewed.may_use_as_contemporaneous_signal_proof.any() or not reviewed.old_interpretation_retained.all():
+            raise ValueError('Official date review selected by native flags, lost old text or claimed contemporaneous receipt')
     reserved=json.loads((root/'reserve/summary.json').read_text())
     if not reserved['operational_quality_checks_passed'] or any(y['status']!='PASS' or y['missing_st'] or y['uncertified_price_changes'] for y in reserved['years']):raise ValueError('Isolated market QA failed')
     halt=json.loads((root/'reserved_halts/summary.json').read_text())

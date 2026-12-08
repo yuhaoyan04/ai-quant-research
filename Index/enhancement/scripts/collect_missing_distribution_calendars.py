@@ -8,21 +8,30 @@ import threading
 import time
 import pandas as pd
 from collect_action_distribution_records import digest,write
-from index_build.bounded_json import authorized_quality_historical_rows
+from index_build.bounded_json import authorized_quality_historical_rows,bounded_historical_rows
 
 LOCAL=threading.local();LOCK=threading.Lock();LAST=[0.0]
 FIELDS=['F006D','F044V','F011N','F010N','F012N','F018D','F020D','F023D','F025D','F007V','F001V']
 
 
-def run(existing,authorization,output):
+def run(existing,authorization,output,inventory=None):
     if output.exists():raise ValueError('Use a fresh calendar source')
-    a=json.loads(authorization.read_text());authorized_quality_historical_rows('{"rows":[]}',['rows'],'2025-01-01','2026-11-25',a)
-    receipts=pd.read_csv(existing/'receipts.csv')
-    targets=receipts.loc[receipts.source_kind.eq('cninfo')&receipts.status.ne('CAPTURED'),'instrument_id'].unique()
+    if (existing is None)==(inventory is None):raise ValueError('Choose either an existing missing-source inventory or explicit action keys')
+    a=json.loads(authorization.read_text())
+    start='2025-01-01';end='2026-11-25'
+    if inventory:
+        keys=pd.read_csv(inventory);targets=keys.instrument_id.unique()
+        start=keys.previous_actual_date.min();end=keys.trade_date.max()
+    else:
+        receipts=pd.read_csv(existing/'receipts.csv')
+        targets=receipts.loc[receipts.source_kind.eq('cninfo')&receipts.status.ne('CAPTURED'),'instrument_id'].unique()
+    if end<'2025-01-01':bounded_historical_rows('{"rows":[]}',['rows'],start,end)
+    else:authorized_quality_historical_rows('{"rows":[]}',['rows'],start,end,a)
     output.mkdir(parents=True)
     for name in ['original/cninfo','projected/cninfo']:(output/name).mkdir(parents=True)
-    write(output/'plan.json',dict(scope='isolated_company_calendars_only',targets=sorted(targets),
-        existing_source_manifest_sha256=digest(existing/'manifest.json'),authorization_sha256=digest(authorization),
+    write(output/'plan.json',dict(scope='company_calendars_only_no_stock_returns',targets=sorted(targets),start=start,end=end,
+        existing_source_manifest_sha256=digest(existing/'manifest.json') if existing else None,
+        explicit_action_inventory_sha256=digest(inventory) if inventory else None,authorization_sha256=digest(authorization),
         source_code_sha256=digest(Path(__file__)),missing_responses_not_no_action_proof=True))
     def one(code):
         from akshare.stock.stock_dividend_cninfo import _get_file_content_ths
@@ -42,7 +51,7 @@ def run(existing,authorization,output):
                 if 'records' not in o:raise ValueError('No company calendar records branch')
                 if any(int(o.get(k) or 0)>len(o['records']) for k in ['count','total']):raise ValueError('Truncated company calendar')
                 original=output/'original/cninfo'/f'{code}.json';original.write_bytes(response.content)
-                records=[{k:r.get(k) for k in FIELDS} for r in o['records'] if '2025-01-01'<=str(r.get('F020D') or '')[:10]<='2026-11-25']
+                records=[{k:r.get(k) for k in FIELDS} for r in o['records'] if start<=str(r.get('F020D') or '')[:10]<=end]
                 write(output/'projected/cninfo'/f'{code}.json',dict(source=url,code=code,records=records,original_sha256=digest(original),
                     snapshot_is_not_historical_receipt=True,requested_security_code=code[3:],source_identity_is_query_bound=True,
                     source_semantics='F023D=cash pay; F025D=share credit, never listing'))
@@ -63,5 +72,6 @@ def run(existing,authorization,output):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    for k in ['existing','authorization','output']:p.add_argument('--'+k,type=Path,required=True)
-    a=p.parse_args();run(a.existing,a.authorization,a.output)
+    for k in ['authorization','output']:p.add_argument('--'+k,type=Path,required=True)
+    p.add_argument('--existing',type=Path);p.add_argument('--inventory',type=Path)
+    a=p.parse_args();run(a.existing,a.authorization,a.output,a.inventory)

@@ -1,0 +1,2 @@
+instrument_id,trade_date,event_type,status,source_result_article,source_offer_article,holder_subscription_not_inferred,cash_dividend_not_inferred,original_prices_changed,full_physical_account_admission
+sz.300176,2026-08-21,RIGHTS_ISSUE,RIGHTS_ONLY_REFERENCE_FORMULA_MATCHES_NATIVE,AN202608201828211100,AN202608091827791324,True,True,False,False

@@ -25,6 +25,11 @@ def run(remaining,cninfo,external,external_texts,output):
     sys.path.insert(0,str(WORKSPACE/'A-Share/src'))
     from quant_research.differential_actions import ex_dates
     output.mkdir(parents=True);statements=[];reviews=[];documents={};source_counts={}
+    (output/'source_code').mkdir()
+    for path in [Path(__file__),Path(__import__('index_build.history_primary_levels',fromlist=['x']).__file__),
+                 Path(__import__('index_build.history_action_terms',fromlist=['x']).__file__),
+                 Path(__import__('quant_research.differential_actions',fromlist=['x']).__file__)]:
+        (output/'source_code'/path.name).write_bytes(path.read_bytes())
     for root in [cninfo,external]:
         notices=pd.read_csv(root/'notices.csv');receipts=pd.read_csv(root/'document_receipts.csv').set_index('article_code')
         source_counts[str(root)]=len(notices)
@@ -51,13 +56,14 @@ def run(remaining,cninfo,external,external_texts,output):
                         native_pre_close=r.pre_close,article_code=n.article_code,notice_date=n.notice_date,title=n.title,
                         source_original_pdf_sha256=pdf_sha,source_text_sha256=text_sha,text_path=text_path,
                         original_url=receipt.pdf_url,source_effective_dates=';'.join(sorted(effective)),target_date_supported=dated,
+                        scalar_explicit_date_matches_target=level['source_explicit_effective_date'] in [None,r.trade_date],
                         native_agrees_with_printed_level=abs(r.pre_close-level['explicit_reference'])<=.5*level['printed_quantum']+1e-8,
                         holder_entitlements_certified=False,**level))
     f=pd.DataFrame(statements)
     if f.empty:raise ValueError('No explicit primary statements; preserve failed audit')
     f.to_csv(output/'all_explicit_source_statements.csv',index=False)
     for r in u.itertuples(index=False):
-        g=f.loc[f.security_id.eq(r.security_id)&f.trade_date.eq(r.trade_date)&f.target_date_supported&f.unconditional_scalar_statement]
+        g=f.loc[f.security_id.eq(r.security_id)&f.trade_date.eq(r.trade_date)&f.target_date_supported&f.unconditional_scalar_statement&f.scalar_explicit_date_matches_target]
         values=sorted(g.explicit_reference.unique());ticks=source_levels_at_tick(g.to_dict('records'));status='NO_UNAMBIGUOUS_DATED_SCALAR_LEVEL'
         if len(ticks)==1:status='DATED_PRIMARY_LEVEL_AGREES_WITH_NATIVE' if abs(float(ticks[0])-r.pre_close)<=1e-8 else 'DATED_PRIMARY_LEVEL_DIFFERS_FROM_NATIVE_REQUIRES_REVIEW'
         elif len(values)>1:status='MULTIPLE_DATED_PRIMARY_LEVELS_REQUIRE_VERSION_REVIEW'
@@ -71,7 +77,7 @@ def run(remaining,cninfo,external,external_texts,output):
         source_manifests={str(p):digest(p/'manifest.json') for p in [remaining,cninfo,external,external_texts]},source_code_sha256=digest(Path(__file__)),
         scalar_parser_sha256=HELPER_SHA,effective_date_parser_sha256=DATE_HELPER_SHA,
         ex_date_parser_sha256=digest(Path(__import__('quant_research.differential_actions',fromlist=['x']).__file__)),price_tick='0.01'))
-    write(output/'manifest.json',dict(files={p.name:digest(p) for p in output.iterdir() if p.is_file()}))
+    write(output/'manifest.json',dict(files={str(p.relative_to(output)):digest(p) for p in output.rglob('*') if p.is_file()}))
     print('Unfiltered primary reference statements',d.status.value_counts().to_dict(),flush=True)
 
 

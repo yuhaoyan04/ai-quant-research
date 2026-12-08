@@ -5,7 +5,7 @@
   "end_exclusive": "2025-01-01",
   "markets": ["sh", "sz", "bj"],
   "factor_start": "2010-01-04",
-  "reserved_period": "2025-2026: operational file metadata/checksums only; no decoded price observations or strategy outcomes",
+  "reserved_period": "2025-2026: explicit 2026-12-08 authorization permits isolated market/identity/ST/corporate-action quality checks; factors, labels, model selection and strategy outcomes remain sealed",
   "preserve_originals": true,
   "model_fitting_enabled": false,
   "performance_evaluation_enabled": false,

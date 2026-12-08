@@ -1,0 +1,34 @@
+{
+  "scope": "historical_status_document_cross_check_only",
+  "automatic_overrides": false,
+  "sources": [
+    {
+      "id": "SSE601258_MARGIN",
+      "instrument_id": "sh.601258",
+      "notice_date": "2021-03-09",
+      "url": "https://pdf.dfcfw.com/pdf/H22_AN202103091469948009_1.pdf",
+      "role": "archived_exchange_bulletin_original_identity_and_document_date_require_review"
+    },
+    {
+      "id": "SZSE002336_DELISTING",
+      "instrument_id": "sz.002336",
+      "notice_date": "2025-06-05",
+      "url": "https://www.szse.cn/disclosure/notice/company/t20250605_613919.html",
+      "role": "official_exchange_decision_retrospective_2024_warning_date_only"
+    },
+    {
+      "id": "SZSE002336_DECISION_PDF",
+      "instrument_id": "sz.002336",
+      "notice_date": "2025-06-05",
+      "url": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2025-06-05/d0b6c312-e1db-4c69-b029-4cdff58be0c0.PDF",
+      "role": "official_exchange_original_regulatory_decision_retrospective_date_only"
+    },
+    {
+      "id": "SSE603388_LATER_ISSUER",
+      "instrument_id": "sh.603388",
+      "notice_date": "2024-08-01",
+      "url": "https://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2024-08-01/603388_20240801_JHC2.pdf",
+      "role": "later_issuer_corroboration_not_exchange_adjudication"
+    }
+  ]
+}

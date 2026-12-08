@@ -25,11 +25,15 @@ def published_reference_clauses(text):
     # Only these non-arithmetic issuer annotations can interrupt an equation.
     s=re.sub(r'\(保留[一二三四五六七八九十\d]+位小数(?:最后一位直接截取)?(?:不四舍五入)?\)','',s)
     s=re.sub(r'\(按总股本折算每股现金分红金额不四舍五入\)','',s)
+    s=re.sub(r'\(按公司总股本折算的每股(?:现金红利|转增股数)\)','',s)
+    # A complete bracketed share denominator may carry its unit outside the
+    # bracket. Normalize only fully numeric denominators, never arbitrary text.
+    s=re.sub(r'\[(1(?:\+'+NUMBER+r'%?(?:股)?)+)\](?:股)?',r'(\1)',s)
     units=r'(?:元/(?:股|份)|元|/股)'
     prefix=rf'收盘(?:价格|价)(?:-(?:人民币|按总股本折算每股现金红利\()?({NUMBER})(?:{units})?)?'
     denominator=rf'(?:\((1(?:股)?(?:\+{NUMBER}%?(?:股)?)+)\)|({NUMBER})(?![\d.+%(/÷]))'
     zero_new_money=rf'(?:\+\(0[×*]{NUMBER}\)\])?'
-    pattern=rf'{prefix}\)?{zero_new_money}(?:÷|/)(?:§PAGE_BREAK§(?=\(1\+))?{denominator}'
+    pattern=rf'{prefix}[)\]]?{zero_new_money}(?:÷|/)(?:§PAGE_BREAK§(?=\(1\+))?{denominator}'
     out=[]
     for m in re.finditer(pattern,s):
         tail=s[m.end():]

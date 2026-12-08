@@ -1,0 +1,5 @@
+instrument_id,article_code,original_effective_date,official_effective_date,is_st,official_source_ids,official_source_pdf_hashes,old_interpretation_retained,native_flag_consulted,may_use_as_contemporaneous_signal_proof
+sh.600075,CNI63742549,2014-03-28,2014-03-31,1,sse-factbook-2015,e33e456624c8065bb46951a2f6eabd8aa294e192d0a285e3f50bf44fde08fa1d,True,False,False
+sh.600301,CNI62447735,2013-05-02,2013-05-03,1,sse-factbook-2014,7f91bdc3a39d88f57da6dcf57ab97982d8f97dd0fcd3c426285532251543b4ea,True,False,False
+sh.600340,CNI60145139,2011-11-01,2011-11-02,0,sse-factbook-2012,d1283b557d51b298300b3cb46c1125aabeac0ae86e94cea7ecb15de9befff0bb,True,False,False
+sh.600877,CNI1203442869,2017-05-02,2017-05-03,1,sse-factbook-2018,c0b3825981dfd339e1c4aa5d15b0b9c791dc9773dea17593d486164586ca3951,True,False,False

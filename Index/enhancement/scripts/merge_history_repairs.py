@@ -17,10 +17,53 @@ def merge(source,additional,output):
     validate_files(source);meta=validate_files(additional)
     extra=pd.read_parquet(additional/'additional_reference_repairs.parquet')
     if extra.empty:raise ValueError('No additional verified events')
-    allowed={'actual_rights_primary_document','primary_document','source_schema_reference_correction'}
+    allowed={'actual_rights_primary_document','primary_document','source_schema_reference_correction','dated_quote_and_action_terms'}
     if not extra.kind.isin(allowed).all():raise ValueError('Unrecognized additional proof category')
+    calendar=extra.kind.eq('dated_quote_and_action_terms')
+    if calendar.any():
+        selected=extra.loc[calendar];evidence=json.loads((additional/'summary.json').read_text())
+        if evidence['scope']!='pre2025_reference_proxy_only_not_physical_entitlements' or evidence['original_prices_changed'] or evidence['physical_entitlements_certified'] or evidence['formal_trading_admission']:
+            raise ValueError('Calendar certificate exceeded retrospective quote-proxy scope')
+        if not selected.proof_mode.eq('complete_calendar_terms_and_independent_bounded_quote_all_source_ticks_agree').all():raise ValueError('Incomplete calendar/quote proof')
+        if not selected.old_pre_close.eq(selected.new_pre_close).all() or not selected.old_pct_chg.eq(selected.new_pct_chg).all():raise ValueError('Calendar certificate changed raw quote values')
+        if (selected.quote_sha256.isna().any() or selected.calendar_fieldbook_manifest_sha256.isna().any()
+            or not selected.physical_entitlement_certified.eq(False).all() or not selected.contemporaneous_download_receipt_proved.eq(False).all()):
+            raise ValueError('Missing source binding or false account/receipt admission')
+    scalar=extra.kind.eq('primary_document')&extra.proof_mode.isin([
+        'unconditional_dated_issuer_reference_level_and_independent_raw_quote',
+        'unconditional_dated_issuer_formula_and_independent_raw_quote'])
+    if scalar.any():
+        selected=extra.loc[scalar];evidence=json.loads((additional/'summary.json').read_text())
+        if evidence['scope']!='pre2025_dated_primary_reference_proxy_only_not_holder_returns' or evidence['original_prices_changed'] or evidence['physical_entitlements_certified'] or evidence['formal_trading_admission']:
+            raise ValueError('Scalar reference certificate exceeded quotation-only scope')
+        if not selected.old_pre_close.eq(selected.new_pre_close).all() or not selected.old_pct_chg.eq(selected.new_pct_chg).all():raise ValueError('Scalar reference certificate changed raw quotations')
+        if not selected.physical_entitlement_certified.eq(False).all() or not selected.contemporaneous_download_receipt_proved.eq(False).all():raise ValueError('Scalar reference became account/receipt evidence')
+        if selected[['pdf_sha256','text_sha256','quote_sha256','article_code']].isna().any().any():raise ValueError('Missing scalar original/quote binding')
+        for field in ['reference_cash','reference_bonus','reference_rights','reference_subscription_price']:
+            if field in selected and selected[field].notna().any():raise ValueError('Scalar price was converted into holder parameters')
+    yearbook=extra.kind.eq('primary_document')&extra.proof_mode.eq('retrospective_official_yearbook_and_independent_raw_quote')
+    if yearbook.any():
+        selected=extra.loc[yearbook];evidence=json.loads((additional/'summary.json').read_text())
+        if (evidence['scope']!='retrospective_official_quote_reference_only'
+            or any(evidence.get(k) is not False for k in ['original_prices_changed','physical_entitlements_certified',
+                'formal_trading_admission','historical_publication_or_order_receipt_proved'])):
+            raise ValueError('Yearbook certificate exceeded retrospective quotation-only scope')
+        if not selected.old_pre_close.eq(selected.new_pre_close).all() or not selected.old_pct_chg.eq(selected.new_pct_chg).all():
+            raise ValueError('Retrospective yearbook cannot rewrite raw quotes')
+        if any(not selected[k].eq(False).all() for k in ['physical_entitlement_certified',
+            'contemporaneous_download_receipt_proved','formal_trading_admission']):
+            raise ValueError('Yearbook is not holder or historical order evidence')
+        if not selected.original_quoted_value_unchanged.eq(True).all() or selected.notice_date.notna().any():
+            raise ValueError('Do not fabricate contemporaneous publication dates for yearbooks')
+        if selected[['source_pdf_sha256','source_text_sha256','quote_sha256','official_source_url',
+            'yearbook_audit_manifest_sha256','source_publication_year']].isna().any().any():
+            raise ValueError('Missing yearbook/quote source binding')
+        if not selected.validation_availability.eq('retrospective_source_verifies_existing_quote_not_order_time_information').all():
+            raise ValueError('Missing retrospective source convention')
+        for field in ['reference_cash','reference_bonus','reference_rights','reference_subscription_price']:
+            if field in selected and selected[field].notna().any():raise ValueError('Yearbook quote is not holder parameters')
     schema=extra.kind.eq('source_schema_reference_correction')
-    primary=extra.loc[~schema]
+    primary=extra.loc[~schema&~yearbook]
     if primary.notice_date.isna().any() or not primary.notice_date.le(primary.trade_date).all():
         raise ValueError('Issuer proof is later than the historical information convention')
     if schema.any():
@@ -51,6 +94,7 @@ def merge(source,additional,output):
         for name in ['article_code','pdf_url','pdf_sha256','notice_date','text_sha256','terms_found']:rights.at[key,name]=getattr(row,name)
     rights.reset_index().to_csv(output/'rights_formula_and_primary_proof.csv',index=False)
     summary=json.loads((source/'summary.json').read_text());summary.update(validated_repairs=len(all_rows),remaining_unconfirmed=len(remaining),
+        merge_source_code_sha256=digest(Path(__file__)),
         rights_primary_confirmed=int(rights.primary_confirmed.sum()),parent_audit_manifest_sha256=digest(source/'manifest.json'),
         additional_proof_manifest_sha256=digest(additional/'manifest.json'),same_day_results_admitted_for_next_session_only=True,
         added_proof_categories=extra.kind.value_counts().to_dict())

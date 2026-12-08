@@ -1,0 +1,2 @@
+instrument_id,trade_date,old_is_st,new_is_st,source,evidence_grade,original_pit_receipt_proved
+sz.000820,2006-05-08,0,1,reviewed_status_certificates.csv,retrospective_issuer_explicit_date,False

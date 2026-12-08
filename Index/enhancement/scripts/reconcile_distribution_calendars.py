@@ -70,7 +70,8 @@ def run(sdk,calendars,inventory,authorization,output,supplements=(),issuer_origi
                 stock=scaled(r.get('F010N')),reserve=scaled(r.get('F011N')),leg_type=r.get('F044V'),
                 leg_id=str((r.get('F044V'),r.get('F001V'))),ex_date=ds(r.get('F020D')),
                 registration_date=ds(r.get('F018D')),cash_payment_date=ds(r.get('F023D')),share_credit_date=ds(r.get('F025D'))),p)
-    for p in sorted((calendars/'projected/sina_calendar').glob('*.json')):
+    sina_paths=[p for root in [calendars,*supplements] for p in sorted((root/'projected/sina_calendar').glob('*.json'))]
+    for p in sina_paths:
         raw=json.loads(p.read_text())
         for r in raw['records']:
             add(raw['code'],dict(source_kind='sina',plan=None,cash=scaled(r.get('cash_per_ten')),

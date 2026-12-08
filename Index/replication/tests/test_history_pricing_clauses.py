@@ -82,3 +82,12 @@ def test_complete_denominator_cannot_hide_following_arithmetic_or_wrong_units():
                  '除权参考价=(前收盘价-0.2)/(1+0.4)+配股款。',
                  '除权参考价=(前收盘价-0.2)/1.4万元。']:
         assert not published_reference_clauses(text)
+
+
+def test_square_denominator_and_literal_non_arithmetic_parameter_annotations():
+    formula='除权参考价=[前收盘价-0.295952元/股（按公司总股本折算的每股现金红利）]÷[1+0.493253（按公司总股本折算的每股转增股数）]股。'
+    result=published_reference_clauses(formula)
+    assert len(result)==1 and result[0]['cash_exact_decimal']=='0.295952' and result[0]['bonus_exact_decimal']=='0.493253'
+    assert published_reference_clauses('除权参考价=（前收盘价）÷[1+0.689907（按公司总股本折算的每股转增股数）]股。')[0]['bonus']==.689907
+    assert not published_reference_clauses(formula.replace('每股转增股数','每股转增股数另加配股款'))
+    assert not published_reference_clauses(formula.replace(']股。',']股×2。'))
