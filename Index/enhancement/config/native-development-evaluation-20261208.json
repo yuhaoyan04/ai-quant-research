@@ -1,0 +1,54 @@
+{
+  "scope": "conditional_native_development_evaluation",
+  "data_seal_required": true,
+  "development_only": true,
+  "first": "2020-01-02",
+  "last": "2024-12-31",
+  "primary_window": [
+    "2022-01-01",
+    "2024-12-31"
+  ],
+  "selection": "maximum 2020-2021 active Sharpe within the eight frozen native candidates; deterministic name tie break",
+  "current_candidates": [
+    "open_ridge_static",
+    "open_ridge_rolling",
+    "open_hgb_static",
+    "open_hgb_rolling",
+    "close_ridge_static",
+    "close_ridge_rolling",
+    "close_hgb_static",
+    "close_hgb_rolling"
+  ],
+  "legacy_candidates_retained": 36,
+  "legacy_candidates_eligible_for_final_test": false,
+  "holm_family_total": 44,
+  "comparisons": [
+    "passive_weekly",
+    "official",
+    "cost_reference",
+    "smooth_calibrated_cost"
+  ],
+  "legacy_return_streams": "previously published development results retained for cumulative exploratory comparisons; not new-version admissible strategies",
+  "source_release": "native_v60",
+  "financial_style_used": false,
+  "parameter_search": false,
+  "stress": {
+    "half_spread_bp": 6,
+    "impact_coefficient": 1.0,
+    "frozen_targets": true
+  },
+  "acceptance": {
+    "pooled_active_sharpe_min": 2.0,
+    "all_diagnostic_year_net_excess_positive": true,
+    "pooled_net_excess_ci_low_positive": true,
+    "stress_active_sharpe_min": 1.5,
+    "latest_year_top_five_zeroed_excess_positive": true,
+    "incremental_holm_p_max": 0.05,
+    "independent_frozen_evaluation_passed": true
+  },
+  "current_data_version_binding_required": true,
+  "holdout_accessed": false,
+  "test_data_remain_sealed": true,
+  "pristine_independent_holdout_claim": false,
+  "formal_trading_admission": false
+}
