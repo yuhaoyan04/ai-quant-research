@@ -1,6 +1,7 @@
 """Dated issuer events and conservative, explicitly reconstructed calendar rows."""
 
 import re
+import unicodedata
 
 import numpy as np
 import pandas as pd
@@ -9,10 +10,20 @@ import pandas as pd
 def explicit_stock_dates(text, event):
     if event not in {'停牌', '复牌'}:
         raise ValueError('Unsupported stock event')
-    compact = re.sub(r'\s+', '', text)
-    pattern = (r'股票(?:将于|将自|自|于)(\d{4})年(\d{1,2})月(\d{1,2})日'
-               r'(?:[（(]星期[一二三四五六日天][）)])?(?:开市时?|开盘)?(?:之?日起?|起)?' + event)
-    return sorted({f'{int(y):04}-{int(m):02}-{int(d):02}' for y, m, d in re.findall(pattern, compact)})
+    compact=re.sub(r'\s+','',unicodedata.normalize('NFKC',text))
+    date=r'(\d{4})年(\d{1,2})月(\d{1,2})日'
+    suffix=r'(?:\(星期[一二三四五六日天]\))?(?:开市时?|开盘)?(?:之?日起?|起)?'+event
+    found=set()
+    for match in re.finditer(date+suffix,compact):
+        prefix=compact[max(0,match.start()-180):match.start()]
+        immediate=re.split(r'[。；，,]',prefix)[-1]
+        if '预计' in immediate or '可能' in immediate:continue
+        if '股票' not in immediate and not re.search(r'股票[^。；]{0,150}[。；]?[^。；]{0,100}$',prefix):continue
+        # A second clause may omit its already explicit stock subject, e.g.
+        # 股票于4月30日停牌，并于5月6日复牌. Bond-only dates are excluded.
+        if '股票' not in immediate and any(v in immediate for v in ['债券','转债','权证']):continue
+        y,m,d=match.groups();found.add(f'{int(y):04}-{int(m):02}-{int(d):02}')
+    return sorted(found)
 
 
 def apply_historical_status(frame, sessions, halt_days, normal_scope):

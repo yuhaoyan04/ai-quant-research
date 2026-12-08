@@ -1,0 +1,14 @@
+{
+  "scope": "isolated_data_quality_only",
+  "user_authorization": "允许隔离数据质检，保持策略测试封存",
+  "authorized_date": "2026-12-08",
+  "start_inclusive": "2025-01-01",
+  "end_exclusive": "2027-01-01",
+  "allowed_checks": ["missingness", "identity", "OHLCV", "ST", "corporate_actions"],
+  "model_fitting_enabled": false,
+  "model_selection_enabled": false,
+  "strategy_returns_enabled": false,
+  "training_labels_enabled": false,
+  "strategy_test_state": "SEALED",
+  "pristine_holdout_claim": false
+}

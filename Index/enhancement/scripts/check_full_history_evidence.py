@@ -11,13 +11,50 @@ from index_build.sources import digest
 from index_paths import INDEX,ENHANCEMENT
 
 
-ROOT=ENHANCEMENT/'analysis/full-history-data-20261208-v3'
+ROOT=ENHANCEMENT/'analysis/full-history-data-20261208-v4'
+
+
+def verify_quality_progress(root,summary):
+    a=json.loads((root/'independent/summary.json').read_text())
+    c=json.loads((root/'canonical/summary.json').read_text())
+    if not a['arithmetic_passed'] or a['all_factors_checked']!=61 or a['all_labels_checked']!=6:raise ValueError('Incomplete independent arithmetic')
+    annual=[json.loads((root/f'independent/year-{y}.json').read_text()) for y in range(2010,2025)]
+    if sum(r['rows'] for r in annual)!=summary['daily_factor_label_rows'] or any(r['status']!='PASS' or len(r['factor_max_errors'])!=61 or len(r['finite_labels'])!=6 for r in annual):raise ValueError('Missing annual checks')
+    if summary['history_rows']!=summary['original_native_rows']-summary['provider_alias_original_rows_archived']+summary['calendar_only_rows']:raise ValueError('Canonical original accounting changed')
+    if not c['all_original_core_fields_verified'] or c['uncertified_bar_changes']!=0:raise ValueError('Original-preservation proof failed')
+    if summary['validated_repairs']+summary['remaining_unknown_connections']+summary['unknown_links_archived_as_proved_duplicate_identities']!=summary['initial_unknown_connections']:raise ValueError('Unknown connections dropped')
+    remaining=pd.read_csv(root/'remaining_connections.csv')
+    if len(remaining)!=summary['remaining_unknown_connections'] or remaining.duplicated(['security_id','trade_date']).any():raise ValueError('Remaining connections changed')
+    if pd.read_csv(root/'unresolved_by_year.csv').rows.sum()!=len(remaining):raise ValueError('Annual gap inventory changed')
+    bars=pd.read_csv(root/'certified_bar_repairs.csv')
+    if len(bars)!=summary['certified_changed_bars'] or bars.duplicated(['security_id','trade_date']).any():raise ValueError('Certified bar accounting changed')
+    raw=json.loads((root/'candidate_raw_manifest.json').read_text())
+    if raw['history_sha256']!=c['candidate_history_sha256'] or raw['rows']!=a['rows']:raise ValueError('Candidate lineage changed')
+    reserved=json.loads((root/'reserve/summary.json').read_text())
+    if not reserved['operational_quality_checks_passed'] or any(y['status']!='PASS' or y['missing_st'] or y['uncertified_price_changes'] for y in reserved['years']):raise ValueError('Isolated market QA failed')
+    halt=json.loads((root/'reserved_halts/summary.json').read_text())
+    days=pd.read_csv(root/'reserved_halts/verified_halt_days.csv')
+    if halt['remaining_missing_sessions'] or len(days)!=halt['verified_missing_sessions'] or len(days)!=summary['reserved_missing_days_proved']:raise ValueError('Reserved halt accounting changed')
+    for key in ['reserve','calendar','actions']:
+        meta=json.loads((root/key/'summary.json').read_text())
+        if meta['new_fits'] or meta['new_backtests'] or meta['strategy_outcomes_evaluated'] or meta.get('factor_or_label_columns_decoded',meta.get('decoded_label_or_factor_columns',0)):
+            raise ValueError('Isolated data QA crossed into model outcomes')
+    inputs=json.loads((root/'acceptance_inputs.json').read_text())
+    gate=full_history_decision(**inputs)
+    if gate!=json.loads((root/'decision.json').read_text()):raise ValueError('Completion gate disagrees with evidence')
+    stage=json.loads((ENHANCEMENT/'config/research-stage.json').read_text())
+    if stage['test_access_authorized'] or not stage['test_data_remain_sealed']:raise ValueError('Final strategy test gate changed')
+    if root.resolve()==ROOT.resolve() and (stage['full_history_evidence_sha256']!=digest(root/'manifest.json') or (INDEX/stage['full_history_evidence_bundle']).resolve()!=root.resolve()):raise ValueError('Active data QA evidence changed')
+    if any(summary[k]!=0 for k in ['new_fits','new_backtests','reserved_strategy_outcomes_evaluated','reserved_factor_or_label_columns_decoded']) or summary['candidate_promoted_to_active_research']:raise ValueError('Data-only scope or promotion changed')
+    print('Canonical originals, 15 annual formula audits, isolated market QA and open evidence gates verified')
+    return gate
 
 
 def verify(root):
     for name,sha in json.loads((root/'manifest.json').read_text())['files'].items():
         if digest(root/name)!=sha:raise ValueError(f'Changed public full-history evidence: {name}')
     summary=json.loads((root/'summary.json').read_text())
+    if summary.get('bundle_schema_version')==4:return verify_quality_progress(root,summary)
     arithmetic=json.loads((root/'independent_candidate/summary.json').read_text())
     if not arithmetic['arithmetic_passed'] or arithmetic['all_factors_checked']!=61 or arithmetic['all_labels_checked']!=6:
         raise ValueError('Incomplete independent arithmetic coverage')

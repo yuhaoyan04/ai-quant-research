@@ -30,7 +30,12 @@ def check(root,output):
     if h.trade_date.max()>=pd.Timestamp('2025-01-01') or h.duplicated(['security_id','trade_date']).any():raise ValueError('Invalid dates or keys')
     a=h.loc[h.observed_trade].copy().reset_index(drop=True)
     cols=['security_id','trade_date','instrument_id','open','high','low','close','volume','amount','observed_trade','trade_status','is_st']
-    original=pd.read_parquet(SOURCE/'history.parquet',columns=cols).sort_values(['security_id','trade_date']).reset_index(drop=True)
+    canonical=bool(raw_meta.get('identity_proofs_manifest_sha256'))
+    if canonical:
+        from audit_canonical_history import run as audit_originals
+        audit_originals(root,output/'canonical_originals')
+        original=None
+    else:original=pd.read_parquet(SOURCE/'history.parquet',columns=cols).sort_values(['security_id','trade_date']).reset_index(drop=True)
     status_meta=raw_meta.get('status_proofs_manifest_sha256')
     calendar_rows=0;reconstructed_status_rows=0
     if status_meta:
@@ -39,7 +44,7 @@ def check(root,output):
         if digest(proofs/'manifest.json')!=status_meta:raise ValueError('Status evidence changed')
         original_rows=h.loc[h.source_original_row,cols].copy().reset_index(drop=True)
         original_rows['is_st']=h.loc[h.source_original_row,'reported_is_st'].to_numpy()
-        pd.testing.assert_frame_equal(original_rows,original,check_exact=True,check_dtype=False)
+        if not canonical:pd.testing.assert_frame_equal(original_rows,original,check_exact=True,check_dtype=False)
         added=h.loc[~h.source_original_row].copy()
         ledger=pd.read_csv(proofs/'verified_halt_days.csv');ledger['trade_date']=pd.to_datetime(ledger.trade_date)
         actual=pd.MultiIndex.from_frame(added[['security_id','trade_date']])
@@ -54,11 +59,17 @@ def check(root,output):
         mask=h.exchange.eq('bj')&h.reported_is_st.isna()&h.trade_date.ge(pd.Timestamp('2021-11-15'))&h.trade_date.lt(pd.Timestamp('2025-01-01'))
         if not h.loc[mask,'is_st'].eq(0).all() or not h.loc[mask,'status_provenance'].eq(scope['classification']).all():
             raise ValueError('Invalid reconstructed BSE status')
-        pd.testing.assert_series_equal(h.loc[~mask,'is_st'],h.loc[~mask,'reported_is_st'],check_names=False)
+        corrected=pd.Series(False,index=h.index)
+        if raw_meta.get('status_transition_proofs_manifest_sha256'):
+            status_changes=pd.read_csv(root/'applied_status_corrections.csv')
+            keys=pd.MultiIndex.from_frame(h[['instrument_id','trade_date']])
+            expected=pd.MultiIndex.from_arrays([status_changes.instrument_id,pd.to_datetime(status_changes.trade_date)])
+            corrected.iloc[keys.get_indexer(expected)]=True
+        pd.testing.assert_series_equal(h.loc[~mask&~corrected,'is_st'],h.loc[~mask&~corrected,'reported_is_st'],check_names=False)
         calendar_rows=len(added);reconstructed_status_rows=int(mask.sum())
         if calendar_rows!=raw_meta['calendar_only_rows'] or reconstructed_status_rows!=raw_meta['reconstructed_status_rows']:
             raise ValueError('Status reconstruction count changed')
-    else:pd.testing.assert_frame_equal(h[cols],original,check_exact=True)
+    elif not canonical:pd.testing.assert_frame_equal(h[cols],original,check_exact=True)
     del original
     source_ids=pd.Index(h.security_id.unique());mapping={v:i for i,v in enumerate(source_ids)}
     hkeys=h.security_id.map(mapping).to_numpy(int)*width+h.session_id.to_numpy(int)
@@ -68,7 +79,8 @@ def check(root,output):
     previous=a.close.shift().to_numpy(float);reference=a.pre_close.to_numpy(float)
     r=a.close.to_numpy()/reference-1
     proved=a.action_evidence.isin(['ordinary','dividend_terms','primary_document','dated_quote_identity_reference',
-                                  'dated_quote_and_action_terms','actual_rights_primary_document']).to_numpy()
+                                  'dated_quote_and_action_terms','actual_rights_primary_document','source_schema_reference_correction',
+                                  'independent_ordinary_reference']).to_numpy()
     valid=np.isfinite(r)&(reference>0)&(abs(100*r-a.pct_chg.to_numpy())<=.05)
     linked=(np.diff(epoch[h.observed_trade],prepend=-1)==0)&proved&valid
     if not np.array_equal(linked,a.qfq_status.eq('linked')):raise ValueError('Invalid accepted reference chain')

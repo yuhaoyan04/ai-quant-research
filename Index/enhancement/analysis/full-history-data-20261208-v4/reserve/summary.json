@@ -1,0 +1,41 @@
+{
+  "scope": "authorized_isolated_quote_status_calendar_repair_audit",
+  "years": [
+    {
+      "year": 2025,
+      "original_rows_verified": 1317087,
+      "candidate_rows": 1317196,
+      "calendar_only_halt_rows": 110,
+      "archived_obsolete_identity_rows": 1,
+      "bse_risk_rows": 315,
+      "missing_st": 0,
+      "uncertified_price_changes": 0,
+      "original_core_fields_preserved_exactly": true,
+      "decoded_label_or_factor_columns": 0,
+      "status": "PASS"
+    },
+    {
+      "year": 2026,
+      "original_rows_verified": 1193489,
+      "candidate_rows": 1193578,
+      "calendar_only_halt_rows": 89,
+      "archived_obsolete_identity_rows": 0,
+      "bse_risk_rows": 545,
+      "missing_st": 0,
+      "uncertified_price_changes": 0,
+      "original_core_fields_preserved_exactly": true,
+      "decoded_label_or_factor_columns": 0,
+      "status": "PASS"
+    }
+  ],
+  "operational_quality_checks_passed": true,
+  "full_research_data_sealed": false,
+  "physical_entitlements_certified": false,
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_outcomes_evaluated": 0,
+  "decoded_label_or_factor_columns": 0,
+  "strategy_test_state": "SEALED",
+  "candidate_manifest_sha256": "29d4a405b169121dd988f7fcc7f63fb27b1bf3e1b95c7f3dcf70e01f64eaa60a",
+  "source_code_sha256": "831c517c3abdc45f708875ee33b8a5eb6875c8ba174fdf8612c948e1cd9e868c"
+}

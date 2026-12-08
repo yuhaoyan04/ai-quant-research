@@ -1,0 +1,152 @@
+{
+  "scope": "historical_status_review_only",
+  "events": [
+    {
+      "instrument_id": "sh.600556",
+      "native_transition_date": "2016-09-13",
+      "effective_date": "2016-09-13",
+      "is_st": 1,
+      "grade": "contemporaneous_primary_cross_check",
+      "checks": [
+        {
+          "root": "Index/enhancement/data/status-date-cross-check-sources-20261208-v1",
+          "article": "SSE600556_IDENTITY",
+          "role": "paired_exact_legal_identity",
+          "required_regex": [
+            "慧球科技,600556,实施ST处理",
+            "广西慧球科技股份有限公司\\(以下简称慧球科技或公司\\)"
+          ]
+        },
+        {
+          "root": "Index/enhancement/data/status-date-cross-check-sources-20261208-v1",
+          "article": "SSE600556_ACTUAL",
+          "role": "actual_exchange_decision_not_prior_conditional_plan",
+          "required_regex": [
+            "广西慧球科技股份有限公司\\(以下简称慧球科技或公司\\)",
+            "本所决定自9月13日起对公司股票实施ST处理,其股票简称将由“慧球科技”变更为“ST慧球”"
+          ]
+        }
+      ]
+    },
+    {
+      "instrument_id": "sh.600593",
+      "native_transition_date": "2021-07-22",
+      "effective_date": "2021-07-22",
+      "is_st": 1,
+      "grade": "contemporaneous_primary_cross_check",
+      "checks": [
+        {
+          "root": "Index/enhancement/data/unproved-status-originals-20261208-v1",
+          "article": "CNI1210253772",
+          "role": "paired_exact_legal_identity",
+          "required_regex": [
+            "股票代码:600593",
+            "大连圣亚旅游控股股份有限公司(?=第七届)"
+          ]
+        },
+        {
+          "root": "Index/enhancement/data/missing-st-proofs-20261208-v1",
+          "article": "AN202107201505026049",
+          "role": "actual_exchange_decision",
+          "required_regex": [
+            "关于大连圣亚旅游控股股份有限公司股票实施退市风险警示的公告",
+            "本所决定自2021年7月22日起对大连圣亚股票实施退市风险警示"
+          ]
+        }
+      ]
+    },
+    {
+      "instrument_id": "sh.600711",
+      "native_transition_date": "2011-03-04",
+      "effective_date": "2011-03-04",
+      "is_st": 0,
+      "grade": "contemporaneous_primary_cross_check",
+      "checks": [
+        {
+          "root": "Index/enhancement/data/status-date-cross-check-sources-20261208-v1",
+          "article": "PAPER600711_20110303",
+          "role": "dated_designated_disclosure_paper_target_issuer_block",
+          "required_regex": [
+            "2011年3月3日星期四",
+            "600711ST雄震自2011年3月4日起公司股票将撤销“其他特别处理”并恢复交易,股票简称改为“雄震矿业”"
+          ],
+          "extraction": "raw"
+        }
+      ]
+    },
+    {
+      "instrument_id": "sh.600757",
+      "native_transition_date": "2007-05-08",
+      "effective_date": "2007-05-08",
+      "is_st": 1,
+      "grade": "retrospective_issuer_explicit_date",
+      "checks": [
+        {
+          "root": "Index/enhancement/data/status-followup-originals-20261208-v2",
+          "article": "CNI40205966",
+          "role": "later_issuer_confirmation_of_actual_start",
+          "required_regex": [
+            "证券代码:600757",
+            "自2007年5月8日起公司股票实行退市风险警示的特别处理,公司证券简称由“华源发展”变更为“\\*ST源发”"
+          ]
+        }
+      ]
+    },
+    {
+      "instrument_id": "sz.000820",
+      "native_transition_date": "2006-05-09",
+      "effective_date": "2006-05-08",
+      "is_st": 1,
+      "grade": "retrospective_issuer_explicit_date",
+      "checks": [
+        {
+          "root": "Index/enhancement/data/status-followup-originals-20261208-v2",
+          "article": "CNI23919536",
+          "role": "later_issuer_confirmation_shows_native_one_day_lag",
+          "required_regex": [
+            "证券代码:000820",
+            "本公司股票自2006年5月8日起,被实行退市风险警示的特别处理,股票简称相应变更为“\\*ST金城”"
+          ]
+        }
+      ]
+    },
+    {
+      "instrument_id": "sh.600800",
+      "native_transition_date": "2006-07-03",
+      "effective_date": "2006-07-03",
+      "is_st": 1,
+      "grade": "reconstructed_calendar_rule_with_realized_condition",
+      "checks": [
+        {
+          "root": "Index/enhancement/data/unproved-status-originals-20261208-v1",
+          "article": "CNI17199308",
+          "role": "prior_conditional_rule_only",
+          "required_regex": [
+            "证券代码:600800",
+            "如6月30日前公司仍未披露定期报告,公司股票自停牌两个月期满的下一交易日起复牌,自复牌之日起,交易所将对公司股票交易实行退市风险警示"
+          ]
+        },
+        {
+          "root": "Index/enhancement/data/retrospective-status-reports-20261208-v1",
+          "article": "CNI23195709",
+          "role": "issuer_confirms_condition_still_unsatisfied_at_deadline",
+          "required_regex": [
+            "公司A股代码:600800",
+            "公司于2006年7月1日召开第四届董事会临时董事会会议,会议讨论公司2005年度报告未能如期刊登事宜"
+          ]
+        },
+        {
+          "root": "Index/enhancement/data/status-followup-originals-20261208-v2",
+          "article": "CNI17661320",
+          "role": "issuer_confirms_ST_identity_and_July3_5_actual_trading",
+          "required_regex": [
+            "证券代码:600800证券简称:\\*ST磁卡",
+            "本公司股票7月3日至7月5日已连续三个交易日达到涨幅限制",
+            "除2005年度报告及2006年一季度报告外公司无其他应披露而未披露的重大信息"
+          ]
+        }
+      ],
+      "next_open_after": "2006-06-30"
+    }
+  ]
+}

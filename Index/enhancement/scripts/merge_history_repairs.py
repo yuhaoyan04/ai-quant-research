@@ -17,7 +17,18 @@ def merge(source,additional,output):
     validate_files(source);meta=validate_files(additional)
     extra=pd.read_parquet(additional/'additional_reference_repairs.parquet')
     if extra.empty:raise ValueError('No additional verified events')
-    if not extra.notice_date.le(extra.trade_date).all():raise ValueError('Issuer result is later than the next-session information convention')
+    allowed={'actual_rights_primary_document','primary_document','source_schema_reference_correction'}
+    if not extra.kind.isin(allowed).all():raise ValueError('Unrecognized additional proof category')
+    schema=extra.kind.eq('source_schema_reference_correction')
+    primary=extra.loc[~schema]
+    if primary.notice_date.isna().any() or not primary.notice_date.le(primary.trade_date).all():
+        raise ValueError('Issuer proof is later than the historical information convention')
+    if schema.any():
+        quote=extra.loc[schema]
+        if not quote.proof_mode.eq('whole_response_column_identity').all() or quote.quote_sha256.isna().any():
+            raise ValueError('Missing whole-response schema certificate')
+        if not quote.new_pre_close.sub(quote.previous_close).abs().lt(1e-8).all():
+            raise ValueError('Schema-only proof cannot invent a nonidentity action')
     output.mkdir(parents=True)
     for p in source.iterdir():
         if p.is_file() and p.name not in ['manifest.json','summary.json','validated_reference_repairs.csv','validated_reference_repairs.parquet',
@@ -33,6 +44,7 @@ def merge(source,additional,output):
     remaining.groupby(['exchange',remaining.trade_date.str[:4].rename('year'),'reason']).size().rename('rows').reset_index().to_csv(output/'unresolved_by_year.csv',index=False)
     rights=pd.read_csv(source/'rights_formula_and_primary_proof.csv').set_index(['instrument_id','trade_date'])
     for row in extra.itertuples(index=False):
+        if row.kind!='actual_rights_primary_document':continue
         key=(row.instrument_id,row.trade_date)
         if key not in rights.index:raise ValueError('Unplanned rights case')
         rights.at[key,'primary_confirmed']=True
@@ -40,7 +52,8 @@ def merge(source,additional,output):
     rights.reset_index().to_csv(output/'rights_formula_and_primary_proof.csv',index=False)
     summary=json.loads((source/'summary.json').read_text());summary.update(validated_repairs=len(all_rows),remaining_unconfirmed=len(remaining),
         rights_primary_confirmed=int(rights.primary_confirmed.sum()),parent_audit_manifest_sha256=digest(source/'manifest.json'),
-        additional_proof_manifest_sha256=digest(additional/'manifest.json'),same_day_results_admitted_for_next_session_only=True)
+        additional_proof_manifest_sha256=digest(additional/'manifest.json'),same_day_results_admitted_for_next_session_only=True,
+        added_proof_categories=extra.kind.value_counts().to_dict())
     write(output/'summary.json',summary)
     write(output/'manifest.json',dict(files={p.name:digest(p) for p in output.iterdir() if p.is_file()}))
     print('Validated repairs:',len(all_rows),'; unresolved:',len(remaining),flush=True)

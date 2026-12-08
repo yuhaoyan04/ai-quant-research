@@ -1,0 +1,18 @@
+{
+  "scope": "independent_native_nontrade_crosscheck",
+  "provisional": false,
+  "source_years_checked": 930,
+  "proposed_bar_repairs": 0,
+  "active_price_discrepancies": 0,
+  "source_units_unproved": 5,
+  "positive_trade_conflicts_with_unproved_units": 0,
+  "all_source_dates_compared_even_if_units_unproved": true,
+  "candidate_promoted": false,
+  "new_fits": 0,
+  "new_backtests": 0,
+  "factor_or_label_columns_decoded": 0,
+  "strategy_outcomes_evaluated": 0,
+  "decoded_reserved_market_rows": 2510774,
+  "reference_and_action_checks_still_required": true,
+  "source_code_sha256": "493f3a7069ae8b552bcb5e92d788a83572f83009aa1e0eda32d30b91c681c68b"
+}

@@ -1,0 +1,9 @@
+{
+  "scope": "pre2025_historical_fact_checks_only",
+  "jobs": [
+    {"instrument_id":"sh.600757","start":"2008-05-25","end":"2008-06-04","title_any":[],"role":"retrospective_status_confirmation_only"},
+    {"instrument_id":"sz.000820","start":"2007-05-25","end":"2007-06-01","title_any":[],"role":"retrospective_status_confirmation_only"},
+    {"instrument_id":"sz.000965","start":"2008-05-08","end":"2008-05-12","title_any":[],"role":"contemporaneous_name_and_date_cross_check"},
+    {"instrument_id":"sh.600800","start":"2006-07-01","end":"2006-07-08","title_any":[],"role":"retrospective_first_resumption_and_name_cross_check"}
+  ]
+}

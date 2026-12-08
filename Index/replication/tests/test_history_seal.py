@@ -22,3 +22,11 @@ def test_non_boolean_arithmetic_and_boolean_gap_counts_are_rejected():
     a=dict(arithmetic_passed='True',remaining_unknown_connections=False)
     i=dict(internal_missing_sessions=False,source_instruments_absent_native=0,missing_status_rows=0)
     assert not full_history_decision(a,i,dict(market_data_quality_certified=True))['pre2025_history_complete']
+
+
+def test_independent_notice_census_must_close_even_when_native_st_flags_are_nonmissing():
+    a=dict(arithmetic_passed=True,remaining_unknown_connections=0)
+    i=dict(internal_missing_sessions=0,source_instruments_absent_native=0,missing_status_rows=0,
+        independent_status_census_open_cases=1)
+    result=full_history_decision(a,i,dict(market_data_quality_certified=True))
+    assert not result['pre2025_history_complete'] and 'independent_stock_status_census' in result['blocked_by']

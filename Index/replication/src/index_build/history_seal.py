@@ -14,6 +14,8 @@ def full_history_decision(arithmetic,inventory,reserved):
         'historical_risk_warning_status':zero_count(inventory.get('missing_status_rows')),
         'reserved_market_quality':reserved.get('market_data_quality_certified') is True,
     }
+    if 'independent_status_census_open_cases' in inventory:
+        checks['independent_stock_status_census']=zero_count(inventory['independent_status_census_open_cases'])
     return dict(scope='complete_local_historical_stock_inputs',checks=checks,
         complete_global_history_sealed=all(checks.values()),
         pre2025_history_complete=all(v for k,v in checks.items() if k!='reserved_market_quality'),

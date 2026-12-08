@@ -1,0 +1,20 @@
+{
+  "scope": "independent_exchange_wide_contemporaneous_ST_event_comparison",
+  "selected_notices": 2576,
+  "contemporaneous_event_dates": 2356,
+  "decisions": {
+    "MATCH": 2336,
+    "NATIVE_STATUS_MISMATCH": 18,
+    "CONFLICTING_SOURCE_STATES": 1,
+    "OUTSIDE_NATIVE_COVERAGE": 1
+  },
+  "unread_or_unverified_documents": 2,
+  "no_effective_event_parsed": 126,
+  "parser_sha256": "19416938ed8fe449305edf1bed07b1ef4a3b1422efa20d2099d507566132a3d3",
+  "source_code_sha256": "6aa78e59bf89f21c42426ced617d6b49c910984bb21d1b867cc7310bfcb8bd91",
+  "cancelled_source_versions_excluded": 3,
+  "candidate_history_sha256": "05fd0d70ba9bd6e9aeaa2a798aae11a257c602fa22b99f9c1e62d0cf5f3f965f",
+  "global_status_completeness_certified": false,
+  "new_fits": 0,
+  "new_backtests": 0
+}

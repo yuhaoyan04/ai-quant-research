@@ -69,3 +69,10 @@ def test_reserved_prices_and_wrong_issuer_halt_rows_are_rejected():
     f.loc[1, 'trade_date'] = pd.Timestamp('2025-01-02')
     with pytest.raises(ValueError, match='Reserved'):
         apply_historical_status(f, dates, h.iloc[:0], scope)
+
+
+def test_resumption_clause_inherits_stock_subject_but_forecasts_and_bonds_are_not_certificates():
+    t='本公司股票自2025年4月30日起停牌，并于2025年5月6日（星期二）开市起复牌。'
+    assert explicit_stock_dates(t,'复牌')==['2025-05-06']
+    assert explicit_stock_dates('本公司股票将继续停牌，预计将于2025年6月10日前复牌。','复牌')==[]
+    assert explicit_stock_dates('本公司股票继续停牌。债券于2025年6月10日复牌。','复牌')==[]

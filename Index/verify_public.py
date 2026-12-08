@@ -157,7 +157,10 @@ def main():
         'collect_reference_crosschecks','catalog_primary_references','audit_reserved_file_metadata','audit_reserved_keys',
         'collect_rights_result_proofs','merge_history_repairs','finalize_full_history_audit','check_full_history_evidence',
         'audit_native_foundation','reproduce_full_history_data','collect_remaining_history_notices','audit_history_status_proofs')]
-    inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'enhancement/analysis/full-history-data-20261208-v3').rglob('*')) if p.is_file()]
+    full_stage=json.loads((ROOT/'enhancement/config/research-stage.json').read_text())
+    inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/full_stage['full_history_evidence_bundle']).rglob('*')) if p.is_file()]
+    for folder in ['replication/src/index_build','replication/tests','enhancement/scripts']:
+        inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/folder).rglob('*.py'))]
     digests = {}
     for name in inputs:
         with (ROOT / name).open("rb") as file:

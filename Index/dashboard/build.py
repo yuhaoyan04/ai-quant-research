@@ -168,7 +168,8 @@ def build():
     }
     assert clean_data['research_data_sealed'] and len(native['acceptance'])==8
     assert native_summary['data_component_manifests']==clean_data['data_component_manifests']
-    full_root=INDEX/'enhancement/analysis/full-history-data-20261208-v3'
+    full_stage=json.loads((INDEX/'enhancement/config/research-stage.json').read_text())
+    full_root=INDEX/full_stage['full_history_evidence_bundle']
     full_history={'summary':json.loads((full_root/'summary.json').read_text()),
                   'decision':json.loads((full_root/'decision.json').read_text())}
     return {"replication": replication, "enhancement": enhancement, "readiness": readiness,

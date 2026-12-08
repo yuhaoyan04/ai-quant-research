@@ -5,7 +5,7 @@ import pandas as pd
 
 
 APPROVED={'ordinary','dividend_terms','primary_document','dated_quote_identity_reference',
-          'dated_quote_and_action_terms','actual_rights_primary_document'}
+          'dated_quote_and_action_terms','actual_rights_primary_document','source_schema_reference_correction','independent_ordinary_reference'}
 
 
 def rebuild_reference_chain(frame):

@@ -1,0 +1,10 @@
+{
+  "scope": "historical_status_document_cross_check_only",
+  "automatic_overrides": false,
+  "sources": [
+    {"id":"SSE600556_ACTUAL", "instrument_id":"sh.600556", "notice_date":"2016-09-09", "url":"https://www.sse.com.cn/disclosure/credibility/supervision/dynamic/c/c_20160909_4176394.shtml", "role":"actual_regulatory_decision"},
+    {"id":"SSE600556_IDENTITY", "instrument_id":"sh.600556", "notice_date":"2016-08-26", "url":"https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20160826_4163361.shtml", "role":"issuer_identity_and_prior_conditional_plan_only"},
+    {"id":"PAPER600711_20110303", "instrument_id":"sh.600711", "notice_date":"2011-03-03", "url":"https://epaper.stcn.com/paper/zqsb/page/1/2011-03-03/D001/31671299093200439.pdf", "role":"contemporaneous_designated_disclosure_date_check"},
+    {"id":"CNI60629352", "instrument_id":"sh.600740", "notice_date":"2012-03-06", "url":"https://static.cninfo.com.cn/finalpage/2012-03-06/60629352.PDF", "role":"retrospective_issuer_confirmation_of_2011_status_date"}
+  ]
+}

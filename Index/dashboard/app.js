@@ -82,13 +82,14 @@ function render(data) {
     row("正式实盘证据",["单独验收；事后篮子、权益再投资代理与ADV容量近似继续披露"])]);
   const full=data.full_history.summary;
   node("full-history-data").innerHTML=table(["全历史数据层级","本轮核验"],[
-    row("范围",[full.first+" 至 "+full.last+"；"+full.original_native_rows.toLocaleString()+"行原始行情＋"+full.calendar_only_rows+"行停牌记录"]),
+    row("范围",[full.first+" 至 "+full.last+"；"+full.original_native_rows.toLocaleString()+"行原记录全部保留；计算面归档"+full.provider_alias_original_rows_archived+"行重复身份，新增"+full.calendar_only_rows+"行停牌日历"]),
     row("派生数据",[full.daily_factor_label_rows.toLocaleString()+"行；61因子、六标签重建并独立核对"]),
-    row("连接修复",[full.initial_unknown_connections.toLocaleString()+" → "+full.remaining_unknown_connections+"待核验；已修复"+full.validated_repairs.toLocaleString()+"条"]),
+    row("连接修复",[full.initial_unknown_connections.toLocaleString()+" → "+full.remaining_unknown_connections+"待核验；已证明"+full.validated_repairs.toLocaleString()+"条，另归档"+full.unknown_links_archived_as_proved_duplicate_identities+"条重复身份连接"]),
     row("首日分类",[full.first_observation_flags_corrected.toLocaleString()+"条改为历史起点；首日收益留缺"]),
     row("停牌日历",[full.verified_halt_sessions+"日获原始公告支持；无报价、不可成交；未解释"+full.internal_missing_sessions+"日"]),
-    row("历史ST状态",[full.reconstructed_status_rows.toLocaleString()+"行事后重建；保留原始空值，不代表当年实时记录"]),
-    row("全历史封板",[full.complete_global_history_sealed?"已通过":"未通过；仍有"+full.remaining_unknown_connections+"条连接未证明，保留期行情质量尚待验收"]),
+    row("历史ST状态",[full.reconstructed_status_rows.toLocaleString()+"行事后重建；独立公告普查仍有"+full.independent_ST_date_or_state_cases_open+"个日期或状态疑点"]),
+    row("保留期行情质检",["已授权隔离QA："+full.reserved_missing_days_proved+"个停牌日获证据，"+full.reserved_ST_original_nulls_reconstructed.toLocaleString()+"个ST空值重建；公司行动继续核验"]),
+    row("全历史封板",[full.complete_global_history_sealed?"已通过":"未通过；收益连接、独立ST普查和公司行动仍有待核项"]),
     row("最终测试",["继续封存；本轮模型拟合0、策略回测0；新候选未替换旧输入"])]);
 
   function showDevelopment() {

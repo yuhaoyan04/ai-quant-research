@@ -2,7 +2,40 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from index_build.history_quality import parse_bounded_sohu,actual_rights_terms,reference_from_terms
+from index_build.history_quality import parse_bounded_sohu,actual_rights_terms,reference_from_terms,resolve_uniform_sohu_schema
+
+
+def test_response_schema_resolves_ties_only_with_consistent_distinct_anchors():
+    raw=[dict(status=0,hq=[
+        ['2022-07-21','5.27','5.27','-1.126','-.06%','5.20','5.30','100','20','.2%'],
+        ['2022-07-20','5.34','5.34','2.692','.14%','5.20','5.40','100','20','.2%'],
+        ['2022-07-19','100','100.08','.004','.00%','99','101','100','20','.2%']])]
+    parsed,proof=resolve_uniform_sohu_schema(raw,'2022-07-01','2022-07-31')
+    assert proof['schema']=='legacy_swapped' and proof['resolved']==1
+    assert parsed.loc[parsed.trade_date.eq('2022-07-19'),'pre_close'].item()==pytest.approx(100.08)
+    assert parsed.loc[parsed.trade_date.eq('2022-07-19'),'source_schema'].item()=='legacy_swapped_response_proved'
+    raw[0]['hq']=raw[0]['hq'][1:]
+    parsed,proof=resolve_uniform_sohu_schema(raw,'2022-07-01','2022-07-31')
+    assert proof['resolved']==0 and parsed.source_schema.eq('ambiguous').any()
+
+
+def test_response_with_mixed_column_orders_does_not_resolve_ambiguous_rows():
+    raw=[dict(status=0,hq=[
+        ['2022-07-21','5.27','5.27','-1.126','-.06%','5.20','5.30','100','20','.2%'],
+        ['2022-07-20','5.34','5.34','.14','2.692%','5.20','5.40','100','20','.2%'],
+        ['2022-07-19','100','100.08','.004','.00%','99','101','100','20','.2%']])]
+    parsed,proof=resolve_uniform_sohu_schema(raw,'2022-07-01','2022-07-31')
+    assert proof['resolved']==0 and parsed.source_schema.eq('ambiguous').sum()==1
+
+
+def test_equal_fields_do_not_falsely_contradict_response_column_order():
+    raw=[dict(status=0,hq=[
+        ['2022-07-21','5.27','5.27','-1.126','-.06%','5.20','5.30','100','20','.2%'],
+        ['2022-07-20','5.34','5.34','2.692','.14%','5.20','5.40','100','20','.2%'],
+        ['2022-07-19','100','100.08','.004','.00%','99','101','100','20','.2%'],
+        ['2022-07-18','5','5','0','0%','4.9','5.1','100','20','.2%']])]
+    f,proof=resolve_uniform_sohu_schema(raw,'2022-07-01','2022-07-31')
+    assert proof['anchors']==2 and proof['resolved']==1 and f.reference_consistent.all()
 
 
 def test_reference_is_published_close_minus_change_and_retains_real_open_gap():
