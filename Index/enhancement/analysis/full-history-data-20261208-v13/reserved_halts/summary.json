@@ -1,0 +1,18 @@
+{
+  "verified_intervals": 20,
+  "verified_missing_sessions": 199,
+  "remaining_missing_sessions": 0,
+  "unproved_intervals": 0,
+  "observed_quotes_created": 0,
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_test_state": "SEALED",
+  "source_manifests": {
+    "Index/enhancement/data/reserved-gap-notices-20261208-v2": "ab11d85f22049bae5ac31396735ee1272b93263f774519d7c7cb1d6f2e7abc9b",
+    "Index/enhancement/data/isolated-reserved-market-quality-20261208-v1": "a7eed5ce3b88aebb5b3edcbeb126dee0e26727cd09aed4113ca377062c454e3f",
+    "Index/enhancement/data/bse-code-crosswalk-20261208-v5": "416d7d08aaaf88cf1e63037916f0ec83325f846367c1e5781d00334c3f276261",
+    "Index/enhancement/data/full-history-status-proofs-20261208-v1": "4500f055c65d73aaa1aeada1e883499e77971fe87c325524f846626ce4dc0985",
+    "Index/enhancement/data/reserved-bse-status-notices-20261208-v2": "2a312e42f5fc99bbbe6817e8b285d4f598a385ad59aa0fdd537e05c98f23d336"
+  },
+  "source_code_sha256": "7315b2ff0f00f292a0b12ca188e66e8b47da32e1a9634acb4ab07d1948239406"
+}

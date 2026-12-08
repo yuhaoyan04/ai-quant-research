@@ -1,0 +1,10 @@
+{
+  "scope": "retrospective_title_corrected_rights_reference_only",
+  "cases": [{
+    "instrument_id": "sz.002312",
+    "trade_date": "2014-10-23",
+    "original_article": "AN201410220007388936",
+    "updated_article": "AN201410230007403433",
+    "correction_article": "AN201410230007403431"
+  }]
+}

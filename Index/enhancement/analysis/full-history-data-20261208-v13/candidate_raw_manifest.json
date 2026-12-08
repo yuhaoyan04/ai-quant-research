@@ -1,0 +1,22 @@
+{
+  "scope": "all_native_history_with_validated_reference_repairs",
+  "rows": 13913477,
+  "history_sha256": "3ac937ab355e9aabd42798e9c6460471b010acc3ca8b99cd46d95a8aacdf9d3e",
+  "parent_release_sha256": "fb92ef581cc859f2c65acbef143bd21b7349c671ecfc11683988b6313844d83d",
+  "repair_audit_sha256": "6382adb803a771df1af9fed40f2cedb83dd53b3328461ad34e01878d27fbb265",
+  "repair_count": 13826,
+  "bar_repair_count": 109,
+  "bar_proofs_manifest_sha256": "982189569a1e43305e3de245728d7276553a31622a6b3e6915970fe46b244e4d",
+  "identity_proofs_manifest_sha256": "4d106f7beef803495b14fd6312ec264e24c45d050a1ad68df0a7234244b01f20",
+  "provider_alias_rows_archived": 2919,
+  "original_unknown_links_resolved_by_restored_preceding_quotes": 80,
+  "newly_exposed_unproved_links": 0,
+  "status_proofs_manifest_sha256": "4500f055c65d73aaa1aeada1e883499e77971fe87c325524f846626ce4dc0985",
+  "status_transition_proofs_manifest_sha256": "3d93d8f2a9d92a2b75cd37817ee8c098e9a551517514a0e1bd35441e1a099e8e",
+  "status_correction_count": 1,
+  "calendar_only_rows": 88,
+  "reconstructed_status_rows": 137096,
+  "initial_seed_classification_corrected": true,
+  "originals_overwritten": false,
+  "holdout_accessed": false
+}

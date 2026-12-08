@@ -1,0 +1,6 @@
+instrument_id,disputed_date,official_change_date,official_old_name,official_new_name,source_file,source_sha256,contemporaneous_download_receipt_proved,administrative_warning_date_not_inferred
+sz.000961,2024-04-23,2024-04-24,中南建设,ST中南,sz.000961_2024-04-23_1.json,843ef19c6d5a104b4a1bb5bbe49f7909f50dbbfd1abf39affe1a1a47bd2f04ec,False,True
+sz.002005,2019-04-29,2019-04-30,德豪润达,*ST德豪,sz.002005_2019-04-29_1.json,69f70b263d96cc1f1aa609c3ca546cb8852d0a159f3f02bda196f9e5032f262a,False,True
+sz.002336,2024-04-19,2024-04-22,人人乐,*ST人乐,sz.002336_2024-04-19_1.json,c81f781dad01c77828755630e1df4301763a57a45f008d34d5ef1312c91fb23b,False,True
+sz.300071,2021-04-27,2021-04-28,华谊嘉信,*ST嘉信,sz.300071_2021-04-27_1.json,b1bb5bd777be4703690fafeb03fdf8e1e7a18c9a7c819f668e1d5f074d546be8,False,True
+sz.300116,2024-04-29,2024-04-30,保力新,*ST保力,sz.300116_2024-04-29_1.json,a1d7cb7dc1e5254ff0a852b77457814cc867c5949b65570b0b0edae150684a18,False,True

@@ -1,0 +1,25 @@
+{
+  "scope": "rechecked_explicit_source_reference_dates_not_later_resumption_dates",
+  "connections": 21,
+  "statuses": {
+    "SOURCE_DATED_REFERENCE_WINDOW_PASSED": 21
+  },
+  "all_passed": true,
+  "windows_narrowed": 0,
+  "original_prices_changed": false,
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_test_state": "SEALED",
+  "source_manifest_hashes": {
+    "Index/enhancement/data/pre2025-window-reference-certificates-20261208-v1": "9c4f0b28300eedd58cea4e67d0b48421f332fd5076e6965509352d539032a8db",
+    "Index/enhancement/data/pre2025-window-reference-certificates-20261208-v3": "d979091e74cb91ec1222ea094e02a066c6706a38d3ab1823363452995a1eabb4",
+    "Index/enhancement/data/pre2025-window-reference-certificates-20261208-v4": "dee93e8ba36ed00501dc792002761dab7b4b81c8f05b5710de1afaae722a2a7c",
+    "Index/enhancement/data/pre2025-window-reference-certificates-20261208-v5": "fa2c987d7a7f3479f8f287d6b3a8f76cb45fa527d7d3fdce1a05edd2b490127e",
+    "Index/enhancement/data/pre2025-window-reference-certificates-20261208-v6": "249d96de01d3dde0614e04f85007b72847185e481756ee8bd776a835109df804",
+    "Index/enhancement/data/unfiltered-primary-reference-levels-20261208-v5": "fa11afad250ac3e8b594a237f48ef8aa8550c48776485bf494a566b6bdb4383f",
+    "Index/enhancement/data/unfiltered-primary-reference-levels-20261208-v6": "759d0f1df4b8e4b52300d70268ca45aca4b3d23efb2dd148d5b7e4d609df8017",
+    "Index/enhancement/data/unfiltered-primary-reference-levels-20261208-v7": "fa3b8547ff0801abbb875f074c457b581193e351687e299115ce07ef4b539c01",
+    "Index/enhancement/data/unfiltered-primary-reference-levels-20261208-v8": "53e0a78359c337dde5a50ddc7e04042e7546ba49bf589c06f8f94cd4c4df3ff3",
+    "Index/enhancement/data/pre2025-reconciled-distribution-fields-20261208-v3": "dc9bc73ee5e2de7ef3321bed39dc5b8212ea799ebf966194e841ebc5044ba25b"
+  }
+}

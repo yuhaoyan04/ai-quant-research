@@ -1,0 +1,22 @@
+{
+  "scope": "pre2025_dated_primary_reference_proxy_only_not_holder_returns",
+  "certified": 4,
+  "statuses": {
+    "COMPLETE_SCOPED_PLAN_AND_INDEPENDENT_QUOTE_CERTIFIED": 4
+  },
+  "original_prices_changed": false,
+  "physical_entitlements_certified": false,
+  "formal_trading_admission": false,
+  "all_plan_parameters_explicit": true,
+  "zero_legs_from_complete_scheme": true,
+  "candidate_history_sha256": "5e05938c351fba2024ca7d746aa78df934e93d52fc75c0cbfc1fbed2a53ff09e",
+  "inventory_sha256": "96d06f00f517f3292061636530359372bea8c86092678cf6b371583cf46b6112",
+  "source_plan_sha256": "1fe9604be0afe048c0faff4d6e3193aa0d49d58388709a4a00b733b01144b178",
+  "source_manifests": {
+    "Index/enhancement/data/remaining-connection-sources-20261208-v1": "cfb2d5fcf1c3a9748934dea86a3b958f8c63f4e52a739a646824764a64701548"
+  },
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_test_state": "SEALED",
+  "source_code_sha256": "fe2dac8a67be1d34c9458da2b529d5fb0b6d6fc1d6acedc286a53fdfb4c15709"
+}

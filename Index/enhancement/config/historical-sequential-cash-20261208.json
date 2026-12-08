@@ -1,0 +1,9 @@
+{
+  "scope": "complete_historical_holder_scheme_reference_only",
+  "cases": [{
+    "instrument_id": "sz.000610",
+    "trade_date": "2007-07-09",
+    "issuer_article": "AN201202270004137302",
+    "scheme_grammar": "cash_after_separately_dated_capital_increase"
+  }]
+}

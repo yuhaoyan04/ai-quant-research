@@ -1,0 +1,26 @@
+{
+  "scope": "retrospective_corrected_rights_reference_only",
+  "certified": 1,
+  "statuses": {
+    "RETROSPECTIVE_TITLE_CORRECTED_RIGHTS_REFERENCE_CERTIFIED": 1
+  },
+  "original_prices_changed": false,
+  "physical_entitlements_certified": false,
+  "formal_trading_admission": false,
+  "contemporaneous_download_receipt_proved": false,
+  "explicit_title_only_correction_verified": true,
+  "whole_remaining_body_identical": true,
+  "original_cancelled_version_not_controlling": true,
+  "actual_rights_reference_scope_verified": true,
+  "candidate_history_sha256": "da52b5e17f323bad6ffd39b845581a6c1ae867776fb06dda15d97c8c71c7cc9a",
+  "inventory_sha256": "5461c1a9fbac164ecadb425196ce0b3b198fb588e9c2d108653a50a11e8bfbc6",
+  "quote_provider": "sina",
+  "source_manifests": {
+    "Index/enhancement/data/remaining-rights-title-correction-originals-20261208-v2": "f0e0ccd75c768186a252c6dc8d91b3e9c6304c4810c670d171397aba7e83839a",
+    "Index/enhancement/data/sina-compressed-quote-controls-20261208-v3": "014ede0c01bbb63085e60a880c10b193d5aa09bc872b27234dc4219688b516b1"
+  },
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_test_state": "SEALED",
+  "source_code_sha256": "9121d2537dd7e12df56223f93ecb3a45cbe5f0e00c10251e6dcd0e6a9e8f53b9"
+}

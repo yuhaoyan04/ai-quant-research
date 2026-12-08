@@ -50,11 +50,12 @@ def run(audit, output):
                 for n in notices:
                     title=n['title'];date=n['notice_date'][:10]
                     if not params['begin_time']<=date<=day:raise ValueError('Out of bounds issuer date')
-                    implementation='实施' in title and any(x in title for x in ['分配','分派','分红','转增','股权分置','改革','派息'])
-                    special=any(x in title for x in ['恢复上市','重新上市','吸收合并','换股','配股','配售结果','除权','出资人','重整'])
-                    if not (implementation or special) or '取消' in title:continue
+                    implementation='实施' in title and any(x in title for x in ['分配','分派','分红','转增','股权分置','改革','派息','股息','减资'])
+                    special=any(x in title for x in ['恢复上市','恢复交易','股票复牌','重新上市','吸收合并','换股','配股','配售结果','除权','出资人','重整','减资','开盘参考价','更正公告','补充说明公告'])
+                    if not (implementation or special):continue
                     selected.append(dict(instrument_id=row.instrument_id,trade_date=day,article_code=n['art_code'],
-                                         notice_date=date,title=title))
+                                         notice_date=date,title=title,cancelled_original_retained='取消' in title,
+                                         automatic_reference_admission=False))
                 if len(notices)<100:break
             else:raise ValueError('Announcement pagination limit reached')
             return selected,dict(instrument_id=row.instrument_id,trade_date=day,status='CAPTURED',selected=len(selected))

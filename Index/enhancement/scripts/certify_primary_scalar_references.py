@@ -13,13 +13,18 @@ from index_build.history_reference_dates import reference_dates_in_window
 from index_build.history_quote_controls import unchanged_bounded_quote_proof
 
 
-def run(candidate,inventory,primary,quotes,output,action_window=False,fieldbook=None):
+def run(candidate,inventory,primary,quotes,output,action_window=False,fieldbook=None,quote_provider='sohu',pending_audit=None):
     if output.exists():raise ValueError('Use fresh primary scalar quotation certificates')
     validate_files(primary);validate_files(quotes);validate_files(inventory.parent)
     keys=pd.read_csv(inventory);statements=pd.read_csv(primary/'all_explicit_source_statements.csv')
     if keys.trade_date.ge('2025-01-01').any():raise ValueError('Pre-2025 quotation evidence only')
     history_sha=digest(candidate/'history.parquet')
     if json.loads((inventory.parent/'summary.json').read_text())['candidate_history_sha256']!=history_sha:raise ValueError('Action inventory belongs to another history')
+    if pending_audit:
+        validate_files(pending_audit)
+        pending=pd.read_csv(pending_audit/'unresolved_reference_rows.csv')
+        at=pd.MultiIndex.from_frame(keys[['instrument_id','trade_date']]).isin(pd.MultiIndex.from_frame(pending[['instrument_id','trade_date']]))
+        keys=keys.loc[at].copy()
     dates=set(keys.trade_date)|set(keys.previous_actual_date)
     h=pd.read_parquet(candidate/'history.parquet',columns=['security_id','instrument_id','trade_date','open','high','low','close',
         'pre_close','pct_chg','reported_pre_close','reported_pct_chg','observed_trade','qfq_status'],
@@ -80,7 +85,7 @@ def run(candidate,inventory,primary,quotes,output,action_window=False,fieldbook=
                     if digest(text)!=row['source_text_sha256']:raise ValueError('Issuer text changed')
                     paths=[p/'pdf'/f"{row['article_code']}.pdf" for p in roots]
                     if not any(p.is_file() and digest(p)==row['source_original_pdf_sha256'] for p in paths):raise ValueError('Missing unchanged issuer PDF')
-                quote_proof=unchanged_bounded_quote_proof(quotes,target.instrument_id,target.previous_actual_date,target.trade_date,previous,native)
+                quote_proof=unchanged_bounded_quote_proof(quotes,target.instrument_id,target.previous_actual_date,target.trade_date,previous,native,quote_provider)
                 quote_sha,schema=quote_proof['quote_sha256'],quote_proof['quote_schema']
                 anchor=sorted(current,key=lambda r:(r['notice_date'],r['article_code']))[0]
                 repairs.append(dict(security_id=native.security_id,instrument_id=target.instrument_id,trade_date=target.trade_date,
@@ -110,7 +115,8 @@ def run(candidate,inventory,primary,quotes,output,action_window=False,fieldbook=
         native_price_not_used_to_select_source_statements=True,candidate_history_sha256=history_sha,
         new_fits=0,new_backtests=0,source_code_sha256=digest(Path(__file__)),inventory_sha256=digest(inventory),
         source_event_window_verified=action_window,calendar_fieldbook_manifest_sha256=digest(fieldbook/'manifest.json') if action_window else None,
-        source_primary_manifest_sha256=digest(primary/'manifest.json'),quote_source_manifest_sha256=digest(quotes/'manifest.json')))
+        source_primary_manifest_sha256=digest(primary/'manifest.json'),quote_source_manifest_sha256=digest(quotes/'manifest.json'),
+        quote_provider=quote_provider,pending_audit_manifest_sha256=digest(pending_audit/'manifest.json') if pending_audit else None))
     write(output/'manifest.json',dict(files={str(p.relative_to(output)):digest(p) for p in output.rglob('*') if p.is_file()}))
     print('Dated primary scalar proxy certificates',d.status.value_counts().to_dict(),flush=True)
 
@@ -119,4 +125,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for key in ['candidate','inventory','primary','quotes','output']:p.add_argument('--'+key,type=Path,required=True)
     p.add_argument('--action-window',action='store_true');p.add_argument('--fieldbook',type=Path)
-    a=p.parse_args();run(a.candidate,a.inventory,a.primary,a.quotes,a.output,a.action_window,a.fieldbook)
+    p.add_argument('--quote-provider',choices=['sohu','eastmoney','sina'],default='sohu')
+    p.add_argument('--pending-audit',type=Path)
+    a=p.parse_args();run(a.candidate,a.inventory,a.primary,a.quotes,a.output,a.action_window,a.fieldbook,a.quote_provider,a.pending_audit)

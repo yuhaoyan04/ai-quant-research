@@ -1,0 +1,25 @@
+{
+  "scope": "retrospective_official_quote_reference_only",
+  "connections": 25,
+  "certified": 20,
+  "statuses": {
+    "RETROSPECTIVE_OFFICIAL_REFERENCE_CERTIFIED_NATIVE_PRICES_UNCHANGED": 20,
+    "OFFICIAL_REFERENCE_REQUIRES_REVIEW": 5
+  },
+  "candidate_history_sha256": "05fd0d70ba9bd6e9aeaa2a798aae11a257c602fa22b99f9c1e62d0cf5f3f965f",
+  "original_prices_changed": false,
+  "physical_entitlements_certified": false,
+  "formal_trading_admission": false,
+  "historical_publication_or_order_receipt_proved": false,
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_test_state": "SEALED",
+  "source_code_sha256": "70a801bc85f638d23a391fb1baf9b3085e0a6bfa77616bf917d30b13e3855edd",
+  "inventory_sha256": "2eecde11990830a048f625b117a154c83a917005fee4b7518778d47099386039",
+  "source_manifests": {
+    "Index/enhancement/data/official-sse-2008-reference-audit-20261208-v1": "d6f4b7fd4e91244de81dfb77bc505fe1be6b3f3d084d2c7ebc62e654eee92777",
+    "Index/enhancement/data/sse-2008-reference-raw-quote-controls-20261208-v1": "345f8cf68b531c67a282f433f56fda5f26f8562a51fce9496a66d8d7bfe48a97"
+  },
+  "already_certified_connections_excluded": 2,
+  "pending_audit_manifest_sha256": "09da6893dacb9fde468dfc1755d64eee01e28fa1156bf68b4abe45ef8e104e73"
+}

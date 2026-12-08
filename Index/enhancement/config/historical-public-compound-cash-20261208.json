@@ -1,0 +1,17 @@
+{
+  "scope": "complete_historical_holder_scheme_reference_only",
+  "cases": [
+    {
+      "instrument_id": "sh.600741",
+      "trade_date": "2010-06-18",
+      "issuer_article": "AN201203010004619190",
+      "scheme_grammar": "asset_sale_and_annual_public_cash"
+    },
+    {
+      "instrument_id": "sh.600893",
+      "trade_date": "2009-06-12",
+      "issuer_article": "AN201202280004429654",
+      "scheme_grammar": "transitional_and_annual_public_cash"
+    }
+  ]
+}

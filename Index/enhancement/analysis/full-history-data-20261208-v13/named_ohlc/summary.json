@@ -1,0 +1,17 @@
+{
+  "scope": "pre2025_raw_predecessor_and_target_OHLC_independent_crosscheck",
+  "connections": 43,
+  "bar_field_comparisons": 344,
+  "statuses": {
+    "EXACT": 344
+  },
+  "original_prices_changed": false,
+  "candidate_history_sha256": "da52b5e17f323bad6ffd39b845581a6c1ae867776fb06dda15d97c8c71c7cc9a",
+  "inventory_sha256": "5461c1a9fbac164ecadb425196ce0b3b198fb588e9c2d108653a50a11e8bfbc6",
+  "source_manifest_sha256": "014ede0c01bbb63085e60a880c10b193d5aa09bc872b27234dc4219688b516b1",
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_outcomes_evaluated": 0,
+  "strategy_test_state": "SEALED",
+  "source_code_sha256": "80ab106676088fc4765c222aff5be3bd2902b1ddc71213870e96e4fc22c60167"
+}

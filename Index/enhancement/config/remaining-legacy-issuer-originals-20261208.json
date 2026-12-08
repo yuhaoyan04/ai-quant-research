@@ -1,0 +1,11 @@
+{
+  "scope":"pre2025_historical_fact_checks_only",
+  "jobs":[
+    {"instrument_id":"sz.000616","start":"2007-11-01","end":"2007-11-14","title_any":["增发","公告"],"role":"actual_additional_issue_and_resumption_reference_only"},
+    {"instrument_id":"sh.600503","start":"2008-07-01","end":"2008-07-16","title_any":["股权分置","复牌","实施","更名"],"role":"missing_reform_implementation_original"},
+    {"instrument_id":"sh.600682","start":"2008-04-15","end":"2008-05-06","title_any":["股权分置","复牌","实施"],"role":"missing_reform_implementation_original"},
+    {"instrument_id":"sh.600703","start":"2008-06-15","end":"2008-07-08","title_any":["股权分置","上市","复牌","实施"],"role":"missing_reform_and_resumption_original"},
+    {"instrument_id":"sz.000680","start":"2006-05-12","end":"2006-05-29","title_any":["股权分置","分配","实施","简称"],"role":"cash_and_reform_implementation_original"},
+    {"instrument_id":"sz.000667","start":"2006-01-10","end":"2006-02-20","title_any":["分红","分配","股权分置","实施"],"role":"cash_event_during_halt_and_reform_original"}
+  ]
+}

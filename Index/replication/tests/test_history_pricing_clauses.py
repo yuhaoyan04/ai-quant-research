@@ -22,6 +22,12 @@ def test_pdf_footer_cannot_be_a_denominator_before_next_page_continuation():
     assert not published_reference_clauses('除权参考价=(前收盘价-0.2)/\n5\n\f待披露分母。')
 
 
+def test_a_split_chinese_price_word_can_cross_a_page_but_arithmetic_cannot():
+    rows=published_reference_clauses('本次除权除息价格=股权登记日收\n 4\n\f盘价-0.2348967元/股。')
+    assert len(rows)==1 and rows[0]['cash_exact_decimal']=='0.2348967'
+    assert not published_reference_clauses('除权参考价=(前收盘价-0.2元)\n4\n\f/未知分母。')
+
+
 def test_numeric_share_units_and_next_section_do_not_truncate_a_formula():
     a=published_reference_clauses('除权除息参考价=(股权登记日收盘价-0.3982140元/股)/(1+0.3982140股)。')
     assert len(a)==1 and a[0]['cash']==.398214 and a[0]['bonus']==.398214
@@ -91,3 +97,13 @@ def test_square_denominator_and_literal_non_arithmetic_parameter_annotations():
     assert published_reference_clauses('除权参考价=（前收盘价）÷[1+0.689907（按公司总股本折算的每股转增股数）]股。')[0]['bonus']==.689907
     assert not published_reference_clauses(formula.replace('每股转增股数','每股转增股数另加配股款'))
     assert not published_reference_clauses(formula.replace(']股。',']股×2。'))
+def test_cash_reference_uses_post_issue_denominator_and_keeps_exact_and_displayed_values():
+    from decimal import Decimal, ROUND_HALF_UP
+    from index_build.history_pricing_clauses import published_reference_clauses
+    text='按照本公司此次现金股利14,898,457.20元除以非公开发行后总股本116,323,048股（14,898,457.20元÷116,323,048=0.128元）计算此次除息参考价。'
+    clauses=published_reference_clauses(text)
+    assert len(clauses)==2
+    assert {c['cash_exact_decimal'] for c in clauses}=={'0.128',str(Decimal('14898457.20')/Decimal('116323048'))}
+    assert {((Decimal('18.80')-Decimal(c['cash_exact_decimal']))/(1+Decimal(c['bonus_exact_decimal']))).quantize(Decimal('.01'),rounding=ROUND_HALF_UP) for c in clauses}=={Decimal('18.67')}
+    assert not published_reference_clauses(text.replace('=0.128元','=0.135元'))
+    assert not published_reference_clauses(text.replace('元÷116,323,048','元÷99,323,048'))

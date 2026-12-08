@@ -18,14 +18,21 @@ from index_paths import WORKSPACE
 from audit_distribution_reference_clauses import implementation_title
 
 
-def run(fieldbook, cninfo, external, texts, output):
+def run(fieldbook, cninfo, external, texts, output, inventory=None):
     if output.exists():
         raise ValueError('Use a fresh historical formula audit')
     for root in [fieldbook, cninfo, external, texts]:
         validate_files(root)
     targets = pd.read_csv(fieldbook / 'connection_decisions.csv', float_precision='round_trip')
     bounded_historical_rows('{"rows":[]}', ['rows'], targets.trade_date.min(), targets.trade_date.max())
-    targets = targets.loc[targets.status.eq('CROSS_CHECKED_ACTUAL_TERMS_QUOTED_REFERENCE_DIFFERS')]
+    if inventory is None:
+        targets = targets.loc[targets.status.eq('CROSS_CHECKED_ACTUAL_TERMS_QUOTED_REFERENCE_DIFFERS')]
+    else:
+        validate_files(inventory.parent)
+        targets=pd.read_csv(inventory,float_precision='round_trip')
+        if targets.duplicated(['instrument_id','trade_date']).any() or not targets.previous_actual_date.lt(targets.trade_date).all():
+            raise ValueError('A unique current unknown-reference inventory is required')
+        bounded_historical_rows('{"rows":[]}', ['rows'], targets.previous_actual_date.min(), targets.trade_date.max())
     sys.path.insert(0, str(WORKSPACE / 'A-Share/src'))
     from quant_research.differential_actions import ex_dates
     output.mkdir(parents=True)
@@ -90,7 +97,8 @@ def run(fieldbook, cninfo, external, texts, output):
     write(output / 'summary.json', dict(scope='pre2025_all_dated_pricing_formulas_reference_only', connections=len(d),
         statuses=d.status.value_counts().to_dict(), new_fits=0, new_backtests=0, strategy_test_state='SEALED',
         source_manifests={str(p): digest(p / 'manifest.json') for p in [fieldbook, cninfo, external, texts]},
-        source_code_hashes={p.name:digest(p) for p in source_files}, source_equations_selected_without_native_price=True))
+        source_code_hashes={p.name:digest(p) for p in source_files}, source_equations_selected_without_native_price=True,
+        current_unknown_inventory_sha256=digest(inventory) if inventory else None))
     write(output / 'manifest.json', dict(files={str(p.relative_to(output)): digest(p) for p in output.rglob('*') if p.is_file()}))
     print('Historical issuer pricing formulas', d.status.value_counts().to_dict(), flush=True)
 
@@ -99,5 +107,6 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     for name in ['fieldbook', 'cninfo', 'external', 'texts', 'output']:
         p.add_argument('--' + name, type=Path, required=True)
+    p.add_argument('--inventory',type=Path)
     args = p.parse_args()
-    run(args.fieldbook, args.cninfo, args.external, args.texts, args.output)
+    run(args.fieldbook, args.cninfo, args.external, args.texts, args.output,args.inventory)

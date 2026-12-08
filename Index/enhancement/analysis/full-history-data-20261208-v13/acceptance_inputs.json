@@ -1,0 +1,36 @@
+{
+  "arithmetic": {
+    "scope": "all_repaired_native_history_and_derived_partitions",
+    "arithmetic_passed": true,
+    "rows": 13913477,
+    "daily_rows": 12448181,
+    "years": 15,
+    "all_factors_checked": 61,
+    "all_labels_checked": 6,
+    "action_repairs": 13826,
+    "remaining_unknown_connections": 17,
+    "original_reported_ohlcv_status_unchanged": true,
+    "calendar_only_rows": 88,
+    "reconstructed_status_rows": 137096,
+    "independent_scale_max_error": 1.8107737531636303e-12,
+    "global_complete_history_sealed": false,
+    "holdout_rows_decoded": 0,
+    "new_fits": 0,
+    "new_backtests": 0,
+    "candidate_manifest_sha256": "2b8a2f1472f96b4d6e090bbfba8cfb7d5f02e46a9c2c271f480d1e400973d5e9",
+    "source_code_sha256": "cff728765e60fc072dcdfedd35dcee474b7ef7f9d4990e86fe5f40dd862934fd"
+  },
+  "inventory": {
+    "internal_missing_sessions": 0,
+    "source_instruments_absent_native": 0,
+    "missing_status_rows": 0,
+    "independent_status_census_open_cases": 0
+  },
+  "reserved": {
+    "files": [],
+    "market_data_quality_certified": false,
+    "operational_quality_checks_passed": true,
+    "company_action_chain_certified": false,
+    "strategy_test_state": "SEALED"
+  }
+}

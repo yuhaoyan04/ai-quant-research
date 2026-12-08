@@ -1,0 +1,7 @@
+{
+  "scope": "source_bound_virtual_distribution_reference_only",
+  "cases": [
+    {"instrument_id":"sh.600738","trade_date":"2019-12-09","issuer_article":"AN201912021371459128","supplement_article":"AN201912021371459127","pricing_grammar":"cash_only_with_total_cash_reference"},
+    {"instrument_id":"sh.600681","trade_date":"2019-04-25","issuer_article":"AN201904181320452528","supplement_article":"AN201904181320452529","pricing_grammar":"declared_terminal_virtual_cash_and_stock"}
+  ]
+}

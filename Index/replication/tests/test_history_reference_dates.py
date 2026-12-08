@@ -33,3 +33,18 @@ def test_halt_window_can_contain_ex_day_before_resumption_but_not_other_periods_
     assert reference_dates_in_window(rows,'2024-11-15','2024-12-13')=={'2024-11-18','2024-12-13'}
     assert not reference_dates_in_window(rows,'2024-11-15','2024-12-13','2024-11-14')
     assert not reference_dates_in_window(rows,'2024-12-16','2024-12-17')
+def test_explicit_approved_resumption_and_first_trading_session_are_not_share_listing_dates():
+    from index_build.history_reference_dates import explicit_quote_reference_dates
+    text='公司A股股票获准于2012年6月15日起在深圳证券交易所恢复上市交易。公司恢复上市的首个交易日为2012年6月15日。'
+    dates=explicit_quote_reference_dates(text)
+    assert {r['date'] for r in dates if r['unconditional_explicit_date']}=={'2012-06-15'}
+    assert all(r['date_role']=='stock_resumption' for r in dates)
+
+
+def test_an_explicit_earlier_price_date_cannot_borrow_a_later_resumption_date():
+    from index_build.history_reference_dates import explicit_quote_reference_dates,reference_dates_in_window
+    rows=explicit_quote_reference_dates('公司股票于2014年6月27日作除权处理。公司股票自2014年9月30日起复牌。')
+    assert reference_dates_in_window(rows,'2013-07-17','2014-09-30','2014-06-27')=={'2014-06-27'}
+    assert not reference_dates_in_window(rows,'2013-07-17','2014-09-30','2014-06-26')
+    rows=explicit_quote_reference_dates('公司股票（证券简称：示例，证券代码：002015）将于2016年1月11日（星期一）开市起复牌。')
+    assert {r['date'] for r in rows}=={'2016-01-11'}

@@ -1,0 +1,16 @@
+{
+  "native_transitions": 1968,
+  "unproved_transitions": 0,
+  "evidence_grades": {
+    "contemporaneous_issuer_original": 1955,
+    "official_exchange_terminal_register_retrospective": 7,
+    "contemporaneous_primary_cross_check": 3,
+    "retrospective_issuer_explicit_date": 2,
+    "reconstructed_calendar_rule_with_realized_condition": 1
+  },
+  "status_correction_rows": 1,
+  "st_zero_does_not_imply_normal_tradable": true,
+  "original_pit_receipt_proved": false,
+  "new_fits": 0,
+  "new_backtests": 0
+}

@@ -1,0 +1,22 @@
+{
+  "events": 189,
+  "decisions": {
+    "UNAMBIGUOUS_FLOATING_SHARE_RATIO": 98,
+    "CONFLICTING_OR_MISSING_ACTUAL_HOLDER_TERMS": 76,
+    "EXPLICIT_NO_ORIGINAL_HOLDER_STOCK_ALLOCATION": 15
+  },
+  "automatic_reference_overrides": 0,
+  "physical_account_admission": false,
+  "new_fits": 0,
+  "new_backtests": 0,
+  "source_manifests": {
+    "Index/enhancement/data/full-history-candidate-20261208-v8": "1a09fdc604509adfddbcd8b5703367180c4e849f0293af4a611eb5877540c942",
+    "Index/enhancement/data/canonical-history-audit-20261208-v5": "00479b2717f41f04498e3f39a2a4e4cdacfb08659d7da6823b8870866e8a197a",
+    "Index/enhancement/data/remaining-cninfo-proofs-20261208-v3": "e47f8bddc0589d224b042b474d3fdc304d9dc2ad02ad73fa7d24da7b0ba82275",
+    "Index/enhancement/data/remaining-connection-sources-20261208-v1": "cfb2d5fcf1c3a9748934dea86a3b958f8c63f4e52a739a646824764a64701548",
+    "Index/enhancement/data/remaining-text-reextraction-20261208-v1": "98b759212d3b6246c7e72ed9123536ae7d27854639acdb61ad7c7beef93d0dc9"
+  },
+  "source_code_snapshots_retained": true,
+  "source_code_sha256": "969bc9d598dfe7cb37dc287b09ed92e9098cf87c31c39462548af37575850bf1",
+  "parser_sha256": "85e5ffd0f531ba00521367aca485f8bc38368f4b9a1e2e6a7bf0a83ecacf91d4"
+}

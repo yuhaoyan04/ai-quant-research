@@ -117,6 +117,6 @@ if __name__ == '__main__':
     for name in ['candidate', 'inventory', 'yearbook', 'quotes', 'output']:
         p.add_argument('--' + name, type=Path, required=True)
     p.add_argument('--pending-audit',type=Path)
-    p.add_argument('--quote-provider',choices=['sohu','eastmoney'],default='sohu')
+    p.add_argument('--quote-provider',choices=['sohu','eastmoney','sina'],default='sohu')
     a = p.parse_args()
     run(a.candidate, a.inventory, a.yearbook, a.quotes, a.output,a.pending_audit,a.quote_provider)

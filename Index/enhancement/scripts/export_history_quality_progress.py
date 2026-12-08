@@ -77,18 +77,51 @@ def run(output,activate,overrides=None,reference_packets=()):
         pd.read_csv(superseded).drop(columns=['snippet'],errors='ignore').to_csv(output/'census'/superseded.name,index=False)
     for key in ['share_ratios','primary_levels']:
         if key in roots:copy2(roots[key]/'connection_decisions.csv',output/key/'connection_decisions.csv')
+    if 'primary_levels' in roots and (roots['primary_levels']/'explicit_reference_price_correction_dependencies.csv').exists():
+        copy2(roots['primary_levels']/'explicit_reference_price_correction_dependencies.csv',output/'primary_levels/explicit_reference_price_correction_dependencies.csv')
     extras={}
+    if 'reference_windows' in roots:
+        windows=read('reference_windows');rows=pd.read_csv(roots['reference_windows']/'connection_decisions.csv')
+        if (windows['all_passed'] is not True or len(rows)!=windows['connections'] or
+            not rows.status.eq('SOURCE_DATED_REFERENCE_WINDOW_PASSED').all() or windows['original_prices_changed'] or
+            windows['new_fits'] or windows['new_backtests'] or windows['strategy_test_state']!='SEALED'):
+            raise ValueError('Explicit source-date window recheck failed')
+        copy2(roots['reference_windows']/'connection_decisions.csv',output/'reference_windows/connection_decisions.csv')
+        extras['explicit_reference_event_windows_independently_rechecked']=len(rows)
+    if 'named_ohlc' in roots:
+        raw=read('named_ohlc')
+        if raw['original_prices_changed'] or raw['new_fits'] or raw['new_backtests'] or raw['strategy_outcomes_evaluated']:
+            raise ValueError('Named raw-OHLC audit exceeded data-only scope')
+        if raw['statuses']!={'EXACT':raw['bar_field_comparisons']} or raw['bar_field_comparisons']!=8*raw['connections']:
+            raise ValueError('Named raw-OHLC predecessor/target controls have unresolved fields')
+        extras.update(independent_raw_OHLC_control_connections=raw['connections'],
+            independent_raw_OHLC_control_fields=raw['bar_field_comparisons'],
+            independent_raw_OHLC_audited_candidate_history_sha256=raw['candidate_history_sha256'])
     if reference_packets:
         admitted=pd.read_parquet(roots['candidate']/'reference_repairs.parquet').set_index(['instrument_id','trade_date'])
-        public_rows=[];packet_hashes={}
+        public_rows=[];packet_hashes={};source_methods=[]
         folder=output/'historical_reference_certificates';folder.mkdir()
         public_fields=['instrument_id','trade_date','kind','proof_mode','reference_basis','notice_date','source_publication_year',
             'quote_sha256','pdf_sha256','text_sha256','source_pdf_sha256','source_text_sha256','pdf_url','official_source_url','article_code',
-            'supplement_article','supplement_pdf_sha256','exact_legal_identity_and_plan_bridge_verified','all_pricing_terms_source_bound',
+            'supplement_article','supplement_pdf_sha256','supplement_text_sha256','supplement_notice_date',
+            'exact_legal_identity_and_plan_bridge_verified','all_pricing_terms_source_bound',
+            'declared_virtual_pricing_distinct_from_holder_terms','professional_application_is_not_exchange_approval',
+            'source_cash_ex_date','explicit_nonadjusting_reform_verified','cash_and_reform_are_distinct_dated_events',
+            'no_adjustment_does_not_mean_zero_holder_shares','supplement_original_format',
             'source_event_window_verified','source_action_window_dates','previous_actual_date','calendar_fieldbook_manifest_sha256',
+            'all_plan_parameters_explicit','zero_legs_from_complete_scheme','source_holder_scope','actual_holder_settlement_not_proved',
+            'actual_rights_reference_scope_verified','holder_subscription_not_inferred','cash_dividend_not_inferred',
+            'original_fact_publication_date','original_article_code','original_pdf_sha256','correction_article_code','correction_pdf_sha256',
+            'explicit_title_only_correction_verified','whole_remaining_body_identical','original_cancelled_version_not_controlling',
+            'validation_availability','formal_trading_admission',
             'physical_entitlement_certified','contemporaneous_download_receipt_proved']
         for packet in reference_packets:
             validate_files(packet);meta=json.loads((packet/'summary.json').read_text())
+            sina=meta.get('quote_provider')=='sina'
+            source_methods.append(dict(source_packet=packet.name,quote_provider=meta.get('quote_provider','see_pinned_source_receipts'),
+                reference_scope=meta['scope'],reference_proof_is_separate_from_raw_OHLC=sina,
+                independent_Sina_ex_reference_claimed=False,independent_Sina_reported_percentage_claimed=False,
+                physical_entitlements_certified=False,contemporaneous_download_receipt_proved=False))
             if any(meta.get(k) is not False for k in ['original_prices_changed','physical_entitlements_certified','formal_trading_admission']):
                 raise ValueError('Historical quotation certificate exceeded reference-only scope')
             rows=pd.read_parquet(packet/'additional_reference_repairs.parquet')
@@ -104,6 +137,7 @@ def run(output,activate,overrides=None,reference_packets=()):
             raise ValueError('Additional historical certificates do not close the repair count')
         ledger.to_csv(folder/'reference_only_certificates.csv',index=False)
         write(folder/'source_manifest_hashes.json',packet_hashes)
+        write(folder/'source_methods.json',source_methods)
         extras.update(additional_historical_reference_certificates=len(ledger),historical_certificate_scope='quotation_reference_only_not_holder_wealth')
     if 'official_status_dates' in roots:
         copy2(roots['official_status_dates']/'official_effective_date_adjudications.csv',output/'official_status_dates/official_effective_date_adjudications.csv')
@@ -217,7 +251,7 @@ def run(output,activate,overrides=None,reference_packets=()):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--activate',action='store_true')
-    names=['candidate','canonical','independent','status','census','actions','distributions','pricing','volume-format','reviewed-actual','entitlements','share-ratios','primary-levels','nonordinary-pricing','rights-pricing','official-status-dates','official-name-changes']
+    names=['candidate','canonical','independent','status','census','actions','distributions','pricing','volume-format','reviewed-actual','entitlements','share-ratios','primary-levels','nonordinary-pricing','rights-pricing','official-status-dates','official-name-changes','named-ohlc','reference-windows']
     for name in names:p.add_argument('--'+name,type=Path)
     p.add_argument('--historical-reference-packet',type=Path,action='append',default=[])
     a=p.parse_args();overrides={k.replace('-','_'):getattr(a,k.replace('-','_')) for k in names if getattr(a,k.replace('-','_')) is not None}

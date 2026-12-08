@@ -1,0 +1,29 @@
+{
+  "scope": "complete_historical_holder_scheme_reference_only",
+  "cases": [
+    {
+      "instrument_id": "sz.000425",
+      "trade_date": "2011-03-16",
+      "issuer_article": "AN201203020004761044",
+      "scheme_grammar": "closed_per_ten_stock_cash"
+    },
+    {
+      "instrument_id": "sh.601318",
+      "trade_date": "2018-06-07",
+      "issuer_article": "AN201805301150460032",
+      "scheme_grammar": "two_leg_aggregate_cash_only"
+    },
+    {
+      "instrument_id": "sh.600317",
+      "trade_date": "2014-06-16",
+      "issuer_article": "AN201406090006025712",
+      "scheme_grammar": "explicit_public_holder_cash_reserve_summary"
+    },
+    {
+      "instrument_id": "sh.600305",
+      "trade_date": "2008-05-30",
+      "issuer_article": "AN201202280004278169",
+      "scheme_grammar": "explicit_public_holder_cash_compensation"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "scope": "complete_historical_holder_scheme_reference_only",
+  "cases": [
+    {
+      "instrument_id": "sh.601600",
+      "trade_date": "2007-10-24",
+      "issuer_article": "AN201202270004092641",
+      "scheme_grammar": "declared_aggregate_interim_and_special_cash_only"
+    }
+  ]
+}

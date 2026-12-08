@@ -1,0 +1,11 @@
+{
+  "scope": "complete_historical_holder_scheme_reference_only",
+  "cases": [
+    {
+      "instrument_id": "sh.601088",
+      "trade_date": "2017-09-01",
+      "issuer_article": "AN201707020686722984",
+      "scheme_grammar": "two_leg_aggregate_cash_only"
+    }
+  ]
+}

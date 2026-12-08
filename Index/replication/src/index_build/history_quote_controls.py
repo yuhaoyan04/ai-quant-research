@@ -2,8 +2,49 @@
 import json
 import pandas as pd
 import numpy as np
+import re
 from .history_quality import resolve_uniform_sohu_schema
 from .sources import digest
+
+
+def unchanged_sina_ohlc_proof(root,code,previous_date,target_date,previous,native):
+    """Independent named OHLC only; the CALLER must bind a primary reference.
+
+    KLC has no per-day ex-reference/percentage column. Never manufacture one.
+    This source can complement an explicit issuer or exchange price, but cannot
+    by itself certify an unexplained corporate action.
+    """
+    records=json.loads((root/'quote_receipts.json').read_text())
+    selected=[r for r in records if r['instrument_id']==code]
+    if len(selected)!=1:raise ValueError('No unique independent Sina source identity')
+    r=selected[0];quote=root/'quotes'/(code+'.csv');raw=root/'original'/(code+'.js')
+    symbol=code.replace('.','')
+    url=f'https://finance.sina.com.cn/realstock/company/{symbol}/hisdata_klc2/klc_kl.js'
+    if r['status']!='CAPTURED_RAW_CONTROLS_NOT_YET_ADMITTED' or r['http_status']!=200 or r['url']!=url or r['final_url']!=url:
+        raise ValueError('Missing direct named raw Sina source')
+    if digest(raw)!=r['original_sha256'] or digest(quote)!=r['quote_sha256']:
+        raise ValueError('Independent named quotes changed')
+    if not re.match(rb'\s*var KLC_(?:K2|KL)_'+symbol.encode()+rb'="',raw.read_bytes()):
+        raise ValueError('Compressed source belongs to another security')
+    decoder=root/'source_code/sina_decoder.js';projector=root/'source_code/historical_projector.js'
+    if not decoder.is_file() or not projector.is_file():raise ValueError('Missing pinned named-field decoder/projection')
+    f=pd.read_csv(quote)
+    if (not '2006-01-01'<=r['request_start']<=previous_date<target_date<=r['request_end']<'2025-01-01'
+        or not f.trade_date.between(r['request_start'],r['request_end']).all() or f.trade_date.duplicated().any()):
+        raise ValueError('Historical named-quote boundary or date identity violated')
+    for day,actual in [(previous_date,previous),(target_date,native)]:
+        rows=f.loc[f.trade_date.eq(day)]
+        if len(rows)!=1:raise ValueError('Missing actual predecessor or target OHLC')
+        for name in ['open','high','low','close']:
+            if not np.isfinite(rows[name].item()) or abs(float(rows[name].item())-float(actual[name]))>1e-8:
+                raise ValueError('Independent named OHLC differs')
+    if abs(100*(native.close/native.pre_close-1)-native.pct_chg)>.05:
+        raise ValueError('Native percentage fails arithmetic with the caller-bound primary reference')
+    return dict(quote_sha256=r['quote_sha256'],quote_provider='sina_named_OHLC_only',
+        quote_schema=dict(method='pinned_decoder_named_OHLC_fields_actual_predecessor_and_target',
+            anchor_dates=[previous_date,target_date],anchors=2,decoder_sha256=digest(decoder),projector_sha256=digest(projector),
+            original_compressed_sha256=r['original_sha256'],independent_ex_reference_available=False,
+            independent_reported_percentage_available=False,primary_reference_must_be_verified_separately=True))
 
 
 def bounded_eastmoney_quotes(payload,code,start,end):
@@ -25,6 +66,7 @@ def bounded_eastmoney_quotes(payload,code,start,end):
 
 
 def unchanged_bounded_quote_proof(root,code,previous_date,target_date,previous,native,provider='sohu'):
+    if provider=='sina':return unchanged_sina_ohlc_proof(root,code,previous_date,target_date,previous,native)
     raw=root/'quotes'/f'{code}.json'
     receipt=json.loads(raw.with_suffix('.receipt.json').read_text())
     sha=digest(raw)

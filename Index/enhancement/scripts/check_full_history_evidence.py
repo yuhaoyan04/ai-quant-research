@@ -42,6 +42,38 @@ def verify_quality_progress(root,summary):
             raise ValueError('Retrospective quote certificates became holder or order-time evidence')
         if pd.MultiIndex.from_frame(proofs[['instrument_id','trade_date']]).isin(pd.MultiIndex.from_frame(remaining[['instrument_id','trade_date']])).any():
             raise ValueError('A certified quotation key also remains unresolved')
+        corrected=proofs.loc[proofs.proof_mode.eq('retrospective_corrected_rights_result_and_independent_raw_quote')]
+        if len(corrected):
+            for field in ['explicit_title_only_correction_verified','whole_remaining_body_identical','original_cancelled_version_not_controlling',
+                'actual_rights_reference_scope_verified','holder_subscription_not_inferred','cash_dividend_not_inferred','actual_holder_settlement_not_proved']:
+                if not corrected[field].eq(True).all():raise ValueError('Corrected rights reference lost exact equivalence or holder scope')
+            if (not corrected.original_fact_publication_date.eq(corrected.trade_date).all() or
+                not corrected.trade_date.lt(corrected.notice_date).all() or
+                not corrected.formal_trading_admission.eq(False).all() or
+                not corrected.validation_availability.eq('retrospective_corrected_document_not_order_time_information').all()):
+                raise ValueError('Later corrected document became contemporaneous trading evidence')
+            if corrected[['original_pdf_sha256','correction_pdf_sha256','original_article_code','correction_article_code']].isna().any().any():raise ValueError('Correction source bridge missing')
+        virtual=proofs.loc[proofs.proof_mode.eq('source_bound_virtual_distribution_formula_and_independent_raw_quote')]
+        if len(virtual):
+            for field in ['exact_legal_identity_and_plan_bridge_verified','all_pricing_terms_source_bound',
+                'declared_virtual_pricing_distinct_from_holder_terms','professional_application_is_not_exchange_approval']:
+                if not virtual[field].eq(True).all():raise ValueError('Virtual pricing lost exact plan pairing or distinct holder/approval scope')
+            if virtual[['supplement_article','supplement_pdf_sha256','supplement_text_sha256','supplement_notice_date']].isna().any().any():raise ValueError('Virtual pricing supplement bindings missing')
+            if not virtual.supplement_notice_date.le(virtual.trade_date).all():raise ValueError('Late supplement was used as dated primary input')
+        staged=proofs.loc[proofs.proof_mode.eq('dated_cash_then_explicit_nonadjusting_reform_and_independent_raw_quote')]
+        if len(staged):
+            for field in ['explicit_nonadjusting_reform_verified','cash_and_reform_are_distinct_dated_events','no_adjustment_does_not_mean_zero_holder_shares']:
+                if not staged[field].eq(True).all():raise ValueError('Non-adjusting reform became zero holder entitlement')
+            if not (staged.previous_actual_date.lt(staged.source_cash_ex_date)&staged.source_cash_ex_date.lt(staged.trade_date)&staged.supplement_notice_date.lt(staged.source_cash_ex_date)).all():raise ValueError('Cash/reform event chronology changed')
+            if staged[['supplement_article','supplement_pdf_sha256','supplement_text_sha256','calendar_fieldbook_manifest_sha256']].isna().any().any():raise ValueError('Cash/reform source bindings missing')
+    if (root/'reference_windows/summary.json').exists():
+        windows=json.loads((root/'reference_windows/summary.json').read_text());rows=pd.read_csv(root/'reference_windows/connection_decisions.csv')
+        if (not windows['all_passed'] or len(rows)!=windows['connections'] or len(rows)!=summary['explicit_reference_event_windows_independently_rechecked']
+            or not rows.status.eq('SOURCE_DATED_REFERENCE_WINDOW_PASSED').all() or windows['original_prices_changed'] or windows['new_fits'] or windows['new_backtests']):
+            raise ValueError('Explicit reference event-date recheck is incomplete')
+        points=proofs.loc[proofs.proof_mode.eq('dated_reference_event_window_and_independent_raw_quote'),['instrument_id','trade_date']]
+        if set(points.itertuples(index=False,name=None))!=set(rows[['instrument_id','trade_date']].itertuples(index=False,name=None)):
+            raise ValueError('Rechecked source windows do not cover exactly the admitted point references')
     if (root/'official_status_dates/summary.json').exists():
         reviewed=pd.read_csv(root/'census/explicit_exchange_date_adjudications.csv')
         cases=len(reviewed[['instrument_id','original_effective_date']].drop_duplicates())
@@ -104,6 +136,26 @@ def verify_quality_progress(root,summary):
             meta=json.loads((root/key/'summary.json').read_text());rows=pd.read_csv(root/key/'connection_decisions.csv')
             if rows.status.value_counts().to_dict()!=meta['statuses'] or meta['new_fits'] or meta['new_backtests'] or meta['strategy_test_state']!='SEALED':raise ValueError('Primary-source field audit changed scope or accounting')
             if meta.get('full_physical_account_admission',False) or meta.get('original_prices_changed',False) or meta.get('automatic_reference_overrides',0):raise ValueError('Primary field statements became automatic quote or account admission')
+    correction=root/'primary_levels/explicit_reference_price_correction_dependencies.csv'
+    if correction.exists():
+        rows=pd.read_csv(correction)
+        meta=json.loads((root/'primary_levels/summary.json').read_text())
+        if len(rows)!=meta['explicit_price_correction_dependencies'] or rows.native_price_used_to_select_correction.any() or not rows.original_statement_retained.all() or not rows.exact_original_identity_and_literal_clause_verified.all():
+            raise ValueError('Issuer reference correction lost its original, identity or source-only determination')
+        if rows.may_use_as_contemporaneous_download_receipt.any() or not (rows.original_publication_date.le(rows.correction_notice_date)&rows.correction_notice_date.le(rows.trade_date)).all():
+            raise ValueError('Issuer correction chronology or receipt scope changed')
+    methods=root/'historical_reference_certificates/source_methods.json'
+    if methods.exists():
+        for row in json.loads(methods.read_text()):
+            if row['physical_entitlements_certified'] or row['contemporaneous_download_receipt_proved'] or row['independent_Sina_ex_reference_claimed'] or row['independent_Sina_reported_percentage_claimed']:
+                raise ValueError('Named OHLC controls became invented reference, percentage or account evidence')
+            if row['quote_provider']=='sina' and not row['reference_proof_is_separate_from_raw_OHLC']:raise ValueError('Sina OHLC requires separate authoritative reference proof')
+    if (root/'named_ohlc/summary.json').exists():
+        raw=json.loads((root/'named_ohlc/summary.json').read_text())
+        if (raw['statuses']!={'EXACT':raw['bar_field_comparisons']} or raw['bar_field_comparisons']!=8*raw['connections']
+            or raw['connections']!=summary['independent_raw_OHLC_control_connections'] or raw['bar_field_comparisons']!=summary['independent_raw_OHLC_control_fields']
+            or raw['original_prices_changed'] or raw['new_fits'] or raw['new_backtests'] or raw['strategy_outcomes_evaluated']):
+            raise ValueError('Named raw-OHLC cohort checks changed')
     inputs=json.loads((root/'acceptance_inputs.json').read_text())
     gate=full_history_decision(**inputs)
     if gate!=json.loads((root/'decision.json').read_text()):raise ValueError('Completion gate disagrees with evidence')

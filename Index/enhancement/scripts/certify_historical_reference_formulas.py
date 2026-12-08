@@ -12,7 +12,7 @@ from index_build.history_quote_controls import unchanged_bounded_quote_proof
 from index_build.sources import digest
 
 
-def run(candidate,inventory,formulas,quotes,output):
+def run(candidate,inventory,formulas,quotes,output,quote_provider='sohu',pending_audit=None):
     if output.exists():raise ValueError('Use a fresh formula certificate packet')
     for root in [inventory.parent,formulas,quotes]:validate_files(root)
     sha=digest(candidate/'history.parquet')
@@ -28,6 +28,13 @@ def run(candidate,inventory,formulas,quotes,output):
     keys=pd.read_csv(inventory,float_precision='round_trip').set_index(['instrument_id','trade_date'])
     d=pd.read_csv(formulas/'connection_decisions.csv')
     targets=d.loc[d.status.eq('ALL_SOURCE_FORMULAS_EXPLAIN_NATIVE_REFERENCE_TICK')]
+    current=pd.MultiIndex.from_frame(targets[['instrument_id','trade_date']]).isin(keys.index)
+    excluded=targets.loc[~current].copy()
+    targets=targets.loc[current].copy()
+    if pending_audit:
+        validate_files(pending_audit)
+        pending=pd.read_csv(pending_audit/'unresolved_reference_rows.csv')
+        targets=targets.loc[pd.MultiIndex.from_frame(targets[['instrument_id','trade_date']]).isin(pd.MultiIndex.from_frame(pending[['instrument_id','trade_date']]))].copy()
     clauses=pd.read_csv(formulas/'all_source_pricing_formulas.csv',dtype={'cash_exact_decimal':str,'bonus_exact_decimal':str})
     if targets.empty or not targets.trade_date.lt('2025-01-01').all():raise ValueError('Pre-2025 formula cohort required')
     dates=sorted(set(targets.trade_date)|{keys.loc[(r.instrument_id,r.trade_date)].previous_actual_date for r in targets.itertuples(index=False)})
@@ -36,6 +43,7 @@ def run(candidate,inventory,formulas,quotes,output):
         filters=[('instrument_id','in',targets.instrument_id.tolist()),('trade_date','in',[pd.Timestamp(s) for s in dates])])
     h.trade_date=h.trade_date.dt.strftime('%Y-%m-%d');h=h.set_index(['instrument_id','trade_date'])
     output.mkdir(parents=True);repairs=[];reviews=[];evidence=[]
+    excluded.assign(reason='outside_current_unknown_inventory_no_readmission').to_csv(output/'source_matches_outside_current_inventory.csv',index=False)
     for row in targets.itertuples(index=False):
         try:
             key=(row.instrument_id,row.trade_date);target=keys.loc[key];native=h.loc[key]
@@ -53,7 +61,7 @@ def run(candidate,inventory,formulas,quotes,output):
                     raise ValueError('Missing unchanged primary issuer original')
                 ticks.add(((Decimal(str(previous.close))-Decimal(rec.cash_exact_decimal))/(1+Decimal(rec.bonus_exact_decimal))).quantize(Decimal('.01'),rounding=ROUND_HALF_UP))
             if len(ticks)!=1 or ticks!={Decimal(str(native.pre_close))}:raise ValueError('All source formulas must imply the same native cent tick')
-            proof=unchanged_bounded_quote_proof(quotes,row.instrument_id,target.previous_actual_date,row.trade_date,previous,native)
+            proof=unchanged_bounded_quote_proof(quotes,row.instrument_id,target.previous_actual_date,row.trade_date,previous,native,quote_provider)
             anchor=group.sort_values(['notice_date','article_code']).iloc[0]
             repairs.append(dict(security_id=native.security_id,instrument_id=row.instrument_id,trade_date=row.trade_date,
                 previous_close=previous.close,old_pre_close=native.pre_close,new_pre_close=native.pre_close,
@@ -74,7 +82,10 @@ def run(candidate,inventory,formulas,quotes,output):
         statuses=pd.DataFrame(reviews).status.value_counts().to_dict(),original_prices_changed=False,physical_entitlements_certified=False,
         formal_trading_admission=False,candidate_history_sha256=sha,source_code_sha256=digest(Path(__file__)),
         source_formula_manifest_sha256=digest(formulas/'manifest.json'),quote_source_manifest_sha256=digest(quotes/'manifest.json'),
-        native_price_not_used_to_select_source_formulas=True,new_fits=0,new_backtests=0,strategy_test_state='SEALED'))
+        native_price_not_used_to_select_source_formulas=True,source_matches_outside_current_inventory=len(excluded),
+        inventory_sha256=digest(inventory),quote_provider=quote_provider,
+        pending_audit_manifest_sha256=digest(pending_audit/'manifest.json') if pending_audit else None,
+        new_fits=0,new_backtests=0,strategy_test_state='SEALED'))
     (output/'source_code').mkdir()
     for path in [Path(__file__),Path(__import__('index_build.history_quote_controls',fromlist=['x']).__file__)]:
         (output/'source_code'/path.name).write_bytes(path.read_bytes())
@@ -85,4 +96,6 @@ def run(candidate,inventory,formulas,quotes,output):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for key in ['candidate','inventory','formulas','quotes','output']:p.add_argument('--'+key,type=Path,required=True)
-    a=p.parse_args();run(a.candidate,a.inventory,a.formulas,a.quotes,a.output)
+    p.add_argument('--quote-provider',choices=['sohu','eastmoney','sina'],default='sohu')
+    p.add_argument('--pending-audit',type=Path)
+    a=p.parse_args();run(a.candidate,a.inventory,a.formulas,a.quotes,a.output,a.quote_provider,a.pending_audit)

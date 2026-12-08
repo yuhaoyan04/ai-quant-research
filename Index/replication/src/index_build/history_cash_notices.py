@@ -24,10 +24,10 @@ def distribution_calendar_evidence(text):
     roles={k:set() for k in
         ['registration_date','ex_date','cash_payment_date','share_listing_date','share_credit_date']}
     literal=r'(20\d{2})年(\d{1,2})月(\d{1,2})日'
-    ex_label=r'(?:除权除息日|除权日\(除息日\)|除权\(息\)日|除息日|除权日)'
-    patterns=dict(registration_date=r'(?:股权|权益|存托凭证)登记日(?:为)?[:：]?'+literal,
-        ex_date=ex_label+r'(?:及现金红利发放日)?(?:为)?[:：]?'+literal,
-        cash_payment_date=r'(?:(?:现金红利|现金分红)将于|(?:现金)?红利发放日(?:为)?[:：]?)'+literal,
+    ex_label=r'(?:除权除息日|除权日\(除息日\)|除权\((?:除)?息\)日|除息日|除权日)'
+    patterns=dict(registration_date=r'(?:股权|权益|存托凭证)登记日(?:均)?(?:为)?[:：]?'+literal,
+        ex_date=ex_label+r'(?:及现金红利发放日)?(?:均)?(?:为)?[:：]?'+literal,
+        cash_payment_date=r'(?:(?:现金红利|现金分红)将于|(?:现金)?红利发放日(?:均)?(?:为)?[:：]?)'+literal,
         share_listing_date=r'无限售条件流通股的起始交易日为'+literal,
         share_credit_date=r'本次所转(?:增)?股于'+literal+r'直接记入股东证券账户')
     for key,pattern in patterns.items():

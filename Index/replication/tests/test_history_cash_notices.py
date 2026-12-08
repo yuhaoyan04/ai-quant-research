@@ -87,3 +87,15 @@ def test_listing_and_payment_columns_are_distinct_in_five_column_table():
     s='股份类别股权登记日最后交易日除权（息）日新增无限售条件流通股份上市日现金红利发放日Ａ股2025/6/26－2025/6/272025/6/302025/7/1'
     r=explicit_distribution_date_roles(s)
     assert r['ex_date']=='2025-06-27' and r['share_listing_date']=='2025-06-30' and r['cash_payment_date']=='2025-07-01'
+
+
+def test_parenthesized_full_ex_dividend_label_is_a_date_role_not_payment():
+    from index_build.history_cash_notices import explicit_distribution_date_roles
+    result=explicit_distribution_date_roles('股权登记日：2014年6月13日。除权（除息）日：2014年6月16日。现金红利发放日：2014年6月17日。')
+    assert result['ex_date']=='2014-06-16' and result['cash_payment_date']=='2014-06-17'
+
+
+def test_dates_explicitly_shared_by_multiple_distribution_legs_remain_typed():
+    from index_build.history_cash_notices import explicit_distribution_date_roles
+    result=explicit_distribution_date_roles('以上分红派息股权登记日均为：2010年6月17日。以上分红派息除权除息日均为：2010年6月18日。以上现金红利发放日均为：2010年6月24日。')
+    assert result['registration_date']=='2010-06-17' and result['ex_date']=='2010-06-18' and result['cash_payment_date']=='2010-06-24'

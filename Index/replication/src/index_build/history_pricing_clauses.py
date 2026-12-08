@@ -21,6 +21,8 @@ def published_reference_clauses(text):
     # immediately after a division operator can cross it below.
     pages=[re.sub(r'\n[ \t]*\d{1,3}[ \t]*\n?\s*$','',p) for p in text.split('\f')]
     s='§PAGE_BREAK§'.join(re.sub(r'\s+','',unicodedata.normalize('NFKC',p)) for p in pages)
+    # Rejoin a split Chinese word, never an arithmetic operator or operand.
+    s=s.replace('收§PAGE_BREAK§盘价','收盘价')
     s=s.replace('，','').replace(',','').replace('−','-').replace('－','-').replace('﹣','-').replace('‒','-')
     # Only these non-arithmetic issuer annotations can interrupt an equation.
     s=re.sub(r'\(保留[一二三四五六七八九十\d]+位小数(?:最后一位直接截取)?(?:不四舍五入)?\)','',s)
@@ -35,6 +37,24 @@ def published_reference_clauses(text):
     zero_new_money=rf'(?:\+\(0[×*]{NUMBER}\)\])?'
     pattern=rf'{prefix}[)\]]?{zero_new_money}(?:÷|/)(?:§PAGE_BREAK§(?=\(1\+))?{denominator}'
     out=[]
+    # Some non-differential cash plans explicitly price a differential payout
+    # using total cash / post-issuance capital. Keep BOTH the exact quotient
+    # and the source's displayed precision; the caller must require one cent
+    # tick across all source interpretations before comparing a native quote.
+    cash_basis=(r'按照本公司此次现金股利('+NUMBER+r')元除以非公开发行后总股本('
+        +NUMBER+r')股\(('+NUMBER+r')元÷('+NUMBER+r')=('+NUMBER+r')元\)计算此次除息参考价')
+    for m in re.finditer(cash_basis,s):
+        total,capital,total_again,capital_again,displayed=map(Decimal,m.groups())
+        if total!=total_again or capital!=capital_again or capital<=0 or total<=0:continue
+        exact=total/capital
+        # A displayed equality with abbreviated precision must be compatible
+        # with rounding or truncation at THAT literal precision, not a chosen
+        # tolerance. The exact term remains an independent constraint.
+        quantum=Decimal(1).scaleb(displayed.as_tuple().exponent)
+        if not displayed<=exact<displayed+quantum:continue
+        for value,label in [(exact,'exact_total_cash_divided_by_explicit_post_issue_capital'),(displayed,'source_displayed_total_cash_reference_quotient')]:
+            out.append(dict(cash=float(value),bonus=0.,cash_exact_decimal=str(value),bonus_exact_decimal='0',
+                method=label,snippet=m[0]))
     for m in re.finditer(pattern,s):
         tail=s[m.end():]
         # A matched denominator is not the end of a formula if more arithmetic
