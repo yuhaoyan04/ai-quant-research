@@ -31,7 +31,9 @@ def merge(source,additional,output):
             raise ValueError('Missing source binding or false account/receipt admission')
     scalar=extra.kind.eq('primary_document')&extra.proof_mode.isin([
         'unconditional_dated_issuer_reference_level_and_independent_raw_quote',
-        'unconditional_dated_issuer_formula_and_independent_raw_quote'])
+        'unconditional_dated_issuer_formula_and_independent_raw_quote',
+        'dated_reference_event_window_and_independent_raw_quote',
+        'dated_issuer_affine_reorganization_formula_and_independent_raw_quote'])
     if scalar.any():
         selected=extra.loc[scalar];evidence=json.loads((additional/'summary.json').read_text())
         if evidence['scope']!='pre2025_dated_primary_reference_proxy_only_not_holder_returns' or evidence['original_prices_changed'] or evidence['physical_entitlements_certified'] or evidence['formal_trading_admission']:
@@ -41,6 +43,20 @@ def merge(source,additional,output):
         if selected[['pdf_sha256','text_sha256','quote_sha256','article_code']].isna().any().any():raise ValueError('Missing scalar original/quote binding')
         for field in ['reference_cash','reference_bonus','reference_rights','reference_subscription_price']:
             if field in selected and selected[field].notna().any():raise ValueError('Scalar price was converted into holder parameters')
+        windows=selected.loc[selected.proof_mode.eq('dated_reference_event_window_and_independent_raw_quote')]
+        if len(windows):
+            if evidence.get('source_event_window_verified') is not True or not windows.source_event_window_verified.eq(True).all():raise ValueError('Missing source-only event-window proof')
+            if windows.calendar_fieldbook_manifest_sha256.isna().any():raise ValueError('Missing intervening-action source binding')
+            for row in windows.itertuples(index=False):
+                days=row.source_action_window_dates.split(';')
+                if not days or not all(row.previous_actual_date<d<=row.trade_date<'2025-01-01' for d in days):
+                    raise ValueError('Source reference dates are outside the interval between actual quotes')
+        affine=selected.loc[selected.proof_mode.eq('dated_issuer_affine_reorganization_formula_and_independent_raw_quote')]
+        if len(affine):
+            if evidence.get('exact_legal_identity_and_plan_bridge_verified') is not True or evidence.get('all_pricing_terms_source_bound') is not True:
+                raise ValueError('Missing exact plan identity or explicitly typed formula inputs')
+            if affine[['supplement_article','supplement_pdf_sha256']].isna().any().any() or not affine.exact_legal_identity_and_plan_bridge_verified.eq(True).all() or not affine.all_pricing_terms_source_bound.eq(True).all():
+                raise ValueError('Supplement cannot supply fields without a complete source/identity bridge')
     yearbook=extra.kind.eq('primary_document')&extra.proof_mode.eq('retrospective_official_yearbook_and_independent_raw_quote')
     if yearbook.any():
         selected=extra.loc[yearbook];evidence=json.loads((additional/'summary.json').read_text())
@@ -99,7 +115,9 @@ def merge(source,additional,output):
         additional_proof_manifest_sha256=digest(additional/'manifest.json'),same_day_results_admitted_for_next_session_only=True,
         added_proof_categories=extra.kind.value_counts().to_dict())
     write(output/'summary.json',summary)
-    write(output/'manifest.json',dict(files={p.name:digest(p) for p in output.iterdir() if p.is_file()}))
+    (output/'source_code').mkdir()
+    copy2(Path(__file__),output/'source_code/merge_history_repairs.py')
+    write(output/'manifest.json',dict(files={str(p.relative_to(output)):digest(p) for p in output.rglob('*') if p.is_file()}))
     print('Validated repairs:',len(all_rows),'; unresolved:',len(remaining),flush=True)
 
 

@@ -1,0 +1,36 @@
+{
+  "scope": "historical_status_document_cross_check_only",
+  "automatic_overrides": false,
+  "sources": [
+    {
+      "id": "SZSE_MAIN2018_RULE_ORIGINAL",
+      "url": "https://docs.static.szse.cn/www/disclosure/notice/W020181116826736012513.pdf",
+      "role": "historical_rule_edition_and_effective_date_requires_verification"
+    },
+    {
+      "id": "SZSE_CHINEXT2020_RULE_ORIGINAL",
+      "url": "https://docs.static.szse.cn/www/disclosure/notice/general/W020201231716234749980.pdf",
+      "role": "historical_rule_edition_and_effective_date_requires_verification"
+    },
+    {
+      "id": "SSE_MAIN2019_RULE_ORIGINAL",
+      "url": "https://www.sse.com.cn/lawandrules/sselawsrules2025/repeal/announcement/c/10783182/files/5cfee70453a74c5fbfb0c28d1d5e7b49.doc",
+      "role": "historical_rule_edition_and_effective_date_requires_verification"
+    },
+    {
+      "id": "SSE_2023_COMPENDIUM",
+      "url": "https://www.sse.com.cn/lawandrules/ma/c/10648766/files/f588a49a5dcc407aad143a90545d3849.pdf",
+      "role": "historical_rule_edition_and_effective_date_requires_verification"
+    },
+    {
+      "id": "SZSE_CHINEXT2024_NOTICE",
+      "url": "https://www.szse.cn/lawrules/rule/repeal/rules/t20240430_607070.html",
+      "role": "historical_rule_edition_and_effective_date_requires_verification"
+    },
+    {
+      "id": "SZSE_MAIN2019_AMENDMENT_NOTICE",
+      "url": "https://www.szse.cn/disclosure/notice/general/t20190430_566741.html",
+      "role": "historical_rule_edition_and_effective_date_requires_verification"
+    }
+  ]
+}

@@ -142,11 +142,16 @@ def run(source,candidate,output,supplements=(),reserved_market=None,authorizatio
     if official_dates:
         from index_build.history_status_dates import adjudicate_exchange_effective_dates
         validate_files(official_dates);official_meta=json.loads((official_dates/'summary.json').read_text())
-        original_root=Path(official_meta['source_root']);validate_files(original_root)
-        if digest(original_root/'manifest.json')!=official_meta['source_manifest_sha256']:raise ValueError('Official status-date originals changed')
+        bindings=official_meta.get('source_manifests') or {official_meta['source_root']:official_meta['source_manifest_sha256']}
+        for source_path,sha in bindings.items():
+            original_root=Path(source_path);validate_files(original_root)
+            if digest(original_root/'manifest.json')!=sha:raise ValueError('Official status-date originals changed')
         proofs=pd.read_csv(official_dates/'official_effective_date_adjudications.csv')
         revised,date_adjudications=adjudicate_exchange_effective_dates(events,proofs.to_dict('records'))
         e=pd.DataFrame(revised);e.to_csv(output/'events_after_explicit_exchange_date_review.csv',index=False)
+        (output/'source_code').mkdir()
+        for path in [Path(__file__),Path(__import__('index_build.history_status_dates',fromlist=['x']).__file__)]:
+            (output/'source_code'/path.name).write_bytes(path.read_bytes())
     pd.DataFrame(date_adjudications).to_csv(output/'explicit_exchange_date_adjudications.csv',index=False)
     pd.DataFrame(other).to_csv(output/'retrospective_or_distant_event_dates.csv',index=False)
     pd.DataFrame(unread).to_csv(output/'unread_or_unverified.csv',index=False)
@@ -203,8 +208,12 @@ def run(source,candidate,output,supplements=(),reserved_market=None,authorizatio
     pd.DataFrame(continuing).to_csv(output/'existing_status_observations.csv',index=False)
     write(output/'summary.json',dict(scope='independent_exchange_wide_ST_event_comparison_with_explicit_source_date_roles',selected_notices=len(notices),
         original_unadjudicated_event_dates=original_event_dates,
-        explicit_exchange_date_cases_adjudicated=len({(r['instrument_id'],r['original_effective_date']) for r in date_adjudications}),
+        source_date_cases_adjudicated=len({(r['instrument_id'],r['original_effective_date']) for r in date_adjudications}),
+        explicit_exchange_date_cases_adjudicated=len({(r['instrument_id'],r['original_effective_date']) for r in date_adjudications if not any(t in r['source_tables'] for t in ['historical_exchange_rule_and_explicit_issuer_schedule','later_issuer_explicit_implementation_and_original_schedule'])}),
+        historical_rule_date_cases_adjudicated=len({(r['instrument_id'],r['original_effective_date']) for r in date_adjudications if 'historical_exchange_rule_and_explicit_issuer_schedule' in r['source_tables']}),
+        later_issuer_date_cases_adjudicated=len({(r['instrument_id'],r['original_effective_date']) for r in date_adjudications if 'later_issuer_explicit_implementation_and_original_schedule' in r['source_tables']}),
         date_adjudication_is_not_contemporaneous_signal_proof=True,
+        date_adjudication_helper_sha256=digest(Path(__import__('index_build.history_status_dates',fromlist=['x']).__file__)) if official_dates else None,
         contemporaneous_event_dates=len(d),decisions=d.status.value_counts().to_dict(),unread_or_unverified_documents=len(unread),
         no_effective_event_parsed=len(no_event),parser_sha256=PARSER_SHA,source_code_sha256=digest(Path(__file__)),
         supplements_linked_to_exact_dated_implementation_original=len(linked),
@@ -224,7 +233,7 @@ def run(source,candidate,output,supplements=(),reserved_market=None,authorizatio
     write(output/'manifest.json',dict(source_manifest_sha256=digest(source/'manifest.json'),
         official_effective_dates_manifest_sha256=digest(official_dates/'manifest.json') if official_dates else None,
         supplemental_source_manifests={str(p):digest(p/'manifest.json') for p in supplements},
-        alternate_source_manifests={str(p):digest(p/'manifest.json') for p in alternate_originals},files={p.name:digest(p) for p in output.iterdir() if p.is_file()}))
+        alternate_source_manifests={str(p):digest(p/'manifest.json') for p in alternate_originals},files={str(p.relative_to(output)):digest(p) for p in output.rglob('*') if p.is_file()}))
     print('Independent ST event comparison',d.status.value_counts().to_dict(),flush=True)
 
 

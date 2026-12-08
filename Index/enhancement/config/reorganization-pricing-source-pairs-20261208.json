@@ -1,0 +1,11 @@
+{
+  "scope": "pre2025_reorganization_quote_formula_source_pairing_only",
+  "cases": [
+    {
+      "instrument_id": "sh.600518",
+      "trade_date": "2021-12-15",
+      "issuer_article": "AN202112091533624165",
+      "supplement_article": "AN202112131534404433"
+    }
+  ]
+}

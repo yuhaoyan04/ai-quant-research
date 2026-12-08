@@ -1,0 +1,24 @@
+{
+  "scope": "pre2025_dated_primary_reference_proxy_only_not_holder_returns",
+  "certified": 1,
+  "statuses": {
+    "SOURCE_BOUND_AFFINE_REFERENCE_CERTIFIED_NATIVE_PRICES_UNCHANGED": 1
+  },
+  "original_prices_changed": false,
+  "physical_entitlements_certified": false,
+  "formal_trading_admission": false,
+  "exact_legal_identity_and_plan_bridge_verified": true,
+  "all_pricing_terms_source_bound": true,
+  "candidate_history_sha256": "5dae5cacea382ae75a1d50f955024edda46c6eaf761e653d88fd0a3f48c342b2",
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_test_state": "SEALED",
+  "source_pairing_plan_sha256": "3c609d534e4e62416e3467c9c940a89b62b00ab7135806bea917f5639bee6e8a",
+  "inventory_sha256": "dd4ae7ec98578dc16480572405431b6fcbb321daafb19428b2ae8248dbf1eda5",
+  "source_code_sha256": "9b13b541fd013579fc37f5336eb642978ba4c21c205c729192acc13a5409104e",
+  "source_manifests": {
+    "Index/enhancement/data/remaining-connection-sources-20261208-v1": "cfb2d5fcf1c3a9748934dea86a3b958f8c63f4e52a739a646824764a64701548",
+    "Index/enhancement/data/remaining-text-reextraction-20261208-v1": "98b759212d3b6246c7e72ed9123536ae7d27854639acdb61ad7c7beef93d0dc9",
+    "Index/enhancement/data/expanded-primary-scalar-quote-controls-20261208-v1": "9f0a49502e778716d1714bca468be7acb380c81cd75f5faa1276eeb97cab4379"
+  }
+}

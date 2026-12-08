@@ -1,0 +1,31 @@
+{
+  "scope": "pre2025_unfiltered_primary_scalar_reference_inventory_only",
+  "connections": 61,
+  "statements": 65,
+  "statuses": {
+    "NO_UNAMBIGUOUS_DATED_SCALAR_LEVEL": 48,
+    "DATED_PRIMARY_LEVEL_AGREES_WITH_NATIVE": 12,
+    "DATED_PRIMARY_LEVEL_DIFFERS_FROM_NATIVE_REQUIRES_REVIEW": 1
+  },
+  "native_equality_not_used_to_select_source_statements": true,
+  "originals_changed": 0,
+  "automatic_reference_overrides": 0,
+  "actual_holder_entitlements_not_inferred_from_price": true,
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_test_state": "SEALED",
+  "source_manifests": {
+    "Index/enhancement/data/independent-full-history-candidate-audit-20261208-v3/canonical_originals": "1b33c71853ac957661204547fc5844abb156acf3701065a2971d5a8a41ef199c",
+    "Index/enhancement/data/remaining-cninfo-proofs-20261208-v3": "e47f8bddc0589d224b042b474d3fdc304d9dc2ad02ad73fa7d24da7b0ba82275",
+    "Index/enhancement/data/remaining-connection-sources-20261208-v1": "cfb2d5fcf1c3a9748934dea86a3b958f8c63f4e52a739a646824764a64701548",
+    "Index/enhancement/data/remaining-text-reextraction-20261208-v1": "98b759212d3b6246c7e72ed9123536ae7d27854639acdb61ad7c7beef93d0dc9"
+  },
+  "source_code_sha256": "1fda309b978bb6a4d773189ee76d2d51bdd80f4f4d417ce9c59ae81df66a42cb",
+  "action_inventory_sha256": "dd4ae7ec98578dc16480572405431b6fcbb321daafb19428b2ae8248dbf1eda5",
+  "source_date_scope": "typed_reference_event_window_between_actual_quotes",
+  "typed_reference_date_parser_sha256": "0667f70a074765d156b5e6853563233f14d5a644000d5e0d1707671fa9187523",
+  "scalar_parser_sha256": "535d3b019c4644075e878a5cd9c1957c550b2fb04255a2d0c91f59b69fc44098",
+  "effective_date_parser_sha256": "2d91c0cdd31ebb97a0d034ea065ebda8767e1456e111d8b324cee49176f57cc0",
+  "ex_date_parser_sha256": "e46ba29f5bc4a0e9361fd721446397cf8246028ecf3673cd08f9754136d4aa73",
+  "price_tick": "0.01"
+}

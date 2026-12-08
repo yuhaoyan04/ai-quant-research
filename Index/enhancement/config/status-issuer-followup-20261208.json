@@ -1,0 +1,13 @@
+{
+  "scope": "historical_status_document_cross_check_only",
+  "automatic_overrides": false,
+  "sources": [
+    {
+      "id": "ISSUER603388_PROGRESS_20240531",
+      "url": "https://pdf.dfcfw.com/pdf/H2_AN202405311635057920_1.pdf",
+      "instrument_id": "sh.603388",
+      "notice_date": "2024-06-01",
+      "role": "later_issuer_original_explicit_past_implementation_not_exchange_regulatory_decision"
+    }
+  ]
+}

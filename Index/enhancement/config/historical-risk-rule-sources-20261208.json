@@ -1,0 +1,13 @@
+{
+  "scope": "historical_status_document_cross_check_only",
+  "automatic_overrides": false,
+  "sources": [
+    {"id":"SZSE_MAIN2018_NOTICE","url":"https://www.szse.cn/disclosure/notice/t20181116_557588.html","role":"historical_rule_version_and_attachment_discovery"},
+    {"id":"SZSE_CHINEXT2020_NOTICE","url":"https://www.szse.cn/disclosure/notice/general/t20201231_584051.html","role":"historical_rule_version_and_attachment_discovery"},
+    {"id":"SZSE_MAIN2023_NOTICE","url":"https://www.szse.cn/disclosure/notice/general/t20230804_602477.html","role":"historical_rule_version_and_effective_date"},
+    {"id":"SZSE_MAIN2018_RULE","url":"https://docs.static.szse.cn/www/lawrules/rule/repeal/announcement/W020210521598995497454.pdf","role":"official_repealed_rule_archive_requires_edition_verification"},
+    {"id":"SZSE_MAIN2023_RULE","url":"https://docs.static.szse.cn/www/disclosure/notice/W020230804625303228188.pdf","role":"official_2023_main_board_historical_rule"},
+    {"id":"SZSE_CHINEXT2023_RULE","url":"https://docs.static.szse.cn/www/disclosure/notice/W020230804626744334095.pdf","role":"official_2023_chinext_historical_rule"},
+    {"id":"COURT_CHINEXT2020_COPY","url":"https://www.gzcourt.gov.cn/upfile/File/202108/05/16014910.pdf","role":"government_copy_of_historical_rule_not_original_exchange_receipt"}
+  ]
+}

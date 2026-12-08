@@ -5,7 +5,7 @@ import re
 import unicodedata
 
 PATTERN=re.compile(r'(?:除权(?:除息|\(息\))?|除息|开盘)参考(?:价格|价)(?:将)?(?:确定为|调整为|为|是|=)?[:：]?(?:人民币)?(\d+(?:\.\d+)?)元')
-DATED_PATTERN=re.compile(r'股权登记日次一交易日\((20\d{2})年(\d{1,2})月(\d{1,2})日\)的股票开盘参考价'
+DATED_PATTERN=re.compile(r'股权登记日次一交易日\((20\d{2})年(\d{1,2})月(\d{1,2})日\)的股票开盘(?:参考价|股价)'
     r'(?:将)?(?:应当依据|按照|将按照)?[^。；;\d]{0,65}?(?:进行除权调整|进行调整)[,，]?(?:调整)?为(\d+(?:\.\d+)?)元')
 
 
@@ -24,6 +24,8 @@ def source_levels_at_tick(rows, tick='0.01'):
 def explicit_reference_levels(text):
     s=re.sub(r'\s+','',unicodedata.normalize('NFKC',text));rows=[]
     matches=[(m,m[1],None) for m in PATTERN.finditer(s)]
+    current=re.compile(r'本次除权后[,，](?:公司)?股票参考(?:价格|价)(?:为|是|=)[:：]?(\d+(?:\.\d+)?)元')
+    matches.extend((m,m[1],None) for m in current.finditer(s))
     for m in DATED_PATTERN.finditer(s):
         try:effective=date(*map(int,m.groups()[:3])).isoformat()
         except ValueError:continue

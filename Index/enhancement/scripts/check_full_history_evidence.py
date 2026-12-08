@@ -45,8 +45,10 @@ def verify_quality_progress(root,summary):
     if (root/'official_status_dates/summary.json').exists():
         reviewed=pd.read_csv(root/'census/explicit_exchange_date_adjudications.csv')
         cases=len(reviewed[['instrument_id','original_effective_date']].drop_duplicates())
-        if cases!=census['explicit_exchange_date_cases_adjudicated'] or cases!=summary['ST_cases_adjudicated_by_explicit_exchange_implementation_column']:
-            raise ValueError('Explicit exchange implementation-date review accounting changed')
+        if cases!=census.get('source_date_cases_adjudicated',census['explicit_exchange_date_cases_adjudicated']) or cases!=summary.get('ST_source_date_cases_adjudicated',summary.get('ST_cases_adjudicated_by_explicit_exchange_effective_date',summary['ST_cases_adjudicated_by_explicit_exchange_implementation_column'])):
+            raise ValueError('Source implementation-date review accounting changed')
+        if census.get('source_date_cases_adjudicated') is not None and cases!=census['explicit_exchange_date_cases_adjudicated']+census['historical_rule_date_cases_adjudicated']+census.get('later_issuer_date_cases_adjudicated',0):
+            raise ValueError('Explicit exchange dates and historical-rule interpretations were conflated')
         if reviewed.native_flag_consulted.any() or reviewed.may_use_as_contemporaneous_signal_proof.any() or not reviewed.old_interpretation_retained.all():
             raise ValueError('Official date review selected by native flags, lost old text or claimed contemporaneous receipt')
     reserved=json.loads((root/'reserve/summary.json').read_text())

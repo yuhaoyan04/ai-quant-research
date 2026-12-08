@@ -1,0 +1,6 @@
+instrument_id,year,status,control_dates,volume_multiplier,trade_value_feasible_counts,whole_lot_rounding_matches,all_other_dates_validated,original_printed_precision_certificate_retained,source_volume_is_rounded_not_exact_shares,automatic_bar_override
+sh.600225,2025,UNIQUE_UNIT_AND_WHOLE_LOT_QUANTIZATION_VERIFIED,15,100,"{""1"": 0, ""100"": 15}",15,True,True,True,False
+sh.600673,2026,UNIQUE_UNIT_AND_WHOLE_LOT_QUANTIZATION_VERIFIED,207,100,"{""1"": 0, ""100"": 207}",207,True,True,True,False
+sh.603019,2025,UNIQUE_UNIT_AND_WHOLE_LOT_QUANTIZATION_VERIFIED,233,100,"{""1"": 0, ""100"": 233}",233,True,True,True,False
+sz.002049,2026,UNIQUE_UNIT_AND_WHOLE_LOT_QUANTIZATION_VERIFIED,208,100,"{""1"": 0, ""100"": 208}",208,True,True,True,False
+sz.002129,2026,UNIQUE_UNIT_AND_WHOLE_LOT_QUANTIZATION_VERIFIED,206,100,"{""1"": 0, ""100"": 206}",206,True,True,True,False

@@ -84,6 +84,8 @@ def run(output,activate,overrides=None,reference_packets=()):
         folder=output/'historical_reference_certificates';folder.mkdir()
         public_fields=['instrument_id','trade_date','kind','proof_mode','reference_basis','notice_date','source_publication_year',
             'quote_sha256','pdf_sha256','text_sha256','source_pdf_sha256','source_text_sha256','pdf_url','official_source_url','article_code',
+            'supplement_article','supplement_pdf_sha256','exact_legal_identity_and_plan_bridge_verified','all_pricing_terms_source_bound',
+            'source_event_window_verified','source_action_window_dates','previous_actual_date','calendar_fieldbook_manifest_sha256',
             'physical_entitlement_certified','contemporaneous_download_receipt_proved']
         for packet in reference_packets:
             validate_files(packet);meta=json.loads((packet/'summary.json').read_text())
@@ -105,7 +107,13 @@ def run(output,activate,overrides=None,reference_packets=()):
         extras.update(additional_historical_reference_certificates=len(ledger),historical_certificate_scope='quotation_reference_only_not_holder_wealth')
     if 'official_status_dates' in roots:
         copy2(roots['official_status_dates']/'official_effective_date_adjudications.csv',output/'official_status_dates/official_effective_date_adjudications.csv')
-        extras['ST_cases_adjudicated_by_explicit_exchange_implementation_column']=census.get('explicit_exchange_date_cases_adjudicated',0)
+        official=pd.read_csv(roots['official_status_dates']/'official_effective_date_adjudications.csv')
+        columns=official.loc[official.source_table.isin(['full_warning_withdrawal','delisting_risk_warning_implementation'])]
+        extras['ST_cases_adjudicated_by_explicit_exchange_effective_date']=census.get('explicit_exchange_date_cases_adjudicated',0)
+        extras['ST_cases_adjudicated_by_historical_rule_and_explicit_issuer_schedule']=census.get('historical_rule_date_cases_adjudicated',0)
+        extras['ST_cases_adjudicated_by_later_issuer_and_original_schedule']=census.get('later_issuer_date_cases_adjudicated',0)
+        extras['ST_source_date_cases_adjudicated']=census.get('source_date_cases_adjudicated',census.get('explicit_exchange_date_cases_adjudicated',0))
+        extras['ST_cases_adjudicated_by_explicit_exchange_implementation_column']=len(columns[['instrument_id','original_declared_effective_date']].drop_duplicates())
     if 'official_name_changes' in roots:
         copy2(roots['official_name_changes']/'official_name_changes.csv',output/'official_name_changes/official_name_changes.csv')
         extras['independent_official_ST_name_dates_corroborated']=read('official_name_changes')['records']

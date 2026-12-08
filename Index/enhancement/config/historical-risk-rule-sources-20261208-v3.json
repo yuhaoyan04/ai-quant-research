@@ -1,0 +1,26 @@
+{
+  "scope": "historical_status_document_cross_check_only",
+  "automatic_overrides": false,
+  "sources": [
+    {
+      "id": "SSE_MAIN2023_NOTICE",
+      "url": "https://www.sse.com.cn/lawandrules/sselawsrules/stocks/mainipo/c/c_20230804_5724639.shtml",
+      "role": "historical_rule_version_and_attachments"
+    },
+    {
+      "id": "SSE_MAIN2024_NOTICE",
+      "url": "https://www.sse.com.cn/lawandrules/sselawsrules2025/repeal/rules/c/c_20240430_10785259.shtml",
+      "role": "historical_rule_version_and_attachments"
+    },
+    {
+      "id": "SZSE_CHINEXT2023_NOTICE",
+      "url": "https://www.szse.cn/lawrules/rule/repeal/rules/t20230804_602478.html",
+      "role": "historical_rule_version_and_attachments"
+    },
+    {
+      "id": "SSE_MAIN2019_ARCHIVE",
+      "url": "https://www.sse.com.cn/lawandrules/sselawsrules2025/repeal/announcement/c/c_20210107_10783182.shtml",
+      "role": "historical_rule_version_and_attachments"
+    }
+  ]
+}

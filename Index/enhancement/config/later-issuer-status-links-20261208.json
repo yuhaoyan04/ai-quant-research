@@ -1,0 +1,11 @@
+{
+  "scope": "retrospective_later_issuer_implementation_and_original_schedule_only",
+  "cases": [
+    {
+      "instrument_id": "sh.603388",
+      "original_declared_effective_date": "2024-04-29",
+      "issuer_article": "CNI1219880074",
+      "later_source_id": "ISSUER603388_PROGRESS_20240531"
+    }
+  ]
+}

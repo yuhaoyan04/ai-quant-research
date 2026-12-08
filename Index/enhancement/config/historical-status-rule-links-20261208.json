@@ -1,0 +1,193 @@
+{
+  "scope": "retrospective_historical_rule_and_explicit_issuer_halt_resume_only",
+  "rules": {
+    "SZ_MAIN_2018": {
+      "source_id": "SZSE_MAIN2018_RULE_ORIGINAL",
+      "exchange": "sz",
+      "board": "main",
+      "edition_heading": "深圳证券交易所股票上市规则(2018年11月修订)",
+      "clause": "13.2.3",
+      "following_clause": "13.2.4",
+      "risk_category": "退市风险警示",
+      "required_rule_phrases": [
+        "停牌一天",
+        "自复牌之日起",
+        "实行退市风险警示"
+      ],
+      "required_issuer_phrases": [
+        "13.2.1",
+        "连续两个会计年度"
+      ],
+      "valid_from": "2018-11-16",
+      "valid_until": "2020-12-31",
+      "support": [
+        {
+          "source_id": "SZSE_MAIN2018_NOTICE",
+          "phrases": [
+            "自发布之日起施行"
+          ]
+        },
+        {
+          "source_id": "SZSE_MAIN2019_AMENDMENT_NOTICE",
+          "phrases": [
+            "2019年4月30日",
+            "3.1.13",
+            "8.2.1",
+            "11.8.4"
+          ]
+        }
+      ]
+    },
+    "SZ_MAIN_2023": {
+      "source_id": "SZSE_MAIN2023_RULE",
+      "exchange": "sz",
+      "board": "main",
+      "edition_heading": "深圳证券交易所股票上市规则(2023年8月修订)",
+      "clause": "9.1.5",
+      "following_clause": "9.1.6",
+      "risk_category": "风险警示",
+      "required_rule_phrases": [
+        "停牌一个交易日",
+        "自复牌之日起",
+        "实施风险警示"
+      ],
+      "required_issuer_phrases": [
+        "9.8.1",
+        "其他风险警示"
+      ],
+      "valid_from": "2023-09-04",
+      "valid_until": "2024-04-30",
+      "support": [
+        {
+          "source_id": "SZSE_MAIN2023_NOTICE",
+          "phrases": [
+            "本规则自2023年9月4日起施行"
+          ]
+        }
+      ]
+    },
+    "SZ_CG_2020": {
+      "source_id": "SZSE_CHINEXT2020_RULE_ORIGINAL",
+      "exchange": "sz",
+      "board": "chinext",
+      "edition_heading": "深圳证券交易所创业板股票上市规则(2020年12月修订)",
+      "clause": "10.3.3",
+      "following_clause": "10.3.4",
+      "risk_category": "退市风险警示",
+      "required_rule_phrases": [
+        "公告后停牌一天",
+        "自复牌之日起",
+        "实施退市风险警示"
+      ],
+      "required_issuer_phrases": [
+        "10.3.1",
+        "所有者权益为-"
+      ],
+      "valid_from": "2020-12-31",
+      "valid_until": "2023-02-17",
+      "support": [
+        {
+          "source_id": "SZSE_CHINEXT2020_NOTICE",
+          "phrases": [
+            "自发布之日起施行"
+          ]
+        }
+      ]
+    },
+    "SZ_CG_2023": {
+      "source_id": "SZSE_CHINEXT2023_RULE",
+      "exchange": "sz",
+      "board": "chinext",
+      "edition_heading": "深圳证券交易所创业板股票上市规则(2023年8月修订)",
+      "clause": "10.3.3",
+      "following_clause": "10.3.4",
+      "risk_category": "退市风险警示",
+      "required_rule_phrases": [
+        "公告后停牌一天",
+        "自复牌之日起",
+        "实施退市风险警示"
+      ],
+      "required_issuer_phrases": [
+        "10.3.1",
+        "营业收入低于1亿元"
+      ],
+      "valid_from": "2023-09-04",
+      "valid_until": "2024-04-30",
+      "transition_source_id": "SZSE_CHINEXT2024_NOTICE",
+      "support": [
+        {
+          "source_id": "SZSE_CHINEXT2023_NOTICE",
+          "phrases": [
+            "本规则自2023年9月4日起施行"
+          ]
+        }
+      ]
+    },
+    "SH_MAIN_2019": {
+      "source_id": "SSE_MAIN2019_RULE_ORIGINAL",
+      "exchange": "sh",
+      "board": "main",
+      "edition_heading": "上海证券交易所股票上市规则",
+      "clause": "13.2.11",
+      "following_clause": "13.2.12",
+      "risk_category": "退市风险警示",
+      "required_rule_phrases": [
+        "法院受理公司重整",
+        "停牌一天",
+        "自复牌之日起",
+        "实施退市风险警示"
+      ],
+      "required_issuer_phrases": [
+        "2019年4月修订",
+        "13.2.1",
+        "法院裁定受理"
+      ],
+      "valid_from": "2019-04-30",
+      "valid_until": "2020-12-31",
+      "support": [
+        {
+          "source_id": "SSE_MAIN2019_ARCHIVE",
+          "phrases": [
+            "上海证券交易所股票上市规则(2019年4月修订)",
+            "上证发〔2019〕52号"
+          ]
+        }
+      ],
+      "required_edition_phrases": [
+        "2019年4月第十三次修订"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "instrument_id": "sh.601258",
+      "original_declared_effective_date": "2019-09-06",
+      "issuer_article": "CNI1206904829",
+      "rule_id": "SH_MAIN_2019"
+    },
+    {
+      "instrument_id": "sz.000961",
+      "original_declared_effective_date": "2024-04-23",
+      "issuer_article": "CNI1219747881",
+      "rule_id": "SZ_MAIN_2023"
+    },
+    {
+      "instrument_id": "sz.002005",
+      "original_declared_effective_date": "2019-04-29",
+      "issuer_article": "CNI1206121214",
+      "rule_id": "SZ_MAIN_2018"
+    },
+    {
+      "instrument_id": "sz.300071",
+      "original_declared_effective_date": "2021-04-27",
+      "issuer_article": "CNI1209817891",
+      "rule_id": "SZ_CG_2020"
+    },
+    {
+      "instrument_id": "sz.300116",
+      "original_declared_effective_date": "2024-04-29",
+      "issuer_article": "CNI1219874122",
+      "rule_id": "SZ_CG_2023"
+    }
+  ]
+}

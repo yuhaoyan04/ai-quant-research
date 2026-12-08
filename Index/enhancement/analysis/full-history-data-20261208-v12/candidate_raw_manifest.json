@@ -1,0 +1,22 @@
+{
+  "scope": "all_native_history_with_validated_reference_repairs",
+  "rows": 13913477,
+  "history_sha256": "5e05938c351fba2024ca7d746aa78df934e93d52fc75c0cbfc1fbed2a53ff09e",
+  "parent_release_sha256": "fb92ef581cc859f2c65acbef143bd21b7349c671ecfc11683988b6313844d83d",
+  "repair_audit_sha256": "56e48b4bf713ba4f412361213ec94099eea1c0dde43a85ac8063664b3c8bd511",
+  "repair_count": 13792,
+  "bar_repair_count": 109,
+  "bar_proofs_manifest_sha256": "982189569a1e43305e3de245728d7276553a31622a6b3e6915970fe46b244e4d",
+  "identity_proofs_manifest_sha256": "4d106f7beef803495b14fd6312ec264e24c45d050a1ad68df0a7234244b01f20",
+  "provider_alias_rows_archived": 2919,
+  "original_unknown_links_resolved_by_restored_preceding_quotes": 80,
+  "newly_exposed_unproved_links": 0,
+  "status_proofs_manifest_sha256": "4500f055c65d73aaa1aeada1e883499e77971fe87c325524f846626ce4dc0985",
+  "status_transition_proofs_manifest_sha256": "3d93d8f2a9d92a2b75cd37817ee8c098e9a551517514a0e1bd35441e1a099e8e",
+  "status_correction_count": 1,
+  "calendar_only_rows": 88,
+  "reconstructed_status_rows": 137096,
+  "initial_seed_classification_corrected": true,
+  "originals_overwritten": false,
+  "holdout_accessed": false
+}
