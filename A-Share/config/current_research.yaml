@@ -1,10 +1,10 @@
-version: data_and_trustworthy_research_loop_v75
-status: research_data_arithmetic_passed_with_explicit_assumptions
+version: model_and_training_contract_audit_v76
+status: data_and_saved_fit_arithmetic_passed_with_explicit_assumptions
 access_policy: config/research_access_policy.yaml
-active_research_entry: scripts/run_data_integrity_v75.py
-active_execution_entry: scripts/run_data_integrity_v75.py
-active_research_protocol: config/data_integrity_v75.yaml
-active_research_evidence: data/processed/a_share_data_integrity_v75
+active_research_entry: scripts/run_model_integrity_v76.py
+active_execution_entry: scripts/run_model_integrity_v76.py
+active_research_protocol: config/model_integrity_v76.yaml
+active_research_evidence: data/processed/a_share_model_integrity_v76
 daily: data/processed/a_share_audited_research_v60/daily
 five_minute_view: quant_research.strict_minute_view.StrictMinuteView
 prepared: data/processed/a_share_end_to_end_v60/prepared_daily
@@ -27,12 +27,12 @@ labels:
 - open5d
 production_approved: false
 report: PROJECT.md
-report_publisher: scripts/publish_data_audit_v75.py
+report_publisher: scripts/publish_model_audit_v76.py
 report_reading_copy: docs/PROJECT.html
-report_evidence: data/processed/a_share_data_integrity_v75
+report_evidence: data/processed/a_share_model_integrity_v76
 release: data/processed/a_share_audited_research_v60/release.json
 logical_data_release: data/processed/a_share_end_to_end_v60/data_release.json
-delivery_release: data/processed/a_share_data_integrity_v75/delivery_release.json
+delivery_release: data/processed/a_share_model_integrity_v76/delivery_release.json
 minute_quality_release: data/processed/a_share_full_rebuild_v60/minute_quality_release.json
 pending_data_revision:
   required: false
@@ -87,7 +87,7 @@ execution_rebuild:
   current_borrow_scale_snapshot: data/processed/a_share_strategy_v64/snapshot_9967d4f0f352dbae
   parent_physical_accounts: 638
 active_borrow_capacity_entry: scripts/run_strategy_study_v64.py
-report_renderer: scripts/render_data_audit_v75.js
+report_renderer: scripts/render_model_audit_v76.js
 strategy_optimization:
   protocol: config/strategy_optimization_v63.yaml
   source_data_and_fit_version: Data60
@@ -174,8 +174,8 @@ report_policy:
   promotion_requires: both_labels_five_paired_folds_and_unchanged_original_guard
   promote_from_holdout: false
 current_research_experiment:
-  protocol: config/data_integrity_v75.yaml
-  kind: data_and_integrity_audit_only
+  protocol: config/model_integrity_v76.yaml
+  kind: saved_fit_and_training_protocol_audit_only
   new_fits: 0
   new_backtests: 0
   new_holdout_evaluations: 0
@@ -188,3 +188,10 @@ data_foundation_audit:
   no_new_fits_or_backtests: true
   financial_pit: ASSUMPTION
   unknown_actions: EXPLICIT_SEGMENT_BREAKS
+model_training_audit:
+  protocol: config/model_integrity_v76.yaml
+  saved_fits: 958
+  independent_daily_statistics: 6
+  forest_date_weight_semantics: equal_in_expectation
+  full_retraining_performed: false
+  incremental_alpha_proved: false

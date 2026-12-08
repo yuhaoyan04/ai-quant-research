@@ -33,9 +33,11 @@ def inside(root,name):
 
 
 def source_migrations(root):
-    path=Path(root)/'config/source_migrations_v75.yaml'
-    if not path.exists():return {}
-    rows=yaml.safe_load(path.read_text())['migrations'];out={}
+    # Explicit additive registries: never rewrite the older frozen registry.
+    paths=[Path(root)/f'config/source_migrations_v{version}.yaml' for version in (75,76)]
+    rows=[];out={}
+    for path in paths:
+        if path.exists():rows.extend(yaml.safe_load(path.read_text())['migrations'])
     for row in rows:
         p=Path(row['path']);a=Path(row['archive'])
         require(p.parts[0] in {'scripts','src'} and p.suffix=='.py','Only historical Python source may relocate')

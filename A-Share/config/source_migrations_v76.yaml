@@ -1,0 +1,13 @@
+version: explicit_historical_source_locations_v76
+scope: Additional exact historical Python source locations only
+migrations:
+- path: scripts/run_current_research.py
+  legacy_sha256: 095754a1e8e768089715167dd6d1788a4444fc545b49868c348098e6460d0d03
+  archive: scripts/legacy/v75/run_current_research.py
+  reason: Versioned model-audit routing and additive historical verifier; keep original
+    Data75 bytes.
+- path: src/quant_research/strict_integrity.py
+  legacy_sha256: 7c1912234f147d217adc3846837360421b3cdd49edf271acd3b7013bf5a64051
+  archive: scripts/legacy/v75/strict_integrity.py
+  reason: Versioned model-audit routing and additive historical verifier; keep original
+    Data75 bytes.
