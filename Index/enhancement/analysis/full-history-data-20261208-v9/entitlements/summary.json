@@ -1,0 +1,14 @@
+{
+  "events": 189,
+  "decisions": {
+    "UNAMBIGUOUS_FLOATING_SHARE_RATIO": 97,
+    "CONFLICTING_OR_MISSING_ACTUAL_HOLDER_TERMS": 83,
+    "EXPLICIT_NO_ORIGINAL_HOLDER_STOCK_ALLOCATION": 9
+  },
+  "automatic_reference_overrides": 0,
+  "physical_account_admission": false,
+  "new_fits": 0,
+  "new_backtests": 0,
+  "source_code_sha256": "01c4f43ebbb9fc44091039e3df88a95c0c7c164cef9ba7eabb9e887a1e2069c0",
+  "parser_sha256": "9a0a67e3a8166c2dccbcc0ece64150f7c289214a77880fcf2b3f66463e2fa41a"
+}

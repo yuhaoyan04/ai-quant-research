@@ -1,0 +1,34 @@
+{
+  "target_connections": 329,
+  "statuses": {
+    "PRIMARY_PRICING_CLAUSE_EXPLAINS_REFERENCE": 329
+  },
+  "original_documents": 562,
+  "primary_clauses": 1151,
+  "physical_entitlements_not_inferred_from_reference": true,
+  "stock_or_portfolio_returns_computed": 0,
+  "factor_or_label_columns_decoded": 0,
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_test_state": "SEALED",
+  "source_reconciled_manifest_sha256": "d5cd54674a9c78c484255c3b75b44b1a0e56bbd939e324a0ed91b0f526fe2cbc",
+  "authorization_sha256": "9853aa4d2439643fa7a3edf799e54293f5881f41f415ecfaa38d33a4b0f71ad9",
+  "supplemental_source_manifests": {
+    "Index/enhancement/data/additional-distribution-review-originals-20261208-v1": "d6f01b1c8d3037121e6bf7ca1ed436b50699468f8e7bb011280a235f1c0c2ee6",
+    "Index/enhancement/data/bse-distribution-implementation-originals-20261208-v1": "07fe773eb29efd3fa89e7321712f97a46e9c21fd403ac767ffb4ed8a63ad8c79",
+    "Index/enhancement/data/omitted-distribution-title-originals-20261208-v1": "4855e9a48ad01347f6798d80a3cb663b397a92bebf93ee0f12b34df193a2dfaf",
+    "Index/enhancement/data/remaining-ordinary-pricing-originals-20261208-v1": "ad4297479eb8ef7fda6f8eb17f97c1e3d56d433a1bf0bc71bcc1fdc59bb88a0d"
+  },
+  "alternate_text_source_manifests": {
+    "Index/enhancement/data/additional-distribution-raw-text-20261208-v1": "6626f52980de22d5475ed1381efee2a89dc5168d56ae4716d39a2fe33452dca2",
+    "Index/enhancement/data/bse-distribution-raw-text-20261208-v1": "3028a8c6eab3332c98ddb1bbecafb29be27f773ed191efe4399ece5920e4bc84",
+    "Index/enhancement/data/remaining-ordinary-pricing-raw-text-20261208-v1": "fdcf31bf6e2ee338d3dfdcc7248d7f541070374dd901962f51e16ea0762d95ff"
+  },
+  "all_complete_extractions_must_agree_before_native_comparison": true,
+  "source_code_sha256": "8faa5c4d7212ba8a0fd65aeddf004ba434c630115227b8d73e9b7be19e750e61",
+  "parser_sha256": "e4aaf23ecc8b4e49e0ce69c42a7d0f15a8127a31db70f05ef4264b9b6acf6853",
+  "date_parser_sha256": "ce512db45ae1cb1d81b3360e15d2ca533e863a076dc7adebefa659c8ac620ba3",
+  "date_footer_parser_sha256": "192618ab085f122c84d68116f101ad107b238f543b96be936c623a3fa3678e46",
+  "numeric_formula_parameters_kept_as_exact_decimals": true,
+  "conflicts_not_merged_by_fixed_decimal_rounding": true
+}

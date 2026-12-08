@@ -1,0 +1,18 @@
+{
+  "stock_years": 5,
+  "statuses": {
+    "UNIQUE_UNIT_AND_WHOLE_LOT_QUANTIZATION_VERIFIED": 5
+  },
+  "candidate_changed": false,
+  "no_price_tolerance_relaxed": true,
+  "rounded_source_volumes_not_substituted_for_native_exact_volumes": true,
+  "new_fits": 0,
+  "new_backtests": 0,
+  "factor_or_label_columns_decoded": 0,
+  "strategy_returns_computed": 0,
+  "strategy_test_state": "SEALED",
+  "source_code_sha256": "826b3dfb8f11c990251b1e2067a96868fb50f7bcf98cb5b5d13345fecefc19f0",
+  "source_manifest_sha256": "0bbf47d753739bffe03f665fb00761bfd5495b940e05919e81470828ebf31a17",
+  "prior_audit_manifest_sha256": "93d5943c976ba84f021f62db149e36fa7618f9c23ed56b6916e2189ab0843cdf",
+  "authorization_sha256": "9853aa4d2439643fa7a3edf799e54293f5881f41f415ecfaa38d33a4b0f71ad9"
+}

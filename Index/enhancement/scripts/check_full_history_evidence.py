@@ -44,7 +44,7 @@ def verify_quality_progress(root,summary):
         reviewed=json.loads((root/'reviewed_actual/summary.json').read_text());v=json.loads((root/'volume_format/summary.json').read_text())
         if sum(d['event_statuses'].values())!=d['events'] or sum(d['connection_statuses'].values())!=d['connections']:raise ValueError('Company-action cohorts do not close')
         if d['connections']!=summary['reserved_corporate_action_connections'] or p['target_connections']!=d['connection_statuses'].get('CROSS_CHECKED_ACTUAL_TERMS_QUOTED_REFERENCE_DIFFERS',0):raise ValueError('Primary pricing cohort changed')
-        explained=summary['reserved_connections_explained_by_actual_terms']+summary['reserved_connections_explained_by_distinct_primary_pricing_terms']
+        explained=summary['reserved_connections_explained_by_actual_terms']+summary['reserved_connections_explained_by_distinct_primary_pricing_terms']+summary.get('reserved_connections_explained_by_nonordinary_primary_pricing',0)
         if explained+summary['reserved_reference_connections_still_requiring_review']!=d['connections']:raise ValueError('Reference case accounting does not close')
         pending=pd.read_csv(root/'distributions/reference_cases_requiring_review.csv');fields=pd.read_csv(root/'distributions/actual_field_cases_requiring_review.csv')
         if len(pending)!=summary['reserved_reference_connections_still_requiring_review'] or pending.duplicated(['instrument_id','trade_date']).any():raise ValueError('Open reference cases were dropped')
@@ -56,6 +56,16 @@ def verify_quality_progress(root,summary):
             if meta['new_fits'] or meta['new_backtests'] or meta['strategy_test_state']!='SEALED' or meta.get('factor_or_label_columns_decoded',0) or meta.get('stock_or_portfolio_returns_computed',0) or meta.get('strategy_returns_computed',0):
                 raise ValueError('Company-action audit decoded strategy outcomes')
         if summary['reserved_company_action_chain_certified'] or summary['physical_entitlements_certified']:raise ValueError('Field checks falsely became full physical-account certification')
+        special_keys=set()
+        for key,success in [('nonordinary_pricing','PRIMARY_SCALAR_REFERENCE_MATCHES_NATIVE_QUOTE'),('rights_pricing','RIGHTS_ONLY_REFERENCE_FORMULA_MATCHES_NATIVE')]:
+            if not (root/key/'summary.json').exists():continue
+            meta=json.loads((root/key/'summary.json').read_text());rows=pd.read_csv(root/key/'connection_decisions.csv')
+            if len(rows)!=meta['connections'] or rows.status.value_counts().to_dict()!=meta['statuses'] or rows.duplicated(['instrument_id','trade_date']).any():raise ValueError('Special reference accounting changed')
+            if any(meta[k] for k in ['new_fits','new_backtests','stock_or_portfolio_returns_computed','factor_or_label_columns_decoded','full_physical_account_admission']) or meta['strategy_test_state']!='SEALED':raise ValueError('Special reference proof became strategy or account admission')
+            passed=set(rows.loc[rows.status.eq(success),['instrument_id','trade_date']].itertuples(index=False,name=None))
+            if special_keys&passed:raise ValueError('Repeated special reference certification')
+            special_keys|=passed
+        if len(special_keys)!=summary.get('reserved_connections_explained_by_nonordinary_primary_pricing',0):raise ValueError('Special reference count does not close')
     if (root/'census/supplement_implementation_dependencies.csv').exists():
         census=json.loads((root/'census/summary.json').read_text())
         linked=pd.read_csv(root/'census/supplement_implementation_dependencies.csv')

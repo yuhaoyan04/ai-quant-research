@@ -51,3 +51,39 @@ def test_primary_date_roles_distinguish_registration_ex_payment_credit_and_listi
     assert r['share_credit_date']=='2025-08-21' and r['share_listing_date']=='2025-08-25' and r['cash_payment_date']=='2025-08-22'
     assert dates(t+'现金红利将于2025年8月23日划付。')['cash_payment_date'] is None
     assert dates('公司公告2025年8月20日。')=={k:None for k in r}
+
+
+def test_ex_date_aliases_CDR_table_and_shared_ex_payment_date():
+    from index_build.history_cash_notices import explicit_distribution_date_roles as dates
+    assert dates('股权登记日为2026年6月26日；除息日及现金红利发放日为2026年6月29日。')['cash_payment_date']=='2026-06-29'
+    assert dates('除权日（除息日）：2025年5月23日。')['ex_date']=='2025-05-23'
+    r=dates('存托凭证登记日 除权（息）日 现金红利发放日 2025/6/12 2025/6/13 2025/6/13')
+    assert r['ex_date']=='2025-06-13' and r['registration_date']=='2025-06-12'
+    assert dates('除权除息日为2025年6\n 2\n\f月6日。')['ex_date']=='2025-06-06'
+
+
+def test_current_ex_date_must_be_literal_and_consistent_with_source_registration_and_payment():
+    from index_build.history_cash_notices import distribution_calendar_evidence as evidence
+    t=('本次股权登记日为2026年4月28日。除权除息日为2025年4月29日。'
+       '现金红利将于2026年4月29日划付。自本次权益分派除权除息之日(即2026年4月29日)起调整回购价格。')
+    r=evidence(t)
+    assert r['fields']['ex_date']=='2026-04-29'
+    assert r['ex_dates_outside_current_registration_payment_interval']==['2025-04-29']
+    assert evidence(t.split('自本次')[0])['fields']['ex_date'] is None
+def test_full_replacement_calendar_controls_and_preserves_old_date_candidates():
+    from index_build.history_cash_notices import distribution_calendar_evidence
+    text='调整前股权登记日2026年6月1日除权除息日2026年6月2日红利发放日2026年6月2日。'
+    text+='调整后的《2025年年度权益分派实施公告》如下：股权登记日2026年6月5日除权除息日2026年6月8日红利发放日2026年6月8日。'
+    e=distribution_calendar_evidence(text)
+    assert e['fields']['ex_date']=='2026-06-08'
+    assert e['source_date_candidates']['ex_date']==['2026-06-02','2026-06-08']
+    assert e['superseded_preface_date_candidates']['ex_date']==['2026-06-02']
+    assert e['explicit_replacement_implementation_scope_applied']
+    assert distribution_calendar_evidence(text.replace('调整后的《2025年年度权益分派实施公告》如下：','其他事项：'))['fields']['ex_date'] is None
+
+
+def test_listing_and_payment_columns_are_distinct_in_five_column_table():
+    from index_build.history_cash_notices import explicit_distribution_date_roles
+    s='股份类别股权登记日最后交易日除权（息）日新增无限售条件流通股份上市日现金红利发放日Ａ股2025/6/26－2025/6/272025/6/302025/7/1'
+    r=explicit_distribution_date_roles(s)
+    assert r['ex_date']=='2025-06-27' and r['share_listing_date']=='2025-06-30' and r['cash_payment_date']=='2025-07-01'

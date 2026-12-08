@@ -20,3 +20,15 @@ def test_dividend_reference_copula_colon_and_source_only_tick_rounding():
     assert len(rows)==2 and source_levels_at_tick(rows)==['2.98']
     assert source_levels_at_tick(explicit_reference_levels('除权参考价2.985元。除权参考价2.98元。'))==['2.98','2.99']
     assert source_levels_at_tick(explicit_reference_levels('预计除权参考价2.98元。'))==[]
+    assert source_levels_at_tick(explicit_reference_levels('如果批准，除权参考价将调整为2.98元。'))==[]
+    assert source_levels_at_tick(explicit_reference_levels('上次除权参考价为2.98元。'))==[]
+    assert source_levels_at_tick(explicit_reference_levels('根据已实施方案，除权参考价将调整为2.98元。'))==['2.98']
+
+
+def test_dated_resumption_reference_after_symbolic_formula_has_literal_date():
+    text='故公司股权登记日次一交易日（2025年12月29日）的股票开盘参考价将按照公司调整后的除权参考价格的计算公式进行除权调整，调整为6.22元/股。'
+    r=explicit_reference_levels(text)
+    assert len(r)==1 and r[0]['source_explicit_effective_date']=='2025-12-29'
+    assert source_levels_at_tick(r)==['6.22']
+    assert source_levels_at_tick(explicit_reference_levels('如果方案批准，'+text))==[]
+    assert not explicit_reference_levels(text.replace('12月29日','13月29日'))

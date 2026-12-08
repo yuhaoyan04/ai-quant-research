@@ -1,8 +1,31 @@
 """Extract an archived announcement's text without scripts, styles or quote data."""
 from html import unescape
 from html.parser import HTMLParser
+from datetime import date
 import re
 import unicodedata
+
+
+def remove_page_footer_inside_date(text):
+    """Remove a footer only when it interrupts a valid literal calendar date.
+
+    Both the isolated page-number line and a real form feed are required.
+    Dates printed as an invalid month remain invalid; ordinary footer lines
+    and monetary expressions are untouched.
+    """
+    pattern=r'[ \t]*\n[ \t]*\d{1,3}[ \t]*\n\f[ \t\r\n]*'
+    pieces=[];end=0
+    for m in re.finditer(pattern,text):
+        left=re.sub(r'\s+','',text[max(0,m.start()-70):m.start()])
+        right=re.sub(r'\s+','',text[m.end():m.end()+70])
+        joined=left+right;valid=False
+        for token in re.finditer(r'(20\d{2})年(\d{1,2})月(\d{1,2})日',joined):
+            if not token.start()<len(left)<token.end():continue
+            try:date(*map(int,token.groups()))
+            except ValueError:continue
+            valid=True;break
+        pieces.append(text[end:m.start()]);pieces.append('' if valid else m[0]);end=m.end()
+    pieces.append(text[end:]);return ''.join(pieces)
 
 
 def notice_lifecycle(title):

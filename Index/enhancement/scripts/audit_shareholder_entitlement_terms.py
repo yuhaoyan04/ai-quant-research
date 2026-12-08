@@ -25,6 +25,11 @@ def run(candidate,remaining,cninfo,external,texts,output):
     output.mkdir(parents=True)
     sys.path.insert(0,str(SOURCE.parents[2]/'src'))
     from quant_research.differential_actions import ex_dates
+    source_modules=[Path(__file__),Path(__import__('index_build.history_entitlements',fromlist=['x']).__file__),
+        Path(__import__('index_build.history_action_terms',fromlist=['x']).__file__),
+        Path(__import__('quant_research.differential_actions',fromlist=['x']).__file__)]
+    (output/'source_code').mkdir()
+    for path in source_modules:(output/'source_code'/path.name).write_bytes(path.read_bytes())
     u=pd.read_csv(remaining/'remaining_unproved_connections.csv',float_precision='round_trip')
     h=pd.read_parquet(candidate/'history.parquet',columns=['security_id','instrument_id','trade_date','close','observed_trade']);h=h.loc[h.observed_trade].sort_values(['security_id','trade_date'])
     h['previous_close']=h.groupby('security_id').close.shift();h['previous_date']=h.groupby('security_id').trade_date.shift();h.trade_date=h.trade_date.dt.strftime('%Y-%m-%d');h.previous_date=h.previous_date.dt.strftime('%Y-%m-%d')
@@ -59,6 +64,7 @@ def run(candidate,remaining,cninfo,external,texts,output):
                 literal_share_terms_json=json.dumps(terms['terms'],ensure_ascii=False),
                 original_holder_stock_exclusions_json=json.dumps(exclusions,ensure_ascii=False),
                 actual_holder_cash_verified=False,cash_receipt_date_verified=False,share_delivery_date_verified=False,
+                contemporaneous_download_receipt_proved=False,may_use_as_order_time_evidence=False,
                 company_total_capital_is_not_holder_entitlement=True,
                 full_physical_account_admission=False)
             candidates.append(record);rows.append(record)
@@ -72,8 +78,10 @@ def run(candidate,remaining,cninfo,external,texts,output):
     d=pd.DataFrame(decisions);d.to_csv(output/'event_decisions.csv',index=False)
     write(output/'summary.json',dict(events=len(u),decisions=d.status.value_counts().to_dict(),
         automatic_reference_overrides=0,physical_account_admission=False,new_fits=0,new_backtests=0,
+        source_manifests={str(root):digest(root/'manifest.json') for root in [candidate,remaining,cninfo,external,texts]},
+        source_code_snapshots_retained=True,
         source_code_sha256=digest(Path(__file__)),parser_sha256=PARSER_SHA_AT_IMPORT))
-    write(output/'manifest.json',dict(files={p.name:digest(p) for p in output.iterdir() if p.is_file()}))
+    write(output/'manifest.json',dict(files={str(p.relative_to(output)):digest(p) for p in output.rglob('*') if p.is_file()}))
     print('Actual-holder share evidence',d.status.value_counts().to_dict(),flush=True)
 
 if __name__=='__main__':

@@ -1,0 +1,2 @@
+instrument_id,notice_date,unavailable_original_article,unavailable_original_url,alternative_source_article,alternative_source_root,basis,original_CNI_bytes_retrieved,same_file_identity_claimed
+sz.000672,2006-04-28,CNI17001137,https://static.cninfo.com.cn/finalpage/2006-04-28/17001137.html,AN201202260003966290,Index/enhancement/data/historical-st-text-notices-20261208-v1,same_issuer_same_publication_date_compatible_action_metadata_then_original_identity_check,False,False

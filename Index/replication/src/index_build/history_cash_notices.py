@@ -5,25 +5,38 @@ import re
 import unicodedata
 
 from .history_distributions import cash_per_share_from_explicit_clause
+from .announcement_text import remove_page_footer_inside_date
 
 
-def explicit_distribution_date_roles(text):
-    """Read literal calendar roles, never replacing credit dates with listing."""
-    s=re.sub(r'\s+','',unicodedata.normalize('NFKC',text));roles={k:set() for k in
+def distribution_calendar_evidence(text):
+    """Keep all literal date candidates and adjudicate only source-local chronology."""
+    derived=remove_page_footer_inside_date(text)
+    s=re.sub(r'\s+','',unicodedata.normalize('NFKC',derived))
+    # A correction can reproduce both old/new dates followed by the full
+    # replacement announcement. Only that explicitly labelled replacement
+    # controls; retain all preceding date candidates in the evidence ledger.
+    replacement=list(re.finditer(r'调整后的《[^》]{0,80}(?:权益分派|分红派息)实施公告》如下[:：]',s))
+    prior=None
+    if len(replacement)==1:
+        cut=replacement[0]
+        prior=distribution_calendar_evidence(s[:cut.start()])
+        s=s[cut.end():]
+    roles={k:set() for k in
         ['registration_date','ex_date','cash_payment_date','share_listing_date','share_credit_date']}
     literal=r'(20\d{2})年(\d{1,2})月(\d{1,2})日'
-    patterns=dict(registration_date=r'(?:股权|权益)登记日(?:为)?[:：]?'+literal,
-        ex_date=r'除权(?:除息)?日(?:为)?[:：]?'+literal,
-        cash_payment_date=r'(?:(?:现金红利|现金分红)将于|红利发放日[:：]?)'+literal,
+    ex_label=r'(?:除权除息日|除权日\(除息日\)|除权\(息\)日|除息日|除权日)'
+    patterns=dict(registration_date=r'(?:股权|权益|存托凭证)登记日(?:为)?[:：]?'+literal,
+        ex_date=ex_label+r'(?:及现金红利发放日)?(?:为)?[:：]?'+literal,
+        cash_payment_date=r'(?:(?:现金红利|现金分红)将于|(?:现金)?红利发放日(?:为)?[:：]?)'+literal,
         share_listing_date=r'无限售条件流通股的起始交易日为'+literal,
-        share_credit_date=r'本次所转股于'+literal+r'直接记入股东证券账户')
+        share_credit_date=r'本次所转(?:增)?股于'+literal+r'直接记入股东证券账户')
     for key,pattern in patterns.items():
         for m in re.finditer(pattern,s):
             try:roles[key].add(date(*map(int,m.groups())).isoformat())
             except ValueError:roles[key].add('INVALID_DATE')
     slash=r'(20\d{2})/(\d{1,2})/(\d{1,2})'
     headers=[(r'股份类别股权登记日最后交易日除权\(息\)日现金红利发放日',r'A股'+slash+r'[—－-]'+slash+slash),
-             (r'股权登记日除权\(息\)日现金红利发放日',slash+slash+slash)]
+             (r'(?:股权|存托凭证)登记日除权\(息\)日现金红利发放日',slash+slash+slash)]
     for header,row in headers:
         for table in re.finditer(header,s):
             m=re.match(row,s[table.end():table.end()+240])
@@ -31,7 +44,37 @@ def explicit_distribution_date_roles(text):
             for i,key in enumerate(['registration_date','ex_date','cash_payment_date']):
                 try:roles[key].add(date(*map(int,m.groups()[i*3:i*3+3])).isoformat())
                 except ValueError:roles[key].add('INVALID_DATE')
-    return {k:next(iter(v)) if len(v)==1 and 'INVALID_DATE' not in v else None for k,v in roles.items()}
+    # An explicitly headed five-column equity table includes listing and cash
+    # payment separately; the placeholder is the last-trading-day column.
+    header=r'股份类别股权登记日最后交易日除权\(息\)日新增无限售条件流通股份上市日现金红利发放日'
+    for table in re.finditer(header,s):
+        m=re.match(r'A股'+slash+r'[—－-]'+slash+slash+slash,s[table.end():table.end()+240])
+        if not m:continue
+        for i,key in enumerate(['registration_date','ex_date','share_listing_date','cash_payment_date']):
+            try:roles[key].add(date(*map(int,m.groups()[i*3:i*3+3])).isoformat())
+            except ValueError:roles[key].add('INVALID_DATE')
+    # An explicit clause can restate the ex date, e.g. "本次权益分派除权除息
+    # 之日(即2026年4月29日)". It supplies a date, never registration+one-day.
+    for m in re.finditer(r'本次权益分派除权除息之日\(即'+literal+r'\)',s):
+        try:roles['ex_date'].add(date(*map(int,m.groups())).isoformat())
+        except ValueError:roles['ex_date'].add('INVALID_DATE')
+    selected={k:next(iter(v)) if len(v)==1 and 'INVALID_DATE' not in v else None for k,v in roles.items()}
+    rejected=[];reg=selected['registration_date'];pay=selected['cash_payment_date']
+    if reg and 'INVALID_DATE' not in roles['ex_date']:
+        valid={v for v in roles['ex_date'] if reg<v and (not pay or v<=pay)}
+        rejected=sorted(roles['ex_date']-valid)
+        selected['ex_date']=next(iter(valid)) if len(valid)==1 else None
+    candidates={k:sorted(v | set(prior['source_date_candidates'][k] if prior else [])) for k,v in roles.items()}
+    return dict(fields=selected,source_date_candidates=candidates,
+        explicit_replacement_implementation_scope_applied=prior is not None,
+        superseded_preface_date_candidates=prior['source_date_candidates'] if prior else {},
+        ex_dates_outside_current_registration_payment_interval=rejected,
+        derived_date_footer_recovery_applied=derived!=text,calendar_selected_without_native_date_or_price=True)
+
+
+def explicit_distribution_date_roles(text):
+    """Read literal roles; credit dates never stand for listing dates."""
+    return distribution_calendar_evidence(text)['fields']
 
 
 def comparable_cash_fields(record):

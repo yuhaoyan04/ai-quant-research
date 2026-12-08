@@ -21,6 +21,13 @@ def test_conflicting_holder_ratios_remain_ambiguous():
     r=floating_reform_share_terms('流通股股东每10股转增3股。流通A股股东每10股转增4股。')
     assert r['ambiguity'] and r['unambiguous_bonus'] is None
     assert original_holder_stock_exclusions('本次转增的股票不向原股东分配，全部用于偿还债务。')[0]['bonus_to_original_holder']==0
+    assert original_holder_stock_exclusions('前述转增股票不向原股东进行分配，全部由投资人受让。')[0]['bonus_to_original_holder']==0
+    assert original_holder_stock_exclusions('前述转增形成的1,794,775,108股股票不向原股东分配。')[0]['bonus_to_original_holder']==0
+    assert not original_holder_stock_exclusions('如果方案获批，本次转增股票不向原股东进行分配。')
+    assert not original_holder_stock_exclusions('本次并非转增股票不向原股东进行分配。')
+    assert original_holder_stock_exclusions('本次转增股票不向原出资人分配。')[0]['bonus_to_original_holder']==0
+    assert original_holder_stock_exclusions('向原股东分配导致流通股份增加数为0股。')[0]['bonus_to_original_holder']==0
+    assert not original_holder_stock_exclusions('若计划调整，向原股东分配导致股份增加数为0股。')
 
 
 def test_original_share_delivery_label_with_gupiao_is_not_a_missing_effective_date():
@@ -53,3 +60,16 @@ def test_explicit_current_total_requires_the_two_components_to_add_up():
        '本方案实施完毕后，以流通股股东持有的股份为基础，流通股股东每10股增加3.6股，相当于流通股股东每10股获得1.85股。复牌日：2006年8月10日。')
     assert current_reform_summary(t)['actual_bonus']==pytest.approx(.36)
     assert current_reform_summary(t.replace('增加3.6','增加3.8')) is None
+
+
+def test_separate_current_plan_paragraphs_require_distinct_component_roles():
+    from index_build.history_entitlements import current_reform_summary
+    t=('股权分置改革方案实施公告。重要提示：1、股权分置改革方案为：'
+       '（1）非流通股东回购部分资产。'
+       '（2）流通股股东每10股获得集团支付的1股股份。'
+       '（3）以资本公积金向流通股股东每10股定向转增1.8股。'
+       '2、股权分置改革方案实施股权登记日为2006年5月10日。'
+       '其他历史流通股股东每10股转增9股。')
+    assert current_reform_summary(t)['actual_bonus']==pytest.approx(.28)
+    assert current_reform_summary(t.replace('获得集团支付的1股','定向转增1股')) is None
+    assert current_reform_summary(t.replace('（3）','方案二或者（3）')) is None

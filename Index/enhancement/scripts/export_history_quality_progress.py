@@ -85,6 +85,26 @@ def run(output,activate,overrides=None):
         if pricing['source_reconciled_manifest_sha256']!=digest(roots['distributions']/'manifest.json'):raise ValueError('Pricing audit uses another field cohort')
         merged=d.merge(p[['instrument_id','trade_date','status']].rename(columns={'status':'primary_pricing_status'}),on=['instrument_id','trade_date'],how='left',validate='one_to_one')
         matched=merged.status.eq('CROSS_CHECKED_TERMS_EXPLAIN_REFERENCE')|merged.primary_pricing_status.eq('PRIMARY_PRICING_CLAUSE_EXPLAINS_REFERENCE')
+        special_matches=0
+        for key,success in [('nonordinary_pricing','PRIMARY_SCALAR_REFERENCE_MATCHES_NATIVE_QUOTE'),
+                            ('rights_pricing','RIGHTS_ONLY_REFERENCE_FORMULA_MATCHES_NATIVE')]:
+            if key not in roots:continue
+            meta=read(key);special=pd.read_csv(roots[key]/'connection_decisions.csv')
+            if digest(roots['distributions']/'manifest.json') not in meta['source_manifests'].values():raise ValueError('Special reference audit uses another field book')
+            if meta['new_fits'] or meta['new_backtests'] or meta['stock_or_portfolio_returns_computed'] or meta['factor_or_label_columns_decoded'] or meta['strategy_test_state']!='SEALED':raise ValueError('Special reference audit crossed authorization')
+            if special.duplicated(['instrument_id','trade_date']).any():raise ValueError('Duplicate special reference keys')
+            special_keys=pd.MultiIndex.from_frame(special[['instrument_id','trade_date']])
+            cohort_keys=pd.MultiIndex.from_frame(merged[['instrument_id','trade_date']])
+            if not special_keys.isin(cohort_keys).all():raise ValueError('Special reference outside action cohort')
+            passed_keys=pd.MultiIndex.from_frame(special.loc[special.status.eq(success),['instrument_id','trade_date']])
+            passed=pd.Series(cohort_keys.isin(passed_keys),index=merged.index)
+            if (passed&matched).any():raise ValueError('Special reference certificate overlaps an already explained key')
+            special_matches+=int(passed.sum());matched|=passed
+            # Only decisions/source IDs are public, never reserved raw quotes.
+            public_columns=['instrument_id','trade_date','event_type','status','source_articles','source_result_article','source_offer_article',
+                'actual_holder_cash_or_shares_inferred','holder_subscription_not_inferred','cash_dividend_not_inferred',
+                'raw_quote_overridden','original_prices_changed','full_physical_account_admission']
+            special[[c for c in public_columns if c in special]].to_csv(output/key/'connection_decisions.csv',index=False)
         fields=d.status.eq('SOURCE_FIELDS_OR_DATES_REQUIRE_REVIEW');reviewed=pd.read_csv(roots['reviewed_actual']/'reviewed_actual_fields.csv')
         if reviewed.duplicated(['instrument_id','ex_date']).any():raise ValueError('Repeated primary actual-field keys')
         reviewed_keys=pd.MultiIndex.from_frame(reviewed[['instrument_id','ex_date']].rename(columns={'ex_date':'trade_date'}))
@@ -104,6 +124,7 @@ def run(output,activate,overrides=None):
         extras=dict(reserved_distribution_events_checked=dist['events'],reserved_distribution_events_crosschecked_complete=dist['event_statuses'].get('CROSS_CHECKED_COMPLETE_DATED_FIELDS',0),
             reserved_connections_explained_by_actual_terms=int(d.status.eq('CROSS_CHECKED_TERMS_EXPLAIN_REFERENCE').sum()),
             reserved_connections_explained_by_distinct_primary_pricing_terms=int(p.status.eq('PRIMARY_PRICING_CLAUSE_EXPLAINS_REFERENCE').sum()),
+            reserved_connections_explained_by_nonordinary_primary_pricing=special_matches,
             reserved_reference_connections_still_requiring_review=int((~matched).sum()),reserved_actual_field_cases_before_primary_review=len(pending_fields)+added,
             reviewed_primary_actual_distribution_cases=len(reviewed),reserved_actual_field_cases_after_primary_review=len(pending_fields),
             reviewed_primary_actual_distribution_additional_cases=added,reviewed_primary_fields_applied_to_book=primary_applied,
@@ -155,7 +176,7 @@ def run(output,activate,overrides=None):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--activate',action='store_true')
-    names=['census','actions','distributions','pricing','volume-format','reviewed-actual','entitlements','share-ratios','primary-levels']
+    names=['census','actions','distributions','pricing','volume-format','reviewed-actual','entitlements','share-ratios','primary-levels','nonordinary-pricing','rights-pricing']
     for name in names:p.add_argument('--'+name,type=Path)
     a=p.parse_args();overrides={k.replace('-','_'):getattr(a,k.replace('-','_')) for k in names if getattr(a,k.replace('-','_')) is not None}
     run(a.output,a.activate,overrides)

@@ -1,9 +1,12 @@
 """Catalog explicit issuer reference levels, including disagreements with vendors."""
 from decimal import Decimal, ROUND_HALF_UP
+from datetime import date
 import re
 import unicodedata
 
-PATTERN=re.compile(r'(?:除权(?:除息|\(息\))?|除息|开盘)参考(?:价格|价)(?:确定为|调整为|为|是|=)?[:：]?(?:人民币)?(\d+(?:\.\d+)?)元')
+PATTERN=re.compile(r'(?:除权(?:除息|\(息\))?|除息|开盘)参考(?:价格|价)(?:将)?(?:确定为|调整为|为|是|=)?[:：]?(?:人民币)?(\d+(?:\.\d+)?)元')
+DATED_PATTERN=re.compile(r'股权登记日次一交易日\((20\d{2})年(\d{1,2})月(\d{1,2})日\)的股票开盘参考价'
+    r'(?:将)?(?:应当依据|按照|将按照)?[^。；;\d]{0,65}?(?:进行除权调整|进行调整)[,，]?(?:调整)?为(\d+(?:\.\d+)?)元')
 
 
 def source_levels_at_tick(rows, tick='0.01'):
@@ -20,14 +23,21 @@ def source_levels_at_tick(rows, tick='0.01'):
 
 def explicit_reference_levels(text):
     s=re.sub(r'\s+','',unicodedata.normalize('NFKC',text));rows=[]
-    for m in PATTERN.finditer(s):
-        value=Decimal(m[1]);prefix=re.split('[。；;]',s[max(0,m.start()-90):m.start()])[-1]
+    matches=[(m,m[1],None) for m in PATTERN.finditer(s)]
+    for m in DATED_PATTERN.finditer(s):
+        try:effective=date(*map(int,m.groups()[:3])).isoformat()
+        except ValueError:continue
+        matches.append((m,m[4],effective))
+    for m,printed,effective in matches:
+        value=Decimal(printed);prefix=re.split('[。；;]',s[max(0,m.start()-90):m.start()])[-1]
         suffix=s[m.end():m.end()+25]
-        conditional=any(k in prefix for k in ['假设','例如','举例','拟定','预计'])
+        conditional=any(k in prefix for k in ['假设','例如','举例','拟定','预计','如果','假如','若'])
+        historical=any(k in prefix for k in ['上次','原先','历史'])
         interval=bool(re.match(r'(?:至|[-~～])\d',suffix))
         if value<=0:continue
-        rows.append(dict(explicit_reference=float(value),printed_reference=m[1],
+        rows.append(dict(explicit_reference=float(value),printed_reference=printed,source_explicit_effective_date=effective,
             printed_quantum=float(Decimal(1).scaleb(value.as_tuple().exponent)),
-            unconditional_scalar_statement=not conditional and not interval,
+            unconditional_scalar_statement=not conditional and not interval and not historical,
+            historical_reference_scope=historical,
             source_snippet=prefix+m[0]+suffix,automatic_reference_admission=False))
     return rows

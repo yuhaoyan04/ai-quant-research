@@ -1,0 +1,21 @@
+{
+  "scope": "authorized_reserved_market_corporate_action_inventory_only",
+  "first": "2025-01-02",
+  "last": "2026-11-25",
+  "observed_security_days": 2504930,
+  "initial_observations": 252,
+  "nonidentity_reference_connections": 9641,
+  "resumed_connections_with_pre2024_last_quote": 0,
+  "dated_vendor_adjustment_matches": 8595,
+  "physical_entitlements_certified": false,
+  "market_action_chain_certified": false,
+  "price_connections_overridden": 0,
+  "factor_or_label_columns_decoded": 0,
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_outcomes_evaluated": 0,
+  "strategy_test_state": "SEALED",
+  "authorization_sha256": "9853aa4d2439643fa7a3edf799e54293f5881f41f415ecfaa38d33a4b0f71ad9",
+  "candidate_manifest_sha256": "29d4a405b169121dd988f7fcc7f63fb27b1bf3e1b95c7f3dcf70e01f64eaa60a",
+  "source_code_sha256": "5708859e088d2adaa5cd13deb677cb6f5370a7bfac3ccc58ac40a753d424aae5"
+}

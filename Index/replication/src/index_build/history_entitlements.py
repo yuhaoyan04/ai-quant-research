@@ -44,11 +44,17 @@ def floating_reform_share_terms(text):
 
 def original_holder_stock_exclusions(text):
     s=re.sub(r'\s+','',unicodedata.normalize('NFKC',text));out=[]
-    for m in re.finditer(r'(?:本次)?(?:资本公积金)?转增(?:形成|的|取得)?(?:的)?(?:股票|股份)[^。；]{0,22}不向(?:公司)?(?:全体)?原(?:有)?股东分配',s):
+    for m in re.finditer(r'(?:本次)?(?:资本公积金)?转增(?:形成|的|取得)?(?:的)?(?:[\d,.，]+股)?(?:股票|股份)[^。；]{0,22}不向(?:公司)?(?:全体)?原(?:有)?(?:股东|出资人)(?:进行)?分配',s):
         before=s[max(0,m.start()-25):m.start()]
-        if any(v in before for v in ['拟','草案','假设']):continue
+        clause=re.split('[。；]',s[:m.start()])[-1]
+        if any(v in before for v in ['拟','草案','假设','并非','不是']) or any(v in clause for v in ['若','如果']):continue
         out.append(dict(bonus_to_original_holder=0.,method='explicit_original_holder_stock_exclusion',snippet=m[0],
-            cash_and_payment_dates_require_separate_checks=True))
+            cash_and_payment_dates_require_separate_checks=True,original_net_share_position_certified=False))
+    for m in re.finditer(r'向原股东分配导致(?:流通)?股份?增加数为0(?:\.0+)?股',s):
+        before=re.split('[。；]',s[:m.start()])[-1]
+        if any(v in before for v in ['如果','假设','若']):continue
+        out.append(dict(bonus_to_original_holder=0.,method='explicit_original_holder_new_share_count_zero_parameter',snippet=m[0],
+            cash_and_payment_dates_require_separate_checks=True,original_net_share_position_certified=False))
     return out
 
 
@@ -63,10 +69,10 @@ def current_reform_summary(text):
     marker=re.search(r'重要(?:内容)?提示[:：]',s[:2200])
     if not marker or '股权分置改革' not in s[:2200]:return None
     tail=s[marker.end():marker.end()+1800]
-    boundary=re.search(r'一[、.]|(?:股权分置改革方案)?实施(?:A股)?股权登记日[:：]|复牌日[:：]',tail)
+    boundary=re.search(r'一[、.]|(?:股权分置改革方案)?实施(?:A股)?股权登记日(?:为|是|[:：])|复牌日[:：]',tail)
     summary=tail[:boundary.start()] if boundary else tail
     if not any(v in summary for v in ['方案为','方案:','方案实施为']):return None
-    totals=[];evidence=[]
+    totals=[];evidence=[];typed_components=[]
     for clause in re.split('[。；]',summary):
         if not any(v in clause for v in ['流通股','流通A股','社会公众股']):continue
         if any(v in clause for v in ['原方案','调整前','原对价','修改前','方案一','方案二','或者']):return None
@@ -88,6 +94,17 @@ def current_reform_summary(text):
             if re.search(r'(?:同时|并|和|及|另)[^。；]{0,25}'+N+r'股',unparsed):return None
         if parts:
             totals.append(sum(parts));evidence.append(actual)
+            # Separately numbered current-plan paragraphs can share the same
+            # public-holder base: e.g. controller pays 1 share AND the issuer
+            # transfers 1.8 shares from reserves per ten existing shares.
+            # Distinct literal component roles are required; never sum two
+            # alternative ratios or a restated aggregate.
+            kind=None
+            if len(parts)==1 and len(matches)==1:
+                body=matches[0]['body']
+                if '转增' in body and '支付' not in body:kind='reserve_transfer'
+                elif '支付' in body and '转增' not in body:kind='nontradable_holder_share_payment'
+            typed_components.append((kind,parts[0] if len(parts)==1 else None))
     aggregate=re.search(r'本方案实施完毕后[^。；]{0,110}?流通股股东每10股增加('+N+r')股',summary)
     if aggregate:
         total=float(Decimal(aggregate[1])/10)
@@ -95,6 +112,13 @@ def current_reform_summary(text):
         return dict(actual_bonus=total,component_totals=totals,snippets=evidence,summary=summary,
             method='explicit_current_holder_total_crosschecked_against_parallel_components',cash_and_delivery_terms_still_require_verification=True)
     unique={round(v,12) for v in totals}
+    if len(unique)>1 and typed_components and all(k is not None for k,v in typed_components):
+        by_kind={k:{round(v,12) for key,v in typed_components if key==k} for k,v in typed_components}
+        if len(by_kind)>1 and all(len(v)==1 for v in by_kind.values()):
+            components={k:next(iter(v)) for k,v in by_kind.items()}
+            return dict(actual_bonus=sum(components.values()),component_totals=totals,typed_component_ratios=components,
+                snippets=evidence,summary=summary,method='distinct_current_public_holder_transfer_and_reserve_components',
+                cash_and_delivery_terms_still_require_verification=True)
     if len(unique)!=1:return None
     return dict(actual_bonus=next(iter(unique)),component_totals=totals,
         snippets=evidence,summary=summary,method='current_plan_summary_parallel_share_components',

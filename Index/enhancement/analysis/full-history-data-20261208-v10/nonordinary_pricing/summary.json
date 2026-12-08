@@ -1,0 +1,26 @@
+{
+  "scope": "authorized_isolated_nonordinary_quote_reference_only_not_holder_entitlements",
+  "connections": 18,
+  "statuses": {
+    "PRIMARY_SCALAR_REFERENCE_MATCHES_NATIVE_QUOTE": 17,
+    "NO_UNIQUE_CURRENT_DATED_SCALAR_REFERENCE": 1
+  },
+  "source_scalar_statements": 61,
+  "native_price_not_used_to_select_source_parameters": true,
+  "physical_entitlements_certified": false,
+  "full_physical_account_admission": false,
+  "stock_or_portfolio_returns_computed": 0,
+  "factor_or_label_columns_decoded": 0,
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_test_state": "SEALED",
+  "authorization_sha256": "9853aa4d2439643fa7a3edf799e54293f5881f41f415ecfaa38d33a4b0f71ad9",
+  "source_manifests": {
+    "Index/enhancement/data/remaining-reorganization-holder-inventory-20261208-v2": "62b8d868dc75ff539427325cb6abf8c446013d91c50b8bb78410af7c1f3f33ae",
+    "Index/enhancement/data/primary-adjudicated-distribution-fields-20261208-v3": "d5cd54674a9c78c484255c3b75b44b1a0e56bbd939e324a0ed91b0f526fe2cbc",
+    "Index/enhancement/data/additional-distribution-review-originals-20261208-v1": "d6f01b1c8d3037121e6bf7ca1ed436b50699468f8e7bb011280a235f1c0c2ee6",
+    "Index/enhancement/data/crossyear-and-resumption-action-originals-20261208-v1": "bb27a0aa1fe8b179274d61dbde79025ad05fded14625a773e3986f60847bb375"
+  },
+  "source_code_sha256": "b2ca8079f8c8ade5ad22e709a1e2afd0e1483a82f85828605be574251ede5d15",
+  "parser_sha256": "25a38994f7ed9030ec7718ed3fd40c051c1c18438aa17092be417dcc407b402a"
+}

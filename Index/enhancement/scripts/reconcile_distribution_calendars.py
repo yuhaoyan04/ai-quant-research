@@ -9,7 +9,7 @@ import unicodedata
 import pandas as pd
 from audit_full_history import validate_files
 from collect_full_history_evidence import write
-from index_build.bounded_json import authorized_quality_historical_rows
+from index_build.bounded_json import authorized_quality_historical_rows,bounded_historical_rows
 from index_build.history_distributions import reconcile_distribution_observations,compose_distribution_fields,issuer_distribution_fields
 from index_build.sources import digest
 
@@ -34,7 +34,13 @@ def run(sdk,calendars,inventory,authorization,output,supplements=(),issuer_origi
     if output.exists():raise ValueError('Use a fresh reconciled-calendar version')
     f=pd.read_csv(inventory,float_precision='round_trip')
     a=json.loads(authorization.read_text())
-    authorized_quality_historical_rows('{"rows":[]}',['rows'],f.trade_date.min(),f.trade_date.max(),a)
+    start=f.trade_date.min();end=f.trade_date.max()
+    if end<'2025-01-01':
+        bounded_historical_rows('{"rows":[]}',['rows'],start,end)
+        permission_basis='existing_pre2025_history_data_repair_scope'
+    else:
+        authorized_quality_historical_rows('{"rows":[]}',['rows'],start,end,a)
+        permission_basis='explicit_isolated_reserved_market_quality_authorization'
     roots=[sdk,*sdk_supplements,calendars,*supplements]+([issuer_originals] if issuer_originals else [])+([text_variant] if text_variant else [])
     for root in roots:validate_files(root)
     output.mkdir(parents=True)
@@ -151,6 +157,7 @@ def run(sdk,calendars,inventory,authorization,output,supplements=(),issuer_origi
         original_blanks_preserved=True,share_credit_not_relabelled_as_listing=True,full_physical_account_admission=False,
         stock_or_portfolio_returns_computed=0,factor_or_label_columns_decoded=0,new_fits=0,new_backtests=0,
         strategy_outcomes_evaluated=0,strategy_test_state='SEALED',authorization_sha256=digest(authorization),
+        market_date_permission_basis=permission_basis,
         source_manifests={str(p):digest(p/'manifest.json') for p in roots},inventory_sha256=digest(inventory),
         start=start,end=end,issuer_identity_crosswalk_sha256=digest(crosswalk) if crosswalk else None,
         source_code_sha256=digest(Path(__file__)),terms_code_sha256=digest(Path(__import__('index_build.history_distributions',fromlist=['x']).__file__))))
