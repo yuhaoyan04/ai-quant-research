@@ -1,0 +1,70 @@
+{
+  "scope": "frozen_development_execution_data_audit",
+  "purpose": "verify order and carried-position data coverage, without inspecting performance",
+  "source": "csi1000-clean-inputs-20261208-v1",
+  "labels": [
+    "open",
+    "close"
+  ],
+  "models": [
+    "ridge_static",
+    "ridge_rolling",
+    "hgb_static",
+    "hgb_rolling"
+  ],
+  "old_transformed_features_allowed": false,
+  "old_model_predictions_allowed": false,
+  "old_risk_calibration_allowed": false,
+  "signal_lag_sessions": 2,
+  "risk_lag_sessions": 1,
+  "tail_threshold": 0.6,
+  "retention_bp": 3,
+  "capital_cny": 1000000000,
+  "annual_risk_cap": 0.008,
+  "active_share_cap": 0.05,
+  "half_spread_bp": 3,
+  "impact_coefficient": 0.5,
+  "source_accounting": "conditional reference-return proxy, fractional positions; historical rates and funded opening execution",
+  "parameter_search": false,
+  "holdout_accessed": false,
+  "strategy_performance_inspected": false,
+  "formal_trading_admission": false,
+  "open_aligned_models": {
+    "features": [
+      "momentum_5d",
+      "momentum_20d",
+      "momentum_60d",
+      "momentum_120d",
+      "momentum_252d_skip21d",
+      "momentum_accel_20_60d",
+      "volatility_20d",
+      "volatility_60d",
+      "downside_volatility_60d",
+      "market_beta_60d",
+      "market_residual_vol_60d",
+      "max_return_20d",
+      "amihud_20d",
+      "amount_mean_20d",
+      "turnover_surprise_20d",
+      "reversal_overnight_1d",
+      "reversal_intraday_1d",
+      "momentum_quality_60d"
+    ],
+    "label": "rank of audited total-return open(t+2) to open(t+7), available on t+8",
+    "training_universe": "historical all-market seasoned feature cohorts, including subsequent delistings; never future index membership",
+    "feature_preprocessing": "reuse verified daily rankX transformed before new forward-label filtering",
+    "fit_schedule": "Jan 1 of each order year; static reuses Jan 1 2020 model, rolling uses previous three calendar years",
+    "weights": "each completed daily cross section has equal total training weight",
+    "ridge_penalty_per_unit_weight": 0.01,
+    "hgb": {
+      "max_iter": 100,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 512,
+      "max_bins": 128,
+      "learning_rate": 0.05,
+      "l2_regularization": 1.0,
+      "early_stopping": false,
+      "random_state": 852
+    }
+  }
+}
