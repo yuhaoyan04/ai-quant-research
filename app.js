@@ -88,9 +88,10 @@ function render(data) {
     row("首日分类",[full.first_observation_flags_corrected.toLocaleString()+"条改为历史起点；首日收益留缺"]),
     row("停牌日历",[full.verified_halt_sessions+"日获原始公告支持；无报价、不可成交；未解释"+full.internal_missing_sessions+"日"]),
     row("历史ST状态",[full.reconstructed_status_rows.toLocaleString()+"行事后重建；独立公告普查仍有"+full.independent_ST_date_or_state_cases_open+"个日期或状态疑点"]),
+    row("独立ST文本",[full.independent_ST_unparsed_documents+"份待判读；后续公告确认的历史事实单独保留，不当作当时可用信号"]),
     row("保留期行情质检",["已授权隔离QA："+full.reserved_missing_days_proved+"个停牌日获证据，"+full.reserved_ST_original_nulls_reconstructed.toLocaleString()+"个ST空值重建；公司行动继续核验"]),
-    row("公司行动参考价",[full.reserved_connections_explained_by_actual_terms===undefined?"继续核验":full.reserved_connections_explained_by_actual_terms.toLocaleString()+"条普通条款＋"+full.reserved_connections_explained_by_distinct_primary_pricing_terms+"条独立定价公式可解释；"+full.reserved_reference_connections_still_requiring_review+"条待核"]),
-    row("实际分配字段",[full.reviewed_primary_actual_distribution_cases===undefined?"继续核验":full.reviewed_primary_actual_distribution_cases+"件另获原文核对；余"+full.reserved_actual_field_cases_after_primary_review+"件字段及"+full.reserved_no_action_record_not_zero_proof+"件无行动记录待核；完整实股账户未通过"]),
+    row("公司行动参考价",[full.reserved_connections_explained_by_actual_terms===undefined?"继续核验":full.reserved_connections_explained_by_actual_terms.toLocaleString()+"条实际条款＋"+full.reserved_connections_explained_by_distinct_primary_pricing_terms+"条独立定价公式可解释；"+full.reserved_reference_connections_still_requiring_review+"条待核"]),
+    row("实际分配字段",[full.reviewed_primary_actual_distribution_cases===undefined?"继续核验":full.reviewed_primary_actual_distribution_cases+"件原文核对；余"+full.reserved_actual_field_cases_after_primary_review+"件字段及"+full.reserved_no_action_record_not_zero_proof+"件无常规日历记录待专项核验；完整实股账户未通过"]),
     row("成交量单位",[full.reserved_volume_formats_independently_resolved===undefined?"继续核验":full.reserved_volume_formats_independently_resolved+"组整手舍入格式已核对；保留本地股数，不以舍入量覆盖"]),
     row("全历史封板",[full.complete_global_history_sealed?"已通过":"未通过；收益连接、独立ST普查和公司行动仍有待核项"]),
     row("最终测试",["继续封存；本轮模型拟合0、策略回测0；新候选未替换旧输入"])]);
