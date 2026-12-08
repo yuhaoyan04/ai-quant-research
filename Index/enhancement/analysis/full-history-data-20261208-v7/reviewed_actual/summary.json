@@ -1,0 +1,21 @@
+{
+  "events": 8,
+  "statuses": {
+    "PRIMARY_ACTUAL_SHAREHOLDER_FIELDS_REVIEWED": 8
+  },
+  "source_annotation_hashes": {
+    "actual_distribution_reviews.json": "bac00ad334ab41d2b47b6de05730c5bccd7c66ac86fcd2d959d9df2d788d09c1",
+    "actual_distribution_reviews_extra.json": "b96433f08dbbf80a43bd5f96a8c289d983db2ae502f9e431d4fb90c6bf6dd29e"
+  },
+  "reviewed_fields_do_not_replace_original_vendor_rows": true,
+  "source_reconciled_manifest_sha256": "0eec51784d727aa4c696546bd0bb3a7012eb262e1f212dda79981b0a9b93f58e",
+  "full_physical_account_admission": false,
+  "stock_or_portfolio_returns_computed": 0,
+  "factor_or_label_columns_decoded": 0,
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_test_state": "SEALED",
+  "authorization_sha256": "9853aa4d2439643fa7a3edf799e54293f5881f41f415ecfaa38d33a4b0f71ad9",
+  "source_code_sha256": "cb0d4acd9d2d617c9c1379b31298eda92097ae377ae86083d06702f8e0977295",
+  "raw_source_paths_kept_private": true
+}

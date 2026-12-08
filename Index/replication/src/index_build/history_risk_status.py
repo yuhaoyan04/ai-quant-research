@@ -20,6 +20,49 @@ def latest_contemporaneous_states(events,effective_date):
     return {int(e['is_st']) for e in eligible if e['notice_date']==latest},latest
 
 
+def continuing_status_observation(text,title,publication_date):
+    """Observe an existing ST state; do not invent a new transition date.
+
+    Both an unambiguous continuation statement and the original first-page ST
+    security name are required. A pending implementation alone is insufficient.
+    """
+    title=unicodedata.normalize('NFKC',title)
+    continuation=r'(?:继续|仍将|叠加)(?:被)?(?:实施|实行)(?:财务类)?(?:其他|退市)?(?:风险(?:风险)?警示|特别处理)'
+    explicit=bool(re.search(continuation,title)) or bool(re.search(r'不能撤销股票交易其他风险警示',title))
+    first=re.sub(r'\s+','',unicodedata.normalize('NFKC',text.split('\f',1)[0]))
+    name=re.search(r'(?:证券|股票)(?:简称|名称)[:：](G?(?:S)?[\*★☆]?ST[\u4e00-\u9fffA-Z0-9]{1,12})',first)
+    if name is None:return None
+    if not explicit:
+        body=re.sub(r'\s+','',unicodedata.normalize('NFKC',text))
+        clauses=re.split('[。；]',body)
+        explicit=any(re.search(continuation,c) and '股票' in c and not any(v in c for v in ['若','如果','可能','申请']) for c in clauses)
+    if not explicit:return None
+    return dict(observation_date=publication_date,is_st=1,basis='explicit_continuation_statement_and_current_first_page_ST_name',
+        new_effective_event_inferred=False,source_security_name=name[1])
+
+
+def non_effective_status_notice(title,text):
+    """Classify forecasts or unapproved requests; assert no risk-status value."""
+    s=re.sub(r'\s+','',unicodedata.normalize('NFKC',text))
+    if any(k in title for k in ['业绩预亏','业绩预告','业绩快报']):
+        # An actual dated implementation takes precedence over a forecast title.
+        has_dated_action=bool(re.search(r'(?:起始日|实施日)[:：]?'+DATE,s) or
+            re.search(r'股票(?:交易)?(?:将)?(?:于|自)'+DATE+r'(?:起)?(?:被)?(?:实施|实行)',s))
+        if not has_dated_action and any(k in s for k in ['可能被','将被','将面临','存在被','存在可能']):return 'FORECAST_WITHOUT_EFFECTIVE_TRANSITION'
+    if re.search(r'(?:此|本次)申请尚需获得(?:深圳证券交易所|上海证券交易所|证券交易所|深交所|上交所)的?核准',s):
+        return 'REQUEST_PENDING_EXCHANGE_APPROVAL_NOT_EFFECTIVE'
+    if any(k in title for k in ['不用被实行','免于被实施']):return 'EXPLICIT_NO_NEW_WARNING_IMPLEMENTATION'
+    if re.search(r'待(?:本公司|公司)?股票(?:恢复上市|复牌)(?:首日|之日)',s):
+        return 'IMPLEMENTATION_CONDITIONAL_ON_FUTURE_RESUMPTION_DATE_NOT_DECLARED'
+    if any(k in title for k in ['补充','更正']) and '其他内容不变' in s:
+        tail=re.split(r'补充公告如下[:：]|更正如下[:：]|现更正为[:：]',s,maxsplit=1)
+        if len(tail)==2:
+            changed=tail[1].split('特此公告',1)[0]
+            if not re.search(DATE+'|'+PARTIAL_DATE,changed) and not any(k in changed for k in ['撤销','撤消','不予实施','不再实施','恢复正常']):
+                return 'DISCLOSURE_SUPPLEMENT_WITHOUT_NEW_EFFECTIVE_DATE'
+    return None
+
+
 def risk_status_events(text,publication_date=None):
     # pdftotext can insert a page-number footer into a date split across pages:
     # "2008年5\n  1\n\f月9日" must remain May, not become month 51.
@@ -68,25 +111,29 @@ def risk_status_events(text,publication_date=None):
         end=match.end()
     expanded.append(s[end:]);s=''.join(expanded)
     for m in re.finditer(DATE,s):
-        after=s[m.end():m.end()+180]
+        after=s[m.end():m.end()+180].lstrip(',，')
         # Do not attach a later date's action to an earlier suspension date.
         next_date=re.search(DATE,after)
         if next_date:after=after[:next_date.start()]
         prefix=s[max(0,m.start()-40):m.start()]
+        subject_clause=re.split(r'[。；]',s[max(0,m.start()-260):m.start()])[-1]
         # A condition placed before the date is still a condition. Restrict to
         # this sentence so an earlier rejected plan does not suppress a later
         # exchange decision in the same bulletin.
         clause=re.split(r'[。；！？]',s[:m.start()])[-1]
         if re.search(r'(?:如果|假如|倘若|若|如)(?=公司|本公司|其|在|截至|届时|未|仍|不能|无法|继续)[^。；]{0,90}(?:未|不能|无法|仍|继续)[^。；]{0,90}$',clause):
             continue
-        if not any(k in prefix for k in ['公司','股票','证券','摘牌','终止上市','起始日','实施日','复牌日','复牌时间','撤销日','生效日','开始日']) and not (heading_action is not None and '公司' in prefix):continue
+        if not any(k in prefix for k in ['公司','股票','证券','摘牌','终止上市','起始日','实施日','复牌日','复牌时间','撤销日','生效日','开始日']) and not (heading_action is not None and '公司' in prefix) and not re.search(r'(?:公司|本公司)股票',subject_clause) and not re.match(r'(?:公司|本公司)股票',after):continue
         immediate=after[:35]
         date_label=bool(re.search(r'(?:风险警示|特别处理)[^。；]{0,12}(?:起始日|实施日|撤销日|生效日|日期|开始日)(?:为|是)?[:：]?$',prefix))
         delisting_label=bool(re.search(r'退市整理期[^。；]{0,16}(?:起始日|开始交易日)(?:为|是)?[:：]?$',prefix))
         terminal_label=bool(re.search(r'(?:摘牌|终止上市)(?:日期|时间|日)?(?:为|是)?[:：]?$',prefix))
-        if not date_label and not delisting_label and not terminal_label and re.match(r'(?:\([^)]*\))?(?:起|开始|进入|实行|恢复|公司股票|简称|撤除|取消|摘牌|终止|开市起|开市时起|开市|被|将|由|在|复牌|撤销|撤消|实施|继续|退市)',after) is None:continue
-        suspension_first=re.match(r'(?:\([^)]*\))?(?:开市时?|开盘)?(?:起|开始)?[,，]?(?:公司股票)?(?:将|继续)?(?:停牌|暂停交易|暂停上市)',after)
-        if not date_label and not delisting_label and not terminal_label and suspension_first:continue
+        if not date_label and not delisting_label and not terminal_label and re.match(r'(?:\([^)]*\))?(?:起|开始|进入|实行|恢复|公司股票|简称|撤除|取消|摘牌|终止|开市起|开市时起|开市|开盘起|开盘|被|将|由|在|复牌|撤销|撤消|实施|继续|退市)',after) is None:continue
+        suspension_first=re.match(r'(?:\([^)]*\))?(?:开市时?|开盘)?(?:起|开始){0,2}[,，]?(?:公司股票)?(?:将|继续)?(?:停牌|暂停交易|暂停上市)',after)
+        # Even a table cell headed "实施起始日" can describe the halt first:
+        # "5月2日停牌一天，自5月3日起实施". The literal action takes priority
+        # over its broad table heading; no native status is consulted.
+        if not delisting_label and not terminal_label and suspension_first:continue
         action=re.split(r'[。；]|[一二三四五六七八九十]、',after,maxsplit=1)[0]
         plain=re.sub('[“”"\'‘’]','',action)
         # A reporting date or publication of a possible-warning notice is not
@@ -112,6 +159,8 @@ def risk_status_events(text,publication_date=None):
             is_st=1;basis='continued_risk_warning_after_partial_withdrawal'
         elif re.search(r'(?:被实施|实施|叠加实施|被实行|实行)(?:退市|其他)?风险警示|(?:实施|实行)(?:其他)?特别处理',plain):
             is_st=1;basis='explicit_warning_implementation'
+        elif re.search(r'(?:实行|实施)(?:退市风险的特别处理|警示存在终止上市风险的特别处理)',plain):
+            is_st=1;basis='explicit_legacy_warning_implementation'
         elif re.search(r'撤[销消][^。；]{0,35}(?:退市风险警示|其他风险警示|其他特别处理|特别处理)',plain):
             is_st=0;basis='explicit_warning_withdrawal'
         if is_st is None and date_label:

@@ -200,5 +200,47 @@ def test_current_notice_retention_resolves_removing_only_one_warning_category():
     assert risk_status_events(t,'2007-05-25')[0]['is_st']==1
     t='关于撤销公司股票交易其他风险警示的公告。本公司保证。公司股票自2018年1月26日起撤销其他风险警示。本次股票交易撤销其他风险警示后，公司股票简称仍为“*ST云网”。'
     assert risk_status_events(t,'2018-01-25')[0]['is_st']==1
+
+
+def test_stock_subject_can_span_two_distinct_dates_in_one_suspension_sentence():
+    t='本公司股票于2006年4月29日非交易日的下一交易日2006年5月8日停牌一天，自2006年5月9日开始被实行退市风险警示的特别处理。'
+    assert [e['effective_date'] for e in risk_status_events(t,'2006-04-28')]==['2006-05-09']
+
+
+def test_legacy_opening_phrase_and_warning_definition_are_supported():
+    t='关于股票实施退市风险警示的公告。本公司保证。公司股票于2010年3月22日停牌一天，自2010年3月23日开盘起复牌；复牌之日起公司股票被实施退市风险警示。'
+    assert risk_status_events(t,'2010-03-22')[0]['effective_date']=='2010-03-23'
+    t='公司股票自2006年3月1日起实行“警示存在终止上市风险的特别处理”。'
+    r=risk_status_events(t,'2006-02-28')[0]
+    assert r['is_st']==1 and r['listing_state'] is None
     t='公司股票自2024年5月6日起实施其他风险警示，股票代码仍为“600001”。'
     assert risk_status_events(t,'2024-05-05')[0]['is_st']==1
+def test_broad_start_date_heading_does_not_turn_literal_halt_into_ST_start():
+    from index_build.history_risk_status import risk_status_events
+    text='证券代码：000498。关于实施退市风险警示的公告。本公司保证真实。实行退市风险警示的起始日：2007年4月19日停牌一天，自2007年4月20日起实行退市风险警示。'
+    dates={r['effective_date'] for r in risk_status_events(text,'2007-04-19')}
+    assert '2007-04-19' not in dates and '2007-04-20' in dates
+
+
+def test_continuation_observes_existing_ST_without_inventing_transition():
+    from index_build.history_risk_status import continuing_status_observation
+    p=continuing_status_observation('证券代码：600225 证券简称：*ST松江\f正文','关于公司股票继续被实施退市风险警示的公告','2021-04-27')
+    assert p['is_st']==1 and not p['new_effective_event_inferred']
+    assert continuing_status_observation('证券代码：600225 证券简称：天津松江','关于公司股票继续被实施退市风险警示的公告','2021-04-27') is None
+    assert continuing_status_observation('证券简称：*ST松江','关于申请撤销风险警示的公告','2021-04-27') is None
+
+
+def test_forecasts_and_pending_applications_do_not_establish_effective_dates():
+    from index_build.history_risk_status import non_effective_status_notice as classify
+    assert classify('2011年度业绩预亏及将被实行退市风险警示处理的公告','公司股票在年报披露后将被实行退市风险警示。')=='FORECAST_WITHOUT_EFFECTIVE_TRANSITION'
+    assert classify('业绩预亏及实施风险警示公告','公司股票自2024年4月30日起被实施风险警示。') is None
+    assert classify('关于撤销股票交易其他特别处理的公告','此申请尚需获得深圳证券交易所的核准。')=='REQUEST_PENDING_EXCHANGE_APPROVAL_NOT_EFFECTIVE'
+    assert classify('补充公告','现就原公告补充公告如下：存在暂停上市风险，其他内容不变。特此公告。2024年5月1日')=='DISCLOSURE_SUPPLEMENT_WITHOUT_NEW_EFFECTIVE_DATE'
+    assert classify('更正公告','现更正为：2024年5月1日实施风险警示。其他内容不变。') is None
+    assert classify('实施风险警示公告','待公司股票恢复上市首日，公司股票将实施退市风险警示。')=='IMPLEMENTATION_CONDITIONAL_ON_FUTURE_RESUMPTION_DATE_NOT_DECLARED'
+
+
+def test_date_can_precede_explicit_stock_subject_after_a_comma():
+    from index_build.history_risk_status import risk_status_events
+    r=risk_status_events('证券代码：600319。2016年3月29日，公司股票被实施退市风险警示，股票简称变为“*ST亚星”。','2016-03-30')
+    assert any(p['effective_date']=='2016-03-29' and p['is_st']==1 for p in r)

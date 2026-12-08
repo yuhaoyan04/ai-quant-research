@@ -1,0 +1,40 @@
+{
+  "scope": "independent_exchange_wide_contemporaneous_ST_event_comparison",
+  "selected_notices": 2582,
+  "contemporaneous_event_dates": 2356,
+  "decisions": {
+    "MATCH": 2344,
+    "NATIVE_STATUS_MISMATCH": 11,
+    "CONFLICTING_SOURCE_STATES": 1
+  },
+  "unread_or_unverified_documents": 0,
+  "no_effective_event_parsed": 11,
+  "parser_sha256": "9f8111f36a29e46156b677466674c5bbe220402d333ed6628a549de0c95785ec",
+  "source_code_sha256": "bc5b2b450a830a87f33a0cb3da6783af0eafa57213fb4b8e951818f22c66ade4",
+  "cancelled_source_versions_excluded": 7,
+  "non_stock_status_originals_excluded": 35,
+  "non_stock_exclusion_reasons": {
+    "bond_or_third_party_report_not_stock_status_original": 33,
+    "governance_document_not_stock_status_original": 2
+  },
+  "continuing_state_observations": 58,
+  "continuing_state_decisions": {
+    "MATCH": 58
+  },
+  "non_effective_notices_classified": 16,
+  "non_effective_notice_categories": {
+    "FORECAST_WITHOUT_EFFECTIVE_TRANSITION": 8,
+    "DISCLOSURE_SUPPLEMENT_WITHOUT_NEW_EFFECTIVE_DATE": 4,
+    "EXPLICIT_NO_NEW_WARNING_IMPLEMENTATION": 2,
+    "IMPLEMENTATION_CONDITIONAL_ON_FUTURE_RESUMPTION_DATE_NOT_DECLARED": 1,
+    "REQUEST_PENDING_EXCHANGE_APPROVAL_NOT_EFFECTIVE": 1
+  },
+  "unavailable_originals_crosschecked_with_alternate_issuer_evidence": 1,
+  "authorized_reserved_status_rows_decoded": 2,
+  "authorization_sha256": "9853aa4d2439643fa7a3edf799e54293f5881f41f415ecfaa38d33a4b0f71ad9",
+  "reserved_market_manifest_sha256": "29d4a405b169121dd988f7fcc7f63fb27b1bf3e1b95c7f3dcf70e01f64eaa60a",
+  "candidate_history_sha256": "05fd0d70ba9bd6e9aeaa2a798aae11a257c602fa22b99f9c1e62d0cf5f3f965f",
+  "global_status_completeness_certified": false,
+  "new_fits": 0,
+  "new_backtests": 0
+}

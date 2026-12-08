@@ -1,0 +1,38 @@
+{
+  "scope": "authorized_isolated_primary_adjudicated_company_action_field_book",
+  "events": 9669,
+  "event_statuses": {
+    "CROSS_CHECKED_COMPLETE_DATED_FIELDS": 9610,
+    "COMPLETE_TERMS_NEED_SECOND_SOURCE": 41,
+    "PRIMARY_ACTUAL_SHAREHOLDER_FIELDS_REVIEWED": 8,
+    "NONORDINARY_HOLDER_ALLOCATION_REQUIRES_REVIEW": 6,
+    "PLAN_NUMERIC_SOURCE_CONFLICT": 2,
+    "INCOMPLETE_CNINFO_LEG_FIELDS": 1,
+    "DISTRIBUTION_DATE_SOURCE_CONFLICT": 1
+  },
+  "connections": 9641,
+  "connection_statuses": {
+    "CROSS_CHECKED_TERMS_EXPLAIN_REFERENCE": 9264,
+    "CROSS_CHECKED_ACTUAL_TERMS_QUOTED_REFERENCE_DIFFERS": 326,
+    "SOURCE_FIELDS_OR_DATES_REQUIRE_REVIEW": 39,
+    "NO_ACTION_RECORD_NOT_ZERO_PROOF": 12
+  },
+  "primary_reviewed_events": 8,
+  "primary_reviews_resolving_incomplete_fields": 6,
+  "original_blanks_preserved": true,
+  "all_vendor_observation_versions_retained_in_base": true,
+  "full_physical_account_admission": false,
+  "stock_or_portfolio_returns_computed": 0,
+  "factor_or_label_columns_decoded": 0,
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_outcomes_evaluated": 0,
+  "strategy_test_state": "SEALED",
+  "source_manifests": {
+    "Index/enhancement/data/reconciled-distribution-fields-20261208-v6": "13d4ba5658fd85ccfbdec6ed47bdc9ca5f21439335002352c6907ee18f7b4f2b",
+    "Index/enhancement/data/reviewed-primary-actual-distributions-20261208-v1": "b0f4126d609f92fd861b523656a655e15fbf1018763f17a5df7b772e887e4807"
+  },
+  "inventory_sha256": "75d337fb6753bfde06f1dca58c5fbf5bf57c2c49f42f301f3de744baa638993b",
+  "authorization_sha256": "9853aa4d2439643fa7a3edf799e54293f5881f41f415ecfaa38d33a4b0f71ad9",
+  "source_code_sha256": "ba2ec0f0a139eac8f7b8db05a68cf31a5ffc01ebbec03e7572b5de05488b8e4f"
+}

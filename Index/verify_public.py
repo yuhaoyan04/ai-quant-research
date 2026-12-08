@@ -158,6 +158,7 @@ def main():
         'collect_rights_result_proofs','merge_history_repairs','finalize_full_history_audit','check_full_history_evidence',
         'audit_native_foundation','reproduce_full_history_data','collect_remaining_history_notices','audit_history_status_proofs')]
     full_stage=json.loads((ROOT/'enhancement/config/research-stage.json').read_text())
+    inputs += ['requirements-sources.lock','enhancement/config/data-source-environment-20261208.json']
     inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/full_stage['full_history_evidence_bundle']).rglob('*')) if p.is_file()]
     for folder in ['replication/src/index_build','replication/tests','enhancement/scripts']:
         inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/folder).rglob('*.py'))]

@@ -11,7 +11,7 @@ from index_build.sources import digest
 from index_paths import ENHANCEMENT
 
 
-def run(output,activate):
+def run(output,activate,overrides=None):
     output=output.resolve()
     if output.exists():raise ValueError('Use a fresh public progress bundle')
     data=ENHANCEMENT/'data'
@@ -21,6 +21,7 @@ def run(output,activate):
         reserve=data/'isolated-reserved-market-independent-audit-20261208-v1',halts=data/'isolated-reserved-halt-audit-20261208-v2',
         calendar=data/'isolated-independent-calendar-audit-20261208-v2',actions=data/'isolated-action-connections-20261208-v1',
         entitlements=data/'actual-holder-entitlement-audit-20261208-v3')
+    roots.update(overrides or {})
     for key,root in roots.items():
         if key!='candidate':validate_files(root)
     read=lambda key:json.loads((roots[key]/'summary.json').read_text())
@@ -47,9 +48,12 @@ def run(output,activate):
         company_action_chain_certified=False,strategy_test_state='SEALED')
     gate=full_history_decision(arithmetic,inventory,reserved_gate)
     output.mkdir(parents=True)
-    for key in ['canonical','independent','status','census','reserve','calendar','actions','entitlements']:
+    for key in [k for k in roots if k not in ['candidate','halts']]:
         folder=output/key;folder.mkdir()
-        copy2(roots[key]/'summary.json',folder/'summary.json')
+        if key=='reviewed_actual':
+            public=read(key);public['source_annotation_hashes']={Path(k).name:v for k,v in public['source_annotation_hashes'].items()}
+            public['raw_source_paths_kept_private']=True;write(folder/'summary.json',public)
+        else:copy2(roots[key]/'summary.json',folder/'summary.json')
     for year in range(2010,2025):copy2(roots['independent']/f'year-{year}.json',output/'independent'/f'year-{year}.json')
     copies=[('canonical','remaining_unproved_connections.csv','remaining_connections.csv'),
         ('status','transition_certificates.csv','status/transition_certificates.csv'),
@@ -62,13 +66,50 @@ def run(output,activate):
         ('candidate','manifest.json','candidate_partition_manifest.json'),
         ('candidate','label_coverage.csv','candidate_label_coverage.csv')]
     for key,name,target in copies:copy2(roots[key]/name,output/target)
+    for name in ['non_stock_status_originals_excluded.csv','non_effective_notices.csv','existing_status_observations.csv',
+        'unavailable_originals_with_alternate_issuer_evidence.csv','no_effective_event_parsed.csv']:
+        if (roots['census']/name).exists():copy2(roots['census']/name,output/'census'/name)
+    extras={}
+    if 'distributions' in roots:
+        dist=read('distributions');d=pd.read_csv(roots['distributions']/'connection_decisions.csv')
+        if len(d)!=read('actions')['nonidentity_reference_connections']:raise ValueError('Corporate-action cohort differs')
+        if dist['strategy_test_state']!='SEALED' or dist['stock_or_portfolio_returns_computed'] or dist['new_fits'] or dist['new_backtests']:raise ValueError('Company-action QA exceeded authorization')
+        pricing=read('pricing');p=pd.read_csv(roots['pricing']/'connection_decisions.csv')
+        if pricing['source_reconciled_manifest_sha256']!=digest(roots['distributions']/'manifest.json'):raise ValueError('Pricing audit uses another field cohort')
+        merged=d.merge(p[['instrument_id','trade_date','status']].rename(columns={'status':'primary_pricing_status'}),on=['instrument_id','trade_date'],how='left',validate='one_to_one')
+        matched=merged.status.eq('CROSS_CHECKED_TERMS_EXPLAIN_REFERENCE')|merged.primary_pricing_status.eq('PRIMARY_PRICING_CLAUSE_EXPLAINS_REFERENCE')
+        fields=d.status.eq('SOURCE_FIELDS_OR_DATES_REQUIRE_REVIEW');reviewed=pd.read_csv(roots['reviewed_actual']/'reviewed_actual_fields.csv')
+        if reviewed.duplicated(['instrument_id','ex_date']).any():raise ValueError('Repeated primary actual-field keys')
+        reviewed_keys=pd.MultiIndex.from_frame(reviewed[['instrument_id','ex_date']].rename(columns={'ex_date':'trade_date'}))
+        covered=pd.MultiIndex.from_frame(d[['instrument_id','trade_date']]).isin(reviewed_keys)
+        if covered.sum()!=len(reviewed):raise ValueError('Primary review did not correspond to inventory keys')
+        primary_applied=dist.get('primary_reviewed_events')==len(reviewed)
+        if primary_applied and fields.loc[covered].any():raise ValueError('Reviewed primary fields remained unresolved')
+        added=dist['primary_reviews_resolving_incomplete_fields'] if primary_applied else int((fields&covered).sum())
+        pending=merged.loc[~matched,['instrument_id','trade_date','status','primary_pricing_status','full_physical_account_admission','reference_override_admitted']]
+        pending.to_csv(output/'distributions'/'reference_cases_requiring_review.csv',index=False)
+        pd.DataFrame(read('distributions')['event_statuses'].items(),columns=['status','events']).to_csv(output/'distributions'/'event_status_counts.csv',index=False)
+        pending_fields=d.loc[fields if primary_applied else fields&~covered,['instrument_id','trade_date','status']]
+        pending_fields.to_csv(output/'distributions'/'actual_field_cases_requiring_review.csv',index=False)
+        volume=read('volume_format');v=pd.read_csv(roots['volume_format']/'format_decisions.csv')
+        if v.automatic_bar_override.any() or volume['candidate_changed']:raise ValueError('Rounded independent volumes replaced exact native data')
+        copy2(roots['volume_format']/'format_decisions.csv',output/'volume_format'/'format_decisions.csv')
+        extras=dict(reserved_distribution_events_checked=dist['events'],reserved_distribution_events_crosschecked_complete=dist['event_statuses'].get('CROSS_CHECKED_COMPLETE_DATED_FIELDS',0),
+            reserved_connections_explained_by_actual_terms=int(d.status.eq('CROSS_CHECKED_TERMS_EXPLAIN_REFERENCE').sum()),
+            reserved_connections_explained_by_distinct_primary_pricing_terms=int(p.status.eq('PRIMARY_PRICING_CLAUSE_EXPLAINS_REFERENCE').sum()),
+            reserved_reference_connections_still_requiring_review=int((~matched).sum()),reserved_actual_field_cases_before_primary_review=len(pending_fields)+added,
+            reviewed_primary_actual_distribution_cases=len(reviewed),reserved_actual_field_cases_after_primary_review=len(pending_fields),
+            reviewed_primary_actual_distribution_additional_cases=added,reviewed_primary_fields_applied_to_book=primary_applied,
+            reserved_no_action_record_not_zero_proof=int(d.status.eq('NO_ACTION_RECORD_NOT_ZERO_PROOF').sum()),
+            reserved_volume_formats_independently_resolved=int(v.status.eq('UNIQUE_UNIT_AND_WHOLE_LOT_QUANTIZATION_VERIFIED').sum()),
+            reserved_company_action_chain_certified=False)
     copytree(roots['candidate']/'status_proofs',output/'status_proofs',ignore=lambda path,names:[n for n in names if n.endswith('.html') or n=='manifest.json'])
     (output/'reserved_halts').mkdir()
     for name in ['summary.json','verified_halt_intervals.csv','verified_halt_days.csv']:
         copy2(roots['halts']/name,output/'reserved_halts'/name)
     remaining=pd.read_csv(output/'remaining_connections.csv');remaining['year']=remaining.trade_date.str[:4].astype(int)
     remaining.groupby('year').size().rename('rows').reset_index().to_csv(output/'unresolved_by_year.csv',index=False)
-    summary=dict(bundle_schema_version=4,scope='full_local_history_data_quality_progress',first=native['first'],last=native['last'],
+    summary=dict(bundle_schema_version=5 if extras else 4,scope='full_local_history_data_quality_progress',first=native['first'],last=native['last'],
         original_native_rows=canonical['original_rows_preserved_exactly'],history_rows=arithmetic['rows'],
         provider_alias_original_rows_archived=canonical['original_provider_alias_rows_archived'],
         calendar_only_rows=arithmetic['calendar_only_rows'],daily_factor_label_rows=arithmetic['daily_rows'],
@@ -90,9 +131,10 @@ def run(output,activate):
         physical_entitlements_certified=False,financial_pit_proved=False,formal_trading_admission=False,
         new_fits=0,new_backtests=0,reserved_strategy_outcomes_evaluated=0,reserved_factor_or_label_columns_decoded=0,test_data_remain_sealed=True,
         isolated_reserved_market_QA_authorized=True,originals_overwritten=False)
+    summary.update(extras)
     write(output/'summary.json',summary);write(output/'acceptance_inputs.json',dict(arithmetic=arithmetic,inventory=inventory,reserved=reserved_gate))
     write(output/'decision.json',gate)
-    write(output/'manifest.json',dict(bundle_schema_version=4,source_manifests={key:digest(root/'manifest.json') for key,root in roots.items()},
+    write(output/'manifest.json',dict(bundle_schema_version=summary['bundle_schema_version'],source_manifests={key:digest(root/'manifest.json') for key,root in roots.items()},
         source_code_sha256=digest(Path(__file__)),files={str(p.relative_to(output)):digest(p) for p in output.rglob('*') if p.is_file()}))
     if activate:
         path=ENHANCEMENT/'config/research-stage.json';stage=json.loads(path.read_text())
@@ -105,4 +147,6 @@ def run(output,activate):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--activate',action='store_true')
-    a=p.parse_args();run(a.output,a.activate)
+    for name in ['census','actions','distributions','pricing','volume-format','reviewed-actual']:p.add_argument('--'+name,type=Path)
+    a=p.parse_args();overrides={k.replace('-','_'):getattr(a,k.replace('-','_')) for k in ['census','actions','distributions','pricing','volume-format','reviewed-actual'] if getattr(a,k.replace('-','_')) is not None}
+    run(a.output,a.activate,overrides)

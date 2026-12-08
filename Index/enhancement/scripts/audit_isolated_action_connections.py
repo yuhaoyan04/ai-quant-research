@@ -17,7 +17,9 @@ def run(candidate,boundary,authorization,output):
     if output.exists():raise ValueError('Use a fresh isolated action inventory')
     permission=json.loads(authorization.read_text());manifest=json.loads((candidate/'manifest.json').read_text())
     cols=['security_id','instrument_id','trade_date','close','pre_close','observed_trade']
-    h=pd.read_parquet(boundary/'history.parquet',columns=cols,filters=[('trade_date','>=',pd.Timestamp('2024-01-01'))])
+    # A stock can resume after more than one calendar year. Its last real quote
+    # must come from the complete approved history, not just the preceding year.
+    h=pd.read_parquet(boundary/'history.parquet',columns=cols)
     h=h.loc[h.observed_trade].sort_values('trade_date').groupby('security_id',sort=False).tail(1)
     parts=[]
     for year in manifest['years']:
@@ -48,6 +50,7 @@ def run(candidate,boundary,authorization,output):
     f.loc[initial,cols].to_csv(output/'initial_observations.csv',index=False)
     write(output/'summary.json',dict(scope='authorized_reserved_market_corporate_action_inventory_only',first=start,last=end,
         observed_security_days=int(selected.sum()),initial_observations=int(initial.sum()),nonidentity_reference_connections=len(ledger),
+        resumed_connections_with_pre2024_last_quote=int((breaks.previous_actual_date<pd.Timestamp('2024-01-01')).sum()),
         dated_vendor_adjustment_matches=int(ledger.vendor_adjustment_date_present.sum()) if len(ledger) else 0,
         physical_entitlements_certified=False,market_action_chain_certified=False,price_connections_overridden=0,
         factor_or_label_columns_decoded=0,new_fits=0,new_backtests=0,strategy_outcomes_evaluated=0,strategy_test_state='SEALED',

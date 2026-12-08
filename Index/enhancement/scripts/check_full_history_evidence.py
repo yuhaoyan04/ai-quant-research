@@ -11,7 +11,7 @@ from index_build.sources import digest
 from index_paths import INDEX,ENHANCEMENT
 
 
-ROOT=ENHANCEMENT/'analysis/full-history-data-20261208-v4'
+ROOT=INDEX/json.loads((ENHANCEMENT/'config/research-stage.json').read_text())['full_history_evidence_bundle']
 
 
 def verify_quality_progress(root,summary):
@@ -39,6 +39,23 @@ def verify_quality_progress(root,summary):
         meta=json.loads((root/key/'summary.json').read_text())
         if meta['new_fits'] or meta['new_backtests'] or meta['strategy_outcomes_evaluated'] or meta.get('factor_or_label_columns_decoded',meta.get('decoded_label_or_factor_columns',0)):
             raise ValueError('Isolated data QA crossed into model outcomes')
+    if summary.get('bundle_schema_version')==5:
+        d=json.loads((root/'distributions/summary.json').read_text());p=json.loads((root/'pricing/summary.json').read_text())
+        reviewed=json.loads((root/'reviewed_actual/summary.json').read_text());v=json.loads((root/'volume_format/summary.json').read_text())
+        if sum(d['event_statuses'].values())!=d['events'] or sum(d['connection_statuses'].values())!=d['connections']:raise ValueError('Company-action cohorts do not close')
+        if d['connections']!=summary['reserved_corporate_action_connections'] or p['target_connections']!=d['connection_statuses'].get('CROSS_CHECKED_ACTUAL_TERMS_QUOTED_REFERENCE_DIFFERS',0):raise ValueError('Primary pricing cohort changed')
+        explained=summary['reserved_connections_explained_by_actual_terms']+summary['reserved_connections_explained_by_distinct_primary_pricing_terms']
+        if explained+summary['reserved_reference_connections_still_requiring_review']!=d['connections']:raise ValueError('Reference case accounting does not close')
+        pending=pd.read_csv(root/'distributions/reference_cases_requiring_review.csv');fields=pd.read_csv(root/'distributions/actual_field_cases_requiring_review.csv')
+        if len(pending)!=summary['reserved_reference_connections_still_requiring_review'] or pending.duplicated(['instrument_id','trade_date']).any():raise ValueError('Open reference cases were dropped')
+        added=summary.get('reviewed_primary_actual_distribution_additional_cases',reviewed['events'])
+        if len(fields)!=summary['reserved_actual_field_cases_after_primary_review'] or len(fields)+added!=summary['reserved_actual_field_cases_before_primary_review']:raise ValueError('Reviewed actual fields do not close')
+        volume=pd.read_csv(root/'volume_format/format_decisions.csv')
+        if len(volume)!=v['stock_years'] or volume.automatic_bar_override.any() or v['candidate_changed']:raise ValueError('Volume format diagnosis changed native data')
+        for meta in [d,p,reviewed,v]:
+            if meta['new_fits'] or meta['new_backtests'] or meta['strategy_test_state']!='SEALED' or meta.get('factor_or_label_columns_decoded',0) or meta.get('stock_or_portfolio_returns_computed',0) or meta.get('strategy_returns_computed',0):
+                raise ValueError('Company-action audit decoded strategy outcomes')
+        if summary['reserved_company_action_chain_certified'] or summary['physical_entitlements_certified']:raise ValueError('Field checks falsely became full physical-account certification')
     inputs=json.loads((root/'acceptance_inputs.json').read_text())
     gate=full_history_decision(**inputs)
     if gate!=json.loads((root/'decision.json').read_text()):raise ValueError('Completion gate disagrees with evidence')
@@ -54,7 +71,7 @@ def verify(root):
     for name,sha in json.loads((root/'manifest.json').read_text())['files'].items():
         if digest(root/name)!=sha:raise ValueError(f'Changed public full-history evidence: {name}')
     summary=json.loads((root/'summary.json').read_text())
-    if summary.get('bundle_schema_version')==4:return verify_quality_progress(root,summary)
+    if summary.get('bundle_schema_version') in [4,5]:return verify_quality_progress(root,summary)
     arithmetic=json.loads((root/'independent_candidate/summary.json').read_text())
     if not arithmetic['arithmetic_passed'] or arithmetic['all_factors_checked']!=61 or arithmetic['all_labels_checked']!=6:
         raise ValueError('Incomplete independent arithmetic coverage')
