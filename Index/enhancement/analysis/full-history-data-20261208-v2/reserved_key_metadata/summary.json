@@ -1,0 +1,36 @@
+{
+  "scope": "reserved_operational_security_date_keys_only",
+  "years": [
+    {
+      "year": 2025,
+      "raw_rows": 1317087,
+      "processed_rows": 1317086,
+      "raw_duplicate_keys": 0,
+      "processed_duplicate_keys": 0,
+      "differing_keys": 1,
+      "differences_explained_by_existing_source_failure_flags": 1,
+      "unexplained_operational_key_differences": 0,
+      "price_volume_and_return_columns_decoded": 0,
+      "raw_source_sha256": "8a8e4ecbf005877b4e6f88b4d204309b17bc7f8dcb46b8ac7cce094ed23fa597",
+      "processed_source_sha256": "83cfd22d7062162b79e13f0e4a39913ebf3446aae37dfc0fedcbdd725e57c12d"
+    },
+    {
+      "year": 2026,
+      "raw_rows": 1193489,
+      "processed_rows": 1193489,
+      "raw_duplicate_keys": 0,
+      "processed_duplicate_keys": 0,
+      "differing_keys": 0,
+      "differences_explained_by_existing_source_failure_flags": 0,
+      "unexplained_operational_key_differences": 0,
+      "price_volume_and_return_columns_decoded": 0,
+      "raw_source_sha256": "74bfefe33e2036ba0cd775fe0af77c6d1ab72e89ecc9d3c49e17c6a1f3ead42a",
+      "processed_source_sha256": "5a4b0b78d93810aab2652c19ed39d07bcb0883d2aca3423099b8da0e792b330d"
+    }
+  ],
+  "decoded_price_volume_or_return_columns": 0,
+  "new_strategy_evaluations": 0,
+  "test_data_remain_sealed": true,
+  "source_code_sha256": "5f1eacb6afa8039776619611cfa1ca6f8d625df3eb05ca27ee684d54eeff95cd",
+  "key_contract_sha256": "e60594162a3785ab6643dd6a43e98795c617db13e348050f8db7210297715784"
+}

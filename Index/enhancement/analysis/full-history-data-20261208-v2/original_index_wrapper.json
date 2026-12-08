@@ -1,0 +1,7 @@
+{
+  "upstream_auditor_sha256": "e8c019bcce70a3b138fc3c5fdcc3752861c7aa63670204c0f3434fdcde713dc6",
+  "upstream_helper_sha256": "ddddc0a3edd1c6c9776db1d845d63e7ac626bb669b03ced451798d7fe84beb5f",
+  "holdout_rows_decoded": 0,
+  "new_fits": 0,
+  "new_backtests": 0
+}

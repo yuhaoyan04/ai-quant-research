@@ -1,0 +1,11 @@
+{
+  "scope": "all_native_history_with_validated_reference_repairs",
+  "rows": 13916308,
+  "history_sha256": "16ecf478476ecd9a5a66efe9004915046d0c014742d48f5b052ac496527e8085",
+  "parent_release_sha256": "fb92ef581cc859f2c65acbef143bd21b7349c671ecfc11683988b6313844d83d",
+  "repair_audit_sha256": "b37cc38bb72ab6d2281c9296c43d9b90f2c6b2c4b5c6b51c5d25c39fbf81ff1f",
+  "repair_count": 13594,
+  "initial_seed_classification_corrected": true,
+  "originals_overwritten": false,
+  "holdout_accessed": false
+}

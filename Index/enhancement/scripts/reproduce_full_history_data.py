@@ -1,0 +1,37 @@
+"""Print or execute the full data-only history repair graph in fresh directories."""
+
+import argparse
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+from index_paths import INDEX,ENHANCEMENT
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--plan',action='store_true')
+    a=p.parse_args();root=a.output.resolve()
+    if root.exists():raise ValueError('Use a new output root')
+    audit=root/'audit';evidence=root/'evidence';candidate=root/'candidate';proofs=root/'rights_proofs';primary=root/'primary_levels'
+    calls=[]
+    def call(script,*args):calls.append([sys.executable,str(ENHANCEMENT/'scripts'/f'{script}.py'),*map(str,args)])
+    call('audit_native_foundation','--output',audit/'native_foundation')
+    call('collect_full_history_evidence','--output',evidence)
+    call('audit_full_history','--evidence',evidence,'--output',audit/'row_audit-v4')
+    call('collect_rights_result_proofs','--evidence',evidence,'--audit',audit/'row_audit-v4','--output',proofs)
+    call('merge_history_repairs','--source',audit/'row_audit-v4','--additional',proofs,'--output',audit/'row_audit-v6')
+    call('build_full_history_candidate','--audit',audit/'row_audit-v6','--output',candidate)
+    call('check_full_history_candidate','--root',candidate,'--output',audit/'independent_candidate-v2')
+    call('audit_reserved_file_metadata','--output',audit/'reserved_metadata')
+    call('audit_reserved_keys','--output',audit/'reserved_key_metadata-v3')
+    call('catalog_primary_references','--audit',audit/'row_audit-v6','--output',primary)
+    call('finalize_full_history_audit','--root',audit,'--candidate',candidate,'--primary',primary,'--output',root/'public_evidence')
+    plan=dict(scope='data_only',new_model_fits=0,new_backtests=0,reserved_strategy_tests=0,commands=calls)
+    if a.plan:print(json.dumps(plan,indent=2));return
+    root.mkdir(parents=True);(root/'run_plan.json').write_text(json.dumps(plan,indent=2)+'\n')
+    for argv in calls:subprocess.run(argv,cwd=INDEX,check=True)
+    print('Data proof written. Open reference/status/calendar evidence gaps still prevent complete-history sealing.')
+
+
+if __name__=='__main__':main()

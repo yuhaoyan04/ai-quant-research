@@ -1,0 +1,2 @@
+instrument_id,security_id,trade_date,raw_rows,processed_rows,quality_status,quality_flags,trade_status,flagged_nontradable_source_row
+sz.300114,sz.300114,2025-02-17,1,0,fail,invalid_price|not_tradable,0,True

@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "years": 15,
+  "daily_rows": 12448093,
+  "model_rows": 11448840,
+  "factors_independently_recalculated": 61,
+  "labels_independently_recalculated": 6,
+  "total_missing_X_filled": 55712957,
+  "total_inf_X_preserved": 0,
+  "zero_fallback_cells": 13338,
+  "holdout_rows_decoded": 0,
+  "new_fits": 0,
+  "new_backtests": 0,
+  "source_sha256": "e8c019bcce70a3b138fc3c5fdcc3752861c7aa63670204c0f3434fdcde713dc6",
+  "helper_sha256": "ddddc0a3edd1c6c9776db1d845d63e7ac626bb669b03ced451798d7fe84beb5f"
+}

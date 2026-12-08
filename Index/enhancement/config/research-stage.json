@@ -19,7 +19,7 @@
     2025,
     2026
   ],
-  "latest_user_constraint": "Seal data and frozen order coverage first; final strategy testing remains gated",
+  "latest_user_constraint": "Audit and close full local historical data before final strategy testing; no candidate promotion or reserved outcome access",
   "supersedes_active_status_of": "frozen-stability-challenger-20261207.json",
   "old_candidate_protocol_retained_as_history": true,
   "formal_trading_admission": false,
@@ -49,5 +49,11 @@
   "current_development_manifest_sha256": "8a07497d92feb0746eb4d8eab93570f01007de159407eaa232319b5a68c9598e",
   "current_version_development_passed": false,
   "legacy_strategy_evidence_bundle": "enhancement/analysis/csi1000-development-evidence-v3",
-  "legacy_strategy_evidence_manifest_sha256": "2e4d4095f99a750179b215ebbfe0ce439ac224e4e3410c18582cdf7fb2004c75"
+  "legacy_strategy_evidence_manifest_sha256": "2e4d4095f99a750179b215ebbfe0ce439ac224e4e3410c18582cdf7fb2004c75",
+  "full_history_evidence_bundle": "enhancement/analysis/full-history-data-20261208-v2",
+  "full_history_evidence_sha256": "b35fbdc53ba0f3a35fad81b2b3ea681d4a91f991f05e669c3947c38e9bdb8ffa",
+  "full_history_data_state": "ARITHMETIC_VERIFIED_REPAIRED_CANDIDATE_WITH_OPEN_CONNECTIONS",
+  "complete_global_history_sealed": false,
+  "full_history_candidate_promoted": false,
+  "final_test_requires_complete_history": true
 }

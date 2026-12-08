@@ -1,0 +1,10 @@
+{
+  "utf8_only_attempt": "Rejected: historical Sohu responses contain GB18030 statistics; rerun with explicit decoding",
+  "fixed_column_attempt": "Rejected: legacy BSE change and percentage fields are swapped; rerun using a unique price-identity solution",
+  "independent_reference_endpoint": "109 planned Eastmoney crosschecks produced no accepted artifacts; subsequent probe returned RemoteDisconnected; no gaps filled from these failures",
+  "unexpected_live_payload": "Tencent historical endpoint probe returned no historical bars and a live quote section; rejected, never admitted to the dataset or strategy evaluation",
+  "ambiguous_schemas": "31 ambiguous required rows remain rejected rather than choosing the closest reference",
+  "date_key_attempt": "Rejected: string dates and Timestamp keys falsely appeared different; rerun after normalization, with regression test",
+  "reserved_history_panels_decoded": 0,
+  "new_strategy_tests": 0
+}

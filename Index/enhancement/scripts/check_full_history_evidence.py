@@ -1,0 +1,66 @@
+"""Verify public full-history audit receipts without decoding raw market panels."""
+
+import argparse
+import json
+from pathlib import Path
+
+import pandas as pd
+
+from index_build.history_seal import full_history_decision
+from index_build.sources import digest
+from index_paths import INDEX,ENHANCEMENT
+
+
+ROOT=ENHANCEMENT/'analysis/full-history-data-20261208-v2'
+
+
+def verify(root):
+    for name,sha in json.loads((root/'manifest.json').read_text())['files'].items():
+        if digest(root/name)!=sha:raise ValueError(f'Changed public full-history evidence: {name}')
+    summary=json.loads((root/'summary.json').read_text())
+    arithmetic=json.loads((root/'independent_candidate/summary.json').read_text())
+    if not arithmetic['arithmetic_passed'] or arithmetic['all_factors_checked']!=61 or arithmetic['all_labels_checked']!=6:
+        raise ValueError('Incomplete independent arithmetic coverage')
+    annual=[json.loads((root/f'independent_candidate/year-{y}.json').read_text()) for y in range(2010,2025)]
+    if sum(r['rows'] for r in annual)!=12448093 or any(r['status']!='PASS' or len(r['factor_max_errors'])!=61 or len(r['finite_labels'])!=6 for r in annual):
+        raise ValueError('Missing annual factor or label checks')
+    if summary['history_rows']!=13916308 or summary['validated_repairs']+summary['remaining_unknown_connections']!=summary['initial_unknown_connections']:
+        raise ValueError('Incomplete full-history accounting')
+    remaining=pd.read_csv(root/'remaining_connections.csv')
+    if remaining.duplicated(['security_id','trade_date']).any() or len(remaining)!=summary['remaining_unknown_connections']:
+        raise ValueError('Unresolved rows were dropped or duplicated')
+    byyear=pd.read_csv(root/'unresolved_by_year.csv')
+    if byyear.rows.sum()!=len(remaining):raise ValueError('Unresolved count differs from annual inventory')
+    gaps=pd.read_csv(root/'internal_session_gaps.csv')
+    if gaps.missing_sessions.sum()!=summary['internal_missing_sessions']:raise ValueError('Missing session accounting changed')
+    status=pd.read_csv(root/'status_coverage.csv')
+    if status.missing_status_rows.sum()!=summary['missing_historical_st_status_rows']:raise ValueError('Status gaps changed')
+    native=pd.read_csv(root/'native_inventory_by_year.csv')
+    if native.rows.sum()!=summary['history_rows'] or set(native.year)!=set(range(2006,2025)):raise ValueError('Native history range incomplete')
+    levels=pd.read_csv(root/'explicit_primary_reference_levels.csv')
+    if len(levels[['instrument_id','trade_date']].drop_duplicates())!=summary['primary_reference_levels_separate_from_entitlements']:
+        raise ValueError('Primary reference count changed')
+    if levels.applied_to_history.any() or levels.holder_entitlement_proved.any():raise ValueError('Reorganization reference levels falsely became distributions')
+    reserved=json.loads((root/'reserved_metadata/summary.json').read_text())
+    if reserved['decoded_market_rows']!=0 or reserved['market_data_quality_certified']:raise ValueError('Reserved footer audit scope changed')
+    keys=json.loads((root/'reserved_key_metadata/summary.json').read_text())
+    if keys['decoded_price_volume_or_return_columns']!=0 or keys['new_strategy_evaluations']!=0:
+        raise ValueError('Reserved identity metadata audit scope changed')
+    if any(r['unexplained_operational_key_differences']!=0 for r in keys['years']):raise ValueError('Unexplained source key differences remain')
+    inventory=dict(internal_missing_sessions=summary['internal_missing_sessions'],source_instruments_absent_native=summary['source_instruments_absent_native'],
+                   missing_status_rows=summary['missing_historical_st_status_rows'])
+    gate=full_history_decision(arithmetic,inventory,reserved)
+    if gate!=json.loads((root/'decision.json').read_text()):raise ValueError('Full-history gate does not match the evidence')
+    stage=json.loads((ENHANCEMENT/'config/research-stage.json').read_text())
+    if stage['full_history_evidence_sha256']!=digest(root/'manifest.json') or INDEX/stage['full_history_evidence_bundle']!=root:
+        raise ValueError('Active full-history evidence changed')
+    if stage['test_access_authorized'] or not stage['test_data_remain_sealed']:raise ValueError('Final-test gate changed')
+    if any(summary[k]!=0 for k in ['new_fits','new_backtests','reserved_strategy_outcomes_evaluated']):raise ValueError('Data-only scope changed')
+    print('All historical years, native formulas, repair accounting, unresolved rows and separate full-history gate verified')
+    return gate
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--bundle',type=Path,default=ROOT)
+    p.add_argument('--require-global-seal',action='store_true');a=p.parse_args();result=verify(a.bundle)
+    if a.require_global_seal and not result['complete_global_history_sealed']:raise SystemExit(2)

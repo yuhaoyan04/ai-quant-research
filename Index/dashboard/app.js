@@ -80,6 +80,15 @@ function render(data) {
     row("条件研究数据封板",["已通过 · 2020–2024；原始待核验连接保留，不伪造Y或成交"]),
     row("同版策略 / 最终测试",["0/8通过；44个累计探索比较；2025–2026测试继续封存"]),
     row("正式实盘证据",["单独验收；事后篮子、权益再投资代理与ADV容量近似继续披露"])]);
+  const full=data.full_history.summary;
+  node("full-history-data").innerHTML=table(["全历史数据层级","本轮核验"],[
+    row("范围",[full.first+" 至 "+full.last+"；"+full.history_rows.toLocaleString()+"行行情"]),
+    row("派生数据",[full.daily_factor_label_rows.toLocaleString()+"行；61因子、六标签重建并独立核对"]),
+    row("连接修复",[full.initial_unknown_connections.toLocaleString()+" → "+full.remaining_unknown_connections+"待核验；已修复"+full.validated_repairs.toLocaleString()+"条"]),
+    row("首日分类",[full.first_observation_flags_corrected.toLocaleString()+"条改为历史起点；首日收益留缺"]),
+    row("剩余日历／状态",[full.internal_missing_sessions+"个内部缺失交易日；"+full.missing_historical_st_status_rows.toLocaleString()+"行ST状态未知"]),
+    row("全历史封板",[full.complete_global_history_sealed?"已通过":"未通过；保留"+full.remaining_unknown_connections+"条连接、"+full.internal_missing_sessions+"日及状态缺口"]),
+    row("最终测试",["继续封存；本轮模型拟合0、策略回测0；新候选未替换旧输入"])]);
 
   function showDevelopment() {
     const family=node("development-family").value,window=node("development-window").value;

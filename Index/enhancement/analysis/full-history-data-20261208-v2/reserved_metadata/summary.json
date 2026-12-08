@@ -1,0 +1,60 @@
+{
+  "scope": "reserved_file_metadata_and_checksums_only",
+  "files": [
+    {
+      "path": "A-Share/data/a_share_full/daily/year=2025/data.parquet",
+      "status": "METADATA_AND_BYTES_VERIFIED",
+      "rows": 1317087,
+      "row_groups": 59,
+      "bytes": 112827745,
+      "sha256": "8a8e4ecbf005877b4e6f88b4d204309b17bc7f8dcb46b8ac7cce094ed23fa597",
+      "first_date_metadata": "2025-01-02",
+      "last_date_metadata": "2025-12-31",
+      "decoded_market_rows": 0,
+      "market_data_quality_certified": false
+    },
+    {
+      "path": "A-Share/data/a_share_full/daily/year=2026/data.parquet",
+      "status": "METADATA_AND_BYTES_VERIFIED",
+      "rows": 1193489,
+      "row_groups": 62,
+      "bytes": 106466684,
+      "sha256": "74bfefe33e2036ba0cd775fe0af77c6d1ab72e89ecc9d3c49e17c6a1f3ead42a",
+      "first_date_metadata": "2026-01-05",
+      "last_date_metadata": "2026-11-25",
+      "decoded_market_rows": 0,
+      "market_data_quality_certified": false
+    },
+    {
+      "path": "A-Share/data/processed/a_share_research_20060104_20261125_v1/daily_panel/daily/year=2025/data.parquet",
+      "status": "METADATA_AND_BYTES_VERIFIED",
+      "rows": 1317086,
+      "row_groups": 21,
+      "bytes": 981736255,
+      "sha256": "83cfd22d7062162b79e13f0e4a39913ebf3446aae37dfc0fedcbdd725e57c12d",
+      "first_date_metadata": "2025-01-02",
+      "last_date_metadata": "2025-12-31",
+      "decoded_market_rows": 0,
+      "market_data_quality_certified": false
+    },
+    {
+      "path": "A-Share/data/processed/a_share_research_20060104_20261125_v1/daily_panel/daily/year=2026/data.parquet",
+      "status": "METADATA_AND_BYTES_VERIFIED",
+      "rows": 1193489,
+      "row_groups": 19,
+      "bytes": 895025043,
+      "sha256": "5a4b0b78d93810aab2652c19ed39d07bcb0883d2aca3423099b8da0e792b330d",
+      "first_date_metadata": "2026-01-05",
+      "last_date_metadata": "2026-11-25",
+      "decoded_market_rows": 0,
+      "market_data_quality_certified": false
+    }
+  ],
+  "decoded_market_rows": 0,
+  "new_fits": 0,
+  "new_backtests": 0,
+  "reserved_strategy_outcomes_evaluated": 0,
+  "market_data_quality_certified": false,
+  "test_data_remain_sealed": true,
+  "implementation_sha256": "017c0cc0b96910f241f4a4c056974066973c9dbc64c5f92a94616c3135291528"
+}
