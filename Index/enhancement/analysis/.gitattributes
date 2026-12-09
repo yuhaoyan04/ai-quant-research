@@ -1,0 +1,2 @@
+# Preserve the exact bytes of copied source ledgers covered by signed-off SHA-256 manifests.
+full-history-data-*/entitlements/event_decisions.csv -text
