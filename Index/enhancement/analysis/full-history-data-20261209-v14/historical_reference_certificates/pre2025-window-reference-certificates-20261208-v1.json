@@ -1,0 +1,23 @@
+{
+  "scope": "pre2025_dated_primary_reference_proxy_only_not_holder_returns",
+  "connections": 61,
+  "certified": 9,
+  "statuses": {
+    "NO_CURRENT_UNCONDITIONAL_PRIMARY_SCALAR": 48,
+    "DATED_PRIMARY_QUOTE_PROXY_CERTIFIED_NATIVE_PRICES_UNCHANGED": 9,
+    "PRIMARY_REFERENCE_REQUIRES_SOURCE_REVIEW": 4
+  },
+  "original_prices_changed": false,
+  "physical_entitlements_certified": false,
+  "formal_trading_admission": false,
+  "native_price_not_used_to_select_source_statements": true,
+  "candidate_history_sha256": "5dae5cacea382ae75a1d50f955024edda46c6eaf761e653d88fd0a3f48c342b2",
+  "new_fits": 0,
+  "new_backtests": 0,
+  "source_code_sha256": "d6b07bd4a4cb95ded59b72aed6cff1d13227d1f90e2e7328285353d7a0a51f04",
+  "inventory_sha256": "dd4ae7ec98578dc16480572405431b6fcbb321daafb19428b2ae8248dbf1eda5",
+  "source_event_window_verified": true,
+  "calendar_fieldbook_manifest_sha256": "dc9bc73ee5e2de7ef3321bed39dc5b8212ea799ebf966194e841ebc5044ba25b",
+  "source_primary_manifest_sha256": "fa11afad250ac3e8b594a237f48ef8aa8550c48776485bf494a566b6bdb4383f",
+  "quote_source_manifest_sha256": "9f0a49502e778716d1714bca468be7acb380c81cd75f5faa1276eeb97cab4379"
+}

@@ -97,11 +97,27 @@ def run(output,activate,overrides=None,reference_packets=()):
         extras.update(independent_raw_OHLC_control_connections=raw['connections'],
             independent_raw_OHLC_control_fields=raw['bar_field_comparisons'],
             independent_raw_OHLC_audited_candidate_history_sha256=raw['candidate_history_sha256'])
+    if 'gap_membership' in roots:
+        cohort = read('gap_membership')
+        if cohort['source_gaps_sha256'] != digest(output/'remaining_connections.csv') or cohort['daily_membership_certified'] is not False:
+            raise ValueError('Gap membership comparison belongs to another price cohort')
+        copy2(roots['gap_membership']/'membership_checks.csv', output/'gap_membership/membership_checks.csv')
+    if 'rights_listing' in roots:
+        followup = read('rights_listing')
+        if followup['rights_source_manifest_sha256'] != digest(roots['rights_pricing']/'manifest.json'):
+            raise ValueError('Rights listing confirmation refers to a different rights issue packet')
+        extras['rights_actual_listing_date_confirmed'] = followup['confirmed_listing_date']
     if reference_packets:
         admitted=pd.read_parquet(roots['candidate']/'reference_repairs.parquet').set_index(['instrument_id','trade_date'])
         public_rows=[];packet_hashes={};source_methods=[]
         folder=output/'historical_reference_certificates';folder.mkdir()
         public_fields=['instrument_id','trade_date','kind','proof_mode','reference_basis','notice_date','source_publication_year',
+            'official_report_catalog_id','official_archive_url','official_archive_sha256','official_source_page_sha256',
+            'target_ohlc_matches_official_and_independent','original_quoted_value_unchanged','previous_actual_bar_preserved',
+            'prior_source_conflict','previous_quote_certified_by_official_archive','official_predecessor_comparison',
+            'holder_share_ratio_must_not_be_inferred_from_reference',
+            'source_issue_date','printed_close','printed_pct','unique_reference_cent_count','derived_reference_tick',
+            'source_table_exchange_attribution_verified','target_raw_quote_unchanged',
             'quote_sha256','pdf_sha256','text_sha256','source_pdf_sha256','source_text_sha256','pdf_url','official_source_url','article_code',
             'supplement_article','supplement_pdf_sha256','supplement_text_sha256','supplement_notice_date',
             'exact_legal_identity_and_plan_bridge_verified','all_pricing_terms_source_bound',
@@ -135,6 +151,12 @@ def run(output,activate,overrides=None,reference_packets=()):
         ledger=pd.concat(public_rows,ignore_index=True)
         if ledger.duplicated(['instrument_id','trade_date']).any() or len(ledger)!=arithmetic['action_repairs']-native['validated_repairs']:
             raise ValueError('Additional historical certificates do not close the repair count')
+        if 'prior_source_conflict' in ledger:
+            conflicts = ledger.loc[ledger.prior_source_conflict.eq(True), ['instrument_id','previous_actual_date','trade_date']]
+            conflicts.to_csv(folder/'unresolved_prior_bars.csv',index=False)
+            inventory['unresolved_prior_bar_source_conflicts'] = len(conflicts)
+            extras.update(unresolved_prior_bar_source_conflicts=len(conflicts))
+            gate = full_history_decision(arithmetic, inventory, reserved_gate)
         ledger.to_csv(folder/'reference_only_certificates.csv',index=False)
         write(folder/'source_manifest_hashes.json',packet_hashes)
         write(folder/'source_methods.json',source_methods)
@@ -237,6 +259,12 @@ def run(output,activate,overrides=None,reference_packets=()):
     summary.update(extras)
     write(output/'summary.json',summary);write(output/'acceptance_inputs.json',dict(arithmetic=arithmetic,inventory=inventory,reserved=reserved_gate))
     write(output/'decision.json',gate)
+    # Store relocatable paths and digests for replay from an authorized local evidence archive.
+    if all(p.resolve().is_relative_to(data.resolve()) for p in [*roots.values(), *reference_packets]):
+        def recipe_entry(p):
+            return dict(directory=str(p.resolve().relative_to(data.resolve())), manifest_sha256=digest(p/'manifest.json'))
+        write(output/'replay_inputs.json', dict(roots={key:recipe_entry(p) for key,p in roots.items()},
+            reference_packets=[recipe_entry(p) for p in reference_packets]))
     write(output/'manifest.json',dict(bundle_schema_version=summary['bundle_schema_version'],source_manifests={key:digest(root/'manifest.json') for key,root in roots.items()},
         historical_reference_packet_manifests={p.name:digest(p/'manifest.json') for p in reference_packets},
         source_code_sha256=digest(Path(__file__)),files={str(p.relative_to(output)):digest(p) for p in output.rglob('*') if p.is_file()}))
@@ -251,8 +279,22 @@ def run(output,activate,overrides=None,reference_packets=()):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--activate',action='store_true')
-    names=['candidate','canonical','independent','status','census','actions','distributions','pricing','volume-format','reviewed-actual','entitlements','share-ratios','primary-levels','nonordinary-pricing','rights-pricing','official-status-dates','official-name-changes','named-ohlc','reference-windows']
+    names=['candidate','canonical','independent','status','census','actions','distributions','pricing','volume-format','reviewed-actual','entitlements','share-ratios','primary-levels','nonordinary-pricing','rights-pricing','official-status-dates','official-name-changes','named-ohlc','reference-windows','rights-listing','gap-membership']
     for name in names:p.add_argument('--'+name,type=Path)
     p.add_argument('--historical-reference-packet',type=Path,action='append',default=[])
+    p.add_argument('--from-recipe',type=Path)
     a=p.parse_args();overrides={k.replace('-','_'):getattr(a,k.replace('-','_')) for k in names if getattr(a,k.replace('-','_')) is not None}
-    run(a.output,a.activate,overrides,a.historical_reference_packet)
+    packets=a.historical_reference_packet
+    if a.from_recipe:
+        if overrides or packets:
+            p.error('Use the recorded recipe alone or specify independent inputs')
+        recipe=json.loads(a.from_recipe.read_text())
+        data=(ENHANCEMENT/'data').resolve()
+        def verified(entry):
+            folder=(data/entry['directory']).resolve()
+            if not folder.is_relative_to(data) or digest(folder/'manifest.json')!=entry['manifest_sha256']:
+                raise ValueError('Recorded private input missing or changed')
+            return folder
+        overrides={key:verified(entry) for key,entry in recipe['roots'].items()}
+        packets=[verified(entry) for entry in recipe['reference_packets']]
+    run(a.output,a.activate,overrides,packets)

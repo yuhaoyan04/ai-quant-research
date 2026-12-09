@@ -7,7 +7,9 @@ from pathlib import Path
 import pandas as pd
 
 from index_build.history_seal import full_history_decision
+from index_build import newspaper_reference
 from index_build.sources import digest
+from index_build.official_daily_reference import MODE, validate_archive_row
 from index_paths import INDEX,ENHANCEMENT
 
 
@@ -42,6 +44,18 @@ def verify_quality_progress(root,summary):
             raise ValueError('Retrospective quote certificates became holder or order-time evidence')
         if pd.MultiIndex.from_frame(proofs[['instrument_id','trade_date']]).isin(pd.MultiIndex.from_frame(remaining[['instrument_id','trade_date']])).any():
             raise ValueError('A certified quotation key also remains unresolved')
+        for row in proofs.loc[proofs.proof_mode.eq(newspaper_reference.MODE)].to_dict('records'):
+            newspaper_reference.validate_printed_reference(row)
+        archive = proofs.loc[proofs.proof_mode.eq(MODE)]
+        if len(archive):
+            for row in archive.to_dict('records'):
+                validate_archive_row(row)
+            conflicts = archive.loc[archive.prior_source_conflict.eq(True), ['instrument_id','previous_actual_date','trade_date']]
+            pd.testing.assert_frame_equal(conflicts.reset_index(drop=True), pd.read_csv(folder/'unresolved_prior_bars.csv'))
+            inputs = json.loads((root/'acceptance_inputs.json').read_text())
+            if (len(conflicts) != summary['unresolved_prior_bar_source_conflicts']
+                    or len(conflicts) != inputs['inventory']['unresolved_prior_bar_source_conflicts']):
+                raise ValueError('Prior bar conflicts removed from full history acceptance')
         corrected=proofs.loc[proofs.proof_mode.eq('retrospective_corrected_rights_result_and_independent_raw_quote')]
         if len(corrected):
             for field in ['explicit_title_only_correction_verified','whole_remaining_body_identical','original_cancelled_version_not_controlling',
@@ -66,6 +80,19 @@ def verify_quality_progress(root,summary):
                 if not staged[field].eq(True).all():raise ValueError('Non-adjusting reform became zero holder entitlement')
             if not (staged.previous_actual_date.lt(staged.source_cash_ex_date)&staged.source_cash_ex_date.lt(staged.trade_date)&staged.supplement_notice_date.lt(staged.source_cash_ex_date)).all():raise ValueError('Cash/reform event chronology changed')
             if staged[['supplement_article','supplement_pdf_sha256','supplement_text_sha256','calendar_fieldbook_manifest_sha256']].isna().any().any():raise ValueError('Cash/reform source bindings missing')
+    if (root/'rights_listing/summary.json').exists():
+        fact = json.loads((root/'rights_listing/summary.json').read_text())
+        receipts = json.loads((root/'manifest.json').read_text())['source_manifests']
+        rights = pd.read_csv(root/'rights_pricing/connection_decisions.csv')
+        match = rights.loc[rights.instrument_id.eq(fact['instrument_id']) & rights.trade_date.eq(fact['trade_date'])]
+        if (len(match)!=1 or match.iloc[0].source_result_article != fact['issue_result']
+                or fact['rights_source_manifest_sha256'] != receipts['rights_pricing']
+                or fact['issuer_document_confirms_actual_listing'] is not True
+                or not fact['trade_date'] < fact['confirmed_listing_date'] <= fact['issuer_confirmation_publication_date']
+                or summary['rights_actual_listing_date_confirmed'] != fact['confirmed_listing_date']
+                or any(fact[k] is not False for k in ['holder_subscription_proved','individual_account_credit_date_proved','physical_account_admission'])
+                or fact['strategy_test_state'] != 'SEALED' or fact['new_fits'] or fact['new_backtests']):
+            raise ValueError('Retrospective rights listing evidence exceeded its source and scope')
     if (root/'reference_windows/summary.json').exists():
         windows=json.loads((root/'reference_windows/summary.json').read_text());rows=pd.read_csv(root/'reference_windows/connection_decisions.csv')
         if (not windows['all_passed'] or len(rows)!=windows['connections'] or len(rows)!=summary['explicit_reference_event_windows_independently_rechecked']

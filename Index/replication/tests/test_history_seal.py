@@ -30,3 +30,12 @@ def test_independent_notice_census_must_close_even_when_native_st_flags_are_nonm
         independent_status_census_open_cases=1)
     result=full_history_decision(a,i,dict(market_data_quality_certified=True))
     assert not result['pre2025_history_complete'] and 'independent_stock_status_census' in result['blocked_by']
+
+
+def test_prior_bar_disagreement_blocks_seal_after_its_target_reference_passes():
+    arithmetic = dict(arithmetic_passed=True, remaining_unknown_connections=0)
+    inventory = dict(internal_missing_sessions=0, source_instruments_absent_native=0,
+                     missing_status_rows=0, unresolved_prior_bar_source_conflicts=1)
+    result = full_history_decision(arithmetic, inventory, dict(market_data_quality_certified=True))
+    assert result['blocked_by'] == ['historical_bar_sources_reconciled']
+    assert not result['complete_global_history_sealed']

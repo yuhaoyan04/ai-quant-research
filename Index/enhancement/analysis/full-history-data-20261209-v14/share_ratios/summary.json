@@ -1,0 +1,25 @@
+{
+  "scope": "pre2025_primary_actual_floating_share_ratio_crosscheck_only",
+  "target_2006_connections": 82,
+  "all_csdc_bonus_rows": 1249,
+  "statuses": {
+    "INDEPENDENT_PRIMARY_RATIO_CORROBORATES_ISSUER": 62,
+    "MISSING_DATED_ISSUER_OR_CSDC_RATIO": 18,
+    "COMPATIBLE_AT_ISSUER_PRINTED_PRECISION_NOT_EXACT_RATIO_CERTIFICATION": 2
+  },
+  "source_pdf_sha256": "75d61779427ac457ed7583dbaec86f872c610c79b9ba87c503db69236799c6b1",
+  "source_text_sha256": "f91743969f6ce60cc034d1536c245d821460a1b1d0ec9238177d1ecd1572b810",
+  "original_prices_changed": false,
+  "cash_or_share_delivery_certified": false,
+  "full_physical_account_admission": false,
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_test_state": "SEALED",
+  "source_manifests": {
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/official-action-yearbooks-20261208-v1": "25237890372aba7c5a61aad3492b780a6c17ac7e1cc35658e57b58d844988eeb",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/actual-holder-entitlement-audit-20261209-v11": "8d2a2ba476ef8ec2e4374fff75c303b23b4207c60e17fe3421b0be5f075c2b57",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/canonical-history-audit-20261208-v5": "00479b2717f41f04498e3f39a2a4e4cdacfb08659d7da6823b8870866e8a197a"
+  },
+  "source_code_sha256": "e168dbeda72f3de32204731a7964f4f69ca6b1fb3b4e98b6a69311547e67e9b7",
+  "parser_sha256": "5f7172ec9c054edd63c013e94a798c8cebe24edeaa834a8e3bfd56360b5ff412"
+}

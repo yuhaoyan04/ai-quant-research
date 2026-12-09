@@ -7,7 +7,9 @@ from shutil import copy2
 
 import pandas as pd
 
+from index_build import newspaper_reference
 from index_build.sources import digest
+from index_build.official_daily_reference import MODE, validate_archive_row, validate_archive_prices
 from audit_full_history import validate_files
 from build_clean_features import write
 
@@ -110,6 +112,26 @@ def merge(source,additional,output):
             raise ValueError('Missing retrospective source convention')
         for field in ['reference_cash','reference_bonus','reference_rights','reference_subscription_price']:
             if field in selected and selected[field].notna().any():raise ValueError('Yearbook quote is not holder parameters')
+    archive = extra.kind.eq('primary_document') & extra.proof_mode.eq(MODE)
+    if archive.any():
+        selected = extra.loc[archive]
+        evidence = json.loads((additional/'summary.json').read_text())
+        if (evidence['scope'] != 'retrospective_official_quote_reference_only'
+                or any(evidence.get(k) is not False for k in ['original_prices_changed', 'physical_entitlements_certified',
+                    'formal_trading_admission', 'historical_publication_or_order_receipt_proved'])
+                or selected.notice_date.notna().any()):
+            raise ValueError('Daily exchange archive cannot supply an order-time receipt')
+        for key in ['reference_cash', 'reference_bonus', 'reference_rights', 'reference_subscription_price']:
+            if key in selected and selected[key].notna().any():
+                raise ValueError('Archive quote cannot supply holder allocations')
+        for row in selected.to_dict('records'):
+            validate_archive_row(row)
+            validate_archive_prices(row)
+        conflicts = json.loads((additional/'unresolved_predecessor_bar_conflicts.json').read_text())
+        expected = {(r.instrument_id, r.previous_actual_date, r.trade_date) for r in selected.itertuples() if r.prior_source_conflict}
+        actual = {(r['instrument_id'], r['trade_date'], r['target_date']) for r in conflicts if r['blocks_global_history_seal'] is True}
+        if len(conflicts) != evidence['unresolved_predecessor_bar_conflicts'] or actual != expected or len(actual) != len(conflicts):
+            raise ValueError('Unresolved prior-bar conflict lost in reference admission')
     corrected=extra.kind.eq('primary_document')&extra.proof_mode.eq('retrospective_corrected_rights_result_and_independent_raw_quote')
     if corrected.any():
         selected=extra.loc[corrected];evidence=json.loads((additional/'summary.json').read_text())
@@ -131,8 +153,25 @@ def merge(source,additional,output):
         if not selected.validation_availability.eq('retrospective_corrected_document_not_order_time_information').all():raise ValueError('Missing retrospective availability label')
         for field in ['reference_cash','reference_bonus','reference_rights','reference_subscription_price']:
             if field in selected and selected[field].notna().any():raise ValueError('Rights quotation is not a holder allocation')
+    paper = extra.kind.eq('primary_document') & extra.proof_mode.eq(newspaper_reference.MODE)
+    if paper.any():
+        evidence = json.loads((additional/'summary.json').read_text())
+        selected = extra.loc[paper]
+        if (evidence['scope'] != 'retrospective_official_quote_reference_only'
+                or any(evidence.get(k) is not False for k in ['original_prices_changed','physical_entitlements_certified',
+                    'formal_trading_admission','historical_publication_or_order_receipt_proved'])
+                or selected.notice_date.notna().any() or not selected.old_pre_close.eq(selected.new_pre_close).all()
+                or not selected.old_pct_chg.eq(selected.new_pct_chg).all()):
+            raise ValueError('Printed quote changed raw values or exceeded retrospective scope')
+        for key in ['reference_cash','reference_bonus','reference_rights','reference_subscription_price']:
+            if key in selected and selected[key].notna().any():
+                raise ValueError('Newspaper reference cannot supply holder terms')
+        for row in selected.to_dict('records'):
+            newspaper_reference.validate_printed_reference(row)
+            if float(row['derived_reference_tick']) != row['new_pre_close']:
+                raise ValueError('Unique printed reference differs from native quote')
     schema=extra.kind.eq('source_schema_reference_correction')
-    primary=extra.loc[~schema&~yearbook&~corrected]
+    primary=extra.loc[~schema&~yearbook&~corrected&~archive&~paper]
     if primary.notice_date.isna().any() or not primary.notice_date.le(primary.trade_date).all():
         raise ValueError('Issuer proof is later than the historical information convention')
     if schema.any():
@@ -170,6 +209,11 @@ def merge(source,additional,output):
     write(output/'summary.json',summary)
     (output/'source_code').mkdir()
     copy2(Path(__file__),output/'source_code/merge_history_repairs.py')
+    if paper.any():
+        copy2(Path(newspaper_reference.__file__),output/'source_code/newspaper_reference.py')
+    if archive.any():
+        from index_build import official_daily_reference
+        copy2(Path(official_daily_reference.__file__),output/'source_code/official_daily_reference.py')
     write(output/'manifest.json',dict(files={str(p.relative_to(output)):digest(p) for p in output.rglob('*') if p.is_file()}))
     print('Validated repairs:',len(all_rows),'; unresolved:',len(remaining),flush=True)
 

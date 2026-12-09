@@ -1,0 +1,64 @@
+{
+  "schema": "actual_holder_entitlement_overlay_v10_v8_compatible",
+  "events": 189,
+  "decisions": {
+    "UNAMBIGUOUS_FLOATING_SHARE_RATIO": 99,
+    "CONFLICTING_OR_MISSING_ACTUAL_HOLDER_TERMS": 75,
+    "EXPLICIT_NO_ORIGINAL_HOLDER_STOCK_ALLOCATION": 15
+  },
+  "literal_holder_term_rows": 222,
+  "added_verified_actual_holder_cases": 1,
+  "changed_keys": [
+    {
+      "instrument_id": "sz.000667",
+      "trade_date": "2006-02-20"
+    }
+  ],
+  "source_proof_sha256": "482fb9ae1929d340885a0128d8aa778568cf72cdd65d8ededdf07f79b6c43571",
+  "source_manifest_sha256": "73202cd956b7864cc6ec56d3d1e721ea9f203952883b689aeb651776aeae581f",
+  "base_manifest_sha256": "cc5bb98010448ba2ab090ee557a4902459e734a36b5106315de0570840488a23",
+  "base_decisions_sha256": "81015b0fa1ab2c36c4b3e80d1d1ff1779b6364107531d06063c1fa0df2eb477d",
+  "base_literal_terms_sha256": "5367de44a4a233d92ceb926650be55d3ef743fa3e2a286b314f8f178fc022cd0",
+  "event_decision_columns_preserve_v8": [
+    "instrument_id",
+    "trade_date",
+    "status",
+    "unambiguous_actual_bonus",
+    "documents",
+    "cash_and_delivery_terms_still_required"
+  ],
+  "literal_actual_holder_terms_columns_preserve_v8": [
+    "instrument_id",
+    "trade_date",
+    "previous_date",
+    "previous_close",
+    "close",
+    "provider_reference",
+    "effective_dates",
+    "article_code",
+    "notice_date",
+    "pdf_url",
+    "pdf_sha256",
+    "text_sha256",
+    "actual_floating_bonus",
+    "share_ratio_ambiguous",
+    "whole_document_unambiguous_bonus",
+    "whole_document_share_ratio_ambiguous",
+    "current_plan_summary_json",
+    "literal_share_terms_json",
+    "original_holder_stock_exclusions_json",
+    "actual_holder_cash_verified",
+    "cash_receipt_date_verified",
+    "share_delivery_date_verified",
+    "contemporaneous_download_receipt_proved",
+    "may_use_as_order_time_evidence",
+    "company_total_capital_is_not_holder_entitlement",
+    "full_physical_account_admission"
+  ],
+  "automatic_reference_overrides": 0,
+  "physical_account_admission": false,
+  "full_historical_wealth_certified": false,
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_test_state": "SEALED"
+}

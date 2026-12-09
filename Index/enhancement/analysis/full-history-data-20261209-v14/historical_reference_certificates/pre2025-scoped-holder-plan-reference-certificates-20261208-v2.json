@@ -1,0 +1,25 @@
+{
+  "scope": "pre2025_dated_primary_reference_proxy_only_not_holder_returns",
+  "certified": 1,
+  "statuses": {
+    "COMPLETE_SCOPED_PLAN_AND_INDEPENDENT_QUOTE_CERTIFIED": 1
+  },
+  "original_prices_changed": false,
+  "physical_entitlements_certified": false,
+  "formal_trading_admission": false,
+  "all_plan_parameters_explicit": true,
+  "zero_legs_from_complete_scheme": true,
+  "actual_rights_reference_scope_verified": false,
+  "candidate_history_sha256": "da52b5e17f323bad6ffd39b845581a6c1ae867776fb06dda15d97c8c71c7cc9a",
+  "inventory_sha256": "5461c1a9fbac164ecadb425196ce0b3b198fb588e9c2d108653a50a11e8bfbc6",
+  "source_plan_sha256": "a034e6b051b0d84788025b268abc199074d0514fcffad268446b9f038ebd0411",
+  "quote_provider": "sina",
+  "source_manifests": {
+    "Index/enhancement/data/recovered-company-action-title-originals-20261208-v1": "a14d4adb4954fdffaf1495d71d6825a28159d28f03070cb1f75da3ce9ef10237",
+    "Index/enhancement/data/sina-compressed-quote-controls-20261208-v3": "014ede0c01bbb63085e60a880c10b193d5aa09bc872b27234dc4219688b516b1"
+  },
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_test_state": "SEALED",
+  "source_code_sha256": "847a4feec304d22a4fe5eb484927599265ac7fc31507082b0cd7714133a54612"
+}

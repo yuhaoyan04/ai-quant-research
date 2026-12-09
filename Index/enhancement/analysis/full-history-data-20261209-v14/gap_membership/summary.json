@@ -1,0 +1,15 @@
+{
+  "index_code": "000852",
+  "gap_count": 14,
+  "first_snapshot": "2014-10-31",
+  "last_snapshot": "2024-12-31",
+  "before_first_snapshot": 12,
+  "bracketed": 2,
+  "absent_in_both": 2,
+  "daily_membership_certified": false,
+  "source_gaps_sha256": "118847c17340a0c7cf8fd3ec550eccb6c07bcb9c37258520255582b370e7a9c9",
+  "source_weights_sha256": "32c053004bdc64112d9a6f5e2ea36814ccf3fd7eda8746a0e766b43637ad14b6",
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_test_state": "SEALED"
+}

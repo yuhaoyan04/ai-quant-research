@@ -1,0 +1,19 @@
+{
+  "scope": "pre2025_reference_proxy_only_not_physical_entitlements",
+  "target_connections": 3,
+  "certified": 3,
+  "statuses": {
+    "REFERENCE_PROXY_CERTIFIED_NATIVE_PRICES_UNCHANGED": 3
+  },
+  "original_prices_changed": false,
+  "physical_entitlements_certified": false,
+  "formal_trading_admission": false,
+  "new_fits": 0,
+  "new_backtests": 0,
+  "source_code_sha256": "5718bbd1663425aef6629833023b7d514ca7fee2169dd7769ae297cd8540e69b",
+  "candidate_history_sha256": "05fd0d70ba9bd6e9aeaa2a798aae11a257c602fa22b99f9c1e62d0cf5f3f965f",
+  "source_manifests": {
+    "Index/enhancement/data/pre2025-reconciled-distribution-fields-20261208-v3": "dc9bc73ee5e2de7ef3321bed39dc5b8212ea799ebf966194e841ebc5044ba25b",
+    "Index/enhancement/data/remaining-connection-sources-20261208-v1": "cfb2d5fcf1c3a9748934dea86a3b958f8c63f4e52a739a646824764a64701548"
+  }
+}

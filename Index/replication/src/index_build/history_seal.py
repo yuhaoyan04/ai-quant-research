@@ -16,6 +16,8 @@ def full_history_decision(arithmetic,inventory,reserved):
     }
     if 'independent_status_census_open_cases' in inventory:
         checks['independent_stock_status_census']=zero_count(inventory['independent_status_census_open_cases'])
+    if 'unresolved_prior_bar_source_conflicts' in inventory:
+        checks['historical_bar_sources_reconciled'] = zero_count(inventory['unresolved_prior_bar_source_conflicts'])
     return dict(scope='complete_local_historical_stock_inputs',checks=checks,
         complete_global_history_sealed=all(checks.values()),
         pre2025_history_complete=all(v for k,v in checks.items() if k!='reserved_market_quality'),

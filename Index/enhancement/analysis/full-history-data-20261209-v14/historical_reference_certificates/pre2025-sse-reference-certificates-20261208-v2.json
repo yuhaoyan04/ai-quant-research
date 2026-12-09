@@ -1,0 +1,22 @@
+{
+  "scope": "retrospective_official_quote_reference_only",
+  "connections": 79,
+  "certified": 79,
+  "statuses": {
+    "RETROSPECTIVE_OFFICIAL_REFERENCE_CERTIFIED_NATIVE_PRICES_UNCHANGED": 79
+  },
+  "candidate_history_sha256": "05fd0d70ba9bd6e9aeaa2a798aae11a257c602fa22b99f9c1e62d0cf5f3f965f",
+  "original_prices_changed": false,
+  "physical_entitlements_certified": false,
+  "formal_trading_admission": false,
+  "historical_publication_or_order_receipt_proved": false,
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_test_state": "SEALED",
+  "source_code_sha256": "28d0d04251bb700a29de570254970f46397094657788cdcb860319624e77b302",
+  "inventory_sha256": "2eecde11990830a048f625b117a154c83a917005fee4b7518778d47099386039",
+  "source_manifests": {
+    "Index/enhancement/data/official-sse-reference-audit-20261208-v2": "0dfcaec39ee14f4759639fedf47c711162fe0ca3216daf7c2c8c6bbb3c085d81",
+    "Index/enhancement/data/sse-reference-raw-quote-controls-20261208-v1": "1c56ddb9a6a2b64d44a6f7a21f07b3cd093b6d97954febebd0250fc7fcf71161"
+  }
+}
