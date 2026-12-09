@@ -1,0 +1,20 @@
+{
+  "scope": "pre2025_dated_primary_reference_proxy_only_not_holder_returns",
+  "certified": 2,
+  "statuses": {
+    "DATED_SOURCE_FORMULA_PROXY_CERTIFIED_NATIVE_PRICES_UNCHANGED": 2
+  },
+  "original_prices_changed": false,
+  "physical_entitlements_certified": false,
+  "formal_trading_admission": false,
+  "candidate_history_sha256": "5e05938c351fba2024ca7d746aa78df934e93d52fc75c0cbfc1fbed2a53ff09e",
+  "source_code_sha256": "b3f5ed6fba8f08ff7d5cb6ee56284e6d681912c4ec3e9d8797b98dc2b2d30b6e",
+  "source_formula_manifest_sha256": "ce743dd93cdb06e29b4877acb3b7e180817cde4c97158a336480894dd2539778",
+  "quote_source_manifest_sha256": "cfb2d5fcf1c3a9748934dea86a3b958f8c63f4e52a739a646824764a64701548",
+  "native_price_not_used_to_select_source_formulas": true,
+  "source_matches_outside_current_inventory": 0,
+  "inventory_sha256": "96d06f00f517f3292061636530359372bea8c86092678cf6b371583cf46b6112",
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_test_state": "SEALED"
+}

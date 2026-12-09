@@ -24,7 +24,20 @@ def run(output,activate,overrides=None,reference_packets=()):
         entitlements=data/'actual-holder-entitlement-audit-20261208-v3')
     roots.update(overrides or {})
     for key,root in roots.items():
-        if key!='candidate':validate_files(root)
+        if key=='holder_beneficiaries':
+            inventory=json.loads((root/'manifest.json').read_text())['files']
+            if isinstance(inventory,list):
+                registered={row['path']:row for row in inventory}
+                if len(registered)!=len(inventory) or not {'summary.json','beneficiary_scope.csv'}<=registered.keys():
+                    raise ValueError('Incomplete beneficiary manifest')
+                for name,row in registered.items():
+                    path=(root/name).resolve()
+                    if (not path.is_relative_to(root.resolve()) or path.stat().st_size!=row['bytes']
+                            or digest(path)!=row['sha256']):
+                        raise ValueError(f'Changed beneficiary evidence: {name}')
+            else:
+                validate_files(root)
+        elif key!='candidate':validate_files(root)
     read=lambda key:json.loads((roots[key]/'summary.json').read_text())
     arithmetic=read('independent');canonical=read('canonical');census=read('census');reserve=read('reserve')
     if arithmetic['candidate_manifest_sha256']!=digest(roots['candidate']/'manifest.json'):raise ValueError('Changed candidate manifest')
@@ -59,6 +72,12 @@ def run(output,activate,overrides=None,reference_packets=()):
             public.pop('packaged_originals',None)
             public.pop('private_evidence_package',None)
             write(folder/'summary.json',public)
+        elif key=='holder_beneficiaries':
+            public=read(key)
+            public['source_summary_package_label']=public.get('package')
+            public['package']=root.name
+            public['prior_version_recovery']=json.loads((root/'v2_lineage.json').read_text())
+            write(folder/'summary.json',public)
         elif key=='reorganization_holders':
             public=read(key)
             public['source_manifests']={Path(k).name:v for k,v in public['source_manifests'].items()}
@@ -91,6 +110,49 @@ def run(output,activate,overrides=None,reference_packets=()):
     if 'primary_levels' in roots and (roots['primary_levels']/'explicit_reference_price_correction_dependencies.csv').exists():
         copy2(roots['primary_levels']/'explicit_reference_price_correction_dependencies.csv',output/'primary_levels/explicit_reference_price_correction_dependencies.csv')
     extras={}
+    holder_rows=pd.read_csv(roots['entitlements']/'event_decisions.csv')
+    extras['historical_holder_stock_field_counts']=holder_rows.status.value_counts().to_dict()
+    dated=roots['entitlements']/'dated_entitlement_events.csv'
+    if dated.exists():
+        separate=pd.read_csv(dated,dtype={'trade_date':str})
+        if separate.duplicated(['instrument_id','trade_date']).any() or not separate.trade_date.lt('2025-01-01').all():
+            raise ValueError('Invalid separate dated holder event')
+        cols=['instrument_id','trade_date','event_kind','unambiguous_actual_bonus','holder_record_date',
+              'holder_source_article_codes','holder_scope','holder_explicit_gross_cash_receivable_per_share']
+        separate[[c for c in cols if c in separate]].to_csv(output/'entitlements/separate_dated_events.csv',index=False)
+    if 'holder_beneficiaries' in roots:
+        meta=read('holder_beneficiaries')
+        rows=pd.read_csv(roots['holder_beneficiaries']/'beneficiary_scope.csv')
+        if (rows.duplicated(['instrument_id','candidate_trade_date']).any()
+                or len(rows)!=meta['case_count'] or meta['actual_cash_receipt_verified']
+                or meta['price_formula_used_for_share_inference']):
+            raise ValueError('Beneficiary review count, source scope or receipt changed')
+        fields=['instrument_id','candidate_trade_date','company_action_type','action_record_date','ex_date',
+                'share_listing_date','source_effective_date','direct_holder_share_status','direct_beneficiary_scope',
+                'direct_share_count_in_plan_or_registration','event_date_link_status','source_ids',
+                'individual_account_credit_verified','actual_cash_receipt_verified']
+        rows[fields].to_csv(output/'holder_beneficiaries/beneficiary_scope.csv',index=False)
+        extras['historical_reorganization_beneficiary_scopes_reviewed']=len(rows)
+    if 'holder_event_roles' in roots:
+        roles=pd.read_csv(roots['holder_event_roles']/'event_roles.csv')
+        keys=roles[['instrument_id','target']].rename(columns={'target':'trade_date'})
+        cohort=holder_rows[['instrument_id','trade_date']]
+        if keys.duplicated().any() or not pd.MultiIndex.from_frame(keys).isin(pd.MultiIndex.from_frame(cohort)).all():
+            raise ValueError('Event role review outside historical holder cohort')
+        roles[['instrument_id','target','kind','date_sequence','source_ids','account_receipt_proved',
+               'zero_original_allocation_admitted']].to_csv(output/'holder_event_roles/event_roles.csv',index=False)
+    if 'holder_beneficiaries' in roots and 'holder_event_roles' in roots:
+        pending_holders=holder_rows.loc[holder_rows.status.eq('CONFLICTING_OR_MISSING_ACTUAL_HOLDER_TERMS')].copy()
+        identity=['instrument_id','trade_date']
+        roles=pd.read_csv(output/'holder_event_roles/event_roles.csv').rename(columns={'target':'trade_date'})
+        beneficiaries=pd.read_csv(output/'holder_beneficiaries/beneficiary_scope.csv').rename(columns={'candidate_trade_date':'trade_date'})
+        pending_holders=pending_holders.merge(roles[identity+['kind','date_sequence']],on=identity,how='left',validate='1:1')
+        pending_holders=pending_holders.merge(beneficiaries[identity+['direct_holder_share_status','event_date_link_status']],
+            on=identity,how='left',validate='1:1')
+        cols=identity+['kind','date_sequence','direct_holder_share_status','event_date_link_status',
+            'holder_explicit_gross_cash_receivable_per_share','holder_prior_dated_share_allocation_json','resumption_link_type']
+        pending_holders[cols].to_csv(output/'entitlements/open_stock_fields.csv',index=False)
+        extras['open_stock_field_cases_with_source_context']=int(pending_holders[cols[2:]].notna().any(axis=1).sum())
     if 'reorganization_holders' in roots:
         meta=read('reorganization_holders')
         if (meta['strategy_test_state']!='SEALED' or meta['factor_or_label_columns_decoded']
@@ -307,7 +369,7 @@ def run(output,activate,overrides=None,reference_packets=()):
             reference_packets=[recipe_entry(p) for p in reference_packets]))
     write(output/'manifest.json',dict(bundle_schema_version=summary['bundle_schema_version'],source_manifests={key:digest(root/'manifest.json') for key,root in roots.items()},
         historical_reference_packet_manifests={p.name:digest(p/'manifest.json') for p in reference_packets},
-        source_code_sha256=digest(Path(__file__)),files={str(p.relative_to(output)):digest(p) for p in output.rglob('*') if p.is_file()}))
+        source_code_sha256=digest(Path(__file__)),files={str(p.relative_to(output)):digest(p) for p in sorted(output.rglob('*')) if p.is_file()}))
     if activate:
         path=ENHANCEMENT/'config/research-stage.json';stage=json.loads(path.read_text())
         if stage['test_access_authorized'] or not stage['test_data_remain_sealed']:raise ValueError('Strategy test gate changed')
@@ -319,7 +381,7 @@ def run(output,activate,overrides=None,reference_packets=()):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--activate',action='store_true')
-    names=['candidate','canonical','independent','status','census','actions','distributions','pricing','volume-format','reviewed-actual','entitlements','share-ratios','primary-levels','nonordinary-pricing','rights-pricing','official-status-dates','official-name-changes','named-ohlc','reference-windows','rights-listing','gap-membership','reorganization-holders','holder-registration','prior-bar-review']
+    names=['candidate','canonical','independent','status','census','actions','distributions','pricing','volume-format','reviewed-actual','entitlements','share-ratios','primary-levels','nonordinary-pricing','rights-pricing','official-status-dates','official-name-changes','named-ohlc','reference-windows','rights-listing','gap-membership','reorganization-holders','holder-registration','prior-bar-review','holder-event-roles','holder-beneficiaries']
     for name in names:p.add_argument('--'+name,type=Path)
     p.add_argument('--historical-reference-packet',type=Path,action='append',default=[])
     p.add_argument('--from-recipe',type=Path)

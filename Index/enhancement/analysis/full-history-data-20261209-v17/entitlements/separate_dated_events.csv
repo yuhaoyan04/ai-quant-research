@@ -1,0 +1,2 @@
+instrument_id,trade_date,event_kind,unambiguous_actual_bonus,holder_record_date,holder_source_article_codes,holder_scope,holder_explicit_gross_cash_receivable_per_share
+sh.600401,2014-06-12,distribution_entitlement_ex_date,0.16,2014-06-11,CNI64106807,Eligible registered holders excluding 20 original Huarun holders; eligible base 287877283 shares,0

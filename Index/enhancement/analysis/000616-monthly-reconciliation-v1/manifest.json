@@ -1,0 +1,9 @@
+{
+  "algorithm": "SHA-256",
+  "package": "000616-monthly-reconciliation-v1",
+  "files": {
+    "README.md": "8dadd99162337881c513549aa2cb7038e104dbda39290b8c19025ff74423460d",
+    "reconcile.py": "1e5d8741b753b9550ef643e41cfcad3c878025c840a407c15dcada95bb1da96a",
+    "reconciliation.json": "8ffe3aa96c8db802ee4805e298fb3ddf4f52b7befb12975e875459305c1ca983"
+  }
+}

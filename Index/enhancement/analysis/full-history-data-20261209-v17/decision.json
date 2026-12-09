@@ -1,0 +1,23 @@
+{
+  "scope": "complete_local_historical_stock_inputs",
+  "checks": {
+    "historical_arithmetic": true,
+    "all_required_connections_proved": true,
+    "all_internal_sessions_explained": true,
+    "all_local_source_securities_present": true,
+    "historical_risk_warning_status": true,
+    "reserved_market_quality": false,
+    "independent_stock_status_census": true,
+    "historical_bar_sources_reconciled": false
+  },
+  "complete_global_history_sealed": false,
+  "pre2025_history_complete": false,
+  "reserved_metadata_passed": false,
+  "blocked_by": [
+    "reserved_market_quality",
+    "historical_bar_sources_reconciled"
+  ],
+  "final_strategy_test_access_authorized": false,
+  "test_data_remain_sealed": true,
+  "formal_trading_admission": false
+}

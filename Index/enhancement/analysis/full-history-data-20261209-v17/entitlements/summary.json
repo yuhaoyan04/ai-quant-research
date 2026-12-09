@@ -1,0 +1,80 @@
+{
+  "events": 189,
+  "changed_keys": [
+    [
+      "sh.600691",
+      "2015-07-09"
+    ],
+    [
+      "sz.000536",
+      "2014-09-25"
+    ],
+    [
+      "sh.600755",
+      "2006-07-10"
+    ],
+    [
+      "sz.000887",
+      "2007-03-30"
+    ],
+    [
+      "sh.601088",
+      "2017-09-01"
+    ],
+    [
+      "sh.600094",
+      "2011-10-11"
+    ],
+    [
+      "sz.000156",
+      "2012-10-19"
+    ],
+    [
+      "sz.000722",
+      "2012-06-15"
+    ],
+    [
+      "sz.000981",
+      "2011-08-26"
+    ],
+    [
+      "sz.000616",
+      "2007-11-14"
+    ],
+    [
+      "sz.000898",
+      "2007-10-18"
+    ],
+    [
+      "sz.000982",
+      "2012-09-05"
+    ],
+    [
+      "sz.002312",
+      "2014-10-23"
+    ]
+  ],
+  "direct_stock_cases": 3,
+  "base_version": "actual-holder-thirteen-event-overlay-20261209-v1",
+  "base_manifest_sha256": "c42795c97850fdba7d8aa3bc598d1482004aa770199f7925375d47611053b14e",
+  "source_manifest_sha256": "0ece93fb281c325623285d125b5cd3eeccad555c7debec1aa890e7cf184284c4",
+  "current_event_status_counts": {
+    "UNAMBIGUOUS_FLOATING_SHARE_RATIO": 129,
+    "CONFLICTING_OR_MISSING_ACTUAL_HOLDER_TERMS": 30,
+    "EXPLICIT_NO_ORIGINAL_HOLDER_STOCK_ALLOCATION": 30
+  },
+  "physical_account_admission": false,
+  "full_historical_wealth_certified": false,
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_test_state": "SEALED",
+  "reorganization_packet": "reorganization-holder-beneficiary-scope-20261209-v3",
+  "reorganization_packet_manifest_sha256": "3024166fda9195cf707689ca409841f03373a9752f0dfc20ec5edd986d1e3da9",
+  "reorganization_rows_matched": 15,
+  "reorganization_rows_unmatched": 0,
+  "reorganization_scope_only_rows": 14,
+  "reorganization_universal_zero_current_status_updates": 1,
+  "actual_cash_receipt_verified": false,
+  "individual_account_credit_verified": false,
+  "holder_ratio_fields_inferred_or_overwritten": false
+}

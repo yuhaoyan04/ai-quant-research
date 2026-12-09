@@ -1,0 +1,85 @@
+{
+  "schema": "historical_quote_conflict_receipt/v1",
+  "public_summary_only": true,
+  "security": "sz.000616",
+  "name_on_date": "亿城股份",
+  "trade_date": "2007-11-09",
+  "status": "UNRESOLVED_PREDECESSOR_BAR_CONFLICT",
+  "reported_records": [
+    {
+      "source": "Sina compressed history / candidate projection",
+      "ohlc_cny": [
+        20.32,
+        20.5,
+        20.32,
+        20.41
+      ],
+      "volume_shares": 19600,
+      "amount_cny": 399607,
+      "interpretation": "vendor historical record; not independently established as final valid exchange executions",
+      "url": "https://finance.sina.com.cn/realstock/company/sz000616/hisdata_klc2/klc_kl.js",
+      "sha256": "c10f58165fa78491222fc7107c57f7dccbe84dfdd79094174abe5e9daaf6b734"
+    },
+    {
+      "source": "SZSE historical archive",
+      "ohlc_cny": [
+        20.31,
+        20.31,
+        20.31,
+        20.31
+      ],
+      "change_pct": 0.0,
+      "volume": "0.00万股",
+      "amount": "0.00万元",
+      "precision_note": "reported precision; not an exact zero-share assertion",
+      "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1815_stock&TABKEY=tab1&txtDMorJC=000616&txtBeginDate=2007-11-09&txtEndDate=2007-11-09",
+      "sha256": "df701e556a7aa563b11a11a5a0000c793cac9694633c08d8ae9578d23bbb6829"
+    },
+    {
+      "source": "China Securities Journal B12, next-day daily table",
+      "close_cny": 0.0,
+      "change_pct": 0.0,
+      "volume_printed": 0,
+      "interpretation": "displayed daily table values; not transaction-level evidence",
+      "url": "https://epaper.cs.com.cn/zgzqb/images/2007-11/10/B12/ZQBB0121110C.pdf",
+      "sha256": "21e36d6c1c0a31d26dd6eac95551b3cb64c3a74169cd26bedfff7c682252eed2"
+    },
+    {
+      "source": "Contemporaneous issuer-delay news report",
+      "reported_orders": [
+        {
+          "side": "sell",
+          "lots": 54,
+          "price_cny": 20.32
+        },
+        {
+          "side": "buy",
+          "lots": 142,
+          "price_cny": 20.35
+        }
+      ],
+      "interpretation": "orders reported; does not establish execution, cancellation, or clearing status",
+      "url": "https://business.sohu.com/20071109/n253159719.shtml",
+      "sha256": "ad0800607aaa0bc0f45be02dc19a66e8c8eaba68ba0696d53dd224abcb916470"
+    },
+    {
+      "source": "Issuer notice via CNINFO",
+      "finding": "issuer acknowledged delayed suspension; no exact fill/cancel/correction details in notice",
+      "url": "https://static.cninfo.com.cn/finalpage/2007-11-09/35207628.PDF",
+      "sha256": "110a479716736ed8d51bbe949c048d680c9600f60078c5a5b6dcf1410fed4613"
+    }
+  ],
+  "regulatory_and_court_search": {
+    "searched_on": "2026-12-09",
+    "queries": "Search-engine queries across SZSE, CSRC, CNINFO, China Judgments Online, and general web for code/name plus 2007-11-09, suspension delay, 20.32/20.35, orders, execution, penalty, investor compensation, and litigation terms.",
+    "result": "No located exchange/CSRC disciplinary decision or civil judgment directly determining that the two reported orders were finally executed, cancelled/voided, or backdated/corrected.",
+    "limitation": "This is a bounded public-web search, not proof that no such non-indexed or unpublicized record exists.",
+    "reference_urls": [
+      "https://www.szse.cn/",
+      "https://www.csrc.gov.cn/",
+      "https://wenshu.court.gov.cn/",
+      "https://business.sohu.com/20071109/n253159719.shtml"
+    ]
+  },
+  "conclusion": "Do not resolve the quote conflict or infer exact zero executed shares from rounded archive units. Available evidence establishes delayed suspension and conflicting daily records, but not final trade validity/cancellation."
+}

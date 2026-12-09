@@ -1,0 +1,242 @@
+{
+  "roots": {
+    "candidate": {
+      "directory": "full-history-candidate-20261209-v21",
+      "manifest_sha256": "a8c00ffe7a094405ba740642dd2f8a33a928361bd25ad589cdd6adafc83ab711"
+    },
+    "canonical": {
+      "directory": "independent-full-history-candidate-audit-20261209-v12/canonical_originals",
+      "manifest_sha256": "bead5159a6c090bd6a95afc3541baf6694f997eceef6f99961af01c239921aef"
+    },
+    "independent": {
+      "directory": "independent-full-history-candidate-audit-20261209-v12",
+      "manifest_sha256": "d914e5069e386f45055dfbbd2006ddf0d7be47befa284a24302764f86cb821f7"
+    },
+    "status": {
+      "directory": "combined-historical-status-certificates-20261208-v1",
+      "manifest_sha256": "3d93d8f2a9d92a2b75cd37817ee8c098e9a551517514a0e1bd35441e1a099e8e"
+    },
+    "census": {
+      "directory": "independent-census-status-audit-20261209-v30",
+      "manifest_sha256": "1e3bd930468adfe067cb7e846a4b4075862b27bfe501da7c73241977d7cc901e"
+    },
+    "reserve": {
+      "directory": "isolated-reserved-market-independent-audit-20261208-v1",
+      "manifest_sha256": "4ac7e3415be3d249fbc43547ea086fc75e241d64e5646833840dcf9621010788"
+    },
+    "halts": {
+      "directory": "isolated-reserved-halt-audit-20261208-v2",
+      "manifest_sha256": "7be982be444c7f9aea6d4e8a0ddb77115d03b4ad6479e029cfecb624639d1e31"
+    },
+    "calendar": {
+      "directory": "isolated-independent-calendar-audit-20261208-v2",
+      "manifest_sha256": "93d5943c976ba84f021f62db149e36fa7618f9c23ed56b6916e2189ab0843cdf"
+    },
+    "actions": {
+      "directory": "isolated-action-connections-20261208-v2",
+      "manifest_sha256": "ffa6476474ed486735c0e71b57173e2955e8e2dd11f7d0e72ef10dd2aadd3d6b"
+    },
+    "entitlements": {
+      "directory": "actual-holder-reorganization-beneficiary-overlay-schema-20261209-v1",
+      "manifest_sha256": "4a2cc92731f935f24d2b3d20aad9b5ef909f5237050ffd980d90dea37e67cd01"
+    },
+    "distributions": {
+      "directory": "primary-adjudicated-distribution-fields-20261208-v3",
+      "manifest_sha256": "d5cd54674a9c78c484255c3b75b44b1a0e56bbd939e324a0ed91b0f526fe2cbc"
+    },
+    "pricing": {
+      "directory": "issuer-pricing-clause-audit-20261208-v13",
+      "manifest_sha256": "ca4160d4b099280b95e2c300636d531f6e7a6dbf28762127f76cabb3d5e0191c"
+    },
+    "volume_format": {
+      "directory": "isolated-volume-quantization-audit-20261208-v1",
+      "manifest_sha256": "5d4efe33fd8312d63500e4ffd7f6bd50135040548631c6a89b6816e3bd04f147"
+    },
+    "reviewed_actual": {
+      "directory": "combined-primary-distribution-fields-20261208-v2",
+      "manifest_sha256": "76e259b36f6f5c379f7771330ba4b7d29b12b1e42e0ec0c5d003b7efac342a7b"
+    },
+    "share_ratios": {
+      "directory": "official-dated-registration-ratio-audit-20261209-v3",
+      "manifest_sha256": "20ec5b1c4ddc3f1d12c46d1cba9a40df17c965d1144cedacce43e526ab6280eb"
+    },
+    "primary_levels": {
+      "directory": "unfiltered-primary-reference-levels-20261208-v8",
+      "manifest_sha256": "53e0a78359c337dde5a50ddc7e04042e7546ba49bf589c06f8f94cd4c4df3ff3"
+    },
+    "nonordinary_pricing": {
+      "directory": "nonordinary-published-reference-audit-20261208-v2",
+      "manifest_sha256": "fd3b07509377a2ff32e72347c2d527047ba4cba66244f7076ef59e518a7357aa"
+    },
+    "rights_pricing": {
+      "directory": "rights-issue-source-packet-20261208-v1",
+      "manifest_sha256": "9770f822527e8d20bfdf92d7a6ffbd510c5d01780c53ac0a78fc18077d1f0db8"
+    },
+    "official_status_dates": {
+      "directory": "complete-source-status-date-evidence-20261208-v2",
+      "manifest_sha256": "9ae4cd59242565d48b188495aef15bcdc2ec233072c0bb5aec825bb566449210"
+    },
+    "official_name_changes": {
+      "directory": "official-st-name-changes-20261208-v1",
+      "manifest_sha256": "d11c15b7661836608af88cc8059663388190cf471a5102dce323513e50617bdd"
+    },
+    "named_ohlc": {
+      "directory": "sina-raw-ohlc-independent-audit-20261208-v1",
+      "manifest_sha256": "5659d6bbb312197afe48a635fc421fa3618770888b432625f231ace86cc2f7d0"
+    },
+    "reference_windows": {
+      "directory": "bound-reference-window-recheck-20261208-v2",
+      "manifest_sha256": "67ab0bf6a303954b6de9890c8f4391b09b4c919d7e7575ee9a3135a76221164b"
+    },
+    "rights_listing": {
+      "directory": "rights-listing-followup-20261209-v1",
+      "manifest_sha256": "0591c06863c4d49ee8aac1ba412f304aa3697acdfabab96c2ec68d7bf33d96d8"
+    },
+    "gap_membership": {
+      "directory": "remaining-gap-csi1000-month-end-coverage-20261209-v2",
+      "manifest_sha256": "875b9dd313db491dbb8422be9819fa7628c7ce9c8ea1e07072f425caeebeacf3"
+    },
+    "reorganization_holders": {
+      "directory": "reorganization-holder-allocation-audit-20261209-v3",
+      "manifest_sha256": "e17627dc5b8d38e48df5f5a7ea539efa380a17f2cf7851456fabbd8523e31e08"
+    },
+    "holder_registration": {
+      "directory": "reorganization-holder-registration-20261209-v1",
+      "manifest_sha256": "496e605db5e99f396af011a63668cd8ee99398ca8649aa9b45e0d9a061c6bad8"
+    },
+    "prior_bar_review": {
+      "directory": "pre2025-szse-000616-public-evidence-20261209-v1",
+      "manifest_sha256": "7a0537a2d73b257dff8d7107a62c74c8124f71dbb6a65ee1149d199e5accfaa9"
+    },
+    "holder_event_roles": {
+      "directory": "holder-thirteen-event-roles-20261209-v1",
+      "manifest_sha256": "0ece93fb281c325623285d125b5cd3eeccad555c7debec1aa890e7cf184284c4"
+    },
+    "holder_beneficiaries": {
+      "directory": "reorganization-holder-beneficiary-scope-20261209-v3",
+      "manifest_sha256": "3024166fda9195cf707689ca409841f03373a9752f0dfc20ec5edd986d1e3da9"
+    }
+  },
+  "reference_packets": [
+    {
+      "directory": "pre2025-calendar-reference-certificates-20261208-v2",
+      "manifest_sha256": "372fbc4e5e9796c85cca981de058ec146980abaeb1a94a736534c067cc7b58f1"
+    },
+    {
+      "directory": "pre2025-primary-scalar-reference-certificates-20261208-v2",
+      "manifest_sha256": "a968f8d7c5dd3823a9ecbcea8cb16075480887194d10caa02f754f46e25ad190"
+    },
+    {
+      "directory": "pre2025-sse-reference-certificates-20261208-v2",
+      "manifest_sha256": "283eb328bafeaf9e9dbde134a90aab3f8e8f975616eb8a86c4198957d0e104c7"
+    },
+    {
+      "directory": "pre2025-sse-2008-reference-certificates-20261208-v2",
+      "manifest_sha256": "44402e987ebb4a3d544855563aa40d95169314e0ae07960a131608ff12a6494c"
+    },
+    {
+      "directory": "pre2025-formula-reference-certificates-20261208-v1",
+      "manifest_sha256": "c7495a002357c8d4da9b67195035024acaa30db68b2e720b5991f3438a2ad031"
+    },
+    {
+      "directory": "pre2025-sse-reference-certificates-20261208-v3",
+      "manifest_sha256": "47ae345881e6cda30c8e14233c7f9e1bb35d993983c374b69ca03e7035f71f58"
+    },
+    {
+      "directory": "pre2025-sse-2008-reference-certificates-20261208-v3",
+      "manifest_sha256": "1b5a167e39a522332a9598453462339533fb5b9c0b2a8913d29b14356a082f5f"
+    },
+    {
+      "directory": "pre2025-window-reference-certificates-20261208-v1",
+      "manifest_sha256": "9c4f0b28300eedd58cea4e67d0b48421f332fd5076e6965509352d539032a8db"
+    },
+    {
+      "directory": "pre2025-affine-reference-certificates-20261208-v1",
+      "manifest_sha256": "7b7a954c9eac6773efaa4aa02bb32e34686cb50031351027b718813d6d3a5b58"
+    },
+    {
+      "directory": "pre2025-formula-reference-certificates-20261208-v4",
+      "manifest_sha256": "b9805525fbb24c95a8d160cd399b611ff5b857ef03e61cfcc3e7a7146875fad9"
+    },
+    {
+      "directory": "pre2025-scoped-holder-plan-reference-certificates-20261208-v1",
+      "manifest_sha256": "93c75c64e4e1eda44963dcd7a06693c6301e59083587e672fcb0c64ab8918db4"
+    },
+    {
+      "directory": "pre2025-actual-rights-reference-certificates-20261208-v1",
+      "manifest_sha256": "9433d19a9bc4af31de5c380d9d398bf40fc8f5787fafc7206af656836493cdf3"
+    },
+    {
+      "directory": "pre2025-sse-2008-reference-certificates-20261208-v4",
+      "manifest_sha256": "dabb1c989338556442f20394e5cb4f9c40579b81f7af3d1369946b568aba15ad"
+    },
+    {
+      "directory": "pre2025-window-reference-certificates-20261208-v3",
+      "manifest_sha256": "d979091e74cb91ec1222ea094e02a066c6706a38d3ab1823363452995a1eabb4"
+    },
+    {
+      "directory": "pre2025-window-reference-certificates-20261208-v4",
+      "manifest_sha256": "dee93e8ba36ed00501dc792002761dab7b4b81c8f05b5710de1afaae722a2a7c"
+    },
+    {
+      "directory": "pre2025-window-reference-certificates-20261208-v5",
+      "manifest_sha256": "fa2c987d7a7f3479f8f287d6b3a8f76cb45fa527d7d3fdce1a05edd2b490127e"
+    },
+    {
+      "directory": "pre2025-scoped-holder-plan-reference-certificates-20261208-v2",
+      "manifest_sha256": "f9758899c65277938f10a720ea2d2b55da982f2804fb3e57dd02b0d62ce564d4"
+    },
+    {
+      "directory": "pre2025-scoped-holder-plan-reference-certificates-20261208-v3",
+      "manifest_sha256": "2a6b3de9672068b3ae0b6b1da8f077b59d5fda5e35620611c6ecd4230fd9ab97"
+    },
+    {
+      "directory": "pre2025-scoped-holder-plan-reference-certificates-20261208-v4",
+      "manifest_sha256": "7ea014627cb0dae94797fab59e3e856fa4ff2e4a8b4e20707230acd577d6ae4e"
+    },
+    {
+      "directory": "pre2025-window-reference-certificates-20261208-v6",
+      "manifest_sha256": "249d96de01d3dde0614e04f85007b72847185e481756ee8bd776a835109df804"
+    },
+    {
+      "directory": "pre2025-corrected-rights-reference-certificates-20261208-v1",
+      "manifest_sha256": "d071824342075230408165baaa9504472064229c4d8d5f2af82565881c254f67"
+    },
+    {
+      "directory": "pre2025-formula-reference-certificates-20261208-v5",
+      "manifest_sha256": "da312e43b016a3e1e6be314ca57eabeb2c2b37d8c2f706ac1adf5db67e0c25cf"
+    },
+    {
+      "directory": "pre2025-scoped-holder-plan-reference-certificates-20261208-v6",
+      "manifest_sha256": "103a623f39736b9c4f4e811a80a9e140aa5ebb6350640f640a8da0613ef03b89"
+    },
+    {
+      "directory": "pre2025-virtual-distribution-reference-certificates-20261208-v2",
+      "manifest_sha256": "6c08e103f72997946fc9cca7f06ad8e39c78be6128f92805b96998540e886204"
+    },
+    {
+      "directory": "pre2025-cash-nonadjusting-reform-reference-certificates-20261208-v1",
+      "manifest_sha256": "da9420e53c89b0bd915a2ebb305d4ffdeea8fe9e300662f7e09ec25338cd3acc"
+    },
+    {
+      "directory": "pre2025-szse-archive-reference-certificates-20261209-v3",
+      "manifest_sha256": "b3650b15fd3bfd92412ce6f029384d7bed7ca62d3c977213f7241669880b5a23"
+    },
+    {
+      "directory": "pre2025-sse-newspaper-reference-certificates-20261209-v1",
+      "manifest_sha256": "0361d447c267ab64a674c2d16f12b35ce18259b8ded77f76c84064ad887bb016"
+    },
+    {
+      "directory": "pre2025-sse-bulletin-reprint-reference-certificates-20261209-v1",
+      "manifest_sha256": "2ef2026186750697a1c4bdcd39e5f82c09f214096da9ad1bb2a1abb06fad4f84"
+    },
+    {
+      "directory": "pre2025-stcn-exchange-st-reference-certificates-20261209-v1",
+      "manifest_sha256": "6f94d3dcaefab8cf162b64e75951df57559ee788b65f41dcf18162252888f6b9"
+    },
+    {
+      "directory": "pre2025-sse-daily-archive-reference-certificates-20261209-v1",
+      "manifest_sha256": "62fd55c1de8ef4f254536dd2f8871e02483707f245ebfc96aec4d5dee51d7459"
+    }
+  ]
+}

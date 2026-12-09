@@ -89,6 +89,11 @@ function render(data) {
     ...(full.independent_raw_OHLC_control_fields===undefined?[]:[row("独立原价复查",[full.independent_raw_OHLC_control_connections+"个事件的前序与目标日，共"+full.independent_raw_OHLC_control_fields+"个OHLC字段一致；参考价单独查证"])]),
     ...(full.explicit_reference_event_windows_independently_rechecked===undefined?[]:[row("公告价格日期窗口",[full.explicit_reference_event_windows_independently_rechecked+"个价格点已重新核对；明确除权日与后来的复牌日分别记录"])]),
     ...(full.unresolved_prior_bar_source_conflicts===undefined?[]:[row("前序交易日行情冲突",[full.unresolved_prior_bar_source_conflicts+"条单列待核，保留交易所和行情商原始记录"])]),
+    ...(full.historical_holder_stock_field_counts?[row("原股东获股核验",[
+      full.historical_holder_stock_field_counts.UNAMBIGUOUS_FLOATING_SHARE_RATIO+"个有明确股比，"+
+      full.historical_holder_stock_field_counts.EXPLICIT_NO_ORIGINAL_HOLDER_STOCK_ALLOCATION+"个明确当期无新股，"+
+      full.historical_holder_stock_field_counts.CONFLICTING_OR_MISSING_ACTUAL_HOLDER_TERMS+"个未确定统一股比"
+    ])]:[]),
     row("首日分类",[full.first_observation_flags_corrected.toLocaleString()+"条改为历史起点；首日收益留缺"]),
     row("停牌日历",[full.verified_halt_sessions+"日获原始公告支持；无报价、不可成交；未解释"+full.internal_missing_sessions+"日"]),
     row("历史ST状态",[full.reconstructed_status_rows.toLocaleString()+"行事后重建；独立公告普查仍有"+full.independent_ST_date_or_state_cases_open+"个日期或状态疑点"]),

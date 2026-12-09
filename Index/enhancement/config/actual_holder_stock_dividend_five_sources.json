@@ -1,0 +1,85 @@
+{
+  "sources": [
+    {
+      "instrument_id": "sh.600401",
+      "date": "2014-06-12",
+      "article": "CNI64106807",
+      "url": "https://static.cninfo.com.cn/finalpage/2014-06-06/64106807.PDF",
+      "local_original": "../remaining-cninfo-proofs-20261208-v3/pdf/CNI64106807.pdf",
+      "sha256": "0c0309d409235fbedb1d114cadd6f980fd1d1062de614e87eb73e9ea03cde276",
+      "text_sha256": "89ff7214e050d7fa101ec604c2ccc848bf6ac277c1701b7ef952acfcc37fd4b3",
+      "finding": "Record 2014-06-11; 287,877,283 eligible base excludes 20 original Huarun holders; transfer 1.6/10; total company capital increase 46,060,365; new shares list 2014-06-13; no cash leg stated. June 16 resumption is a separate linked date."
+    },
+    {
+      "instrument_id": "sh.600481",
+      "date": "2015-09-09",
+      "articles": [
+        "CNI1201532349",
+        "CNI1201568348"
+      ],
+      "urls": [
+        "https://static.cninfo.com.cn/finalpage/2015-09-01/1201532349.PDF",
+        "https://static.cninfo.com.cn/finalpage/2015-09-09/1201568348.PDF"
+      ],
+      "local_originals": [
+        "../remaining-cninfo-proofs-20261208-v3/pdf/CNI1201532349.pdf",
+        "../remaining-cninfo-proofs-20261208-v3/pdf/CNI1201568348.pdf"
+      ],
+      "sha256": [
+        "15fcfe17feecb42bc5ff0ba69c133b59d91fd3a9d29e5ea2c3bc69bb2ed847d1",
+        "5b97e2c71fa52cad9dc09aa5131e002a8250b09d794d14b12164951c9d0f3cfc"
+      ],
+      "text_sha256": [
+        "426bfa76b908c33ff6b043b7a69b37e62e01dd36c859980ab698c0da4a7f23c0",
+        "51d471e699492a9147cee97ea20777a87aff3bb1c804684b2168572d59846b46"
+      ],
+      "finding": "All registered holders at record date 2015-09-08: gross cash CNY 0.05/share, bonus 0.2/share and capital-reserve transfer 0.8/share; share listing 2015-09-10. Correction confirms tax presentation; gross contractual amount retained."
+    },
+    {
+      "instrument_id": "sh.600681",
+      "date": "2019-04-25",
+      "article": "CNI1206052177",
+      "url": "https://static.cninfo.com.cn/finalpage/2019-04-19/1206052177.PDF",
+      "local_original": "../remaining-cninfo-proofs-20261208-v3/pdf/CNI1206052177.pdf",
+      "sha256": "0cd19133fa88022548fab2ec5ebdc45650f4f71ea6dfa6555675950e8a00f559",
+      "text_sha256": "058d746c3c6926061ed90846436b360fb26ad9bbde8eabaaa63e9bcf791a1aae",
+      "finding": "Record 2019-04-24; eligible base 1,028,066,293 = 1,031,513,793 total less 3,447,500 repurchased; gross cash CNY 0.5/share and capital-reserve transfer 0.4/share; new shares list 2019-04-26."
+    },
+    {
+      "instrument_id": "sh.603278",
+      "date": "2019-04-16",
+      "article": "AN201904091317439347",
+      "url": "https://pdf.dfcfw.com/pdf/H2_AN201904091317439347_1.pdf",
+      "local_original": "../remaining-action-window-originals-20261208-v3/pdf/AN201904091317439347.pdf",
+      "sha256": "0fabfa279d5573d19ef506d63b753a612bba96f28846a674c2d43b0508a041e8",
+      "text_sha256": "664cb8cc247f6bac23e175297c8ec22cd8e20d1577b09b9cf31fb3d31f5de90f",
+      "finding": "Record 2019-04-15; eligible base 204,819,500 = 208,000,000 total less 3,180,500 repurchased; gross cash CNY 0.11/share and capital-reserve transfer 0.4/share; new shares list 2019-04-17."
+    },
+    {
+      "instrument_id": "sz.002599",
+      "date": "2019-08-02",
+      "article": "SZSE implementation notice, 2019-07-27",
+      "url": "https://disc.static.szse.cn/download/disc/disk02/finalpage/2019-07-27/2669ffa7-5c4f-4eff-b8a4-ced7e53cdde5.PDF",
+      "local_original": "source_hashes/002599-2019-implementation.pdf",
+      "sha256": "2b21d6fbec6d6d1d403baa43673342047d61e83547470458ba3e164f1a9e7123",
+      "finding": "Record 2019-08-01; eligible base 319,868,913 = 324,548,446 total less 4,679,533 treasury shares; capital-reserve transfer 0.7/share; no cash distribution; credited/listed 2019-08-02."
+    }
+  ],
+  "lineage": {
+    "base_directory": "actual-holder-reform-seven-overlay-20261209-v1",
+    "base_manifest_sha256": "f23a3d16bd72d9dd61a005015159fbe85fae9b3857938e08aff15fe00b69aa8c",
+    "input_event_count": 189,
+    "output_event_count": 189,
+    "output_status_counts": {
+      "UNAMBIGUOUS_FLOATING_SHARE_RATIO": 126,
+      "EXPLICIT_NO_ORIGINAL_HOLDER_STOCK_ALLOCATION": 29,
+      "CONFLICTING_OR_MISSING_ACTUAL_HOLDER_TERMS": 34
+    },
+    "modified_existing_rows": 5,
+    "added_entitlement_rows": 1,
+    "strategy_test_state": "SEALED",
+    "added_entitlement_rows_in_event_decisions": 0,
+    "dated_entitlement_events": 1,
+    "source_plan_rows_added": 5
+  }
+}

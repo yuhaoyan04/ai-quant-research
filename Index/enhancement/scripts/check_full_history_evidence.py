@@ -83,6 +83,26 @@ def verify_quality_progress(root,summary):
                 if not staged[field].eq(True).all():raise ValueError('Non-adjusting reform became zero holder entitlement')
             if not (staged.previous_actual_date.lt(staged.source_cash_ex_date)&staged.source_cash_ex_date.lt(staged.trade_date)&staged.supplement_notice_date.lt(staged.source_cash_ex_date)).all():raise ValueError('Cash/reform event chronology changed')
             if staged[['supplement_article','supplement_pdf_sha256','supplement_text_sha256','calendar_fieldbook_manifest_sha256']].isna().any().any():raise ValueError('Cash/reform source bindings missing')
+    if 'historical_holder_stock_field_counts' in summary:
+        holdings=pd.read_csv(root/'entitlements/event_decisions.csv')
+        ratio_receipt=json.loads((root/'share_ratios/summary.json').read_text())
+        root_receipts=json.loads((root/'manifest.json').read_text())['source_manifests']
+        if root_receipts['entitlements'] not in ratio_receipt['source_manifests'].values():
+            raise ValueError('Independent registration-date check refers to another holder ledger')
+        def ratios(status):
+            return holdings.loc[holdings.status.eq(status),'unambiguous_actual_bonus']
+        if (holdings.duplicated(['instrument_id','trade_date']).any()
+                or holdings.status.value_counts().to_dict()!=summary['historical_holder_stock_field_counts']
+                or not ratios('UNAMBIGUOUS_FLOATING_SHARE_RATIO').gt(0).all()
+                or not ratios('EXPLICIT_NO_ORIGINAL_HOLDER_STOCK_ALLOCATION').eq(0).all()
+                or not ratios('CONFLICTING_OR_MISSING_ACTUAL_HOLDER_TERMS').isna().all()):
+            raise ValueError('Historical stock ratios, explicit zeroes and pending fields do not reconcile')
+    if (root/'entitlements/open_stock_fields.csv').exists():
+        open_rows=pd.read_csv(root/'entitlements/open_stock_fields.csv').set_index(['instrument_id','trade_date'])
+        expected=holdings.loc[holdings.status.eq('CONFLICTING_OR_MISSING_ACTUAL_HOLDER_TERMS')].set_index(['instrument_id','trade_date'])
+        if (not open_rows.index.sort_values().equals(expected.index.sort_values())
+                or int(open_rows.notna().any(axis=1).sum())!=summary['open_stock_field_cases_with_source_context']):
+            raise ValueError('Pending shareholder audit keys or documented event contexts changed')
     if (root/'prior_bar_review/summary.json').exists():
         fact=json.loads((root/'prior_bar_review/summary.json').read_text())
         conflicts=pd.read_csv(root/'historical_reference_certificates/unresolved_prior_bars.csv')

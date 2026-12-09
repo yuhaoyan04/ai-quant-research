@@ -1,0 +1,22 @@
+{
+  "instrument_id": "sz.300176",
+  "trade_date": "2026-08-21",
+  "confirmed_listing_date": "2026-09-02",
+  "unrestricted_issued_shares": 144173119,
+  "issuer_confirmation_publication_date": "2026-10-27",
+  "issuer_notice_number": "2026-071",
+  "original_url": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-10-27/f3ba4b41-7194-4e09-822d-fa0c0ec9a0a2.PDF",
+  "original_sha256": "ae1ecfbee66777140b7bf8b8441380add27dc7ca446fc0daa7ff7d8a92b7ae81",
+  "listing_announcement": "AN202608281828642432",
+  "issue_result": "AN202608201828211100",
+  "issuer_document_confirms_actual_listing": true,
+  "holder_subscription_proved": false,
+  "individual_account_credit_date_proved": false,
+  "physical_account_admission": false,
+  "stock_or_portfolio_returns_computed": 0,
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_test_state": "SEALED",
+  "authorization_sha256": "9853aa4d2439643fa7a3edf799e54293f5881f41f415ecfaa38d33a4b0f71ad9",
+  "rights_source_manifest_sha256": "9770f822527e8d20bfdf92d7a6ffbd510c5d01780c53ac0a78fc18077d1f0db8"
+}

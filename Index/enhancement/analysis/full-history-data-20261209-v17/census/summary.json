@@ -1,0 +1,56 @@
+{
+  "scope": "independent_exchange_wide_ST_event_comparison_with_explicit_source_date_roles",
+  "selected_notices": 2582,
+  "original_unadjudicated_event_dates": 2356,
+  "source_date_cases_adjudicated": 11,
+  "explicit_exchange_date_cases_adjudicated": 5,
+  "historical_rule_date_cases_adjudicated": 5,
+  "later_issuer_date_cases_adjudicated": 1,
+  "date_adjudication_is_not_contemporaneous_signal_proof": true,
+  "date_adjudication_helper_sha256": "9397a2af1f602ff07ae7671d4648213f2937031e858a56a2625073a7072e64e7",
+  "contemporaneous_event_dates": 2345,
+  "decisions": {
+    "MATCH": 2345
+  },
+  "unread_or_unverified_documents": 0,
+  "no_effective_event_parsed": 0,
+  "parser_sha256": "cc1052cf9db395e88430b71c02f752bfc4508d9ec699d69280da56947db4324c",
+  "source_code_sha256": "2a2358ac7feaef172d0de961b31b7f8d4180ccbf1ba3c2a9b5f08477233f545f",
+  "supplements_linked_to_exact_dated_implementation_original": 2,
+  "undated_notices_with_later_explicit_issuer_date_evidence": 1,
+  "retrospective_date_links_are_not_contemporaneous_signal_proof": true,
+  "linked_document_fact_state_decisions": {
+    "MATCH": 3
+  },
+  "superseded_interpretations_retained": 1212,
+  "superseded_internal_table_label_interpretations": 1,
+  "cancelled_source_versions_excluded": 7,
+  "non_stock_status_originals_excluded": 35,
+  "non_stock_exclusion_reasons": {
+    "bond_or_third_party_report_not_stock_status_original": 33,
+    "governance_document_not_stock_status_original": 2
+  },
+  "continuing_state_observations": 62,
+  "continuing_state_decisions": {
+    "MATCH": 62
+  },
+  "non_effective_notices_classified": 20,
+  "non_effective_notice_categories": {
+    "FORECAST_WITHOUT_EFFECTIVE_TRANSITION": 8,
+    "EXPLICIT_NO_NEW_WARNING_IMPLEMENTATION": 3,
+    "DISCLOSURE_SUPPLEMENT_WITHOUT_NEW_EFFECTIVE_DATE": 3,
+    "DISCLOSURE_CORRECTION_WITHOUT_NEW_EFFECTIVE_DATE": 2,
+    "REQUEST_PENDING_EXCHANGE_APPROVAL_NOT_EFFECTIVE": 1,
+    "IMPLEMENTATION_CONDITIONAL_ON_FUTURE_RESUMPTION_DATE_NOT_DECLARED": 1,
+    "REGULATORY_WORK_REQUEST_WITHOUT_EFFECTIVE_DATE": 1,
+    "FORECAST_PENDING_ANNUAL_DISCLOSURE_WITHOUT_EFFECTIVE_TRANSITION": 1
+  },
+  "unavailable_originals_crosschecked_with_alternate_issuer_evidence": 1,
+  "authorized_reserved_status_rows_decoded": 2,
+  "authorization_sha256": "9853aa4d2439643fa7a3edf799e54293f5881f41f415ecfaa38d33a4b0f71ad9",
+  "reserved_market_manifest_sha256": "29d4a405b169121dd988f7fcc7f63fb27b1bf3e1b95c7f3dcf70e01f64eaa60a",
+  "candidate_history_sha256": "97fea7654ddbfb06825238436374d2293ad3fa22a5ba53efda184ae1a3d27cc0",
+  "global_status_completeness_certified": false,
+  "new_fits": 0,
+  "new_backtests": 0
+}

@@ -1,0 +1,34 @@
+{
+  "scope": "pre2025_unfiltered_primary_scalar_reference_inventory_only",
+  "connections": 43,
+  "statements": 56,
+  "statuses": {
+    "NO_UNAMBIGUOUS_DATED_SCALAR_LEVEL": 30,
+    "DATED_PRIMARY_LEVEL_AGREES_WITH_NATIVE": 12,
+    "DATED_PRIMARY_LEVEL_DIFFERS_FROM_NATIVE_REQUIRES_REVIEW": 1
+  },
+  "native_equality_not_used_to_select_source_statements": true,
+  "originals_changed": 0,
+  "automatic_reference_overrides": 0,
+  "actual_holder_entitlements_not_inferred_from_price": true,
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_test_state": "SEALED",
+  "explicit_price_correction_dependencies": 1,
+  "source_manifests": {
+    "Index/enhancement/data/independent-full-history-candidate-audit-20261208-v5/canonical_originals": "40745bb3fec3d7481701c5061e560bbe4a4b9b8f4fb37eeb4ce628ab152e84ae",
+    "Index/enhancement/data/remaining-cninfo-proofs-20261208-v3": "e47f8bddc0589d224b042b474d3fdc304d9dc2ad02ad73fa7d24da7b0ba82275",
+    "Index/enhancement/data/remaining-connection-sources-20261208-v1": "cfb2d5fcf1c3a9748934dea86a3b958f8c63f4e52a739a646824764a64701548",
+    "Index/enhancement/data/remaining-text-reextraction-20261208-v1": "98b759212d3b6246c7e72ed9123536ae7d27854639acdb61ad7c7beef93d0dc9",
+    "Index/enhancement/data/recovered-company-action-title-originals-20261208-v1": "a14d4adb4954fdffaf1495d71d6825a28159d28f03070cb1f75da3ce9ef10237",
+    "Index/enhancement/data/recovered-company-action-title-originals-20261208-v2": "7068ff90f4718beb5bc6d15d819d4c82ab5ec9e412e81640eaff53f5ef40ed03"
+  },
+  "source_code_sha256": "e0a30e83d79d37035190613b867e1b8c10858dc33e3b5a5d0d5c204e1de89d25",
+  "action_inventory_sha256": "5461c1a9fbac164ecadb425196ce0b3b198fb588e9c2d108653a50a11e8bfbc6",
+  "source_date_scope": "typed_reference_event_window_between_actual_quotes",
+  "typed_reference_date_parser_sha256": "9024520c10028fb026414de4507f17fb2e1df86edccffff9fee1a81c166a220a",
+  "scalar_parser_sha256": "9c969f25e3249b8ca6483d701fa3aa48515a30773a84c52cf2b3c68e61766231",
+  "effective_date_parser_sha256": "2d91c0cdd31ebb97a0d034ea065ebda8767e1456e111d8b324cee49176f57cc0",
+  "ex_date_parser_sha256": "e46ba29f5bc4a0e9361fd721446397cf8246028ecf3673cd08f9754136d4aa73",
+  "price_tick": "0.01"
+}

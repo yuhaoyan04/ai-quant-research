@@ -52,6 +52,8 @@ def main():
     run([sys.executable, 'enhancement/scripts/check_clean_evidence.py'], cwd=ROOT, check=True, env=env)
     run([sys.executable, 'enhancement/scripts/check_native_development.py'], cwd=ROOT, check=True, env=env)
     run([sys.executable, 'enhancement/scripts/check_full_history_evidence.py'], cwd=ROOT, check=True, env=env)
+    monthly = ROOT/'enhancement/analysis/000616-monthly-reconciliation-v1'
+    run([sys.executable,str(monthly/'reconcile.py'),'--no-source-check','--self-test'],cwd=ROOT,check=True,env=env)
     inputs = [
         "requirements.lock", "PROJECT.md", "TECHNICAL_DESIGN.md", "DATA_ADMISSION.md", "dashboard/evidence.json",
         'RETROSPECTIVE_RESEARCH.md', 'AGENTS.md', 'VALIDATION.md',
@@ -162,6 +164,11 @@ def main():
     inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/full_stage['full_history_evidence_bundle']).rglob('*')) if p.is_file()]
     for folder in ['replication/src/index_build','replication/tests','enhancement/scripts']:
         inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/folder).rglob('*.py'))]
+    inputs += [(monthly/name).relative_to(ROOT).as_posix() for name in
+               ['README.md','manifest.json','reconcile.py','reconciliation.json']]
+    inputs += ['enhancement/config/historical-reorganization-exclusions-20261209.json',
+               'enhancement/config/actual_holder_stock_dividend_five_sources.json',
+               'enhancement/config/actual_holder_stock_dividend_five_overlay.json']
     digests = {}
     for name in inputs:
         with (ROOT / name).open("rb") as file:

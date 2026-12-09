@@ -1,0 +1,26 @@
+{
+  "scope": "pre2025_dated_primary_reference_proxy_only_not_holder_returns",
+  "certified": 2,
+  "statuses": {
+    "EXACT_SOURCE_PLAN_VIRTUAL_PRICING_REFERENCE_CERTIFIED": 2
+  },
+  "original_prices_changed": false,
+  "physical_entitlements_certified": false,
+  "formal_trading_admission": false,
+  "exact_legal_identity_and_plan_bridge_verified": true,
+  "all_pricing_terms_source_bound": true,
+  "declared_virtual_pricing_distinct_from_holder_terms": true,
+  "professional_application_is_not_exchange_approval": true,
+  "candidate_history_sha256": "da52b5e17f323bad6ffd39b845581a6c1ae867776fb06dda15d97c8c71c7cc9a",
+  "inventory_sha256": "5461c1a9fbac164ecadb425196ce0b3b198fb588e9c2d108653a50a11e8bfbc6",
+  "quote_provider": "sina",
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_test_state": "SEALED",
+  "source_manifests": {
+    "Index/enhancement/data/remaining-connection-sources-20261208-v1": "cfb2d5fcf1c3a9748934dea86a3b958f8c63f4e52a739a646824764a64701548",
+    "Index/enhancement/data/recovered-company-action-title-originals-20261208-v3": "a2908bdd8793b7751c4099ce1541e641602d742bcd89eda5e1f1b00d40c1aa52",
+    "Index/enhancement/data/sina-compressed-quote-controls-20261208-v3": "014ede0c01bbb63085e60a880c10b193d5aa09bc872b27234dc4219688b516b1"
+  },
+  "source_code_sha256": "98e557b02e18ecf0b9ebf3bd4806ff4696963f98b400394787a9ab2bf3ec40e7"
+}

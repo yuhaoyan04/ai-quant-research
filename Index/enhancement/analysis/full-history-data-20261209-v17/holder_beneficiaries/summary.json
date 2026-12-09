@@ -1,0 +1,57 @@
+{
+  "package": "reorganization-holder-beneficiary-scope-20261209-v3",
+  "case_count": 15,
+  "cases": {
+    "sh.603007": "2024-12-26",
+    "sz.000564": "2021-12-31",
+    "sh.600518": "2021-12-15",
+    "sh.600145": "2020-06-30",
+    "sh.600179": "2020-12-07",
+    "sh.600381": "2014-09-30",
+    "sh.600423": "2018-12-26",
+    "sh.600556": "2013-02-08",
+    "sh.600715": "2024-12-16",
+    "sh.600728": "2010-06-09",
+    "sh.600817": "2013-02-08",
+    "sz.000525": "2024-12-13",
+    "sz.002021": "2023-12-29",
+    "sz.002323": "2022-01-06",
+    "sz.002506": "2015-08-12"
+  },
+  "source_census_path": "Index/enhancement/data/actual-holder-59-source-census-20261209-v1/event_source_availability.csv",
+  "source_census_sha256": "9780193e72520f5ab1d902ff958a702ca0d1e7f6ace529fe5e610434acd2337d",
+  "full_historical_wealth_certified": false,
+  "individual_account_credit_verified": false,
+  "actual_cash_receipt_verified": false,
+  "price_formula_used_for_share_inference": false,
+  "scope": "explicit issuer-plan/implementation beneficiary scope; distinction between direct holder allocations, administrator/investor/creditor pools, legacy-share transfer, shrink and share reform",
+  "cohort_size": 20,
+  "root_prior_five": [
+    "sh.600601",
+    "sz.002015",
+    "sz.002076",
+    "sz.300278",
+    "sz.300370"
+  ],
+  "this_packet_events": 15,
+  "cohort_inventory_sha256": "9780193e72520f5ab1d902ff958a702ca0d1e7f6ace529fe5e610434acd2337d",
+  "case_categories": "three prior cases plus twelve residual cases; no duplicates with root five",
+  "verified_source_documents": 27,
+  "supplemental_cases_updated": {
+    "sh.600556": "EXPLICIT_ZERO_NEW_SHARES_TO_OLD_HOLDERS; 91,106,240 shares to ordinary creditors; plan completed 2009-10-29",
+    "sz.002506": "EXPLICIT_ZERO_NEW_SHARES_TO_OLD_HOLDERS; 2014-12-19 to administrator; five named investors later allocated 1.44bn; remaining 240m not classified"
+  },
+  "formula_inference_used": false,
+  "individual_account_delivery_proved": false,
+  "supersedes": "reorganization-holder-beneficiary-scope-20261209-v2",
+  "source_summary_package_label": "reorganization-holder-beneficiary-scope-20261209-v2",
+  "prior_version_recovery": {
+    "source_v2_prior_manifest_sha256": "3f17147a1bf583220304326982bad07f754f14790fa351e3211297afb80277f3",
+    "v2_status": "README hash could not be restored byte-for-byte; see v2 restoration note; v3 is the complete corrected successor",
+    "correction_scope": [
+      "sh.600556",
+      "sz.002506"
+    ],
+    "no_v2_overwrite_claim": true
+  }
+}

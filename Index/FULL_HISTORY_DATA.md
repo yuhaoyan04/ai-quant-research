@@ -8,7 +8,7 @@
 
 用户已允许 **2025–2026 年行情的隔离质检**。这部分只读取价量、状态与公司行动；因子、标签、模型和策略收益继续封存。本地最新行情为 **2026-11-25**，不是报告更新日。
 
-[本轮统计](enhancement/analysis/full-history-data-20261209-v15/summary.json) · [逐项门禁](enhancement/analysis/full-history-data-20261209-v15/decision.json) · [未证实参考价清单（现为零行）](enhancement/analysis/full-history-data-20261209-v15/remaining_connections.csv)
+[本轮统计](enhancement/analysis/full-history-data-20261209-v17/summary.json) · [逐项门禁](enhancement/analysis/full-history-data-20261209-v17/decision.json) · [未证实参考价清单（现为零行）](enhancement/analysis/full-history-data-20261209-v17/remaining_connections.csv)
 
 ## 2. 从原始数据到可检查的候选
 
@@ -66,11 +66,11 @@ flowchart LR
 
 总账为 **13,843 条参考价证明 + 80 条真实前序报价连接 + 8 条重复身份归档 + 0 条待核 = 13,931 条**。重复副本仍可逐字段恢复，原始记录没有删除。
 
-**000616 的两天须分开看。** 2007-11-14 的交易所日报有明确前收 20.31 元。11-09 的交易所归档成交量与金额以万为单位、均显示 0.00，另两份行情记录有成交，发行人公告确认停牌发生延迟。行情商记录 19,600 股、399,607 元，当时报导提及的委托也缺少最终成交回报。该日继续列入封板缺口。按深交所月报减去同月其余 21 个交易日，即使每个数字容许一个完整显示单位的舍入误差，当日可计入月报的成交额上界仍只有 3,300 元。由此可以排除 399,607 元全额计入，精确成交量和最终 OHLC 仍缺交易所成交回报。[深交所月报](https://www.szse.cn/www/market/periodical/month/t20071205_535841.html) · [来源对照](enhancement/analysis/full-history-data-20261209-v15/prior_bar_review/summary.json) [深交所历史行情](https://www.szse.cn/market/trend/archive/index.html) · [发行人公告](https://static.cninfo.com.cn/finalpage/2007-11-09/35207628.PDF)
+**000616 的两天须分开看。** 2007-11-14 的交易所日报有明确前收 20.31 元。11-09 的交易所归档成交量与金额以万为单位、均显示 0.00，另两份行情记录有成交，发行人公告确认停牌发生延迟。行情商记录 19,600 股、399,607 元，当时报导提及的委托也缺少最终成交回报。该日继续列入封板缺口。按深交所月报减去同月其余 21 个交易日，即使每个数字容许一个完整显示单位的舍入误差，当日可计入月报的成交额上界仍只有 3,300 元。由此可以排除 399,607 元全额计入，精确成交量和最终 OHLC 仍缺交易所成交回报。[月度界限复算](enhancement/analysis/000616-monthly-reconciliation-v1/README.md) · [深交所月报](https://www.szse.cn/www/market/periodical/month/t20071205_535841.html) · [来源对照](enhancement/analysis/full-history-data-20261209-v17/prior_bar_review/summary.json) [深交所历史行情](https://www.szse.cn/market/trend/archive/index.html) · [发行人公告](https://static.cninfo.com.cn/finalpage/2007-11-09/35207628.PDF)
 
 **发行人文件与交易所行情分别保留。** 600095 在 2006-07-28 的交易所前收为 3.52 元、收盘为 3.19 元，精确跌幅为 9.375%，行情显示跌 9.38%。发行人文件列有 2.93 元，继续作为来源差异留档。600900 和 603278 的交易所前收分别为 12.77 元、12.89 元。[上交所逐日行情原件](https://query.sse.com.cn/security/fund/queryNewAllQuatAbel.do?FUNDID=600095&inMonth=200607&inYear=2006&searchDate=2006-07-28)
 
-证明台账中的 189 条只证明历史报价连接，原始 OHLC、参考价和涨跌幅均未改写。年鉴是事后核验资料，不证明当时下载过文件，也不把表中送股比例直接用作持仓获股。[189 条证明的来源与用途](enhancement/analysis/full-history-data-20261209-v15/historical_reference_certificates/reference_only_certificates.csv)
+证明台账中的 189 条只证明历史报价连接，原始 OHLC、参考价和涨跌幅均未改写。年鉴是事后核验资料，不证明当时下载过文件，也不把表中送股比例直接用作持仓获股。[189 条证明的来源与用途](enhancement/analysis/full-history-data-20261209-v17/historical_reference_certificates/reference_only_certificates.csv)
 
 例如，600466 停牌期间连续两次调整：上交所年鉴记录 2007-01-18 的参考价由 6.28 变为 4.97，01-22 再由 4.97 变为 4.55；01-23 恢复交易时应接第二次调整。红股上市日和股票复牌日分别核验，不要求二者相同。若事件中间缺少证据，仍保持断开。
 
@@ -106,9 +106,11 @@ r_{holder}=\frac{(1+b+u)C+d-uK}{C_{prev}}-1.$$
 
 其中 $b$ 为原股东实际取得的送转股份，$d$ 为每股应收现金，$u$ 为实际认购的配股，$K$ 为认购价。应收股息在除息日计入权益，到账前不作为可花现金。
 
-股改、重整中，全公司新增股本可能给债权人或其他投资人，不能当作原股东获股。在最初 189 个案例中，当前找到 **105 个明确流通股获股比例、21 个明确不向原股东分配新增股份的案例**，另 63 个尚无确定获股字段。以上仍只属于字段证据；现金、到账与其他必要条款没有因此自动通过。曾依据全公司股本比例生成的 87 条候选证明已在落地前撤回。
+股改、重整中，全公司新增股本可能给债权人或其他投资人，不能当作原股东获股。在最初 189 个案例中，当前找到 **129 个明确流通股获股比例、30 个明确不向原股东分配新增股份的案例**，另 30 个未给出统一的当期获股比例。每个待核键的配股、缩股、前序分配或分红字段均可逐项复查。[待核股比与已查明条款](enhancement/analysis/full-history-data-20261209-v17/entitlements/open_stock_fields.csv)。以上仍只属于字段证据；现金、到账与其他必要条款没有因此自动通过。曾依据全公司股本比例生成的 87 条候选证明已在落地前撤回。
 
-再用[中国结算 2006 年年鉴](https://www.chinaclear.cn/old_files/1192763915494.pdf)独立核对早期获股：82 个事件中，62 个比例一致，2 个只能确认在公告显示精度内相容，18 个尚无完整配对。该检查发现了并列条款的解析遗漏：600881 的每 10 股“1.5 股对价 + 6 股转增”应合计 7.5 股；600568 的“3 股转增 + 0.6 股对价”应合计 3.6 股；600075 分列两段的“获付 1 股 + 定向转增 1.8 股”合计 2.8 股。只在同一现行方案、同一受益对象且分项性质明确时相加，备选方案与重复表述不相加。[核对台账](enhancement/analysis/full-history-data-20261209-v15/share_ratios/connection_decisions.csv)
+分配台账以股权登记日的受益对象为准。600867 每 10 股实获 5 股，来自非流通股东支付的 1 股与定向转增的 4 股；方案中的综合对价折算不再计入。000887 则是每 10 股原股缩为 3.2665 股。自愿配股还要知道是否认购、缴款金额与资金到账日，不能从除权参考价推导。[事件日期与用途](enhancement/analysis/full-history-data-20261209-v17/holder_event_roles/event_roles.csv) · [按受益人区分重整方案](enhancement/analysis/full-history-data-20261209-v17/holder_beneficiaries/beneficiary_scope.csv)
+
+再用[中国结算 2006 年年鉴](https://www.chinaclear.cn/old_files/1192763915494.pdf)独立核对早期获股：82 个事件中，77 个比例一致，3 个只能确认在公告显示精度内相容，2 个尚无完整配对。本轮修复了登记日匹配：000667 登记日恰等于旧表中的前一日期，000680 的旧表缺少前一日期。按发行人明示的登记日，两条都与年鉴精确一致。该检查还发现了并列条款的解析遗漏：600881 的每 10 股“1.5 股对价 + 6 股转增”应合计 7.5 股；600568 的“3 股转增 + 0.6 股对价”应合计 3.6 股；600075 分列两段的“获付 1 股 + 定向转增 1.8 股”合计 2.8 股。只在同一现行方案、同一受益对象且分项性质明确时相加，备选方案与重复表述不相加。[核对台账](enhancement/analysis/full-history-data-20261209-v17/share_ratios/connection_decisions.csv)
 
 原公告也可能相互矛盾。例如，600095 的实施公告写参考价 2.93 元，[上交所年鉴](https://www.sse.com.cn/aboutus/publication/yearly/documents/c/10061087/files/5d57e51da9af4c2b946cc14811c6c4c3.pdf)的除净价却为 3.52 元。两份证据均保留，不能因为某个数更接近本地行情就只采纳它；实际获股与报价参考价分别核验。
 
@@ -138,7 +140,7 @@ r_{holder}=\frac{(1+b+u)C+d-uK}{C_{prev}}-1.$$
 - **5 个历史规则与明确停复牌安排。** 例如中南建设同份公告把 2024-04-23 同时写成停牌日和实施日，但具体安排为 04-24 复牌并实施；当年深交所规则要求从复牌日起实施。创业板 2024-04-30 的规则切换另核对了 2023 年报的衔接条款。
 - **1 个后续发行人原件。** 元成股份原公告正文混写 04-29、04-30，后续进展公告明确记载实际为 2024-04-30，与原公告的复牌和执行安排一致；该文件属于发行人证据，不冒称交易所监管决定。
 
-11 个错误日期归并到已存在的实施日后，**2,345 个生效日全部一致；62 个持续 ST 状态也一致，待判读与未决均为零**。原先 2,356 个日期解释和冲突文本仍可追溯。以上是本轮公告普查结果，事后规则解释和后续公告都不证明当时已取得下单凭证。[全部日期证据](enhancement/analysis/full-history-data-20261209-v15/official_status_dates/official_effective_date_adjudications.csv) · [普查统计](enhancement/analysis/full-history-data-20261209-v15/census/summary.json)
+11 个错误日期归并到已存在的实施日后，**2,345 个生效日全部一致；62 个持续 ST 状态也一致，待判读与未决均为零**。原先 2,356 个日期解释和冲突文本仍可追溯。以上是本轮公告普查结果，事后规则解释和后续公告都不证明当时已取得下单凭证。[全部日期证据](enhancement/analysis/full-history-data-20261209-v17/official_status_dates/official_effective_date_adjudications.csv) · [普查统计](enhancement/analysis/full-history-data-20261209-v17/census/summary.json)
 
 另取得 5 条深交所官方简称变更记录，作为更名日期旁证；没有仅靠名称推断行政状态。巨潮一份无法取得的原文件使用同日、同发行人的另一份完整原文核对，下载失败记录保留。2025 年边界事件只核对两行状态字段。
 
@@ -179,7 +181,7 @@ r_{holder}=\frac{(1+b+u)C+d-uK}{C_{prev}}-1.$$
 
 $$P_{ref}=\frac{P_{prev}+Kq_{issuer}}{1+q_{issuer}}.$$
 
-$q_{issuer}$ 为发行结果公告的实际除权比例，不能替代账户自主认购比例 $u$。[深交所公式说明](https://www.szse.cn/www/investor/knowledge/t20181017_555756.html) · [本次配股发行结果](https://pdf.dfcfw.com/pdf/H2_AN202608201828211100_1.pdf) · [重整参考价核对](enhancement/analysis/full-history-data-20261209-v15/nonordinary_pricing/connection_decisions.csv) · [配股核对](enhancement/analysis/full-history-data-20261209-v15/rights_pricing/connection_decisions.csv)
+$q_{issuer}$ 为发行结果公告的实际除权比例，不能替代账户自主认购比例 $u$。[深交所公式说明](https://www.szse.cn/www/investor/knowledge/t20181017_555756.html) · [本次配股发行结果](https://pdf.dfcfw.com/pdf/H2_AN202608201828211100_1.pdf) · [重整参考价核对](enhancement/analysis/full-history-data-20261209-v17/nonordinary_pricing/connection_decisions.csv) · [配股核对](enhancement/analysis/full-history-data-20261209-v17/rights_pricing/connection_decisions.csv)
 
 ## 6. 验收与复现
 

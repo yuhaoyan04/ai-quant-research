@@ -23,6 +23,10 @@ def readcsv(p):
  return rows,fields
 def writecsv(p,rows,fields):
  with p.open('w',encoding='utf-8-sig',newline='') as f:w=csv.DictWriter(f,fieldnames=fields,extrasaction='ignore');w.writeheader();w.writerows(rows)
+def append_missing_fields(fields, additions):
+ # v12 already owns the seven holder cash/scope columns. Re-appending them
+ # creates repeated CSV headers, which later readers mangle as ``.1``.
+ return fields + [name for name in additions if name not in fields]
 def source(article):
  roots=[CONN,CNINFO,LEGACY]
  for root in roots:
@@ -95,8 +99,8 @@ def run(output=OUT,base=BASE):
    prior_term.update(literal)
   else:terms.append(literal)
   audit.append({'instrument_id':c['id'],'trade_date':c['date'],'article':c['article'],'source_text_sha256':textsha,'source_original_sha256':binarysha,'source_text_path':str(textpath.relative_to(ROOT)),'source_original_path':str(binary.relative_to(ROOT)),'holder_scope':c['scope'],'scheme_grammar':c['grammar'],'stock_per_old_share':parsed['stock'],'gross_cash_cny_per_old_share':parsed['cash'],'record_date':c['record'],'ex_date':c['effective'],'share_list_date':c['stock_list'],'official_quote_reference':parsed['quote_reference'],'previous_provider_reference_preserved':prior_term.get('provider_reference','') if prior_term else '','quote_conflict_retained':str(bool(prior_term and prior_term.get('provider_reference') and prior_term.get('provider_reference')!=parsed['quote_reference'])),'reference_quote_is_holder_consideration':'False','source_note':parsed['note'],'secondary_sources_json':json.dumps(second,ensure_ascii=False)})
- ef+=['holder_explicit_gross_cash_receivable_per_share','holder_cash_currency','holder_cash_status','holder_cash_payment_date','holder_scope','holder_scheme_grammar','holder_dates_scope','holder_other_consideration_shares_per_10','issuer_official_reference_price_separate_from_holder_entitlement']
- tf+=['source_text_path','source_pdf_path','holder_scope','holder_scheme_grammar','explicit_gross_cash_receivable_per_share','cash_status','source_phrases']
+ ef=append_missing_fields(ef,['holder_explicit_gross_cash_receivable_per_share','holder_cash_currency','holder_cash_status','holder_cash_payment_date','holder_scope','holder_scheme_grammar','holder_dates_scope','holder_other_consideration_shares_per_10','issuer_official_reference_price_separate_from_holder_entitlement'])
+ tf=append_missing_fields(tf,['source_text_path','source_pdf_path','holder_scope','holder_scheme_grammar','explicit_gross_cash_receivable_per_share','cash_status','source_phrases'])
  output.mkdir(parents=True)
  writecsv(output/'event_decisions.csv',events,ef);writecsv(output/'literal_actual_holder_terms.csv',terms,tf)
  writecsv(output/'source_plan_terms.csv',audit,list(audit[0]))

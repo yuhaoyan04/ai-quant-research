@@ -1,0 +1,647 @@
+{
+  "schema": "monthly_daily_turnover_reconciliation/v1",
+  "instrument_id": "sz.000616",
+  "month": "2007-11",
+  "target_date": "2007-11-09",
+  "source_scope": "SZSE monthly securities statistics and daily historical archive, plus separately identified Sina historical projection. This file contains derived scalar data only; it contains no copied source pages or documents.",
+  "monthly_display": {
+    "volume": 88750000,
+    "volume_unit": "shares",
+    "volume_quantum": 10000,
+    "volume_source": {
+      "url": "https://www.szse.cn/market/periodical/documents/P020180328474167053265.html",
+      "sha256": "b84ca077ab2959e73b86814b179876e267541aebf9d2883fa8c77dfe141b493e",
+      "display": "8,875 (万股)",
+      "source_file": "P020180328474167053265.html"
+    },
+    "amount": 1766644700,
+    "amount_unit": "CNY",
+    "amount_quantum": 100,
+    "amount_source": {
+      "url": "https://www.szse.cn/market/periodical/documents/P020180328474159766786.html",
+      "sha256": "1b1b4ef110f3969f665088693838dfd8b4533972893fb4e4510ba9dfb98341be",
+      "display": "176,664.47 (万元)",
+      "source_file": "P020180328474159766786.html"
+    }
+  },
+  "daily_rows": [
+    {
+      "date": "2007-11-01",
+      "exchange_display": {
+        "volume": 11628100,
+        "amount": 256703500,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "volume_quantum": 100,
+        "amount_quantum": 100,
+        "source": {
+          "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1815_stock&TABKEY=tab1&txtDMorJC=000616&txtBeginDate=2007-11-01&txtEndDate=2007-11-01",
+          "sha256": "56e1d4eb207a3fec5023981b6d9ebb58e2693bcdc224a38b4a952f2ee7afb488"
+        }
+      },
+      "sina_projection": {
+        "volume": 11628182,
+        "amount": 256703547,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "source": {
+          "url": "https://finance.sina.com.cn/realstock/company/sz000616/hisdata_klc2/klc_kl.js",
+          "sha256": "a3d031cc1a21fd162af0dbe4da18a47c3024909e6cdbeed36a28bf8298fc77d0"
+        },
+        "projection_artifact_sha256": "cabf7ea8c1e28097b9dfb251acbb5a4bd523c3834b4ab52c1a23e13ed5df1179"
+      }
+    },
+    {
+      "date": "2007-11-02",
+      "exchange_display": {
+        "volume": 5479500,
+        "amount": 118442800,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "volume_quantum": 100,
+        "amount_quantum": 100,
+        "source": {
+          "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1815_stock&TABKEY=tab1&txtDMorJC=000616&txtBeginDate=2007-11-02&txtEndDate=2007-11-02",
+          "sha256": "e677e6a10701311765d2b9c640419b29eafa2f4c77b0cdc06a2149865a062797"
+        }
+      },
+      "sina_projection": {
+        "volume": 5479540,
+        "amount": 118442825,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "source": {
+          "url": "https://finance.sina.com.cn/realstock/company/sz000616/hisdata_klc2/klc_kl.js",
+          "sha256": "a3d031cc1a21fd162af0dbe4da18a47c3024909e6cdbeed36a28bf8298fc77d0"
+        },
+        "projection_artifact_sha256": "cabf7ea8c1e28097b9dfb251acbb5a4bd523c3834b4ab52c1a23e13ed5df1179"
+      }
+    },
+    {
+      "date": "2007-11-05",
+      "exchange_display": {
+        "volume": 4256500,
+        "amount": 86692700,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "volume_quantum": 100,
+        "amount_quantum": 100,
+        "source": {
+          "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1815_stock&TABKEY=tab1&txtDMorJC=000616&txtBeginDate=2007-11-05&txtEndDate=2007-11-05",
+          "sha256": "3c9484b0396401908d1a9c99f34dafa918c255e8e2ba22719f289b573d9dd8bf"
+        }
+      },
+      "sina_projection": {
+        "volume": 4256515,
+        "amount": 86692793,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "source": {
+          "url": "https://finance.sina.com.cn/realstock/company/sz000616/hisdata_klc2/klc_kl.js",
+          "sha256": "a3d031cc1a21fd162af0dbe4da18a47c3024909e6cdbeed36a28bf8298fc77d0"
+        },
+        "projection_artifact_sha256": "cabf7ea8c1e28097b9dfb251acbb5a4bd523c3834b4ab52c1a23e13ed5df1179"
+      }
+    },
+    {
+      "date": "2007-11-06",
+      "exchange_display": {
+        "volume": 2210800,
+        "amount": 44868000,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "volume_quantum": 100,
+        "amount_quantum": 100,
+        "source": {
+          "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1815_stock&TABKEY=tab1&txtDMorJC=000616&txtBeginDate=2007-11-06&txtEndDate=2007-11-06",
+          "sha256": "88076a7133b35268888da3b36cbe57712e393143cc97ec506f0a2167e28b1c9d"
+        }
+      },
+      "sina_projection": {
+        "volume": 2210838,
+        "amount": 44868053,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "source": {
+          "url": "https://finance.sina.com.cn/realstock/company/sz000616/hisdata_klc2/klc_kl.js",
+          "sha256": "a3d031cc1a21fd162af0dbe4da18a47c3024909e6cdbeed36a28bf8298fc77d0"
+        },
+        "projection_artifact_sha256": "cabf7ea8c1e28097b9dfb251acbb5a4bd523c3834b4ab52c1a23e13ed5df1179"
+      }
+    },
+    {
+      "date": "2007-11-07",
+      "exchange_display": {
+        "volume": 5052600,
+        "amount": 106013900,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "volume_quantum": 100,
+        "amount_quantum": 100,
+        "source": {
+          "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1815_stock&TABKEY=tab1&txtDMorJC=000616&txtBeginDate=2007-11-07&txtEndDate=2007-11-07",
+          "sha256": "ad7fbfacbc996a923cbc7ebeeaf2fd7ac450afed630f082bbc380e61a90ad128"
+        }
+      },
+      "sina_projection": {
+        "volume": 5052609,
+        "amount": 106013990,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "source": {
+          "url": "https://finance.sina.com.cn/realstock/company/sz000616/hisdata_klc2/klc_kl.js",
+          "sha256": "a3d031cc1a21fd162af0dbe4da18a47c3024909e6cdbeed36a28bf8298fc77d0"
+        },
+        "projection_artifact_sha256": "cabf7ea8c1e28097b9dfb251acbb5a4bd523c3834b4ab52c1a23e13ed5df1179"
+      }
+    },
+    {
+      "date": "2007-11-08",
+      "exchange_display": {
+        "volume": 5954900,
+        "amount": 123008200,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "volume_quantum": 100,
+        "amount_quantum": 100,
+        "source": {
+          "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1815_stock&TABKEY=tab1&txtDMorJC=000616&txtBeginDate=2007-11-08&txtEndDate=2007-11-08",
+          "sha256": "86f401e27ec3a64947713de8a55cd7c97c25b79aefdc69c378b84838dea153ec"
+        }
+      },
+      "sina_projection": {
+        "volume": 5954930,
+        "amount": 123008247,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "source": {
+          "url": "https://finance.sina.com.cn/realstock/company/sz000616/hisdata_klc2/klc_kl.js",
+          "sha256": "a3d031cc1a21fd162af0dbe4da18a47c3024909e6cdbeed36a28bf8298fc77d0"
+        },
+        "projection_artifact_sha256": "cabf7ea8c1e28097b9dfb251acbb5a4bd523c3834b4ab52c1a23e13ed5df1179"
+      }
+    },
+    {
+      "date": "2007-11-09",
+      "exchange_display": {
+        "volume": 0,
+        "amount": 0,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "volume_quantum": 100,
+        "amount_quantum": 100,
+        "source": {
+          "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1815_stock&TABKEY=tab1&txtDMorJC=000616&txtBeginDate=2007-11-09&txtEndDate=2007-11-09",
+          "sha256": "df701e556a7aa563b11a11a5a0000c793cac9694633c08d8ae9578d23bbb6829"
+        }
+      },
+      "sina_projection": {
+        "volume": 19600,
+        "amount": 399607,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "source": {
+          "url": "https://finance.sina.com.cn/realstock/company/sz000616/hisdata_klc2/klc_kl.js",
+          "sha256": "a3d031cc1a21fd162af0dbe4da18a47c3024909e6cdbeed36a28bf8298fc77d0"
+        },
+        "projection_artifact_sha256": "cabf7ea8c1e28097b9dfb251acbb5a4bd523c3834b4ab52c1a23e13ed5df1179"
+      }
+    },
+    {
+      "date": "2007-11-12",
+      "exchange_display": {
+        "volume": 0,
+        "amount": 0,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "volume_quantum": 100,
+        "amount_quantum": 100,
+        "source": {
+          "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1815_stock&TABKEY=tab1&txtDMorJC=000616&txtBeginDate=2007-11-12&txtEndDate=2007-11-12",
+          "sha256": "d785c3f6c32b171032c1340773335dcaa25eb64b712be19a22124ade24d5ed86"
+        }
+      },
+      "sina_projection": {
+        "volume": null,
+        "amount": null,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "source": {
+          "url": "https://finance.sina.com.cn/realstock/company/sz000616/hisdata_klc2/klc_kl.js",
+          "sha256": "a3d031cc1a21fd162af0dbe4da18a47c3024909e6cdbeed36a28bf8298fc77d0"
+        },
+        "projection_artifact_sha256": "cabf7ea8c1e28097b9dfb251acbb5a4bd523c3834b4ab52c1a23e13ed5df1179"
+      }
+    },
+    {
+      "date": "2007-11-13",
+      "exchange_display": {
+        "volume": 0,
+        "amount": 0,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "volume_quantum": 100,
+        "amount_quantum": 100,
+        "source": {
+          "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1815_stock&TABKEY=tab1&txtDMorJC=000616&txtBeginDate=2007-11-13&txtEndDate=2007-11-13",
+          "sha256": "d6563f787ef29036b67273f6983bbb524d5066bd5e4f16bffc5b4526b92071e1"
+        }
+      },
+      "sina_projection": {
+        "volume": null,
+        "amount": null,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "source": {
+          "url": "https://finance.sina.com.cn/realstock/company/sz000616/hisdata_klc2/klc_kl.js",
+          "sha256": "a3d031cc1a21fd162af0dbe4da18a47c3024909e6cdbeed36a28bf8298fc77d0"
+        },
+        "projection_artifact_sha256": "cabf7ea8c1e28097b9dfb251acbb5a4bd523c3834b4ab52c1a23e13ed5df1179"
+      }
+    },
+    {
+      "date": "2007-11-14",
+      "exchange_display": {
+        "volume": 3727900,
+        "amount": 75163300,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "volume_quantum": 100,
+        "amount_quantum": 100,
+        "source": {
+          "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1815_stock&TABKEY=tab1&txtDMorJC=000616&txtBeginDate=2007-11-14&txtEndDate=2007-11-14",
+          "sha256": "51256d8885f32cd0caa50524c84bff78bf94e5cbc7a324e76ed11dba12e0985d"
+        }
+      },
+      "sina_projection": {
+        "volume": 3727985,
+        "amount": 75163392,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "source": {
+          "url": "https://finance.sina.com.cn/realstock/company/sz000616/hisdata_klc2/klc_kl.js",
+          "sha256": "a3d031cc1a21fd162af0dbe4da18a47c3024909e6cdbeed36a28bf8298fc77d0"
+        },
+        "projection_artifact_sha256": "cabf7ea8c1e28097b9dfb251acbb5a4bd523c3834b4ab52c1a23e13ed5df1179"
+      }
+    },
+    {
+      "date": "2007-11-15",
+      "exchange_display": {
+        "volume": 4596300,
+        "amount": 96096200,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "volume_quantum": 100,
+        "amount_quantum": 100,
+        "source": {
+          "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1815_stock&TABKEY=tab1&txtDMorJC=000616&txtBeginDate=2007-11-15&txtEndDate=2007-11-15",
+          "sha256": "70277c5e9dc01035659385d7a51f539ef1379fc54dca1220650c4b9433699529"
+        }
+      },
+      "sina_projection": {
+        "volume": 4596341,
+        "amount": 96096238,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "source": {
+          "url": "https://finance.sina.com.cn/realstock/company/sz000616/hisdata_klc2/klc_kl.js",
+          "sha256": "a3d031cc1a21fd162af0dbe4da18a47c3024909e6cdbeed36a28bf8298fc77d0"
+        },
+        "projection_artifact_sha256": "cabf7ea8c1e28097b9dfb251acbb5a4bd523c3834b4ab52c1a23e13ed5df1179"
+      }
+    },
+    {
+      "date": "2007-11-16",
+      "exchange_display": {
+        "volume": 2447500,
+        "amount": 50982800,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "volume_quantum": 100,
+        "amount_quantum": 100,
+        "source": {
+          "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1815_stock&TABKEY=tab1&txtDMorJC=000616&txtBeginDate=2007-11-16&txtEndDate=2007-11-16",
+          "sha256": "e6066ee3bf16c1026cc4aa00a5d245e05314f10d9ca7b1bc036addee227069e7"
+        }
+      },
+      "sina_projection": {
+        "volume": 2447569,
+        "amount": 50982851,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "source": {
+          "url": "https://finance.sina.com.cn/realstock/company/sz000616/hisdata_klc2/klc_kl.js",
+          "sha256": "a3d031cc1a21fd162af0dbe4da18a47c3024909e6cdbeed36a28bf8298fc77d0"
+        },
+        "projection_artifact_sha256": "cabf7ea8c1e28097b9dfb251acbb5a4bd523c3834b4ab52c1a23e13ed5df1179"
+      }
+    },
+    {
+      "date": "2007-11-19",
+      "exchange_display": {
+        "volume": 2144200,
+        "amount": 44856100,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "volume_quantum": 100,
+        "amount_quantum": 100,
+        "source": {
+          "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1815_stock&TABKEY=tab1&txtDMorJC=000616&txtBeginDate=2007-11-19&txtEndDate=2007-11-19",
+          "sha256": "7e9a312d53d38d6279c3342cccbcfab91f6dfc890050ab55ece7a0fb4afe4c80"
+        }
+      },
+      "sina_projection": {
+        "volume": 2144221,
+        "amount": 44856160,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "source": {
+          "url": "https://finance.sina.com.cn/realstock/company/sz000616/hisdata_klc2/klc_kl.js",
+          "sha256": "a3d031cc1a21fd162af0dbe4da18a47c3024909e6cdbeed36a28bf8298fc77d0"
+        },
+        "projection_artifact_sha256": "cabf7ea8c1e28097b9dfb251acbb5a4bd523c3834b4ab52c1a23e13ed5df1179"
+      }
+    },
+    {
+      "date": "2007-11-20",
+      "exchange_display": {
+        "volume": 2691700,
+        "amount": 56189600,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "volume_quantum": 100,
+        "amount_quantum": 100,
+        "source": {
+          "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1815_stock&TABKEY=tab1&txtDMorJC=000616&txtBeginDate=2007-11-20&txtEndDate=2007-11-20",
+          "sha256": "16d60d5b0a89d4163d9ac67ba86b387cc7f0909df42520516290c4d5cd31d93a"
+        }
+      },
+      "sina_projection": {
+        "volume": 2691705,
+        "amount": 56189686,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "source": {
+          "url": "https://finance.sina.com.cn/realstock/company/sz000616/hisdata_klc2/klc_kl.js",
+          "sha256": "a3d031cc1a21fd162af0dbe4da18a47c3024909e6cdbeed36a28bf8298fc77d0"
+        },
+        "projection_artifact_sha256": "cabf7ea8c1e28097b9dfb251acbb5a4bd523c3834b4ab52c1a23e13ed5df1179"
+      }
+    },
+    {
+      "date": "2007-11-21",
+      "exchange_display": {
+        "volume": 3479300,
+        "amount": 73699600,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "volume_quantum": 100,
+        "amount_quantum": 100,
+        "source": {
+          "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1815_stock&TABKEY=tab1&txtDMorJC=000616&txtBeginDate=2007-11-21&txtEndDate=2007-11-21",
+          "sha256": "4f5753c32038ec3854a698b7c0cddd5dc422d09c76f12fe6970e40abdeff1a5e"
+        }
+      },
+      "sina_projection": {
+        "volume": 3479321,
+        "amount": 73699630,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "source": {
+          "url": "https://finance.sina.com.cn/realstock/company/sz000616/hisdata_klc2/klc_kl.js",
+          "sha256": "a3d031cc1a21fd162af0dbe4da18a47c3024909e6cdbeed36a28bf8298fc77d0"
+        },
+        "projection_artifact_sha256": "cabf7ea8c1e28097b9dfb251acbb5a4bd523c3834b4ab52c1a23e13ed5df1179"
+      }
+    },
+    {
+      "date": "2007-11-22",
+      "exchange_display": {
+        "volume": 3649500,
+        "amount": 73701900,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "volume_quantum": 100,
+        "amount_quantum": 100,
+        "source": {
+          "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1815_stock&TABKEY=tab1&txtDMorJC=000616&txtBeginDate=2007-11-22&txtEndDate=2007-11-22",
+          "sha256": "aeb23bcad0ffa35445d9a45da4e524475e1056725d921c7020f7bdc81b09049e"
+        }
+      },
+      "sina_projection": {
+        "volume": 3649544,
+        "amount": 73701999,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "source": {
+          "url": "https://finance.sina.com.cn/realstock/company/sz000616/hisdata_klc2/klc_kl.js",
+          "sha256": "a3d031cc1a21fd162af0dbe4da18a47c3024909e6cdbeed36a28bf8298fc77d0"
+        },
+        "projection_artifact_sha256": "cabf7ea8c1e28097b9dfb251acbb5a4bd523c3834b4ab52c1a23e13ed5df1179"
+      }
+    },
+    {
+      "date": "2007-11-23",
+      "exchange_display": {
+        "volume": 6429000,
+        "amount": 120820200,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "volume_quantum": 100,
+        "amount_quantum": 100,
+        "source": {
+          "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1815_stock&TABKEY=tab1&txtDMorJC=000616&txtBeginDate=2007-11-23&txtEndDate=2007-11-23",
+          "sha256": "0934ce367c8ead9cb36ac2c0268ba96b9ea2069d44b5dd1779feace89e39d6a2"
+        }
+      },
+      "sina_projection": {
+        "volume": 6429050,
+        "amount": 120820275,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "source": {
+          "url": "https://finance.sina.com.cn/realstock/company/sz000616/hisdata_klc2/klc_kl.js",
+          "sha256": "a3d031cc1a21fd162af0dbe4da18a47c3024909e6cdbeed36a28bf8298fc77d0"
+        },
+        "projection_artifact_sha256": "cabf7ea8c1e28097b9dfb251acbb5a4bd523c3834b4ab52c1a23e13ed5df1179"
+      }
+    },
+    {
+      "date": "2007-11-26",
+      "exchange_display": {
+        "volume": 6306600,
+        "amount": 115255500,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "volume_quantum": 100,
+        "amount_quantum": 100,
+        "source": {
+          "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1815_stock&TABKEY=tab1&txtDMorJC=000616&txtBeginDate=2007-11-26&txtEndDate=2007-11-26",
+          "sha256": "ab76982f29f3cc219d526dba9e65fee238c07330254ff9add9cedccd34ddeabf"
+        }
+      },
+      "sina_projection": {
+        "volume": 6306606,
+        "amount": 115255552,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "source": {
+          "url": "https://finance.sina.com.cn/realstock/company/sz000616/hisdata_klc2/klc_kl.js",
+          "sha256": "a3d031cc1a21fd162af0dbe4da18a47c3024909e6cdbeed36a28bf8298fc77d0"
+        },
+        "projection_artifact_sha256": "cabf7ea8c1e28097b9dfb251acbb5a4bd523c3834b4ab52c1a23e13ed5df1179"
+      }
+    },
+    {
+      "date": "2007-11-27",
+      "exchange_display": {
+        "volume": 4906600,
+        "amount": 84184800,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "volume_quantum": 100,
+        "amount_quantum": 100,
+        "source": {
+          "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1815_stock&TABKEY=tab1&txtDMorJC=000616&txtBeginDate=2007-11-27&txtEndDate=2007-11-27",
+          "sha256": "65d702b7d929b05ead71365976edb5b50740cd87fba4af88c8e9b17be406f8a7"
+        }
+      },
+      "sina_projection": {
+        "volume": 4906679,
+        "amount": 84184840,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "source": {
+          "url": "https://finance.sina.com.cn/realstock/company/sz000616/hisdata_klc2/klc_kl.js",
+          "sha256": "a3d031cc1a21fd162af0dbe4da18a47c3024909e6cdbeed36a28bf8298fc77d0"
+        },
+        "projection_artifact_sha256": "cabf7ea8c1e28097b9dfb251acbb5a4bd523c3834b4ab52c1a23e13ed5df1179"
+      }
+    },
+    {
+      "date": "2007-11-28",
+      "exchange_display": {
+        "volume": 5379700,
+        "amount": 92338700,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "volume_quantum": 100,
+        "amount_quantum": 100,
+        "source": {
+          "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1815_stock&TABKEY=tab1&txtDMorJC=000616&txtBeginDate=2007-11-28&txtEndDate=2007-11-28",
+          "sha256": "681142f836637b1793f50122685a52185d925ce17b05ac3692bfbaa3f6fce430"
+        }
+      },
+      "sina_projection": {
+        "volume": 5379767,
+        "amount": 92338761,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "source": {
+          "url": "https://finance.sina.com.cn/realstock/company/sz000616/hisdata_klc2/klc_kl.js",
+          "sha256": "a3d031cc1a21fd162af0dbe4da18a47c3024909e6cdbeed36a28bf8298fc77d0"
+        },
+        "projection_artifact_sha256": "cabf7ea8c1e28097b9dfb251acbb5a4bd523c3834b4ab52c1a23e13ed5df1179"
+      }
+    },
+    {
+      "date": "2007-11-29",
+      "exchange_display": {
+        "volume": 4594500,
+        "amount": 80260400,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "volume_quantum": 100,
+        "amount_quantum": 100,
+        "source": {
+          "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1815_stock&TABKEY=tab1&txtDMorJC=000616&txtBeginDate=2007-11-29&txtEndDate=2007-11-29",
+          "sha256": "6f0d756a8ac57e48930d2b35cfee7a572e105b0698d84ff5ad49a162de0f713e"
+        }
+      },
+      "sina_projection": {
+        "volume": 4594575,
+        "amount": 80260413,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "source": {
+          "url": "https://finance.sina.com.cn/realstock/company/sz000616/hisdata_klc2/klc_kl.js",
+          "sha256": "a3d031cc1a21fd162af0dbe4da18a47c3024909e6cdbeed36a28bf8298fc77d0"
+        },
+        "projection_artifact_sha256": "cabf7ea8c1e28097b9dfb251acbb5a4bd523c3834b4ab52c1a23e13ed5df1179"
+      }
+    },
+    {
+      "date": "2007-11-30",
+      "exchange_display": {
+        "volume": 3815000,
+        "amount": 67365400,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "volume_quantum": 100,
+        "amount_quantum": 100,
+        "source": {
+          "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1815_stock&TABKEY=tab1&txtDMorJC=000616&txtBeginDate=2007-11-30&txtEndDate=2007-11-30",
+          "sha256": "77639b56a8dbb2bf3fd1020bc4a6ff5c0a046b6c0ee081322bb4c07794386ff3"
+        }
+      },
+      "sina_projection": {
+        "volume": 3815070,
+        "amount": 67365479,
+        "volume_unit": "shares",
+        "amount_unit": "CNY",
+        "source": {
+          "url": "https://finance.sina.com.cn/realstock/company/sz000616/hisdata_klc2/klc_kl.js",
+          "sha256": "a3d031cc1a21fd162af0dbe4da18a47c3024909e6cdbeed36a28bf8298fc77d0"
+        },
+        "projection_artifact_sha256": "cabf7ea8c1e28097b9dfb251acbb5a4bd523c3834b4ab52c1a23e13ed5df1179"
+      }
+    }
+  ],
+  "assertions": {
+    "daily_rows_in_month": 22,
+    "non_target_rows": 21,
+    "official_non_target_volume_display_sum": 88750200,
+    "official_non_target_amount_display_sum": 1766643600,
+    "target_conservative_volume_bound": [
+      0,
+      11900
+    ],
+    "target_conservative_amount_bound": [
+      0,
+      3300
+    ],
+    "sina_target_volume": 19600,
+    "sina_target_amount": 399607,
+    "sina_claim_within_both_upper_bounds": false,
+    "true_target_volume_status": "unknown",
+    "true_target_amount_status": "unknown",
+    "final_execution_status": "unknown"
+  },
+  "bound_method": {
+    "upper": "monthly_display + monthly_quantum + non_target_row_count*daily_quantum - sum(non_target_daily_displays)",
+    "lower": "max(0, monthly_display - monthly_quantum - non_target_row_count*daily_quantum - sum(non_target_daily_displays))",
+    "note": "Conservative whole-quantum allowance for monthly and each non-target daily rounded display; applies only if monthly and daily report scopes align. Zero printed as 0.00 remains rounded display, not exact zero."
+  },
+  "scope_sources": [
+    {
+      "purpose": "SZSE daily archive totals all trading methods",
+      "url": "https://www.szse.cn/market/trend/archive/index.html",
+      "sha256": "6c0ab6346d3bc06cc0c292a4782eae53f9e1bdc3e03aff892b5b438403eb9414",
+      "source_file": "index.html"
+    },
+    {
+      "purpose": "SZSE trading rule 3.6.8 includes block volume in daily total",
+      "url": "https://www.szse.cn/disclosure/notice/general/t20060515_499577.html",
+      "sha256": "8ac9e917ef0c70a9bacd2769f468bf84584f4c229790c469b47c73cba40cd31e",
+      "source_file": "2006rules.html"
+    },
+    {
+      "purpose": "SZSE per-deal amount table covers all turnover brackets and monthly sum",
+      "url": "https://www.szse.cn/market/periodical/documents/P020180328474159766786.html",
+      "sha256": "1b1b4ef110f3969f665088693838dfd8b4533972893fb4e4510ba9dfb98341be",
+      "source_file": "P020180328474159766786.html"
+    }
+  ],
+  "interpretation": "The Sina target-day quantities exceed conservative residual ceilings and therefore cannot be additional finalized activity consistently included in published monthly totals under aligned scope. Aggregates do not establish exact target-day totals, intraday prints, cancellation, prices, or OHLC. Preserve daily-bar conflict."
+}

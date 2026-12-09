@@ -1,0 +1,33 @@
+{
+  "instrument_id": "sz.000615",
+  "trade_date": "2025-12-29",
+  "record_date": "2025-12-26",
+  "eligible_class_shares": 514168296,
+  "eligible_per_ten_bonus_shares": 1,
+  "eligible_holder_registered_shares": 51416829,
+  "administrator_registered_shares": 973096145,
+  "total_registered_shares": 1024512974,
+  "registration_confirmed_by_issuer_publication": "2025-12-27",
+  "announced_account_credit_date": "2025-12-29",
+  "fractional_share_rule": "largest_remainders_random_ties_until_total_reached",
+  "named_account_delivery_proved": false,
+  "individual_rounding_outcome_proved": false,
+  "formal_trading_admission": false,
+  "new_backtests": 0,
+  "new_fits": 0,
+  "strategy_test_state": "SEALED",
+  "source_documents": {
+    "plan": {
+      "url": "https://static.cninfo.com.cn/finalpage/2025-12-23/1224892490.PDF",
+      "sha256": "08600fa39c3f2cea495c8420df36cf1499d0fa667647279fb25e861fd2f305e9",
+      "notice": "2025-117"
+    },
+    "registration": {
+      "url": "https://static.cninfo.com.cn/finalpage/2025-12-27/1224901146.PDF",
+      "sha256": "a4ce1b7bca71942b85659b3fe337e189a11cbd40df9fee18d785fa4df75a6486",
+      "notice": "2025-124"
+    }
+  },
+  "authorization_sha256": "9853aa4d2439643fa7a3edf799e54293f5881f41f415ecfaa38d33a4b0f71ad9",
+  "allocation_packet_manifest_sha256": "e17627dc5b8d38e48df5f5a7ea539efa380a17f2cf7851456fabbd8523e31e08"
+}

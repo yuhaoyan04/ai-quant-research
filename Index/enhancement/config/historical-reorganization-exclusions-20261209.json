@@ -1,0 +1,57 @@
+[
+  {
+    "instrument_id": "sh.600601",
+    "trade_date": "2022-12-23",
+    "published": "2022-12-22",
+    "article": "AN202212211581276850",
+    "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202212211581276850_1.pdf",
+    "pdf_sha256": "085b5a164305dc445597a2fef073e04f3259b554b03213b5031c14fc1bd3f85d",
+    "text_sha256": "6d5b5f479179cbd60b8c46af1ddb6033a130528869dc8d96dcf158ff682662c7",
+    "allocation_clause": "上述1975402083股转增股份将不向原股东分配全部按照重整计划规定用于引入投资人和清偿债权人",
+    "event_clause": "除权除息日为2022年12月23日"
+  },
+  {
+    "instrument_id": "sz.300370",
+    "trade_date": "2022-12-20",
+    "published": "2022-12-20",
+    "article": "AN202212191581213474",
+    "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202212191581213474_1.pdf",
+    "pdf_sha256": "c971665f1d491060779a5add120192361820f6d1d213cc00fe6412cd697b1f22",
+    "text_sha256": "33c1431943b42624ea585fb7bc5eaaea04a773cf85d217d801d466a2819330dc",
+    "allocation_clause": "上述资本公积金转增的股票620380055股不向原股东分配用于引入投资人和抵偿公司的债务",
+    "event_clause": "股份上市日为2022年12月20日"
+  },
+  {
+    "instrument_id": "sz.002076",
+    "trade_date": "2022-12-21",
+    "published": "2022-12-20",
+    "article": "AN202212191581209637",
+    "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202212191581209637_1.pdf",
+    "pdf_sha256": "01e168895c5cd35713acb7895f5bb1b92aa34dae8eebf2fd1f89fe6969cdfee2",
+    "text_sha256": "8e3f66d0155447aaf9b3df3546bf3ac25dd2202967c8ad8567b0100b86c99ca1",
+    "allocation_clause": "转增的350552922股股票不向原股东进行分配",
+    "event_clause": "股份上市日为2022年12月21日"
+  },
+  {
+    "instrument_id": "sz.002015",
+    "trade_date": "2016-01-11",
+    "published": "2016-01-11",
+    "article": "AN201601100012889552",
+    "source_url": "https://pdf.dfcfw.com/pdf/H2_AN201601100012889552_1.pdf",
+    "pdf_sha256": "a67fe8756258041b298d317c3d5080f4e94f1299fbdd7df36b646c0377325219",
+    "text_sha256": "1b49c98688d7544ea6f8fe1765b58dba0e782831574b70a6c2cff1a00b5bacde",
+    "allocation_clause": "本次霞客环保资本公积金转增股份不再向原股东分配直接划入管理人证券账户",
+    "event_clause": "复牌日(2016年1月11日)"
+  },
+  {
+    "instrument_id": "sz.300278",
+    "trade_date": "2021-12-31",
+    "published": "2021-12-27",
+    "article": "AN202112271537040573",
+    "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202112271537040573_1.pdf",
+    "pdf_sha256": "1bc92395e982b5d00e71724d84975c644450dca66c45539edc5b3ae5580b0a0f",
+    "text_sha256": "7156c7efee768df0d6906438de8055b8373acd7527d44519ac6e81acba24c966",
+    "allocation_clause": "前述转增股份不向原股东分配其中623000000股由重整投资人有条件受让",
+    "event_clause": "转增股份上市日为2021年12月31日"
+  }
+]

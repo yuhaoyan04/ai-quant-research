@@ -1,0 +1,29 @@
+{
+  "scope": "issuer_reorganization_new_share_allocation_and_explicit_old_holder_share_field_only",
+  "events": 17,
+  "old_holder_share_statuses": {
+    "EXPLICIT_ZERO_NEW_SHARES_TO_OLD_HOLDERS": 16,
+    "EXPLICIT_POSITIVE_OLD_HOLDER_ALLOCATION": 1
+  },
+  "investor_plus_creditor_allocation_statuses": {
+    "TOTAL_EQUALS_INVESTOR_PLUS_CREDITOR": 13,
+    "INCOMPLETE_EXPLICIT_ALLOCATION_COUNTS": 3,
+    "AMBIGUOUS_OR_RANGED_ALLOCATION_COUNTS_REVIEW": 1
+  },
+  "full_historical_wealth_certified": false,
+  "actual_cash_receipt_verified": false,
+  "actual_new_shares_registered_to_individual_account_verified": false,
+  "formula_cash_dividend_zero_is_not_receipt_evidence": true,
+  "market_price_or_formula_used_to_infer_holder_shares": false,
+  "factor_or_label_columns_decoded": 0,
+  "stock_or_portfolio_returns_computed": 0,
+  "strategy_test_state": "SEALED",
+  "source_manifests": {
+    "remaining-reorganization-holder-inventory-20261208-v2": "62b8d868dc75ff539427325cb6abf8c446013d91c50b8bb78410af7c1f3f33ae",
+    "primary-adjudicated-distribution-fields-20261208-v3": "d5cd54674a9c78c484255c3b75b44b1a0e56bbd939e324a0ed91b0f526fe2cbc",
+    "additional-distribution-review-originals-20261208-v1": "d6f01b1c8d3037121e6bf7ca1ed436b50699468f8e7bb011280a235f1c0c2ee6",
+    "crossyear-and-resumption-action-originals-20261208-v1": "bb27a0aa1fe8b179274d61dbde79025ad05fded14625a773e3986f60847bb375"
+  },
+  "source_inventory_manifest_sha256": "62b8d868dc75ff539427325cb6abf8c446013d91c50b8bb78410af7c1f3f33ae",
+  "source_code_sha256": "479c35dff4866eed98e38f1ec0749c39d051f3ff35ddb831aa7970407ab69e57"
+}

@@ -1,0 +1,302 @@
+[
+  {
+    "source_packet": "pre2025-calendar-reference-certificates-20261208-v2",
+    "quote_provider": "see_pinned_source_receipts",
+    "reference_scope": "pre2025_reference_proxy_only_not_physical_entitlements",
+    "reference_proof_is_separate_from_raw_OHLC": false,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  },
+  {
+    "source_packet": "pre2025-primary-scalar-reference-certificates-20261208-v2",
+    "quote_provider": "see_pinned_source_receipts",
+    "reference_scope": "pre2025_dated_primary_reference_proxy_only_not_holder_returns",
+    "reference_proof_is_separate_from_raw_OHLC": false,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  },
+  {
+    "source_packet": "pre2025-sse-reference-certificates-20261208-v2",
+    "quote_provider": "see_pinned_source_receipts",
+    "reference_scope": "retrospective_official_quote_reference_only",
+    "reference_proof_is_separate_from_raw_OHLC": false,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  },
+  {
+    "source_packet": "pre2025-sse-2008-reference-certificates-20261208-v2",
+    "quote_provider": "see_pinned_source_receipts",
+    "reference_scope": "retrospective_official_quote_reference_only",
+    "reference_proof_is_separate_from_raw_OHLC": false,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  },
+  {
+    "source_packet": "pre2025-formula-reference-certificates-20261208-v1",
+    "quote_provider": "see_pinned_source_receipts",
+    "reference_scope": "pre2025_dated_primary_reference_proxy_only_not_holder_returns",
+    "reference_proof_is_separate_from_raw_OHLC": false,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  },
+  {
+    "source_packet": "pre2025-sse-reference-certificates-20261208-v3",
+    "quote_provider": "sohu",
+    "reference_scope": "retrospective_official_quote_reference_only",
+    "reference_proof_is_separate_from_raw_OHLC": false,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  },
+  {
+    "source_packet": "pre2025-sse-2008-reference-certificates-20261208-v3",
+    "quote_provider": "sohu",
+    "reference_scope": "retrospective_official_quote_reference_only",
+    "reference_proof_is_separate_from_raw_OHLC": false,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  },
+  {
+    "source_packet": "pre2025-window-reference-certificates-20261208-v1",
+    "quote_provider": "see_pinned_source_receipts",
+    "reference_scope": "pre2025_dated_primary_reference_proxy_only_not_holder_returns",
+    "reference_proof_is_separate_from_raw_OHLC": false,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  },
+  {
+    "source_packet": "pre2025-affine-reference-certificates-20261208-v1",
+    "quote_provider": "see_pinned_source_receipts",
+    "reference_scope": "pre2025_dated_primary_reference_proxy_only_not_holder_returns",
+    "reference_proof_is_separate_from_raw_OHLC": false,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  },
+  {
+    "source_packet": "pre2025-formula-reference-certificates-20261208-v4",
+    "quote_provider": "see_pinned_source_receipts",
+    "reference_scope": "pre2025_dated_primary_reference_proxy_only_not_holder_returns",
+    "reference_proof_is_separate_from_raw_OHLC": false,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  },
+  {
+    "source_packet": "pre2025-scoped-holder-plan-reference-certificates-20261208-v1",
+    "quote_provider": "see_pinned_source_receipts",
+    "reference_scope": "pre2025_dated_primary_reference_proxy_only_not_holder_returns",
+    "reference_proof_is_separate_from_raw_OHLC": false,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  },
+  {
+    "source_packet": "pre2025-actual-rights-reference-certificates-20261208-v1",
+    "quote_provider": "see_pinned_source_receipts",
+    "reference_scope": "pre2025_dated_primary_reference_proxy_only_not_holder_returns",
+    "reference_proof_is_separate_from_raw_OHLC": false,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  },
+  {
+    "source_packet": "pre2025-sse-2008-reference-certificates-20261208-v4",
+    "quote_provider": "sina",
+    "reference_scope": "retrospective_official_quote_reference_only",
+    "reference_proof_is_separate_from_raw_OHLC": true,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  },
+  {
+    "source_packet": "pre2025-window-reference-certificates-20261208-v3",
+    "quote_provider": "sina",
+    "reference_scope": "pre2025_dated_primary_reference_proxy_only_not_holder_returns",
+    "reference_proof_is_separate_from_raw_OHLC": true,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  },
+  {
+    "source_packet": "pre2025-window-reference-certificates-20261208-v4",
+    "quote_provider": "sina",
+    "reference_scope": "pre2025_dated_primary_reference_proxy_only_not_holder_returns",
+    "reference_proof_is_separate_from_raw_OHLC": true,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  },
+  {
+    "source_packet": "pre2025-window-reference-certificates-20261208-v5",
+    "quote_provider": "sina",
+    "reference_scope": "pre2025_dated_primary_reference_proxy_only_not_holder_returns",
+    "reference_proof_is_separate_from_raw_OHLC": true,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  },
+  {
+    "source_packet": "pre2025-scoped-holder-plan-reference-certificates-20261208-v2",
+    "quote_provider": "sina",
+    "reference_scope": "pre2025_dated_primary_reference_proxy_only_not_holder_returns",
+    "reference_proof_is_separate_from_raw_OHLC": true,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  },
+  {
+    "source_packet": "pre2025-scoped-holder-plan-reference-certificates-20261208-v3",
+    "quote_provider": "sina",
+    "reference_scope": "pre2025_dated_primary_reference_proxy_only_not_holder_returns",
+    "reference_proof_is_separate_from_raw_OHLC": true,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  },
+  {
+    "source_packet": "pre2025-scoped-holder-plan-reference-certificates-20261208-v4",
+    "quote_provider": "sina",
+    "reference_scope": "pre2025_dated_primary_reference_proxy_only_not_holder_returns",
+    "reference_proof_is_separate_from_raw_OHLC": true,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  },
+  {
+    "source_packet": "pre2025-window-reference-certificates-20261208-v6",
+    "quote_provider": "sina",
+    "reference_scope": "pre2025_dated_primary_reference_proxy_only_not_holder_returns",
+    "reference_proof_is_separate_from_raw_OHLC": true,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  },
+  {
+    "source_packet": "pre2025-corrected-rights-reference-certificates-20261208-v1",
+    "quote_provider": "sina",
+    "reference_scope": "retrospective_corrected_rights_reference_only",
+    "reference_proof_is_separate_from_raw_OHLC": true,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  },
+  {
+    "source_packet": "pre2025-formula-reference-certificates-20261208-v5",
+    "quote_provider": "sina",
+    "reference_scope": "pre2025_dated_primary_reference_proxy_only_not_holder_returns",
+    "reference_proof_is_separate_from_raw_OHLC": true,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  },
+  {
+    "source_packet": "pre2025-scoped-holder-plan-reference-certificates-20261208-v6",
+    "quote_provider": "sina",
+    "reference_scope": "pre2025_dated_primary_reference_proxy_only_not_holder_returns",
+    "reference_proof_is_separate_from_raw_OHLC": true,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  },
+  {
+    "source_packet": "pre2025-virtual-distribution-reference-certificates-20261208-v2",
+    "quote_provider": "sina",
+    "reference_scope": "pre2025_dated_primary_reference_proxy_only_not_holder_returns",
+    "reference_proof_is_separate_from_raw_OHLC": true,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  },
+  {
+    "source_packet": "pre2025-cash-nonadjusting-reform-reference-certificates-20261208-v1",
+    "quote_provider": "sina",
+    "reference_scope": "pre2025_dated_primary_reference_proxy_only_not_holder_returns",
+    "reference_proof_is_separate_from_raw_OHLC": true,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  },
+  {
+    "source_packet": "pre2025-szse-archive-reference-certificates-20261209-v3",
+    "quote_provider": "sina",
+    "reference_scope": "retrospective_official_quote_reference_only",
+    "reference_proof_is_separate_from_raw_OHLC": true,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  },
+  {
+    "source_packet": "pre2025-sse-newspaper-reference-certificates-20261209-v1",
+    "quote_provider": "sina",
+    "reference_scope": "retrospective_official_quote_reference_only",
+    "reference_proof_is_separate_from_raw_OHLC": true,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  },
+  {
+    "source_packet": "pre2025-sse-bulletin-reprint-reference-certificates-20261209-v1",
+    "quote_provider": "sina",
+    "reference_scope": "retrospective_official_quote_reference_only",
+    "reference_proof_is_separate_from_raw_OHLC": true,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  },
+  {
+    "source_packet": "pre2025-stcn-exchange-st-reference-certificates-20261209-v1",
+    "quote_provider": "sina",
+    "reference_scope": "retrospective_official_quote_reference_only",
+    "reference_proof_is_separate_from_raw_OHLC": true,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  },
+  {
+    "source_packet": "pre2025-sse-daily-archive-reference-certificates-20261209-v1",
+    "quote_provider": "sina",
+    "reference_scope": "retrospective_official_quote_reference_only",
+    "reference_proof_is_separate_from_raw_OHLC": true,
+    "independent_Sina_ex_reference_claimed": false,
+    "independent_Sina_reported_percentage_claimed": false,
+    "physical_entitlements_certified": false,
+    "contemporaneous_download_receipt_proved": false
+  }
+]

@@ -1,0 +1,14 @@
+instrument_id,target,kind,date_sequence,source_ids,account_receipt_proved,zero_original_allocation_admitted
+sh.600691,2015-07-09,capital_reserve_target,2015-07-08;2015-07-09;2015-07-10,CNI1201232007,False,False
+sz.000536,2014-09-25,capital_reserve_target,2014-09-24;2014-09-25;2014-09-25,AN201409180007042299,False,False
+sh.600755,2006-07-10,reform_target_plus_distinct_june_cash,2006-07-06;2006-07-10;2006-07-10,"CNI17654266,CNI17513368",False,False
+sz.000887,2007-03-30,universal_capital_reduction,2007-03-29;2007-03-30,AN201202270004180194,False,False
+sh.601088,2017-09-01,earlier_cash_plus_later_resumption,2017-07-07;2017-07-10;2017-09-01,"AN201708310842866368,AN201707020686722984",False,False
+sh.600094,2011-10-11,prior_ordinary_share_reduction_and_private_issue,2008-12-13;2011-06-20;2011-06-21;2011-10-11,"CNI60010805,CNI59590966,CNI60041016",False,False
+sz.000156,2012-10-19,prior_private_issue_then_resumption,2012-08-29;2012-10-19,"AN201210120005528135,AN201210180005536700",False,False
+sz.000722,2012-06-15,prior_private_issue_then_resumption,2010-12-24;2012-06-15,"AN201206050005275436,AN201206140005288421",False,False
+sz.000981,2011-08-26,prior_reform_and_private_issue_then_resumption,2011-05-27;2011-05-30;2011-08-26,"AN201203020004892299,AN201203020004900414,59475435",False,False
+sz.000616,2007-11-14,paid_priority_plus_public_offer,2007-11-09;2007-11-14,CNI35300155,False,False
+sz.000898,2007-10-18,paid_rights_issue,2007-10-09;2007-10-16;2007-10-18,CNI33772312,False,False
+sz.000982,2012-09-05,paid_rights_issue,2012-08-27;2012-09-03;2012-09-05,AN201209040005483960,False,False
+sz.002312,2014-10-23,paid_rights_issue_corrected_source,2014-10-14;2014-10-21;2014-10-23,"AN201410230007403433,AN201410230007403431,AN201410280007456062",False,False

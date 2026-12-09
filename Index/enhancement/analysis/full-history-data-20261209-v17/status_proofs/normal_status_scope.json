@@ -1,0 +1,32 @@
+{
+  "classification": "retrospectively_reconstructed_normal",
+  "start": "2021-11-15",
+  "end_exclusive": "2025-01-01",
+  "exchange": "bj",
+  "first_warning_effective": "2025-05-06",
+  "original_status_preserved": true,
+  "first_market_event_report_url": "https://www.stcn.com/article/detail/1767484.html",
+  "first_market_event_report_sha256": "abf9d0ff6725866b385849eaea8b741655cbaba6ebd12c261f546cf4e5cbdb8a",
+  "first_market_event_report_published": "2025-05-06",
+  "evidence_grade": "first_hand_financial_press_market_wide_assertion_plus_two_original_issuer_notices",
+  "original_point_in_time_receipt_proved": false,
+  "formal_trading_admission": false,
+  "warning_notices": [
+    {
+      "historical_code": "839680",
+      "effective_date": "2025-05-06",
+      "article_code": "AN202504291664660035",
+      "pdf_url": "https://pdf.dfcfw.com/pdf/H2_AN202504291664660035_1.pdf",
+      "pdf_sha256": "524defb002b63cb093cb5a112797a13a3f0fa9d05fecb70bf6d56400a96a9c6a",
+      "notice_date": "2025-04-29"
+    },
+    {
+      "historical_code": "835305",
+      "effective_date": "2025-05-06",
+      "article_code": "AN202504291664656236",
+      "pdf_url": "https://pdf.dfcfw.com/pdf/H2_AN202504291664656236_1.pdf",
+      "pdf_sha256": "f64a0a5bcceff6c18a63654db91ccc4d5b216f56ff0fc7f6636b6366aeedbc9b",
+      "notice_date": "2025-04-29"
+    }
+  ]
+}
