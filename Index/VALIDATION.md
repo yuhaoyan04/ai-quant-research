@@ -2,7 +2,7 @@
 
 ## 全历史数据门禁
 
-全历史候选已通过独立算术复核，原记录可逐字段恢复。2006–2024 年 88 个、2025–2026 年 199 个内部缺失交易日取得停复牌证明；ST 原始值与重建依据分别保留。2025–2026 年隔离行情质检已经授权，因子、标签和策略收益继续封存。早期参考价已逐条核对。1 个前序交易日行情冲突与公司行动账户权益仍待核验；独立 ST 普查待核已归零；`check_full_history_evidence.py --require-global-seal` 当前应返回 2。[完整数据检查](FULL_HISTORY_DATA.md)
+研究行情版本已通过逐分区源数据对照、估值与成交资格检查。研究验收运行 `check_research_quote_release.py --require-release`，按冻结文件摘要校验。逐户实股审计由 `check_full_history_evidence.py --require-global-seal` 单独报告；全部策略测试继续封存。[规则与剩余事项](FULL_HISTORY_DATA.md)
 
 新候选没有自动替换现有条件输入，旧策略指标不能给新数据放行。完整数据门禁、条件研究门禁与最终策略测试门禁分别核对。
 

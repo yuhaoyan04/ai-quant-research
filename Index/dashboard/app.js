@@ -103,7 +103,8 @@ function render(data) {
     row("公司行动参考价",[full.reserved_connections_explained_by_actual_terms===undefined?"继续核验":full.reserved_connections_explained_by_actual_terms.toLocaleString()+"条实际条款＋"+full.reserved_connections_explained_by_distinct_primary_pricing_terms+"条分派公式＋"+(full.reserved_connections_explained_by_nonordinary_primary_pricing||0)+"条重整／配股参考价可解释；"+full.reserved_reference_connections_still_requiring_review+"条待核，完整账户权益另验"]),
     row("实际分配字段",[full.reviewed_primary_actual_distribution_cases===undefined?"继续核验":full.reviewed_primary_actual_distribution_cases+"件原文核对；余"+full.reserved_actual_field_cases_after_primary_review+"件字段及"+full.reserved_no_action_record_not_zero_proof+"件无常规日历记录待专项核验；完整实股账户未通过"]),
     row("成交量单位",[full.reserved_volume_formats_independently_resolved===undefined?"继续核验":full.reserved_volume_formats_independently_resolved+"组整手舍入格式已核对；保留本地股数，不以舍入量覆盖"]),
-    row("全历史封板",[full.complete_global_history_sealed?"已通过":"未通过；参考价待核"+full.remaining_unknown_connections+"条，ST待核"+full.independent_ST_date_or_state_cases_open+"项，公司行动账户权益另验"]),
+    row("研究行情定稿",[data.full_history.research_release.total_rows.toLocaleString()+" 条，已封板；保留期仅作行情质检"]),
+    row("逐户实股验收",[full.complete_global_history_sealed?"已通过":"未通过；参考价待核"+full.remaining_unknown_connections+"条，ST待核"+full.independent_ST_date_or_state_cases_open+"项，公司行动账户权益另验"]),
     row("最终测试",["继续封存；本轮模型拟合0、策略回测0；新候选未替换旧输入"])]);
 
   function showDevelopment() {

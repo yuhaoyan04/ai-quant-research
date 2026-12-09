@@ -8632,7 +8632,7 @@
         2025,
         2026
       ],
-      "latest_user_constraint": "Audit and close full local historical data before final strategy testing; no candidate promotion or reserved outcome access",
+      "latest_user_constraint": "Freeze full local research quotations under the reference-price proxy and disputed-day no-fill rule; keep reserved strategy testing sealed.",
       "supersedes_active_status_of": "frozen-stability-challenger-20261207.json",
       "old_candidate_protocol_retained_as_history": true,
       "formal_trading_admission": false,
@@ -8665,11 +8665,15 @@
       "legacy_strategy_evidence_manifest_sha256": "2e4d4095f99a750179b215ebbfe0ce439ac224e4e3410c18582cdf7fb2004c75",
       "full_history_evidence_bundle": "enhancement/analysis/full-history-data-20261209-v17",
       "full_history_evidence_sha256": "52ff11b362009e03d5dcdb5d78af601fb126e78dc068ef97e7ac5a3a51b45ed1",
-      "full_history_data_state": "ARITHMETIC_VERIFIED_REPAIRED_CANDIDATE_WITH_OPEN_CONNECTIONS",
+      "full_history_data_state": "SEALED_RETROSPECTIVE_QUOTES_PHYSICAL_ACCOUNT_EVIDENCE_INCOMPLETE",
       "complete_global_history_sealed": false,
       "full_history_candidate_promoted": false,
       "final_test_requires_complete_history": true,
-      "isolated_market_QA_authorized": true
+      "isolated_market_QA_authorized": true,
+      "research_quote_release": {
+        "bundle": "enhancement/analysis/research-quote-release-20261209-v1",
+        "manifest_sha256": "8057495400d695961c8f692108497f84dcd8249c1bfde619096aac4b52af6ef5"
+      }
     },
     "quality": [
       {
@@ -10612,6 +10616,77 @@
     }
   },
   "full_history": {
+    "research_release": {
+      "release_id": "research-quote-release-20261209-v1",
+      "scope": "retrospective_price_and_reference_proxy",
+      "research_quote_release_passed": true,
+      "panel_manifest_sha256": "7c43cd36d250f5c6088d66506a79b79f2353a7e0de4ced197e5afe507d450e32",
+      "independent_audit_sha256": "112fcb62ba6524251c18aa3068707d244e10c48dc7c5b1029915be5d16d7b0fa",
+      "frozen_qa_manifest_sha256": "52ff11b362009e03d5dcdb5d78af601fb126e78dc068ef97e7ac5a3a51b45ed1",
+      "development_ceiling": "2024-12-31",
+      "historical_market_years": [
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "isolated_market_qa_years": [
+        2025,
+        2026
+      ],
+      "first_session": "2006-01-04",
+      "last_session": "2026-11-25",
+      "historical_rows": 13913477,
+      "isolated_market_qa_rows": 2510774,
+      "total_rows": 16424251,
+      "panel_counts": {
+        "rows": 16424251,
+        "observed_trade_rows": 15881716,
+        "eligible_rows": 15881716,
+        "disputed_rows": 1,
+        "disputed_carry_rows": 2,
+        "invalid_trade_ohlc": 0,
+        "invalid_trade_size": 0,
+        "invalid_trade_reference": 98,
+        "first_row_invalid_trade_reference": 98,
+        "active_without_observed_trade": 1,
+        "missing_mark_rows": 0,
+        "missing_st_rows": 0
+      },
+      "quoted_reference_proxy_policy": {
+        "basis": "observed_raw_quote_and_verified_reference_price",
+        "future_research_denominator": "pre_close",
+        "nontrade_valuation": "causal_mark_close",
+        "disputed_predecessor": "no_observation_no_execution_carry_last_verified_mark",
+        "physical_entitlements": "outside_release_scope"
+      },
+      "strategy_inputs_promoted": false,
+      "physical_entitlements_certified": false,
+      "complete_global_history_sealed": false,
+      "formal_trading_admission": false,
+      "test_data_remain_sealed": true,
+      "test_access_authorized": false,
+      "new_backtests": 0,
+      "new_fits": 0,
+      "reserved_factor_or_label_values_decoded": 0,
+      "reserved_stock_or_portfolio_returns_computed": 0,
+      "strategy_outcomes_evaluated": 0
+    },
     "summary": {
       "bundle_schema_version": 5,
       "scope": "full_local_history_data_quality_progress",

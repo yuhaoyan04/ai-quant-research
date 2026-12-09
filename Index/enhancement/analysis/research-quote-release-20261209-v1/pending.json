@@ -1,0 +1,68 @@
+[
+  {
+    "item": "conflicting_predecessor_quote",
+    "count": 1,
+    "unit": "security_date",
+    "security_id": "sz.000616",
+    "date": "2007-11-09",
+    "status": "DISPUTED_RAW_QUOTE_EXCLUDED_MARK_CARRIED",
+    "evidence": "../full-history-data-20261209-v17/historical_reference_certificates/unresolved_prior_bars.csv"
+  },
+  {
+    "item": "historical_holder_stock_terms",
+    "count": 30,
+    "unit": "event_case",
+    "status": "UNRESOLVED_PHYSICAL_ENTITLEMENT",
+    "evidence": "../full-history-data-20261209-v17/entitlements/open_stock_fields.csv"
+  },
+  {
+    "item": "reserved_actual_holder_fields",
+    "count": 6,
+    "unit": "event_case",
+    "status": "UNRESOLVED_PHYSICAL_ENTITLEMENT",
+    "evidence": "../full-history-data-20261209-v17/distributions/actual_field_cases_requiring_review.csv"
+  },
+  {
+    "item": "reserved_absent_action_record",
+    "count": 12,
+    "unit": "connection_case",
+    "status": "ZERO_PHYSICAL_ENTITLEMENT_UNPROVED",
+    "evidence": "../full-history-data-20261209-v17/distributions/summary.json"
+  },
+  {
+    "item": "full_physical_wealth_and_account_delivery",
+    "status": "UNPROVED",
+    "evidence": "../full-history-data-20261209-v17/decision.json"
+  },
+  {
+    "item": "point_in_time_basket_availability_and_membership",
+    "status": "UNPROVED_FOR_FORMAL_ADMISSION",
+    "evidence": "../csi1000-admission-explained-v1/summary.json"
+  },
+  {
+    "item": "reserved_strategy_test",
+    "status": "SEALED",
+    "evidence": "../../config/research-stage.json"
+  },
+  {
+    "item": "first_observed_trade_without_reference",
+    "count": 98,
+    "unit": "security_date",
+    "status": "NO_PROXY_LINK_INFERRED",
+    "evidence": "panel_manifest.json"
+  },
+  {
+    "item": "active_status_without_observed_trade",
+    "count": 1,
+    "unit": "security_date",
+    "status": "NO_MODELED_EXECUTION",
+    "evidence": "panel_manifest.json"
+  },
+  {
+    "item": "missing_valuation_mark",
+    "count": 0,
+    "unit": "security_date",
+    "status": "NO_MARK_INFERRED",
+    "evidence": "panel_manifest.json"
+  }
+]

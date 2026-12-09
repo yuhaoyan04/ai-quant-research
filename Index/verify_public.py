@@ -30,7 +30,9 @@ def main():
     env = {**os.environ, "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"}
     a_share_src = str(ROOT.parent / "A-Share/src")
     env["PYTHONPATH"] = os.pathsep.join(filter(None, (a_share_src, env.get("PYTHONPATH"))))
-    run([sys.executable, "-m", "pytest", "-q"], cwd=ROOT, check=True, env=env)
+    release_tests=["enhancement/tests/test_audit_retrospective_price_panel.py",
+                   "enhancement/tests/test_research_quote_release.py"]
+    run([sys.executable, "-m", "pytest", "-q", "replication/tests", *release_tests], cwd=ROOT, check=True, env=env)
     run([sys.executable, "enhancement/scripts/check_cost_aware_execution.py", "--output", str(synthetic)],
         cwd=ROOT, check=True, env=env)
     pd.testing.assert_frame_equal(pd.read_csv(synthetic), pd.read_csv(SYNTHETIC), rtol=0, atol=1e-7)
@@ -159,11 +161,15 @@ def main():
         'collect_reference_crosschecks','catalog_primary_references','audit_reserved_file_metadata','audit_reserved_keys',
         'collect_rights_result_proofs','merge_history_repairs','finalize_full_history_audit','check_full_history_evidence',
         'audit_native_foundation','reproduce_full_history_data','collect_remaining_history_notices','audit_history_status_proofs')]
+    run([sys.executable, 'enhancement/scripts/check_research_quote_release.py', '--require-release'], cwd=ROOT, check=True, env=env)
     full_stage=json.loads((ROOT/'enhancement/config/research-stage.json').read_text())
+    release_dir=ROOT/full_stage['research_quote_release']['bundle']
+    inputs += [p.relative_to(ROOT).as_posix() for p in sorted(release_dir.glob('*.json'))]
     inputs += ['requirements-sources.lock','enhancement/config/data-source-environment-20261208.json']
     inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/full_stage['full_history_evidence_bundle']).rglob('*')) if p.is_file()]
     for folder in ['replication/src/index_build','replication/tests','enhancement/scripts']:
         inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/folder).rglob('*.py'))]
+    inputs += release_tests
     inputs += [(monthly/name).relative_to(ROOT).as_posix() for name in
                ['README.md','manifest.json','reconcile.py','reconciliation.json']]
     inputs += ['enhancement/config/historical-reorganization-exclusions-20261209.json',

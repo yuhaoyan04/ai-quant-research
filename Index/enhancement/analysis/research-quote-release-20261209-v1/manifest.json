@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "release_id": "research-quote-release-20261209-v1",
+  "frozen_qa_manifest_sha256": "52ff11b362009e03d5dcdb5d78af601fb126e78dc068ef97e7ac5a3a51b45ed1",
+  "files": {
+    "independent_audit.json": "112fcb62ba6524251c18aa3068707d244e10c48dc7c5b1029915be5d16d7b0fa",
+    "panel_manifest.json": "7c43cd36d250f5c6088d66506a79b79f2353a7e0de4ced197e5afe507d450e32",
+    "pending.json": "32c1f30bc98f1ab9636cd35ea1601edd5e523f076a460b1e0005532c50de83c4",
+    "summary.json": "770ee1bfc4bf1cb590473d517315272c6f0e4597bdb96a886c55404a930fc497"
+  }
+}

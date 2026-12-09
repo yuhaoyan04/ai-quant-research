@@ -19,7 +19,7 @@
     2025,
     2026
   ],
-  "latest_user_constraint": "Audit and close full local historical data before final strategy testing; no candidate promotion or reserved outcome access",
+  "latest_user_constraint": "Freeze full local research quotations under the reference-price proxy and disputed-day no-fill rule; keep reserved strategy testing sealed.",
   "supersedes_active_status_of": "frozen-stability-challenger-20261207.json",
   "old_candidate_protocol_retained_as_history": true,
   "formal_trading_admission": false,
@@ -52,9 +52,13 @@
   "legacy_strategy_evidence_manifest_sha256": "2e4d4095f99a750179b215ebbfe0ce439ac224e4e3410c18582cdf7fb2004c75",
   "full_history_evidence_bundle": "enhancement/analysis/full-history-data-20261209-v17",
   "full_history_evidence_sha256": "52ff11b362009e03d5dcdb5d78af601fb126e78dc068ef97e7ac5a3a51b45ed1",
-  "full_history_data_state": "ARITHMETIC_VERIFIED_REPAIRED_CANDIDATE_WITH_OPEN_CONNECTIONS",
+  "full_history_data_state": "SEALED_RETROSPECTIVE_QUOTES_PHYSICAL_ACCOUNT_EVIDENCE_INCOMPLETE",
   "complete_global_history_sealed": false,
   "full_history_candidate_promoted": false,
   "final_test_requires_complete_history": true,
-  "isolated_market_QA_authorized": true
+  "isolated_market_QA_authorized": true,
+  "research_quote_release": {
+    "bundle": "enhancement/analysis/research-quote-release-20261209-v1",
+    "manifest_sha256": "8057495400d695961c8f692108497f84dcd8249c1bfde619096aac4b52af6ef5"
+  }
 }
