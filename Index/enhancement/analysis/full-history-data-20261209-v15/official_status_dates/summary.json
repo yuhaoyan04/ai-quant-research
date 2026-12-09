@@ -1,0 +1,17 @@
+{
+  "scope": "retrospective_source_based_status_date_adjudications",
+  "adjudicated_cases": 11,
+  "statuses": {
+    "LATER_ISSUER_ACTUAL_IMPLEMENTATION_AND_ORIGINAL_SCHEDULE_VERIFIED": 1
+  },
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_test_state": "SEALED",
+  "source_manifests": {
+    "Index/enhancement/data/historical-rule-status-date-evidence-20261208-v1": "c9b351a8ddb1a3a861cfea9b14c505563f288269d8cf6c07f4b1ea68d70156ef",
+    "Index/enhancement/data/independent-census-status-audit-20261208-v23": "71abc5f8c75aa509fdf24fc0a85a46f731a9ec328d16dcc3dddd8e094d6cd674",
+    "Index/enhancement/data/status-issuer-followup-originals-20261208-v1": "ba1c7dc4d900d268dfea2413df96d863196f8031fad7f4b83a074c77c406901a"
+  },
+  "source_plan_sha256": "95447919e14b2402257d4a662cc05831cd3efdb67c408deaa719a8906337cbdc",
+  "source_code_sha256": "c4b0071e6ce54e8bc075ab0181c1b590d434aab4bbefe82138e6305cfcdb8eb8"
+}

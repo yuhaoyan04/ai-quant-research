@@ -1,0 +1,19 @@
+{
+  "scope": "retrospective_official_quote_reference_only",
+  "connections": 4,
+  "certified": 4,
+  "candidate_history_sha256": "53eccf4da18da78685e3e212f45bd0ad56503c6740afb48e0eebec0f0b45e580",
+  "inventory_sha256": "118847c17340a0c7cf8fd3ec550eccb6c07bcb9c37258520255582b370e7a9c9",
+  "original_prices_changed": false,
+  "physical_entitlements_certified": false,
+  "formal_trading_admission": false,
+  "historical_publication_or_order_receipt_proved": false,
+  "quote_provider": "sina",
+  "source_manifests": {
+    "Index/enhancement/data/independent-full-history-candidate-audit-20261209-v11/canonical_originals": "70058705f4c3a73f1791b0a6ff88ebfe5402ef786d645fb957c5db86a6c07913",
+    "Index/enhancement/data/sina-compressed-quote-controls-20261208-v3": "014ede0c01bbb63085e60a880c10b193d5aa09bc872b27234dc4219688b516b1"
+  },
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_test_state": "SEALED"
+}

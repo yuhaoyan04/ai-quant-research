@@ -33,7 +33,8 @@ def run(gaps, weights, output):
             in_prior_snapshot=r.instrument_id in baskets[prior] if prior else None,
             in_next_snapshot=r.instrument_id in baskets[following] if prior and following else None,
             status='BRACKETED_BY_SNAPSHOTS' if prior and following else 'OUTSIDE_SNAPSHOT_COVERAGE'))
-    ledger = pd.DataFrame(rows)
+    ledger = pd.DataFrame(rows, columns=['instrument_id', 'trade_date', 'prior_snapshot',
+        'next_snapshot', 'in_prior_snapshot', 'in_next_snapshot', 'status'])
     output.mkdir(parents=True)
     ledger.to_csv(output/'membership_checks.csv',index=False)
     inside = ledger.loc[ledger.status.eq('BRACKETED_BY_SNAPSHOTS')]

@@ -1,0 +1,14 @@
+{
+  "scope": "pre2025_official_trading_name_change_crosscheck_only",
+  "cases": 5,
+  "records": 5,
+  "statuses": {
+    "CAPTURED": 5
+  },
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_test_state": "SEALED",
+  "source_census_manifest_sha256": "0378cc88781acf63d855507028fd0240d3eb82c01d3369cdec194fd15e1f6f95",
+  "source_code_sha256": "2951c0d26e6d03c5f529e5ac8a876ef57545b103b9bc75e87cc5cbd75b9756d5",
+  "administrative_status_not_inferred_from_name_change": true
+}

@@ -1,0 +1,23 @@
+{
+  "scope": "combined_independently_audited_primary_distribution_fields",
+  "events": 41,
+  "statuses": {
+    "PRIMARY_ACTUAL_SHAREHOLDER_FIELDS_REVIEWED": 41
+  },
+  "source_annotation_hashes": {
+    "reviewed-primary-actual-distributions-20261208-v1": "b0f4126d609f92fd861b523656a655e15fbf1018763f17a5df7b772e887e4807",
+    "primary-ordinary-cash-field-audit-20261208-v2": "08055f99c0771a62d52aa04419143f3b43a0a233d20b672694754f3b176941db",
+    "primary-ordinary-cash-field-audit-20261208-v3": "f54606d2835ef37e9114d62959663dbccf489a6bd95cf34ab6d4dc2374762303",
+    "literal-primary-allocation-audit-20261208-v2": "9b31090a0c28b0e27fd7f41a7e7beb3cb084c0f8a45ece6e6eb3d7bbf49a6ba5"
+  },
+  "reviewed_fields_do_not_replace_original_vendor_rows": true,
+  "full_physical_account_admission": false,
+  "stock_or_portfolio_returns_computed": 0,
+  "factor_or_label_columns_decoded": 0,
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_test_state": "SEALED",
+  "authorization_sha256": "9853aa4d2439643fa7a3edf799e54293f5881f41f415ecfaa38d33a4b0f71ad9",
+  "source_code_sha256": "aeb7ffb23db6ab3c4d920f0d41ac0c701f5b4675413b2a7a1f3451d0ab11f262",
+  "raw_source_paths_kept_private": true
+}

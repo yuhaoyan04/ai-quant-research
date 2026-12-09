@@ -7,6 +7,7 @@ import pandas as pd
 from audit_full_history import validate_files
 from collect_full_history_evidence import write
 from index_build.history_seal import full_history_decision
+from index_build import sse_daily_reference
 from index_build.sources import digest
 from index_paths import ENHANCEMENT
 
@@ -48,11 +49,21 @@ def run(output,activate,overrides=None,reference_packets=()):
     reserved_gate=dict(files=[],market_data_quality_certified=False,
         operational_quality_checks_passed=reserve['operational_quality_checks_passed'],
         company_action_chain_certified=False,strategy_test_state='SEALED')
-    gate=full_history_decision(arithmetic,inventory,reserved_gate)
     output.mkdir(parents=True)
     for key in [k for k in roots if k not in ['candidate','halts']]:
         folder=output/key;folder.mkdir()
-        if key=='reviewed_actual':
+        if key=='prior_bar_review':
+            public=read(key)
+            for record in public['reported_records']:
+                record.pop('artifact',None)
+            public.pop('packaged_originals',None)
+            public.pop('private_evidence_package',None)
+            write(folder/'summary.json',public)
+        elif key=='reorganization_holders':
+            public=read(key)
+            public['source_manifests']={Path(k).name:v for k,v in public['source_manifests'].items()}
+            write(folder/'summary.json',public)
+        elif key=='reviewed_actual':
             public=read(key);public['source_annotation_hashes']={Path(k).name:v for k,v in public['source_annotation_hashes'].items()}
             public['raw_source_paths_kept_private']=True;write(folder/'summary.json',public)
         else:copy2(roots[key]/'summary.json',folder/'summary.json')
@@ -80,6 +91,24 @@ def run(output,activate,overrides=None,reference_packets=()):
     if 'primary_levels' in roots and (roots['primary_levels']/'explicit_reference_price_correction_dependencies.csv').exists():
         copy2(roots['primary_levels']/'explicit_reference_price_correction_dependencies.csv',output/'primary_levels/explicit_reference_price_correction_dependencies.csv')
     extras={}
+    if 'reorganization_holders' in roots:
+        meta=read('reorganization_holders')
+        if (meta['strategy_test_state']!='SEALED' or meta['factor_or_label_columns_decoded']
+                or meta['stock_or_portfolio_returns_computed'] or meta['full_historical_wealth_certified']):
+            raise ValueError('Reorganization allocation review exceeded data-only authorization')
+        if digest(roots['distributions']/'manifest.json') not in meta['source_manifests'].values():
+            raise ValueError('Reorganization allocation review uses another distribution field book')
+        rows=pd.read_csv(roots['reorganization_holders']/'reorganization_holder_share_allocation.csv')
+        columns=['instrument_id','trade_date','old_holder_new_share_status','allocation_status',
+            'reported_total_new_shares','investor_new_share_allocation','creditor_new_share_allocation',
+            'actual_cash_receipt_verified','actual_new_shares_registered_to_individual_account_verified']
+        rows[columns].to_csv(output/'reorganization_holders'/'share_allocations.csv',index=False)
+        extras['issuer_reorganization_holder_share_events']=len(rows)
+    if 'holder_registration' in roots:
+        confirmed=read('holder_registration')
+        if confirmed['allocation_packet_manifest_sha256']!=digest(roots['reorganization_holders']/'manifest.json'):
+            raise ValueError('Completed shareholder registration refers to another allocation plan')
+        extras['issuer_confirmed_registered_eligible_holder_shares']=confirmed['eligible_holder_registered_shares']
     if 'reference_windows' in roots:
         windows=read('reference_windows');rows=pd.read_csv(roots['reference_windows']/'connection_decisions.csv')
         if (windows['all_passed'] is not True or len(rows)!=windows['connections'] or
@@ -118,6 +147,9 @@ def run(output,activate,overrides=None,reference_packets=()):
             'holder_share_ratio_must_not_be_inferred_from_reference',
             'source_issue_date','printed_close','printed_pct','unique_reference_cent_count','derived_reference_tick',
             'source_table_exchange_attribution_verified','target_raw_quote_unchanged',
+            'newspaper_compiled_from_exchange_daily_data','second_paper_quote_verified','second_paper_st_section_exchange_attribution_verified',
+            'source_table_trade_date','second_paper_pdf_url','second_paper_pdf_sha256','second_paper_text_sha256','source_extraction_method',
+            'source_market_page_url','source_bulletin_facsimile_url','source_bulletin_original_url','source_bulletin_sha256','source_bulletin_explicit_change_not_deviation',
             'quote_sha256','pdf_sha256','text_sha256','source_pdf_sha256','source_text_sha256','pdf_url','official_source_url','article_code',
             'supplement_article','supplement_pdf_sha256','supplement_text_sha256','supplement_notice_date',
             'exact_legal_identity_and_plan_bridge_verified','all_pricing_terms_source_bound',
@@ -146,7 +178,11 @@ def run(output,activate,overrides=None,reference_packets=()):
                 final=admitted.loc[(row.instrument_id,row.trade_date)]
                 if any(final[k]!=getattr(row,k) for k in ['kind','proof_mode','old_pre_close','new_pre_close','old_pct_chg','new_pct_chg']):
                     raise ValueError('Published certificate differs from materialized candidate proof')
-            public_rows.append(rows[[c for c in public_fields if c in rows]].assign(source_packet=packet.name))
+            sse_rows = rows.loc[rows.proof_mode.eq(sse_daily_reference.MODE)]
+            for item in sse_rows.to_dict('records'):
+                sse_daily_reference.validate(item,native=True)
+            fields = public_fields + (sse_daily_reference.PUBLIC_FIELDS if len(sse_rows) else [])
+            public_rows.append(rows[[c for c in fields if c in rows]].assign(source_packet=packet.name))
             copy2(packet/'summary.json',folder/f'{packet.name}.json');packet_hashes[packet.name]=digest(packet/'manifest.json')
         ledger=pd.concat(public_rows,ignore_index=True)
         if ledger.duplicated(['instrument_id','trade_date']).any() or len(ledger)!=arithmetic['action_repairs']-native['validated_repairs']:
@@ -156,7 +192,6 @@ def run(output,activate,overrides=None,reference_packets=()):
             conflicts.to_csv(folder/'unresolved_prior_bars.csv',index=False)
             inventory['unresolved_prior_bar_source_conflicts'] = len(conflicts)
             extras.update(unresolved_prior_bar_source_conflicts=len(conflicts))
-            gate = full_history_decision(arithmetic, inventory, reserved_gate)
         ledger.to_csv(folder/'reference_only_certificates.csv',index=False)
         write(folder/'source_manifest_hashes.json',packet_hashes)
         write(folder/'source_methods.json',source_methods)
@@ -226,7 +261,12 @@ def run(output,activate,overrides=None,reference_packets=()):
             reviewed_primary_actual_distribution_additional_cases=added,reviewed_primary_fields_applied_to_book=primary_applied,
             reserved_no_action_record_not_zero_proof=int(d.status.eq('NO_ACTION_RECORD_NOT_ZERO_PROOF').sum()),
             reserved_volume_formats_independently_resolved=int(v.status.eq('UNIQUE_UNIT_AND_WHOLE_LOT_QUANTIZATION_VERIFIED').sum()),
-            reserved_company_action_chain_certified=False))
+            reserved_company_action_chain_certified=dist['full_physical_account_admission']))
+        reserved_gate['observed_reference_quote_checks_passed']=(len(merged)>0 and bool(matched.all()))
+        reserved_gate['company_action_chain_certified']=dist['full_physical_account_admission']
+        reserved_gate['market_data_quality_certified']=all(reserved_gate[k] is True for k in
+            ['operational_quality_checks_passed','observed_reference_quote_checks_passed','company_action_chain_certified'])
+    gate=full_history_decision(arithmetic,inventory,reserved_gate)
     copytree(roots['candidate']/'status_proofs',output/'status_proofs',ignore=lambda path,names:[n for n in names if n.endswith('.html') or n=='manifest.json'])
     (output/'reserved_halts').mkdir()
     for name in ['summary.json','verified_halt_intervals.csv','verified_halt_days.csv']:
@@ -279,7 +319,7 @@ def run(output,activate,overrides=None,reference_packets=()):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--activate',action='store_true')
-    names=['candidate','canonical','independent','status','census','actions','distributions','pricing','volume-format','reviewed-actual','entitlements','share-ratios','primary-levels','nonordinary-pricing','rights-pricing','official-status-dates','official-name-changes','named-ohlc','reference-windows','rights-listing','gap-membership']
+    names=['candidate','canonical','independent','status','census','actions','distributions','pricing','volume-format','reviewed-actual','entitlements','share-ratios','primary-levels','nonordinary-pricing','rights-pricing','official-status-dates','official-name-changes','named-ohlc','reference-windows','rights-listing','gap-membership','reorganization-holders','holder-registration','prior-bar-review']
     for name in names:p.add_argument('--'+name,type=Path)
     p.add_argument('--historical-reference-packet',type=Path,action='append',default=[])
     p.add_argument('--from-recipe',type=Path)

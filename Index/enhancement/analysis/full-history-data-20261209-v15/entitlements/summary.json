@@ -1,0 +1,57 @@
+{
+  "schema": "actual_holder_entitlement_overlay_v14_v8_compatible",
+  "base_version": "actual-holder-entitlement-audit-20261209-v13",
+  "base_manifest_sha256": "efe798799cd94f8ebe7265c030894399b18aab7dbb167d0d40bae7f8bab124b7",
+  "events": 189,
+  "literal_holder_term_rows": 234,
+  "changed_keys": [
+    {
+      "instrument_id": "sh.600095",
+      "trade_date": "2006-07-28"
+    },
+    {
+      "instrument_id": "sh.600248",
+      "trade_date": "2007-02-15"
+    },
+    {
+      "instrument_id": "sz.000680",
+      "trade_date": "2006-05-29"
+    }
+  ],
+  "new_cases": 2,
+  "600095_enriched_existing_case": true,
+  "status_counts": {
+    "CONFLICTING_OR_MISSING_ACTUAL_HOLDER_TERMS": 63,
+    "EXPLICIT_NO_ORIGINAL_HOLDER_STOCK_ALLOCATION": 21,
+    "UNAMBIGUOUS_FLOATING_SHARE_RATIO": 105
+  },
+  "cash_means_receivable_only": true,
+  "full_historical_wealth_certified": false,
+  "physical_account_admission": false,
+  "quote_reference_is_holder_consideration": false,
+  "source_hashes": {
+    "AN201202260003932618": {
+      "text_sha256": "6d51153b069384d0fa851bf1ecc692efe2022337861e554725084d551ea4fee2",
+      "original_sha256": "c5eb506846f15e0c5a5fece6f81bd1162658d86a6f2465428e714055043c2158"
+    },
+    "AN201202270004184125": {
+      "text_sha256": "7bfeee635af949dc691f9219cfa00704563bd17f9f96802b2bdd4315330b17b5",
+      "original_sha256": "d0bd826b3ebaee9e445a67567bcd0c160ddaefed698cd3e4efd4749b0495262a"
+    },
+    "CNI17164984": {
+      "text_sha256": "9dbcbe2ed3e9f00e0a8096aebaac38a974a6d4af798437b46c4158e099659a64",
+      "original_sha256": "a1d1811e04857747f21e9482847a2c747df93055557cbf1a0fdc00bb37f6dd0c"
+    }
+  },
+  "reference_field_rule": "issuer-announced reference price and exchange last close are distinct, separately sourced fields",
+  "600095_reference_fields": {
+    "issuer_announced_reference": 2.93,
+    "exchange_traded_reference": 3.52,
+    "exchange_daily_last_close_price": 3.52,
+    "exchange_daily_close_price": 3.19,
+    "legacy_provider_reference_preserved": "3.52",
+    "sse_daily_file_sha256": "a1742a43a7a90f67d89045002fcf13d20cc2335d71734ca6ea8bee3d4dac4f6b",
+    "sse_daily_manifest_sha256": "62fd55c1de8ef4f254536dd2f8871e02483707f245ebfc96aec4d5dee51d7459"
+  },
+  "cash_absence_policy": "absence of an explicit cash term remains blank; no receipt is inferred"
+}

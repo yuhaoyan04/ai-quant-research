@@ -8,6 +8,7 @@ import pandas as pd
 
 from index_build.history_seal import full_history_decision
 from index_build import newspaper_reference
+from index_build import sse_daily_reference
 from index_build.sources import digest
 from index_build.official_daily_reference import MODE, validate_archive_row
 from index_paths import INDEX,ENHANCEMENT
@@ -35,7 +36,7 @@ def verify_quality_progress(root,summary):
     census=json.loads((root/'census/summary.json').read_text())
     if census['candidate_history_sha256']!=raw['history_sha256']:raise ValueError('Independent ST census refers to another candidate')
     if 'additional_historical_reference_certificates' in summary:
-        folder=root/'historical_reference_certificates';proofs=pd.read_csv(folder/'reference_only_certificates.csv')
+        folder=root/'historical_reference_certificates';proofs=pd.read_csv(folder/'reference_only_certificates.csv',dtype={'official_security_id': str})
         packets=json.loads((folder/'source_manifest_hashes.json').read_text())
         count=sum(json.loads((folder/f'{name}.json').read_text())['certified'] for name in packets)
         if len(proofs)!=count or count!=summary['additional_historical_reference_certificates'] or proofs.duplicated(['instrument_id','trade_date']).any():
@@ -44,8 +45,10 @@ def verify_quality_progress(root,summary):
             raise ValueError('Retrospective quote certificates became holder or order-time evidence')
         if pd.MultiIndex.from_frame(proofs[['instrument_id','trade_date']]).isin(pd.MultiIndex.from_frame(remaining[['instrument_id','trade_date']])).any():
             raise ValueError('A certified quotation key also remains unresolved')
-        for row in proofs.loc[proofs.proof_mode.eq(newspaper_reference.MODE)].to_dict('records'):
+        for row in proofs.loc[proofs.proof_mode.isin(newspaper_reference.PRINT_MODES)].to_dict('records'):
             newspaper_reference.validate_printed_reference(row)
+        for row in proofs.loc[proofs.proof_mode.eq(sse_daily_reference.MODE)].to_dict('records'):
+            sse_daily_reference.validate(row)
         archive = proofs.loc[proofs.proof_mode.eq(MODE)]
         if len(archive):
             for row in archive.to_dict('records'):
@@ -80,6 +83,36 @@ def verify_quality_progress(root,summary):
                 if not staged[field].eq(True).all():raise ValueError('Non-adjusting reform became zero holder entitlement')
             if not (staged.previous_actual_date.lt(staged.source_cash_ex_date)&staged.source_cash_ex_date.lt(staged.trade_date)&staged.supplement_notice_date.lt(staged.source_cash_ex_date)).all():raise ValueError('Cash/reform event chronology changed')
             if staged[['supplement_article','supplement_pdf_sha256','supplement_text_sha256','calendar_fieldbook_manifest_sha256']].isna().any().any():raise ValueError('Cash/reform source bindings missing')
+    if (root/'prior_bar_review/summary.json').exists():
+        fact=json.loads((root/'prior_bar_review/summary.json').read_text())
+        conflicts=pd.read_csv(root/'historical_reference_certificates/unresolved_prior_bars.csv')
+        if (fact['status']!='UNRESOLVED_PREDECESSOR_BAR_CONFLICT'
+                or not ((conflicts.instrument_id==fact['security']) & (conflicts.previous_actual_date==fact['trade_date'])).any()
+                or not fact['public_summary_only']):
+            raise ValueError('Detailed prior bar review is missing from open conflict ledger')
+    if (root/'reorganization_holders/summary.json').exists():
+        folder=root/'reorganization_holders'
+        meta=json.loads((folder/'summary.json').read_text())
+        rows=pd.read_csv(folder/'share_allocations.csv')
+        receipts=json.loads((root/'manifest.json').read_text())['source_manifests']
+        if (rows.duplicated(['instrument_id','trade_date']).any() or len(rows)!=meta['events']
+                or len(rows)!=summary['issuer_reorganization_holder_share_events']
+                or receipts['distributions'] not in meta['source_manifests'].values()
+                or rows.old_holder_new_share_status.value_counts().to_dict()!=meta['old_holder_share_statuses']
+                or rows.allocation_status.value_counts().to_dict()!=meta['investor_plus_creditor_allocation_statuses']
+                or not rows.actual_cash_receipt_verified.eq(False).all()
+                or not rows.actual_new_shares_registered_to_individual_account_verified.eq(False).all()
+                or meta['full_historical_wealth_certified'] or meta['strategy_test_state']!='SEALED'):
+            raise ValueError('Issuer share allocation ledger or account evidence scope changed')
+    if (root/'holder_registration/summary.json').exists():
+        fact=json.loads((root/'holder_registration/summary.json').read_text())
+        receipts=json.loads((root/'manifest.json').read_text())['source_manifests']
+        if (fact['allocation_packet_manifest_sha256']!=receipts['reorganization_holders']
+                or fact['eligible_holder_registered_shares']+fact['administrator_registered_shares']!=fact['total_registered_shares']
+                or fact['eligible_holder_registered_shares']!=summary['issuer_confirmed_registered_eligible_holder_shares']
+                or fact['named_account_delivery_proved'] or fact['individual_rounding_outcome_proved']
+                or fact['formal_trading_admission'] or fact['strategy_test_state']!='SEALED'):
+            raise ValueError('Issuer class-level registration is inconsistent')
     if (root/'rights_listing/summary.json').exists():
         fact = json.loads((root/'rights_listing/summary.json').read_text())
         receipts = json.loads((root/'manifest.json').read_text())['source_manifests']
@@ -184,6 +217,14 @@ def verify_quality_progress(root,summary):
             or raw['original_prices_changed'] or raw['new_fits'] or raw['new_backtests'] or raw['strategy_outcomes_evaluated']):
             raise ValueError('Named raw-OHLC cohort checks changed')
     inputs=json.loads((root/'acceptance_inputs.json').read_text())
+    reserved_inputs=inputs['reserved']
+    if 'observed_reference_quote_checks_passed' in reserved_inputs:
+        quote_complete=(summary['reserved_corporate_action_connections']>0 and summary['reserved_reference_connections_still_requiring_review']==0)
+        if (reserved_inputs['observed_reference_quote_checks_passed']!=quote_complete
+                or reserved_inputs['company_action_chain_certified']!=d['full_physical_account_admission']
+                or reserved_inputs['market_data_quality_certified']!=all(
+                    reserved_inputs[k] is True for k in ['operational_quality_checks_passed','observed_reference_quote_checks_passed','company_action_chain_certified'])):
+            raise ValueError('Reserved market acceptance does not match component evidence')
     gate=full_history_decision(**inputs)
     if gate!=json.loads((root/'decision.json').read_text()):raise ValueError('Completion gate disagrees with evidence')
     stage=json.loads((ENHANCEMENT/'config/research-stage.json').read_text())

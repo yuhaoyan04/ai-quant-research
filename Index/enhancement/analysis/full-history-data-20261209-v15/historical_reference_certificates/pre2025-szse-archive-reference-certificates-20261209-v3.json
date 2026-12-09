@@ -1,0 +1,22 @@
+{
+  "scope": "retrospective_official_quote_reference_only",
+  "certified": 2,
+  "connections": 2,
+  "candidate_history_sha256": "52824bbb86fa3c6b634d9aa6ef40f222efadf754d8c0ed08636ddd0ed5c0973a",
+  "inventory_sha256": "cdc535c2e0490943048452f21f17899917cb5d427ada8e87aaa5248b6962d7c8",
+  "source_manifests": {
+    "Index/enhancement/data/independent-full-history-candidate-audit-20261208-v10/canonical_originals": "80e9327ca07e0037e2377fd974a867fc5fb869ba53f44cba7bdd4f6df264bf5d",
+    "Index/enhancement/data/sina-compressed-quote-controls-20261208-v3": "014ede0c01bbb63085e60a880c10b193d5aa09bc872b27234dc4219688b516b1",
+    "Index/enhancement/data/remaining-legacy-cninfo-originals-20261208-v1": "73202cd956b7864cc6ec56d3d1e721ea9f203952883b689aeb651776aeae581f"
+  },
+  "original_prices_changed": false,
+  "physical_entitlements_certified": false,
+  "formal_trading_admission": false,
+  "historical_publication_or_order_receipt_proved": false,
+  "quote_provider": "sina",
+  "new_fits": 0,
+  "new_backtests": 0,
+  "official_report_catalog_id": "1815_stock",
+  "unresolved_predecessor_bar_conflicts": 1,
+  "strategy_test_state": "SEALED"
+}

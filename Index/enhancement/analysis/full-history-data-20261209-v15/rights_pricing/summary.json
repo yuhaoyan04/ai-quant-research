@@ -1,0 +1,29 @@
+{
+  "scope": "isolated_rights_issue_reference_and_dated_metadata_only",
+  "connections": 1,
+  "statuses": {
+    "RIGHTS_ONLY_REFERENCE_FORMULA_MATCHES_NATIVE": 1
+  },
+  "source_role_packets": 3,
+  "company_actual_reference_ratio_is_not_holder_subscription": true,
+  "expected_listing_is_not_actual_credit_or_listing_confirmation": true,
+  "physical_entitlements_certified": false,
+  "full_physical_account_admission": false,
+  "original_prices_changed": false,
+  "native_price_not_used_to_select_source_parameters": true,
+  "stock_or_portfolio_returns_computed": 0,
+  "factor_or_label_columns_decoded": 0,
+  "new_fits": 0,
+  "new_backtests": 0,
+  "strategy_test_state": "SEALED",
+  "authorization_sha256": "9853aa4d2439643fa7a3edf799e54293f5881f41f415ecfaa38d33a4b0f71ad9",
+  "source_manifests": {
+    "Index/enhancement/data/nonordinary-settlement-followup-originals-20261208-v1": "2ea72631d52f300ea3f14f908e8616e74726e623553041063c4b10979faa0acd",
+    "Index/enhancement/data/remaining-reorganization-holder-inventory-20261208-v2": "62b8d868dc75ff539427325cb6abf8c446013d91c50b8bb78410af7c1f3f33ae",
+    "Index/enhancement/data/primary-adjudicated-distribution-fields-20261208-v3": "d5cd54674a9c78c484255c3b75b44b1a0e56bbd939e324a0ed91b0f526fe2cbc"
+  },
+  "source_code_sha256": "e108890e72894235a0522ee3a87b789e584a59ab3a2a6b292cecd12695f4f687",
+  "parser_sha256": "d84d78b3cf9b95427e3245ad69feaafd03d0d7dfab45fe94c80b5748804ef119",
+  "reference_formula_rule_url": "https://www.szse.cn/www/investor/knowledge/t20181017_555756.html",
+  "issuer_result_explicitly_requires_actual_ratio_for_reference": true
+}

@@ -1,0 +1,14 @@
+{
+  "article_code": "AN202308081593512287",
+  "pdf_sha256": "47de9e3a9f03bd567960c606e5cd36dd6cef23c959665065a0c61aac706c34f8",
+  "method": "visual_review_of_original_scan",
+  "pages": [
+    1,
+    2
+  ],
+  "code": "430090",
+  "halt_start": "2023-08-02",
+  "resume": "2023-08-09",
+  "transcription": "证券代码：430090。公司股票自2023年8月2日起停牌。本公司股票自2023年8月9日起复牌。",
+  "review_note": "Manually read both rendered PDF pages; pdftotext returned blank. Original PDF and page hashes remain the authority."
+}
