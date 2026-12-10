@@ -1,0 +1,507 @@
+{
+  "scope": "Read-only frozen alpha-input attribution audit, not a new strategy",
+  "holdout_accessed": false,
+  "models_trained": 0,
+  "strategies_replayed": 0,
+  "max_private_vector_formula_error": 2.220446049250313e-16,
+  "excluded_warmup_decisions": 15,
+  "periods": {
+    "nonwarm": {
+      "decisions": 242,
+      "first_decision": "2020-04-20",
+      "last_decision": "2024-12-30",
+      "statistics": {
+        "mean_expected_alpha": {
+          "mean": 8.640912107738812e-20,
+          "median": 1.0408340855860842e-19,
+          "minimum": -3.174543961037557e-19,
+          "maximum": 2.6367796834847467e-19
+        },
+        "mean_fixed_causal_alpha": {
+          "mean": 1.2334815790442526e-19,
+          "median": 1.5265566588595902e-19,
+          "minimum": -3.8163916471489756e-19,
+          "maximum": 3.4520997171938463e-19
+        },
+        "mean_fixed_legacy_alpha": {
+          "mean": 2.019680480021303e-19,
+          "median": 2.6367796834847467e-19,
+          "minimum": -2.914335439641036e-19,
+          "maximum": 3.6082248300317586e-19
+        },
+        "std_expected_alpha": {
+          "mean": 0.0006690005420704277,
+          "median": 0.0005994249014844412,
+          "minimum": 0.0002126528166308564,
+          "maximum": 0.0013820443923026199
+        },
+        "std_fixed_causal_alpha": {
+          "mean": 0.0008083573749206817,
+          "median": 0.0007963885377277324,
+          "minimum": 0.0006227153887735094,
+          "maximum": 0.0010829668677105459
+        },
+        "std_fixed_legacy_alpha": {
+          "mean": 0.0007448747764162316,
+          "median": 0.0007190382856247901,
+          "minimum": 0.0005709038818868414,
+          "maximum": 0.0011363886084201677
+        },
+        "std_ratio_expected_to_fixed_causal": {
+          "mean": 0.8199502413417131,
+          "median": 0.7447156229593348,
+          "minimum": 0.30061384271456576,
+          "maximum": 1.503055085843329
+        },
+        "spearman_legacy_causal": {
+          "mean": 0.8590144463107553,
+          "median": 0.8761048455039671,
+          "minimum": 0.5856349258226254,
+          "maximum": 0.9844623900299038
+        },
+        "spearman_expected_causal": {
+          "mean": 0.9184500179541503,
+          "median": 0.9315207135207138,
+          "minimum": 0.6622569022569023,
+          "maximum": 0.997004689004689
+        },
+        "spearman_legacy_expected": {
+          "mean": 0.6976758203263046,
+          "median": 0.7053922180671401,
+          "minimum": 0.20352743421111308,
+          "maximum": 0.9756773530755615
+        },
+        "weight_residual_reversal": {
+          "mean": 0.3319001852282288,
+          "median": 0.3365524739762641,
+          "minimum": 0.1829410420755818,
+          "maximum": 0.4783829754970694
+        },
+        "slope_residual_reversal": {
+          "mean": 0.0013097016412725961,
+          "median": 0.00128164759618215,
+          "minimum": 0.0003064469728739,
+          "maximum": 0.0025166082409222
+        },
+        "calibrated_coefficient_residual_reversal": {
+          "mean": 0.00044450775979161837,
+          "median": 0.00042909162133259696,
+          "minimum": 6.401555243436325e-05,
+          "maximum": 0.0009548063961998856
+        },
+        "fixed_rank_coefficient_residual_reversal": {
+          "mean": 0.0008297504630705721,
+          "median": 0.0008413811849406602,
+          "minimum": 0.00045735260518895446,
+          "maximum": 0.0011959574387426734
+        },
+        "weight_risk_adjusted_momentum": {
+          "mean": 0.19529926541700346,
+          "median": 0.18807261319949564,
+          "minimum": 0.1261995718201351,
+          "maximum": 0.3982156157306739
+        },
+        "slope_risk_adjusted_momentum": {
+          "mean": 0.000690548536351989,
+          "median": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.0035166524668485
+        },
+        "calibrated_coefficient_risk_adjusted_momentum": {
+          "mean": 0.0001641692105570162,
+          "median": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.0012427387078767478
+        },
+        "fixed_rank_coefficient_risk_adjusted_momentum": {
+          "mean": 0.00048824816354250863,
+          "median": 0.00047018153299873913,
+          "minimum": 0.0003154989295503378,
+          "maximum": 0.0009955390393266846
+        },
+        "weight_rank_lowvol": {
+          "mean": 0.4728005493547676,
+          "median": 0.49171658640737426,
+          "minimum": 0.2303901111650974,
+          "maximum": 0.6341179158488365
+        },
+        "slope_rank_lowvol": {
+          "mean": 0.002017953900179485,
+          "median": 0.0018850320539008,
+          "minimum": 1.1333987548745672e-06,
+          "maximum": 0.0040692373728529
+        },
+        "calibrated_coefficient_rank_lowvol": {
+          "mean": 0.0010001464553151323,
+          "median": 0.0009171351606156798,
+          "minimum": 4.230124545363839e-07,
+          "maximum": 0.002369142403946639
+        },
+        "fixed_rank_coefficient_rank_lowvol": {
+          "mean": 0.0011820013733869193,
+          "median": 0.0012292914660184356,
+          "minimum": 0.0005759752779127434,
+          "maximum": 0.0015852947896220911
+        }
+      },
+      "components": {
+        "residual_reversal": {
+          "weight": {
+            "mean": 0.3319001852282288,
+            "median": 0.3365524739762641,
+            "minimum": 0.1829410420755818,
+            "maximum": 0.4783829754970694
+          },
+          "slope": {
+            "mean": 0.0013097016412725961,
+            "median": 0.00128164759618215,
+            "minimum": 0.0003064469728739,
+            "maximum": 0.0025166082409222
+          },
+          "positive_slope_decisions": 242,
+          "mean_calibrated_coefficient": 0.00044450775979161837,
+          "mean_fixed_rank_coefficient": 0.0008297504630705721
+        },
+        "risk_adjusted_momentum": {
+          "weight": {
+            "mean": 0.19529926541700346,
+            "median": 0.18807261319949564,
+            "minimum": 0.1261995718201351,
+            "maximum": 0.3982156157306739
+          },
+          "slope": {
+            "mean": 0.000690548536351989,
+            "median": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0035166524668485
+          },
+          "positive_slope_decisions": 115,
+          "mean_calibrated_coefficient": 0.0001641692105570162,
+          "mean_fixed_rank_coefficient": 0.00048824816354250863
+        },
+        "rank_lowvol": {
+          "weight": {
+            "mean": 0.4728005493547676,
+            "median": 0.49171658640737426,
+            "minimum": 0.2303901111650974,
+            "maximum": 0.6341179158488365
+          },
+          "slope": {
+            "mean": 0.002017953900179485,
+            "median": 0.0018850320539008,
+            "minimum": 1.1333987548745672e-06,
+            "maximum": 0.0040692373728529
+          },
+          "positive_slope_decisions": 242,
+          "mean_calibrated_coefficient": 0.0010001464553151323,
+          "mean_fixed_rank_coefficient": 0.0011820013733869193
+        }
+      },
+      "existing_open5d_diagnostics": {
+        "causal_blend": {
+          "rows": 240,
+          "informative_weeks": 240,
+          "mean_rank_ic": 0.0692973950615819,
+          "mean_quintile_spread": 0.004482649887950896
+        },
+        "equal_new_blend": {
+          "rows": 240,
+          "informative_weeks": 240,
+          "mean_rank_ic": 0.05508593680619864,
+          "mean_quintile_spread": 0.003843983889509858
+        },
+        "expected_alpha": {
+          "rows": 240,
+          "informative_weeks": 240,
+          "mean_rank_ic": 0.0644171012831564,
+          "mean_quintile_spread": 0.0037903169057342872
+        },
+        "legacy_blend": {
+          "rows": 240,
+          "informative_weeks": 240,
+          "mean_rank_ic": 0.057146667199347176,
+          "mean_quintile_spread": 0.0033899774430262565
+        },
+        "rank_lowvol": {
+          "rows": 240,
+          "informative_weeks": 240,
+          "mean_rank_ic": 0.07344485682466842,
+          "mean_quintile_spread": 0.004271331995699314
+        },
+        "rank_momentum": {
+          "rows": 240,
+          "informative_weeks": 240,
+          "mean_rank_ic": -0.012492353546974573,
+          "mean_quintile_spread": -0.001312921967320088
+        },
+        "rank_reversal": {
+          "rows": 240,
+          "informative_weeks": 240,
+          "mean_rank_ic": 0.03181088551492684,
+          "mean_quintile_spread": 0.003079291400778396
+        },
+        "residual_reversal": {
+          "rows": 240,
+          "informative_weeks": 240,
+          "mean_rank_ic": 0.029987601757867927,
+          "mean_quintile_spread": 0.0028167112736108835
+        },
+        "risk_adjusted_momentum": {
+          "rows": 240,
+          "informative_weeks": 240,
+          "mean_rank_ic": -0.01728431260214753,
+          "mean_quintile_spread": -0.0011793944150503659
+        }
+      }
+    },
+    "2021_2024": {
+      "decisions": 205,
+      "first_decision": "2021-01-04",
+      "last_decision": "2024-12-30",
+      "statistics": {
+        "mean_expected_alpha": {
+          "mean": 9.322128942762924e-20,
+          "median": 1.1102230246251566e-19,
+          "minimum": -3.174543961037557e-19,
+          "maximum": 2.6367796834847467e-19
+        },
+        "mean_fixed_causal_alpha": {
+          "mean": 1.33840262720913e-19,
+          "median": 1.5959455978986625e-19,
+          "minimum": -3.8163916471489756e-19,
+          "maximum": 3.4520997171938463e-19
+        },
+        "mean_fixed_legacy_alpha": {
+          "mean": 2.0185200056137444e-19,
+          "median": 2.6367796834847467e-19,
+          "minimum": -2.914335439641036e-19,
+          "maximum": 3.6082248300317586e-19
+        },
+        "std_expected_alpha": {
+          "mean": 0.0006940434245994362,
+          "median": 0.0006409168298399979,
+          "minimum": 0.0002126528166308564,
+          "maximum": 0.0013820443923026199
+        },
+        "std_fixed_causal_alpha": {
+          "mean": 0.0008208333124783506,
+          "median": 0.0008151168563219574,
+          "minimum": 0.0006477512553432367,
+          "maximum": 0.0010829668677105459
+        },
+        "std_fixed_legacy_alpha": {
+          "mean": 0.0007583950330646156,
+          "median": 0.0007418533535194792,
+          "minimum": 0.0005789207612955077,
+          "maximum": 0.0011363886084201677
+        },
+        "std_ratio_expected_to_fixed_causal": {
+          "mean": 0.838167987009149,
+          "median": 0.7926422745790045,
+          "minimum": 0.30061384271456576,
+          "maximum": 1.503055085843329
+        },
+        "spearman_legacy_causal": {
+          "mean": 0.845853836083914,
+          "median": 0.8632423432423434,
+          "minimum": 0.5856349258226254,
+          "maximum": 0.9735434388128268
+        },
+        "spearman_expected_causal": {
+          "mean": 0.9202738361177386,
+          "median": 0.9315416835416837,
+          "minimum": 0.6622569022569023,
+          "maximum": 0.997004689004689
+        },
+        "spearman_legacy_expected": {
+          "mean": 0.6673938970146158,
+          "median": 0.6784662302008982,
+          "minimum": 0.20352743421111308,
+          "maximum": 0.9461159657478684
+        },
+        "weight_residual_reversal": {
+          "mean": 0.3191963668481942,
+          "median": 0.3194479779800744,
+          "minimum": 0.1829410420755818,
+          "maximum": 0.4738108676898944
+        },
+        "slope_residual_reversal": {
+          "mean": 0.0013072906039622093,
+          "median": 0.0012588331471838,
+          "minimum": 0.0003064469728739,
+          "maximum": 0.0025166082409222
+        },
+        "calibrated_coefficient_residual_reversal": {
+          "mean": 0.00042759872430606256,
+          "median": 0.00040954905706579793,
+          "minimum": 6.401555243436325e-05,
+          "maximum": 0.0009548063961998856
+        },
+        "fixed_rank_coefficient_residual_reversal": {
+          "mean": 0.0007979909171204856,
+          "median": 0.000798619944950186,
+          "minimum": 0.00045735260518895446,
+          "maximum": 0.001184527169224736
+        },
+        "weight_risk_adjusted_momentum": {
+          "mean": 0.18307735653604534,
+          "median": 0.1819158607908572,
+          "minimum": 0.1261995718201351,
+          "maximum": 0.2906806029488671
+        },
+        "slope_risk_adjusted_momentum": {
+          "mean": 0.00034410707877256916,
+          "median": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.0035166524668485
+        },
+        "calibrated_coefficient_risk_adjusted_momentum": {
+          "mean": 6.725239001647517e-05,
+          "median": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.001022222659425143
+        },
+        "fixed_rank_coefficient_risk_adjusted_momentum": {
+          "mean": 0.0004576933913401134,
+          "median": 0.000454789651977143,
+          "minimum": 0.0003154989295503378,
+          "maximum": 0.0007267015073721678
+        },
+        "weight_rank_lowvol": {
+          "mean": 0.49772627661576035,
+          "median": 0.4996218413609494,
+          "minimum": 0.3342272176239392,
+          "maximum": 0.6341179158488365
+        },
+        "slope_rank_lowvol": {
+          "mean": 0.002113531111219942,
+          "median": 0.0020581608544424,
+          "minimum": 1.1333987548745672e-06,
+          "maximum": 0.0040692373728529
+        },
+        "calibrated_coefficient_rank_lowvol": {
+          "mean": 0.0010875747135330029,
+          "median": 0.0010420613826844095,
+          "minimum": 4.230124545363839e-07,
+          "maximum": 0.002369142403946639
+        },
+        "fixed_rank_coefficient_rank_lowvol": {
+          "mean": 0.001244315691539401,
+          "median": 0.0012490546034023735,
+          "minimum": 0.000835568044059848,
+          "maximum": 0.0015852947896220911
+        }
+      },
+      "components": {
+        "residual_reversal": {
+          "weight": {
+            "mean": 0.3191963668481942,
+            "median": 0.3194479779800744,
+            "minimum": 0.1829410420755818,
+            "maximum": 0.4738108676898944
+          },
+          "slope": {
+            "mean": 0.0013072906039622093,
+            "median": 0.0012588331471838,
+            "minimum": 0.0003064469728739,
+            "maximum": 0.0025166082409222
+          },
+          "positive_slope_decisions": 205,
+          "mean_calibrated_coefficient": 0.00042759872430606256,
+          "mean_fixed_rank_coefficient": 0.0007979909171204856
+        },
+        "risk_adjusted_momentum": {
+          "weight": {
+            "mean": 0.18307735653604534,
+            "median": 0.1819158607908572,
+            "minimum": 0.1261995718201351,
+            "maximum": 0.2906806029488671
+          },
+          "slope": {
+            "mean": 0.00034410707877256916,
+            "median": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0035166524668485
+          },
+          "positive_slope_decisions": 78,
+          "mean_calibrated_coefficient": 6.725239001647517e-05,
+          "mean_fixed_rank_coefficient": 0.0004576933913401134
+        },
+        "rank_lowvol": {
+          "weight": {
+            "mean": 0.49772627661576035,
+            "median": 0.4996218413609494,
+            "minimum": 0.3342272176239392,
+            "maximum": 0.6341179158488365
+          },
+          "slope": {
+            "mean": 0.002113531111219942,
+            "median": 0.0020581608544424,
+            "minimum": 1.1333987548745672e-06,
+            "maximum": 0.0040692373728529
+          },
+          "positive_slope_decisions": 205,
+          "mean_calibrated_coefficient": 0.0010875747135330029,
+          "mean_fixed_rank_coefficient": 0.001244315691539401
+        }
+      },
+      "existing_open5d_diagnostics": {
+        "causal_blend": {
+          "rows": 203,
+          "informative_weeks": 203,
+          "mean_rank_ic": 0.07161905433104432,
+          "mean_quintile_spread": 0.0047009379683842
+        },
+        "equal_new_blend": {
+          "rows": 203,
+          "informative_weeks": 203,
+          "mean_rank_ic": 0.05167923798970998,
+          "mean_quintile_spread": 0.003390950423500791
+        },
+        "expected_alpha": {
+          "rows": 203,
+          "informative_weeks": 203,
+          "mean_rank_ic": 0.06864325320061737,
+          "mean_quintile_spread": 0.0038172510051714017
+        },
+        "legacy_blend": {
+          "rows": 203,
+          "informative_weeks": 203,
+          "mean_rank_ic": 0.05513346820164894,
+          "mean_quintile_spread": 0.003036833897049193
+        },
+        "rank_lowvol": {
+          "rows": 203,
+          "informative_weeks": 203,
+          "mean_rank_ic": 0.07828505007399049,
+          "mean_quintile_spread": 0.004820989680544516
+        },
+        "rank_momentum": {
+          "rows": 203,
+          "informative_weeks": 203,
+          "mean_rank_ic": -0.020261329446814677,
+          "mean_quintile_spread": -0.003073382951238652
+        },
+        "rank_reversal": {
+          "rows": 203,
+          "informative_weeks": 203,
+          "mean_rank_ic": 0.03317939578314986,
+          "mean_quintile_spread": 0.0036264245348988293
+        },
+        "residual_reversal": {
+          "rows": 203,
+          "informative_weeks": 203,
+          "mean_rank_ic": 0.030461570916158552,
+          "mean_quintile_spread": 0.003229219537727944
+        },
+        "risk_adjusted_momentum": {
+          "rows": 203,
+          "informative_weeks": 203,
+          "mean_rank_ic": -0.02692161636135908,
+          "mean_quintile_spread": -0.00297500503350463
+        }
+      }
+    }
+  },
+  "conclusion": "Frozen rank and calibrated-return inputs differ in within-date stock ordering and in time-varying amplitude. Portfolio performance changes cannot be attributed exclusively to one uniform return scale; this audit does not estimate a causal Sharpe contribution."
+}

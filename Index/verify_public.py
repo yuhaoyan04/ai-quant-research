@@ -172,6 +172,7 @@ def main():
     run([sys.executable, 'enhancement/scripts/check_adjusted_research.py'], cwd=ROOT, check=True, env=env)
     run([sys.executable, 'enhancement/scripts/check_alpha_research.py'], cwd=ROOT, check=True, env=env)
     run([sys.executable, 'enhancement/scripts/check_subset_research.py'], cwd=ROOT, check=True, env=env)
+    run([sys.executable, 'enhancement/scripts/check_holdings_diagnostics.py'], cwd=ROOT, check=True, env=env)
     full_stage=json.loads((ROOT/'enhancement/config/research-stage.json').read_text())
     release_dir=ROOT/full_stage['research_quote_release']['bundle']
     inputs += [p.relative_to(ROOT).as_posix() for p in sorted(release_dir.glob('*.json'))]
@@ -207,6 +208,13 @@ def main():
         inputs += [f'enhancement/scripts/{name}.py']
     for name in ['csi1000-industry-subsets-20261210-v1', 'csi1000-weekly-subsets-20261210-v1',
                  'csi1000-subset-independent-audit-20261210-v1','csi1000-subset-comparisons-20261210-v1']:
+        inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'enhancement/analysis'/name).glob('*')) if p.is_file()]
+    inputs += ['HOLDINGS_COMPARISON.md', 'replication/tests/test_compare_frozen_holdings.py']
+    for name in ['replay_frozen_holdings','check_frozen_holdings_replay','compare_frozen_holdings',
+                 'audit_alpha_input_changes','check_holdings_diagnostics']:
+        inputs += [f'enhancement/scripts/{name}.py']
+    for name in ['csi1000-holdings-replay-20261210-v1','csi1000-holdings-comparison-20261210-v1',
+                 'csi1000-alpha-input-changes-20261210-v1']:
         inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'enhancement/analysis'/name).glob('*')) if p.is_file()]
     digests = {}
     for name in inputs:

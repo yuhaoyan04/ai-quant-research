@@ -1,0 +1,13 @@
+{
+  "protocol": "frozen_alpha_input_changes_v1",
+  "holdout_accessed": false,
+  "private_scores_sha256": "2ddfbbdf175c5946cb0eb5c92120a49e6e5c1763aef6b537bcd47d675e6a01c0",
+  "causal_manifest_sha256": "d3bc713688cf083451a1c45460e8d5f1e5adca9c92c22b29d9cbfbbae6149c81",
+  "source_sha256": "72cdd9110cabafbd3b3e34f9528027e69a973225a17e03d99aae595713d83ede",
+  "public_files_sha256": {
+    "summary.json": "94451b32941f05c73774026001418a21b253bb104d0411f36a59565fc5b902ae",
+    "decision_stats.csv": "b5f49fee4cf5ed9d5f509eb27d06e9fd9ec1fea952291fa44c988504741f7188",
+    "protocol.json": "395a6273fe0676d1446d5b4b7a090a28377af900de441f044c9ec0f2c8da6b36",
+    "ic_decision_stats.csv": "aadec4122b848f5ed1fca4b437c2a02fd0cec8e8e2b0b7b9856650cad7ee2704"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "scope": "Read-only frozen alpha-input attribution audit, not a new strategy",
+  "windows": {
+    "nonwarm": {
+      "min_training_weeks": 13,
+      "start": "2020-01-01",
+      "end": "2024-12-31"
+    },
+    "2021_2024": {
+      "min_training_weeks": 13,
+      "start": "2021-01-01",
+      "end": "2024-12-31"
+    }
+  },
+  "fixed_rank_scale": 0.0025,
+  "formula": {
+    "causal_rank": "X @ u",
+    "calibrated_return": "X @ (u * component_slope)",
+    "fixed_rank_return": ".0025 * (X @ u)",
+    "legacy_return": ".0025 * mean(legacy component ranks)"
+  },
+  "key_distinction": "Component-specific slopes change relative coefficients and stock ordering as well as amplitude; this is not a uniform scalar-only ablation.",
+  "std": "Cross-sectional sample std with ddof=1, within each 1000-stock decision; ratios averaged equally over decisions, not ratio of pooled std averages.",
+  "correlation": "Spearman computed on original unscaled composite vectors using average ties; means/medians are equally weighted decision summaries.",
+  "slope_units": "Decimal open-to-open five-session relative return per unit component score; no annualization.",
+  "component_definition_difference": "Legacy uses global reversal/raw skipped-month momentum/lowvol; new uses within-industry reversal/risk-adjusted skipped-month momentum/same lowvol.",
+  "ic": "Read existing public open5d weekly rank-IC/quintile diagnostics, restrict to the same selected decision windows, no new outcome construction.",
+  "public_check_scope": "--check recomputes summary from public decision statistics and existing per-week IC records only; cannot reproduce private raw ranks or stock-vector correlations.",
+  "private_stock_scores_published": false,
+  "models_trained": 0,
+  "strategies_replayed": 0,
+  "holdout_accessed": false,
+  "input_sha256": {
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/analysis/csi1000-causal-alpha-20261210-v1/manifest.json": "d3bc713688cf083451a1c45460e8d5f1e5adca9c92c22b29d9cbfbbae6149c81",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/analysis/csi1000-causal-alpha-20261210-v1/causal_weights.csv": "8fbb1aab5909598ebe86a3f8b305dc0f18bb9a5073f50324cc88c31f26596f1e",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/analysis/csi1000-causal-alpha-20261210-v1/weekly_diagnostics.csv": "49e305cc1c20c589dc3524a52bdad8e2a6e4abfc87b55c4f97c134526bf07878",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/csi1000-causal-alpha-20261210-v1/scores.parquet": "2ddfbbdf175c5946cb0eb5c92120a49e6e5c1763aef6b537bcd47d675e6a01c0"
+  },
+  "source_sha256": "72cdd9110cabafbd3b3e34f9528027e69a973225a17e03d99aae595713d83ede"
+}

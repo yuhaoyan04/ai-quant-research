@@ -1,0 +1,11 @@
+{
+  "protocol": "frozen_actual_holdings_replay_v1",
+  "validated": true,
+  "holdout_accessed": false,
+  "files_sha256": {
+    "audit.json": "8315d924eb9e870f883ef2447ac937b44eba9ea4fd0078769b503b098f817c24",
+    "daily.csv": "d7b68d37650af0694aa113be57062de460c727c18daffc6b726ea68551a16538",
+    "execution.csv": "de640475ca126e50889f7c2e2923d7e4345d2f69f0265c69f9c45dc4930fe5d7",
+    "protocol.json": "127c681e5e7c94790e3f3a07d5b39d5e4fdf804f598913c808ddd9399299a557"
+  }
+}

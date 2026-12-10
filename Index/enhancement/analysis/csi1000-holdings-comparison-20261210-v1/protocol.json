@@ -1,0 +1,38 @@
+{
+  "scope": "Posthoc description of five frozen executed accounts, 2020–2024 development.",
+  "arms": [
+    "old_exact",
+    "oldalpha_guarded",
+    "newalpha_guarded",
+    "causal_diffuse",
+    "causal_subset"
+  ],
+  "pairs": [
+    [
+      "oldalpha_guarded",
+      "newalpha_guarded"
+    ],
+    [
+      "oldalpha_guarded",
+      "causal_diffuse"
+    ],
+    [
+      "causal_diffuse",
+      "causal_subset"
+    ]
+  ],
+  "phase": "Post-fill opening security weights vs drifted same-session benchmark_open_weight. Cash reconciled to post-trade ledger; cash and all outside holdings are included in active share.",
+  "windows": "Equal decision averages over all 257 dates and common window 2021-01-01 to 2024-12-31. No warmup pruning in full window.",
+  "material_threshold": "Count a holding, overweight or underweight only above 1e-5 in weight magnitude (0.1 bp NAV). Counts are separate from full precision weight and risk calculations.",
+  "concentration": "Inside the current benchmark, normalize positive active weights above zero. Compute top ten share and effective number 1/sum(p^2).",
+  "risk": "Fresh v5 lagged daily covariance root and specific variances: annual factor and specific variance in decimal return squared, TE=sqrt(252*(factor+specific daily variances)). Cash has zero equity exposure. Signed standardized legacy beta-style and max absolute industry active weight include all securities.",
+  "score_exposure": "Use same-date 1,000 basket prior-close frozen ranks. Report sum(active*score) and average score weighted by positive in-basket active weight. Missing individual rank inputs contribute neutral zero, as in the frozen legacy blend. Outside scores unavailable; exposures are in-basket. expected_alpha is in units of five-session decimal return.",
+  "pairs_definition": "Pearson correlation of actual security active weights over the current basket and union of nonzero held outside securities; cash excluded from correlation. Distance is half L1 over all securities plus absolute cash difference. Set overlap counts and Jaccard use material in-basket overweights.",
+  "selected_examples": "On the fixed final decision 2024-12-30, choose eight current members by absolute postfill weight change from oldalpha_guarded to causal_diffuse. Break ties by ascending stable security_id. No selection on returns.",
+  "curve": "Divide each frozen net wealth by same-calendar same-cost passive net wealth, both from initial capital 1bn. Curves use all daily sessions; bar summaries average decision days.",
+  "training": false,
+  "new_orders": false,
+  "optimization": false,
+  "selected_by_pnl": false,
+  "reserved_partitions_opened": 0
+}

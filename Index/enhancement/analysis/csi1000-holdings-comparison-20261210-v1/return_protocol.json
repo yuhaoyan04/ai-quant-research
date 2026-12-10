@@ -1,0 +1,33 @@
+{
+  "scope": "Posthoc descriptive comparisons of existing public original daily ledgers; no statistical test, new fit or new strategy.",
+  "comparison": [
+    [
+      "old_exact",
+      "oldalpha_freshcost"
+    ],
+    [
+      "old_exact",
+      "oldalpha_guarded"
+    ],
+    [
+      "oldalpha_guarded",
+      "newalpha_guarded"
+    ],
+    [
+      "newalpha_guarded",
+      "causal_diffuse"
+    ],
+    [
+      "causal_diffuse",
+      "causal_subset"
+    ]
+  ],
+  "windows": [
+    "full_2020_2024",
+    "common_2021_2024"
+  ],
+  "units": "252 * mean daily arithmetic net excess; TE = sqrt(252)*sample sd; IR = arithmetic excess / TE. Geometric excess annualizes the mean relative log return.",
+  "decomposition": "Gross observed = reported net return plus modeled fee fraction on that strategy path. Pair net arithmetic difference = gross difference minus fee difference; excluding fees here does not simulate a counterfactual no-fee account.",
+  "turnover": "Ongoing annual one-way turnover excludes only the original first funded day, not the first date of each reporting window.",
+  "breaches": "Decision count with any realized full-account outer TE, name, beta, industry or active-share breach under the original records."
+}
