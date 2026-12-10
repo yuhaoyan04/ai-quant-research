@@ -1,0 +1,5 @@
+{
+  "status": "interrupted_before_publication",
+  "return_backtest_performed": false,
+  "reason": "SIGTERM after 2020 factor fits; no risk payload or final manifest produced"
+}

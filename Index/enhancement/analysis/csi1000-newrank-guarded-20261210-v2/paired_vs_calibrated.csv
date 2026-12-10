@@ -1,0 +1,8 @@
+window,days,geometric_increment,differential_te,differential_sharpe,scope
+development,1212,0.0006336091323579825,0.0017894174515122917,0.2927869427395382,"descriptive paired mechanism increment, no new independent holdout"
+post_warmup_2021_2024,969,0.0005870964680103056,0.0018994916144649673,0.2516077871510009,"descriptive paired mechanism increment, no new independent holdout"
+2020,243,0.0008191070619504102,0.0012612947081244526,0.5607848826414676,"descriptive paired mechanism increment, no new independent holdout"
+2021,243,-0.0018287329995868692,0.0023729121636245666,-0.837107482418151,"descriptive paired mechanism increment, no new independent holdout"
+2022,242,0.0001047886597492402,0.0014778082895636078,0.048649200497826575,"descriptive paired mechanism increment, no new independent holdout"
+2023,242,0.0015245168860467978,0.001446666057895384,0.988049173857433,"descriptive paired mechanism increment, no new independent holdout"
+2024,242,0.002563233242749027,0.00212554260048461,1.1324175557132934,"descriptive paired mechanism increment, no new independent holdout"

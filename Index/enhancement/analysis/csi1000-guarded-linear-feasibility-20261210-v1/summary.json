@@ -1,0 +1,10 @@
+{
+  "cases": 87,
+  "proved_linearly_infeasible": 0,
+  "locked_name_conflicts": 0,
+  "max_minimum_oneway_turnover": 0.11940470865719147,
+  "scope": "Necessary linear constraints only; cash funding for fees/impact and quadratic tracking risk require separate conic certification.",
+  "source_sha256": "b15af6f01bcd72c75890b31237d11cb01bd3a94c983a90c8ada11d93495eb71a",
+  "input_manifest_sha256": "cdb46b2892b7988fdefc6c608fb6f0077aa029fb8bdfaa204e9110063dd6d5c9",
+  "table_sha256": "db9763797dd1de5fe6182ad08c3bf16cdc9723cf2a85d632f0f178dac98c47ff"
+}

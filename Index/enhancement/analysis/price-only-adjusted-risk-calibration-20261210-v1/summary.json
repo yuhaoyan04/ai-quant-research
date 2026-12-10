@@ -1,0 +1,90 @@
+{
+  "scope": "financial-value-source-corrected-price-proxy-risk-diagnostic",
+  "holdout_accessed": false,
+  "formal_trading_admission": false,
+  "financial_value_exposure_excluded": true,
+  "factor_names": [
+    "market",
+    "industry_A",
+    "industry_B",
+    "industry_C",
+    "industry_D",
+    "industry_E",
+    "industry_F",
+    "industry_G",
+    "industry_H",
+    "industry_I",
+    "industry_J",
+    "industry_K",
+    "industry_L",
+    "industry_M",
+    "industry_N",
+    "industry_O",
+    "industry_P",
+    "industry_Q",
+    "industry_R",
+    "industry_S",
+    "industry_LEGACY_SOCIAL_SERVICES",
+    "industry_UNKNOWN",
+    "size",
+    "momentum"
+  ],
+  "forbidden_financial_styles": [
+    "value"
+  ],
+  "decisions": 257,
+  "tests_passed": 7,
+  "main_beta_source": "Legacy independent CSI300 price-beta standardized exposure, unchanged across arms. It is not estimated from the value-containing old risk market factor.",
+  "fresh_beta": "New 252day price-only market beta, current mature cross-section 1/99 winsorization and standardization; diagnostic only",
+  "legacy_beta_source_evidence": "A-Share/src/quant_research/daily_factors_v2.py:93-100,151-168; build_factor_risk.py:20 and exposures()",
+  "old_control_limitation": "Archived old F/D retains unverified financial value exposure and is a legacy diagnostic control; its risk results are not certified financial-PIT-clean.",
+  "interpretation": "Value removal corrects an unverified financial input channel, not selection by returns. Price-only fresh risk has poorer fixed-book calibration and must not be promoted as more accurate or as certifying trading limits.",
+  "calibration": [
+    {
+      "book": "active",
+      "model": "fresh",
+      "windows": 246,
+      "mean_qlike": 1.190657895272583,
+      "forecast_sum": 1.708330673457063e-05,
+      "realized_sum": 5.196554785056528e-05,
+      "forecast_to_realized": 0.3287429352942884
+    },
+    {
+      "book": "active",
+      "model": "old",
+      "windows": 246,
+      "mean_qlike": 0.6130816196829272,
+      "forecast_sum": 2.2708234859330656e-05,
+      "realized_sum": 5.196554785056528e-05,
+      "forecast_to_realized": 0.4369863457349009
+    },
+    {
+      "book": "passive",
+      "model": "fresh",
+      "windows": 246,
+      "mean_qlike": 0.5012373631559094,
+      "forecast_sum": 0.0453395481364476,
+      "realized_sum": 0.0639978337787817,
+      "forecast_to_realized": 0.7084544188350286
+    },
+    {
+      "book": "passive",
+      "model": "old",
+      "windows": 246,
+      "mean_qlike": 0.4099574902866958,
+      "forecast_sum": 0.0499637033022168,
+      "realized_sum": 0.0639978337787817,
+      "forecast_to_realized": 0.7807092889256845
+    }
+  ],
+  "coverage": {
+    "min_names": 3773,
+    "max_names": 5310,
+    "current_basket_missing": 0,
+    "last_uncertain": 214,
+    "last_exposure_stale": 191
+  },
+  "overlaps": true,
+  "maximum_label_end": "2024-12-27",
+  "parameters_tuned_to_forward_labels": false
+}

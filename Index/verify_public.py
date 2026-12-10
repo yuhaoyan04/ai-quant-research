@@ -32,7 +32,11 @@ def main():
     env["PYTHONPATH"] = os.pathsep.join(filter(None, (a_share_src, env.get("PYTHONPATH"))))
     release_tests=["enhancement/tests/test_audit_retrospective_price_panel.py",
                    "enhancement/tests/test_research_quote_release.py",
-                   "enhancement/tests/test_adjusted_weekly.py"]
+                   "enhancement/tests/test_adjusted_weekly.py",
+                   "enhancement/tests/test_fresh_adjusted_risk.py",
+                   "enhancement/tests/test_price_only_adjusted_risk.py",
+                   "enhancement/tests/test_guarded_impact_optimizer.py",
+                   "enhancement/tests/test_mature_risk_calibration.py"]
     run([sys.executable, "-m", "pytest", "-q", "replication/tests", *release_tests], cwd=ROOT, check=True, env=env)
     run([sys.executable, "enhancement/scripts/check_cost_aware_execution.py", "--output", str(synthetic)],
         cwd=ROOT, check=True, env=env)
@@ -164,6 +168,7 @@ def main():
         'audit_native_foundation','reproduce_full_history_data','collect_remaining_history_notices','audit_history_status_proofs')]
     run([sys.executable, 'enhancement/scripts/check_research_quote_release.py', '--require-release'], cwd=ROOT, check=True, env=env)
     run([sys.executable, 'enhancement/scripts/check_adjusted_research.py'], cwd=ROOT, check=True, env=env)
+    run([sys.executable, 'enhancement/scripts/check_alpha_research.py'], cwd=ROOT, check=True, env=env)
     full_stage=json.loads((ROOT/'enhancement/config/research-stage.json').read_text())
     release_dir=ROOT/full_stage['research_quote_release']['bundle']
     inputs += [p.relative_to(ROOT).as_posix() for p in sorted(release_dir.glob('*.json'))]
@@ -181,6 +186,16 @@ def main():
     for name in ['causal-adjusted-quotes-20261210-v1','csi1000-adjusted-baseline-20261210-v7','csi1000-adjusted-weekly-20261210-v3']:
         inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'enhancement/analysis'/name).glob('*')) if p.is_file()]
     inputs += ['enhancement/tests/test_adjusted_weekly.py']
+    inputs += ['ALPHA_ALLOCATION_RESEARCH.md']
+    for name in ['csi1000-causal-alpha-20261210-v1','csi1000-causal-alpha-20261210-v1-audit',
+                 'fresh-adjusted-risk-20261210-v5','price-only-adjusted-risk-calibration-20261210-v1',
+                 'mature-price-only-risk-calibration-20261210-v1','csi1000-guarded-numerical-audit-20261210-v4',
+                 'csi1000-guarded-soc-equivalence-20261210-v1','csi1000-alpha-allocation-20261210-v3',
+                 'csi1000-alpha-incremental-20261210-v1']:
+        inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'enhancement/analysis'/name).glob('*')) if p.is_file()]
+    inputs += release_tests
+    for name in ['csi1000-newrank-guarded-20261210-v2','csi1000-rank-alpha-fixedscale-20261210-v2']:
+        inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'enhancement/analysis'/name).glob('*')) if p.is_file()]
     digests = {}
     for name in inputs:
         with (ROOT / name).open("rb") as file:

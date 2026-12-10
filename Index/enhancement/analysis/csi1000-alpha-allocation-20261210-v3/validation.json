@@ -1,0 +1,105 @@
+{
+  "passed": true,
+  "public_aggregates_only": true,
+  "private_inputs_opened": 0,
+  "holdout_accessed": false,
+  "accounting": {
+    "arms": 7,
+    "days": 1212,
+    "rows": 8484,
+    "cash_stock_and_pnl_conservation": true
+  },
+  "statistics": {
+    "windows": 7,
+    "holm_family_size": 6,
+    "all_cells_reported": true,
+    "core_metrics_independently_recomputed": true,
+    "risk_audit_scope": "public thresholds recomputed; underlying F/D not independently reconstructed in this public checker"
+  },
+  "legacy_exact_daily_and_core_metrics": true,
+  "actual_turnover_breach_days": {
+    "newalpha_freshcost": 0,
+    "newalpha_guarded": 0,
+    "newalpha_oldcost": 0,
+    "old_exact": 0,
+    "oldalpha_freshcost": 0,
+    "oldalpha_guarded": 0,
+    "passive_weekly": 0
+  },
+  "old_control_daily_sha256": "aefffecb183773f0b0e3f28e2709e4cb34e73040fef98dc2530e2fd29e374ae4",
+  "complete_whole_risk": true,
+  "whole_account_budget_breaches": {
+    "newalpha_freshcost": {
+      "whole_risk_breach": 0,
+      "whole_share_breach": 131,
+      "whole_name_breach": 11,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 16
+    },
+    "newalpha_guarded": {
+      "whole_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "newalpha_oldcost": {
+      "whole_risk_breach": 0,
+      "whole_share_breach": 133,
+      "whole_name_breach": 11,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 17
+    },
+    "old_exact": {
+      "whole_risk_breach": 0,
+      "whole_share_breach": 127,
+      "whole_name_breach": 14,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 17
+    },
+    "oldalpha_freshcost": {
+      "whole_risk_breach": 0,
+      "whole_share_breach": 127,
+      "whole_name_breach": 14,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 17
+    },
+    "oldalpha_guarded": {
+      "whole_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "passive_weekly": {
+      "whole_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    }
+  },
+  "execution_admitted": false,
+  "checker_sha256": "8a4c9281fcd08fd468a81d151d5b206211afcf4b03b22ec1598ff53c27292a3a",
+  "numerical_parent_comparison": {
+    "parent": "csi1000-alpha-allocation-20261210-v1",
+    "unchanged_cells": [
+      "newalpha_oldcost",
+      "old_exact",
+      "passive_weekly"
+    ],
+    "all_daily_fields_exact": true,
+    "all_unadjusted_metrics_exact": true,
+    "source_repair": true,
+    "source_repair_note": "fresh v4 value/PB channel removed in v5; fresh cells intentionally re-evaluated",
+    "holm_note": "family-adjusted values legitimately recomputed with corrected trajectories"
+  },
+  "guarded_accepted_solution_certificates": {
+    "rows": 514,
+    "total_guarded_decisions": 514,
+    "failed_or_retained_decisions": 0,
+    "all_residuals_and_gaps_pass": true,
+    "all_guarded_plans_feasible": true
+  },
+  "risk_diagnostic_scope": "Five-session net dynamic strategy path including trades/fees; use separate fixed-book audit for F/D attribution"
+}

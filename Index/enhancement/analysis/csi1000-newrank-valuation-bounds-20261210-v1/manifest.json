@@ -1,0 +1,12 @@
+{
+  "scope": "conservative exposure bounds, not an economic valuation or loss forecast",
+  "outside": "Includes still-quoted former constituents permitted to remain but not be increased; not all are unresolved claims.",
+  "missing": "Zero all held positions with missing return comparisons; carry policy leaves this CNY exposure unchanged that day.",
+  "bounds_overlap_and_must_not_be_added": true,
+  "execution_admitted": false,
+  "economic_claim_values_certified": false,
+  "daily_sha256": "93860f32978c36a3c4da9b6bd3548818249e34eea1bb76094208942a78f19dda",
+  "parent_manifest_sha256": "2195743e45dc11bc0b9611e202dee5a9de217456f90a675d0bc27256d7420f61",
+  "source_sha256": "fe6de70aec93343dcfcad13ecffcd9a984f5d3d1a55840538a01f3b646297984",
+  "bounds_sha256": "d3bd6ae846fd9b2a76aa569870a57d94e31afbab8f2f4c8df9051e645e81b863"
+}

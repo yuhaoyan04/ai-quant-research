@@ -1,0 +1,22 @@
+{
+  "protocol": "single_rank_scale_followup_v1",
+  "validated": true,
+  "holdout_accessed": false,
+  "files_sha256": {
+    "summary.json": "183f8dc672f690fd6f63eed0757aa8a04c4b607cd2651a7a82a3b2b271a51338",
+    "mechanism_comparison.png": "eb2630eb031f231f1b02388db7ddf25aee1b5769a81e7bdd414d69788cd25494",
+    "metrics.csv": "e54e9eed25128179315a1b7a9995b5e6f3b74291fd38db1eca78136cf10240b2",
+    "paired_vs_calibrated.csv": "314ebb8fb848819defe7a8ceeb0a9ab80a3cf7ec2c1b66682c55e2b54ecce5d9",
+    "validation.json": "e97436f65fb2bb98c278a75f6b214754bc8f47a0758716261d2081fffa6d6150",
+    "comparison.png": "a3ce064cf8a5b8a402926a543162e080ff8b1726b01c277b9440bae6116f2041",
+    "execution_summary.csv": "a3be97147d34fd1c0c836ed1286e0b73496373076f0547c19cfa3105043a76f0",
+    "combined_daily.csv": "b381c03eb92952400a19abb9876f3f66ca9daf338dd4b6ef35350b35aae29d6d",
+    "daily.csv": "93860f32978c36a3c4da9b6bd3548818249e34eea1bb76094208942a78f19dda",
+    "combined_holm7_metrics.csv": "50c378afcea932c110f32cdef07403cb403859ddc9607bbd55c10039d7e6e783",
+    "protocol.json": "edcbf415fa3e2d29ade698772575dde49fe886e3a7766475cab0a06a3b1ab1a4",
+    "decisions.csv": "98b68d299c4ea7d602c0f15bbadf19bee3f2f3feb24c29a287eb7d76c721f0d3",
+    "coverage.csv": "f462446732d7cc687c34ed94770e35b7ec6bd9ef8ddea73cc9cf4c0f512136f5",
+    "transform_audit.csv": "891ec8355961fbe3ce5256bd825928bd42dbec70bbbb733226290e11a0895b1e",
+    "transform_audit.json": "05df7f05bea95fb440d8c8f6b9a4e0c4bdf78272b27fbacb94b5281503ba8b82"
+  }
+}

@@ -1,0 +1,2 @@
+strategy,terminal_outside_weight,terminal_outside_cny,peak_outside_weight,peak_outside_date,terminal_missing_zero_loss_weight,terminal_missing_zero_loss_cny,peak_missing_zero_loss_weight,peak_missing_zero_loss_date,peak_missing_zero_loss_cny
+newrank_guarded,0.0274442197096692,31267196.047504175,0.0400551344951798,2020-12-18,0.0020652494746841205,2352938.465552452,0.0027747460599231648,2024-09-18,2352938.465552494

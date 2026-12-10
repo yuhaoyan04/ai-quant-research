@@ -1,0 +1,23 @@
+{
+  "scope": "Conditional retrospective 2020–2024 development; previously observed interval",
+  "universe": "At each decision, rank only the 1,000 securities in its reconstructed reference basket.",
+  "signal": "Prior session close, quote available by decision date. No intraday availability claim.",
+  "component_definition": {
+    "rank_momentum": "Legacy centered percentile rank of adjusted close[t-20]/close[t-120]-1.",
+    "rank_reversal": "Legacy centered percentile rank of minus trailing five-session adjusted return.",
+    "rank_lowvol": "Legacy centered percentile rank of minus trailing 60-session standard deviation.",
+    "residual_reversal": "Centered percentile rank of five-session reversal within the point-in-time industry, minimum five observed peers.",
+    "risk_adjusted_momentum": "Centered percentile rank of skipped-month momentum divided by prior 60-session daily volatility."
+  },
+  "calibration": "Use up to 52 prior regular weekly open5d cross-sections whose last endpoint availability date is <= the prior signal close. Minimum 13. Direction is prespecified positive. For each leg compute precision = max(0, mean rank IC / lag-1 HAC standard error − 1). Weight proportional to 1+precision. Zero or undefined standard errors contribute zero precision. Mean weekly univariate return-on-rank slope (weekly labels clipped to their 1st/99th percentiles) floored at zero and multiplied by n/(n+26). Expected alpha=sum(weight*shrunken_slope*score); short history uses equal rank weights and zero expected return. Missing scores contribute neutral 0.",
+  "calibration_return": "Open-to-open relative to equal-weight valid same-basket names, in decimal returns; each weekly regression includes intercept.",
+  "labels": "Fixed open5d is decision open to opening quote five exchange sessions later; next_week_open is decision open to first trading session of next calendar trading week. Entry and exit observed execution-eligible adjusted opens and equal segment required. No stale-open fill or holiday padding. Timing uses max actually paired endpoint availability. Quote observations do not certify auction fills.",
+  "selection": "Two new component definitions, one prespecified blend. All fixed signals and both labels reported. No choice based on 2022–2024 results.",
+  "literature": {
+    "intra_industry_reversal": "https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/abs/industries-and-stock-return-reversals/92B5101FBEA7B40717D46DB60913BF41",
+    "momentum_risk_motivation": "https://novaresearch.unl.pt/en/publications/momentum-has-its-moments/"
+  },
+  "interpretation": "Literature motivates design; the security-level scaling and sampling intervals are research choices.",
+  "reserved_partitions_opened": 0,
+  "reserved_returns_computed": 0
+}

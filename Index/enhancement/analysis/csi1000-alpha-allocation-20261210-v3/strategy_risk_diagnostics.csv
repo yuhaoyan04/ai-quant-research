@@ -1,0 +1,13 @@
+window,strategy,matured_windows,rms_forecast_te,rms_realized_5session_te,forecast_to_realized_variance,scope
+development,newalpha_freshcost,256,0.004251296977174097,0.008047321998787075,0.27908733560890886,net dynamic strategy path; includes fees/trades; not a fixed-book F/D calibration test
+development,newalpha_guarded,256,0.004403767555365623,0.007312476925356959,0.3626767853489458,net dynamic strategy path; includes fees/trades; not a fixed-book F/D calibration test
+development,newalpha_oldcost,256,0.0042122466960926915,0.007980179837210697,0.2786135536615154,net dynamic strategy path; includes fees/trades; not a fixed-book F/D calibration test
+development,old_exact,256,0.004195176208758339,0.007564510259595041,0.30756632376549065,net dynamic strategy path; includes fees/trades; not a fixed-book F/D calibration test
+development,oldalpha_freshcost,256,0.004234290950879788,0.007605436666009791,0.30996530456809024,net dynamic strategy path; includes fees/trades; not a fixed-book F/D calibration test
+development,oldalpha_guarded,256,0.004235448896553054,0.0068963639407493725,0.3771885904937769,net dynamic strategy path; includes fees/trades; not a fixed-book F/D calibration test
+post_warmup_2021_2024,newalpha_freshcost,204,0.0040098606187839005,0.008074214680676102,0.2466368522998898,net dynamic strategy path; includes fees/trades; not a fixed-book F/D calibration test
+post_warmup_2021_2024,newalpha_guarded,204,0.0046139576313023595,0.007715480248558202,0.3576195700916253,net dynamic strategy path; includes fees/trades; not a fixed-book F/D calibration test
+post_warmup_2021_2024,newalpha_oldcost,204,0.003972414346043624,0.007988345644928828,0.24728364142765114,net dynamic strategy path; includes fees/trades; not a fixed-book F/D calibration test
+post_warmup_2021_2024,old_exact,204,0.004013350261379495,0.007723583708389666,0.27000786353609296,net dynamic strategy path; includes fees/trades; not a fixed-book F/D calibration test
+post_warmup_2021_2024,oldalpha_freshcost,204,0.004060841000109174,0.007766675323675977,0.2733768089282702,net dynamic strategy path; includes fees/trades; not a fixed-book F/D calibration test
+post_warmup_2021_2024,oldalpha_guarded,204,0.004341195439250553,0.007275771593452251,0.3560086599417832,net dynamic strategy path; includes fees/trades; not a fixed-book F/D calibration test

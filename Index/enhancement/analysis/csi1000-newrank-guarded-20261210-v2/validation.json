@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "public_only": true,
+  "private_payloads_opened": 0,
+  "holdout_accessed": false,
+  "exact_passive": true,
+  "public_numeric_transform_moments_verified": true,
+  "private_vector_identity_attested_by_pinned_producer": true,
+  "frozen_calibrated_guard_increment_recomputed": true,
+  "ledger_rows": 2424,
+  "all_eight_paths_reported": true,
+  "holm_family_size": 7,
+  "windows": 7,
+  "accepted_candidate_decisions": 257,
+  "total_candidate_decisions": 257,
+  "whole_budget_breaches": {
+    "whole_risk_breach": 0,
+    "whole_share_breach": 0,
+    "whole_name_breach": 0,
+    "whole_industry_breach": 0,
+    "whole_beta_breach": 0
+  },
+  "execution_admitted": false,
+  "risk_scope": "Public threshold audit; does not reconstruct private F/D or certify claim values",
+  "checker_sha256": "c24ef9730b9d6c2595e88a24c94b5e2504eb777a451fa4a149cf71fda39006e2"
+}

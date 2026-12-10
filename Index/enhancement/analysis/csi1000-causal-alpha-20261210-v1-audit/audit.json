@@ -1,0 +1,18 @@
+{
+  "manifest_sha256": "d3bc713688cf083451a1c45460e8d5f1e5adca9c92c22b29d9cbfbbae6149c81",
+  "verifier_sha256": "d32454220faf3371b42e4146e5c2c36b280da81359ddfc4d40854c255f56b73f",
+  "score_sha256": "2ddfbbdf175c5946cb0eb5c92120a49e6e5c1763aef6b537bcd47d675e6a01c0",
+  "passed": true,
+  "regular_week_anchors": 255,
+  "total_decisions": 257,
+  "initial_partial_week_decision": "2020-01-02",
+  "additional_nonweekly_decisions": [
+    "2024-08-07"
+  ],
+  "open5d_overlapping_adjacent_weeks": 34,
+  "full_horizon_notes": "Fixed five-exchange-session labels can overlap on short weeks. Next-week-open labels are nonoverlapping.",
+  "first_calibrated_date": "2020-04-20",
+  "warmup_decisions": 15,
+  "input_bounds": "2019\u20132024 market and dated industry evidence only",
+  "common_windows_sha256": "fd5f7c518771e5c60c8b78271c7120c29ff4fe4c740fc76c369600c37af3a87f"
+}

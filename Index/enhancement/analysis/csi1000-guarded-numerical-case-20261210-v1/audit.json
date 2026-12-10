@@ -1,0 +1,95 @@
+{
+  "case": "2020-06-15-oldalpha_guarded.npz",
+  "input_sha256": "5dec4777d2ef52300271785aaf9e131043b71b82afa2dc069526a9468280f32d",
+  "source_sha256": "b36da4ef54e2e130c076a35d9d13dc211c4676d96872d579048aca697b475c98",
+  "v1_solver_sha256": "c15002aa3e47c42d6e0eb77fd83945b45b12bd52ff258671cba0f0a6104df66d",
+  "cases": [
+    {
+      "equilibration": true,
+      "max_step_fraction": 0.99,
+      "matrices_objective_cones_sha256": "ec5038a2e8be68f6c560fd6db27a3087c474c3d9f1f88f155970aebfb252d08b",
+      "primal_residual": 2.185374231326772e-05,
+      "dual_residual": 1.6446807972232053e-05,
+      "relative_gap": 0.0023360745896853527,
+      "status": "InsufficientProgress",
+      "certified": false,
+      "economic_audit": {}
+    },
+    {
+      "equilibration": false,
+      "max_step_fraction": 0.99,
+      "matrices_objective_cones_sha256": "ec5038a2e8be68f6c560fd6db27a3087c474c3d9f1f88f155970aebfb252d08b",
+      "primal_residual": 6.393067970569961e-10,
+      "dual_residual": 1.075604844920335e-09,
+      "relative_gap": 1.432432829872055e-07,
+      "status": "AlmostSolved",
+      "certified": true,
+      "economic_audit": {
+        "predicted_te": 0.0046984002724579175,
+        "predicted_active_share": 0.04000000020080405,
+        "planned_cash": 0.0005286724822006761,
+        "expected_cost": 0.0005286724696346592,
+        "funding_margin": 1.256601691191489e-11,
+        "primal_residual": 6.393067970569961e-10,
+        "dual_residual": 1.075604844920335e-09
+      }
+    },
+    {
+      "equilibration": false,
+      "max_step_fraction": 0.95,
+      "matrices_objective_cones_sha256": "ec5038a2e8be68f6c560fd6db27a3087c474c3d9f1f88f155970aebfb252d08b",
+      "primal_residual": 5.257618651434567e-10,
+      "dual_residual": 8.856854960763649e-10,
+      "relative_gap": 1.1808175428034615e-07,
+      "status": "AlmostSolved",
+      "certified": true,
+      "economic_audit": {
+        "predicted_te": 0.004698400770115321,
+        "predicted_active_share": 0.04000000013365665,
+        "planned_cash": 0.0005286724773450047,
+        "expected_cost": 0.0005286724665408411,
+        "funding_margin": 1.0804163553396195e-11,
+        "primal_residual": 5.257618651434567e-10,
+        "dual_residual": 8.856854960763649e-10
+      }
+    },
+    {
+      "equilibration": true,
+      "max_step_fraction": 0.95,
+      "matrices_objective_cones_sha256": "ec5038a2e8be68f6c560fd6db27a3087c474c3d9f1f88f155970aebfb252d08b",
+      "primal_residual": 2.522648814914185e-09,
+      "dual_residual": 1.897018063615942e-09,
+      "relative_gap": 2.6965164210148604e-07,
+      "status": "AlmostSolved",
+      "certified": true,
+      "economic_audit": {
+        "predicted_te": 0.0046983992948080484,
+        "predicted_active_share": 0.040000003978285195,
+        "planned_cash": 0.0005286724449168334,
+        "expected_cost": 0.0005286724499369052,
+        "funding_margin": -5.02007181484021e-12,
+        "primal_residual": 2.522648814914185e-09,
+        "dual_residual": 1.897018063615942e-09
+      }
+    },
+    {
+      "equilibration": false,
+      "max_step_fraction": 0.9,
+      "matrices_objective_cones_sha256": "ec5038a2e8be68f6c560fd6db27a3087c474c3d9f1f88f155970aebfb252d08b",
+      "primal_residual": 1.0885481460837938e-09,
+      "dual_residual": 1.833679815831907e-09,
+      "relative_gap": 2.444238448406321e-07,
+      "status": "AlmostSolved",
+      "certified": true,
+      "economic_audit": {
+        "predicted_te": 0.004698400041481327,
+        "predicted_active_share": 0.04000000022410513,
+        "planned_cash": 0.0005286724908535323,
+        "expected_cost": 0.0005286724674254458,
+        "funding_margin": 2.3428086510721147e-11,
+        "primal_residual": 1.0885481460837938e-09,
+        "dual_residual": 1.833679815831907e-09
+      }
+    }
+  ]
+}

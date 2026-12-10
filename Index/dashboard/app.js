@@ -80,6 +80,10 @@ function render(data) {
     row("条件研究数据封板",["已通过 · 2020–2024；原始待核验连接保留，不伪造Y或成交"]),
     row("同版策略 / 最终测试",["0/8通过；44个累计探索比较；2025–2026测试继续封存"]),
     row("正式实盘证据",["单独验收；事后篮子、权益再投资代理与ADV容量近似继续披露"])]);
+  const alphaNames={old_exact:"原信号／旧模型",newalpha_oldcost:"新收益预测／旧模型",oldalpha_freshcost:"原信号／新风险",newalpha_freshcost:"新收益预测／新风险",oldalpha_guarded:"原信号／资金与冲击约束",newalpha_guarded:"新收益预测／资金与冲击约束",newrank_guarded:"组合排名固定尺度／资金与冲击约束"};
+  const alphaCells=data.full_history.alpha_research.followup.filter(r=>r.window==="development"&&r.strategy!=="passive_weekly");
+  node("alpha-allocation-research").innerHTML=table(["收益预测与配权组合","年化净超额","主动Sharpe","实际收益TE"],
+    alphaCells.map(r=>row(alphaNames[r.strategy]||r.strategy,[(Number(r.geometric_net_excess)*100).toFixed(3)+"%",Number(r.active_sharpe).toFixed(3),(Number(r.tracking_error)*100).toFixed(3)+"%"])));
   const adjustedResults=data.full_history.fixed_research;
   node("adjusted-research").innerHTML=table(["固定复权后的比较","净年化超额／TE","主动Sharpe"],[
     ...adjustedResults.baseline.filter(r=>r.basis==="total").map(r=>row(r.variant,["TE "+(Number(r.annual_tracking_error)*100).toFixed(4)+"%","—"])),

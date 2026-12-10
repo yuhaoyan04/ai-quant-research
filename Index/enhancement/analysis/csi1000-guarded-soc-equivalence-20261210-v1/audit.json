@@ -1,0 +1,58 @@
+{
+  "scope": "Independent mathematical and compiled-matrix checks on four archived numerical failures; no strategy returns read.",
+  "solver_sha256": "09cedadf7f8d8d3b07a37d834f52ac9532ac3f7cb23232e2664aa8a0c7f02520",
+  "fixed87_audit_sha256": "f4d7b43788829723eeb1cbddcfc9c68dc93687882de5ab6b69d2d38fb87594c0",
+  "proof": "Compiled b-Ax produces (t+v,2u,t-v) and (S+u,2v,S-u), S=100*s>0. The first SOC imposes t,v>=0 and u²<=tv; the second imposes u>=0 and v²<=Su. For u>0 eliminate v by choosing its admissible maximum sqrt(Su), giving u³<=S*t². At u=0 take v=0 and any t>=0. The projection equals the original epigraph for all u>=0.",
+  "scaling": "With percentage-point variables (u,t)=100*(u_fraction,t_fraction), objective linear coefficients 100*q and unchanged Hessian P multiply both financial objective terms by 10000. The t coefficient remains coeff*sqrt(s) in fraction units. Raw primal-dual gap / 10000 is measured per NAV. The additional auxiliary coordinate has zero objective coefficient.",
+  "certification": "Status Solved or AlmostSolved, both residuals <=1e-7, gap / 10000 <=1e-8; post-solve costs, funding and tracking risk checked in original fraction units.",
+  "cases": [
+    {
+      "case": "2023-06-19-newalpha_guarded",
+      "input_sha256": "1ce8f3000b8b111327f301552ff1fe3b5ecaab0b4210c4bcdf5317eb34ff9758",
+      "status": "Solved",
+      "retries": 0,
+      "matrix_slack_max_absolute_error": 0.0,
+      "cost_reconstruction_difference": 0.0,
+      "funding_margin": -1.4003050375246653e-13,
+      "te": 0.004477634630513069,
+      "raw_gap": 1.7067372515278123e-10,
+      "nav_utility_gap": 1.7067372515278125e-14
+    },
+    {
+      "case": "2024-01-08-newalpha_guarded",
+      "input_sha256": "4bc0f20efa0ab8ffc8ff3afbc72a8475737b61409e2ea2ff1cb0321e8e2bd0d7",
+      "status": "Solved",
+      "retries": 0,
+      "matrix_slack_max_absolute_error": 0.0,
+      "cost_reconstruction_difference": 0.0,
+      "funding_margin": 5.016802531091055e-12,
+      "te": 0.0041401988769991845,
+      "raw_gap": 9.405499951098406e-08,
+      "nav_utility_gap": 9.405499951098407e-12
+    },
+    {
+      "case": "2021-07-19-oldalpha_guarded",
+      "input_sha256": "94f1e0cfb081541b75e9e8f6e60e343771a661067d0c7a65ddf60e20275bfe7e",
+      "status": "AlmostSolved",
+      "retries": 0,
+      "matrix_slack_max_absolute_error": 0.0,
+      "cost_reconstruction_difference": 0.0,
+      "funding_margin": 1.0566977908431309e-13,
+      "te": 0.00558963635992178,
+      "raw_gap": 2.5942744341644897e-09,
+      "nav_utility_gap": 2.59427443416449e-13
+    },
+    {
+      "case": "2021-12-20-oldalpha_guarded",
+      "input_sha256": "c1a7428ec624df192c577bbbfdad7e3bae4489c9191bc05bd8bca2bb3c4f4174",
+      "status": "Solved",
+      "retries": 0,
+      "matrix_slack_max_absolute_error": 0.0,
+      "cost_reconstruction_difference": 0.0,
+      "funding_margin": -1.3482962881209652e-14,
+      "te": 0.005715465649015912,
+      "raw_gap": 3.9307367083463163e-10,
+      "nav_utility_gap": 3.930736708346316e-14
+    }
+  ]
+}

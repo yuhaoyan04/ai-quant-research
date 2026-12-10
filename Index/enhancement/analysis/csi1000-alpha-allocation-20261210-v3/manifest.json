@@ -1,0 +1,17 @@
+{
+  "protocol": "causal_alpha_allocation_evidence_v1",
+  "holdout_accessed": false,
+  "validated": true,
+  "files_sha256": {
+    "summary.json": "ca0b2bd1b5670f9b4ed74c1e29d1082b54cd98a0c021b7776018af00f22ca0f8",
+    "strategy_risk_diagnostics.csv": "3e26b5ddee43c57b569a857f57fabd5c91470cb5a026b5e4ef78a53ab44316a4",
+    "metrics.csv": "780518551817ff0ae2e9b14539d27b27e408855af0f58f47ba8c5dc034b8af3b",
+    "validation.json": "6c848507eeaaf8e3a05f422201c96de8df60219fcdbcd8cabef523942d5bdc6c",
+    "comparison.png": "40b902b0c6ac076cccd66c0739fc308ed4097d388772017a2e48f472c3f82003",
+    "execution_summary.csv": "c4dd9ed00afe53eacd9cb8fc88a4577153a434cf81f120f6730072ef3dfa5415",
+    "daily.csv": "2b48d1cf54ea1c2dab6208f4102d436d5ce6a9b8d272093a907c6f0a29062305",
+    "protocol.json": "14449da51f28e72360dd41aeebee8a9b6d4fff16aaf1eae2b831e1a28a090f01",
+    "decisions.csv": "1e5c57cefdce4e153f453cb442c717c2468a43c9b0f1a1937a572bc931f41462",
+    "coverage.csv": "f462446732d7cc687c34ed94770e35b7ec6bd9ef8ddea73cc9cf4c0f512136f5"
+  }
+}

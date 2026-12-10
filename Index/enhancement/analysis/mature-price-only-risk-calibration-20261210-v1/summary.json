@@ -1,0 +1,244 @@
+{
+  "protocol": "mature_label_fixed_book_risk_scale_diagnostic",
+  "holdout_accessed": false,
+  "strategy_candidate": false,
+  "automatic_promotion": false,
+  "maximum_label_end": "2024-12-27",
+  "minimum_eligible_mature_windows": 0,
+  "maximum_eligible_mature_windows": 49,
+  "raw_and_calibrated_same_windows": true,
+  "summary": [
+    {
+      "book": "active",
+      "model": "fresh",
+      "calibration": "mature_calibrated",
+      "windows": 246,
+      "mean_qlike": 0.35090491395549606,
+      "forecast_sum": 3.131511194907228e-05,
+      "realized_sum": 5.1965547850565276e-05,
+      "forecast_to_realized": 0.6026129473150862,
+      "realized_to_forecast": 1.659439951390778
+    },
+    {
+      "book": "active",
+      "model": "fresh",
+      "calibration": "raw",
+      "windows": 246,
+      "mean_qlike": 1.190657895272583,
+      "forecast_sum": 1.708330673457063e-05,
+      "realized_sum": 5.1965547850565276e-05,
+      "forecast_to_realized": 0.32874293529428844,
+      "realized_to_forecast": 3.0418904640636817
+    },
+    {
+      "book": "active",
+      "model": "old",
+      "calibration": "mature_calibrated",
+      "windows": 246,
+      "mean_qlike": 0.2773305443384969,
+      "forecast_sum": 3.511027254083307e-05,
+      "realized_sum": 5.1965547850565276e-05,
+      "forecast_to_realized": 0.6756451917296806,
+      "realized_to_forecast": 1.4800667750479466
+    },
+    {
+      "book": "active",
+      "model": "old",
+      "calibration": "raw",
+      "windows": 246,
+      "mean_qlike": 0.6130816196829272,
+      "forecast_sum": 2.270823485933066e-05,
+      "realized_sum": 5.1965547850565276e-05,
+      "forecast_to_realized": 0.436986345734901,
+      "realized_to_forecast": 2.288401021588562
+    },
+    {
+      "book": "passive",
+      "model": "fresh",
+      "calibration": "mature_calibrated",
+      "windows": 246,
+      "mean_qlike": 0.5461463359572873,
+      "forecast_sum": 0.05805702575549299,
+      "realized_sum": 0.06399783377877317,
+      "forecast_to_realized": 0.9071717326586977,
+      "realized_to_forecast": 1.102327116244292
+    },
+    {
+      "book": "passive",
+      "model": "fresh",
+      "calibration": "raw",
+      "windows": 246,
+      "mean_qlike": 0.5012373631560298,
+      "forecast_sum": 0.04533954813643599,
+      "realized_sum": 0.06399783377877317,
+      "forecast_to_realized": 0.7084544188349423,
+      "realized_to_forecast": 1.4115234140885256
+    },
+    {
+      "book": "passive",
+      "model": "old",
+      "calibration": "mature_calibrated",
+      "windows": 246,
+      "mean_qlike": 0.44834616441058095,
+      "forecast_sum": 0.05775679418613634,
+      "realized_sum": 0.06399783377877317,
+      "forecast_to_realized": 0.902480455600876,
+      "realized_to_forecast": 1.10805723691179
+    },
+    {
+      "book": "passive",
+      "model": "old",
+      "calibration": "raw",
+      "windows": 246,
+      "mean_qlike": 0.4099574902868467,
+      "forecast_sum": 0.0499637033022039,
+      "realized_sum": 0.06399783377877317,
+      "forecast_to_realized": 0.7807092889255867,
+      "realized_to_forecast": 1.280886514590087
+    }
+  ],
+  "post_warmup": [
+    {
+      "book": "active",
+      "model": "fresh",
+      "calibration": "mature_calibrated",
+      "windows": 229,
+      "mean_qlike": 0.32554932745958176,
+      "forecast_sum": 2.9323410301967136e-05,
+      "realized_sum": 4.6903378184684084e-05,
+      "forecast_to_realized": 0.6251875970746699,
+      "realized_to_forecast": 1.5995198955947363
+    },
+    {
+      "book": "active",
+      "model": "fresh",
+      "calibration": "raw",
+      "windows": 229,
+      "mean_qlike": 1.227642049747806,
+      "forecast_sum": 1.5091605087465484e-05,
+      "realized_sum": 4.6903378184684084e-05,
+      "forecast_to_realized": 0.32175944828625425,
+      "realized_to_forecast": 3.1079118432299992
+    },
+    {
+      "book": "active",
+      "model": "old",
+      "calibration": "mature_calibrated",
+      "windows": 229,
+      "mean_qlike": 0.2572772003081148,
+      "forecast_sum": 3.2873039595427714e-05,
+      "realized_sum": 4.6903378184684084e-05,
+      "forecast_to_realized": 0.7008672054705462,
+      "realized_to_forecast": 1.4268038113277435
+    },
+    {
+      "book": "active",
+      "model": "old",
+      "calibration": "raw",
+      "windows": 229,
+      "mean_qlike": 0.6179530279706905,
+      "forecast_sum": 2.0471001913925305e-05,
+      "realized_sum": 4.6903378184684084e-05,
+      "forecast_to_realized": 0.4364504798208745,
+      "realized_to_forecast": 2.291210678495334
+    },
+    {
+      "book": "passive",
+      "model": "fresh",
+      "calibration": "mature_calibrated",
+      "windows": 229,
+      "mean_qlike": 0.5496311309985106,
+      "forecast_sum": 0.05381460830840659,
+      "realized_sum": 0.05562671341590008,
+      "forecast_to_realized": 0.967423832971309,
+      "realized_to_forecast": 1.0336731078131887
+    },
+    {
+      "book": "passive",
+      "model": "fresh",
+      "calibration": "raw",
+      "windows": 229,
+      "mean_qlike": 0.5013883043211771,
+      "forecast_sum": 0.04109713068934959,
+      "realized_sum": 0.05562671341590008,
+      "forecast_to_realized": 0.7388020640745346,
+      "realized_to_forecast": 1.3535425097284435
+    },
+    {
+      "book": "passive",
+      "model": "old",
+      "calibration": "mature_calibrated",
+      "windows": 229,
+      "mean_qlike": 0.4421492276473581,
+      "forecast_sum": 0.053298516717710145,
+      "realized_sum": 0.05562671341590008,
+      "forecast_to_realized": 0.9581460676854503,
+      "realized_to_forecast": 1.043682204338274
+    },
+    {
+      "book": "passive",
+      "model": "old",
+      "calibration": "raw",
+      "windows": 229,
+      "mean_qlike": 0.40091073928736404,
+      "forecast_sum": 0.0455054258337777,
+      "realized_sum": 0.05562671341590008,
+      "forecast_to_realized": 0.8180498727931433,
+      "realized_to_forecast": 1.222419357618879
+    }
+  ],
+  "first_calibrated_dates": {
+    "active/fresh": "2020-05-06",
+    "active/old": "2020-05-06",
+    "passive/fresh": "2020-05-06",
+    "passive/old": "2020-05-06"
+  },
+  "factor_names": [
+    "market",
+    "industry_A",
+    "industry_B",
+    "industry_C",
+    "industry_D",
+    "industry_E",
+    "industry_F",
+    "industry_G",
+    "industry_H",
+    "industry_I",
+    "industry_J",
+    "industry_K",
+    "industry_L",
+    "industry_M",
+    "industry_N",
+    "industry_O",
+    "industry_P",
+    "industry_Q",
+    "industry_R",
+    "industry_S",
+    "industry_LEGACY_SOCIAL_SERVICES",
+    "industry_UNKNOWN",
+    "size",
+    "momentum"
+  ],
+  "factor_count": 24,
+  "forbidden_financial_styles": [
+    "value"
+  ],
+  "financial_value_exposure_excluded": true,
+  "main_beta_constraint": "beta_style=beta_style_legacy, independent standardized CSI300 price beta unchanged across six arms; beta_style_new only diagnostic",
+  "legacy_beta_source_evidence": {
+    "mapping": "build_factor_risk.py:20 maps beta=market_beta_60d then exposures() independently standardizes",
+    "price_implementation": "A-Share/src/quant_research/daily_factors_v2.py:93-100 uses rolling60 cov(stock price return, CSI300 price return)/var(CSI300); load_market() lines151-168 builds benchmark close/pre_close return",
+    "market_benchmark": "sh.000300",
+    "estimated_from_old_value_containing_factor_market": false,
+    "source_sha256": {
+      "A-Share/src/quant_research/daily_factors_v2.py": "911784960fbf1636266f8cc6034eb84fa405eab3322966e3b3c383c517505b81",
+      "Index/enhancement/scripts/build_factor_risk.py": "00dddcacf4387e3632bce7af7149bf9f5bc70d6b22cad604008153f95eecd139"
+    }
+  },
+  "upstream_price_only_risk_manifest_sha256": "78a509419820f9e782db76b5749ae2b88d42012cd9b38f8e0ff96303aae4779f",
+  "legacy_control_limitation": "Old F/D still includes financial value and is a legacy diagnostic; only the fresh side is the corrected 24-factor source.",
+  "interpretation": "Mature-only scaling improves fixed active-book QLIKE and aggregate variance coverage, but 2024 remains underforecast. Passive aggregate coverage improves while QLIKE worsens. Independent mechanism diagnostic, no seventh strategy or automatic promotion.",
+  "warmup_windows_per_book_model": 17,
+  "post_warmup_windows_per_book_model": 229,
+  "causality_tests_reused": 4
+}

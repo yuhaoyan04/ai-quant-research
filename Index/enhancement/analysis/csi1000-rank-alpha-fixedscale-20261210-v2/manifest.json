@@ -1,0 +1,10 @@
+{
+  "protocol": "derived_rank_scale_alpha_v1",
+  "scores_sha256": "fc8e2c7f61503a36d8a3505ff4b939ef4f918aa896f4a8a0c82fcab598e41941",
+  "basket_source_sha256": "76f19ec7d0cc099e0ac05b50afa923913e328c0dfdaeaa30e24a5d8260de4f6a",
+  "reserved_partitions_opened": 0,
+  "parent_manifest_sha256": "d3bc713688cf083451a1c45460e8d5f1e5adca9c92c22b29d9cbfbbae6149c81",
+  "files": {
+    "protocol.json": "470e393c7810ffa5cabaf5df731ffd5461d4e0b5e9a7076dd25a461e3f60e10d"
+  }
+}

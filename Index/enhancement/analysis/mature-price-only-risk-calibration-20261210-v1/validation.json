@@ -1,0 +1,8 @@
+{
+  "raw_forecasts_and_qlike_match_source": true,
+  "all_used_label_ends_strictly_before_decision": true,
+  "causality_tests_reused": 4,
+  "causality_test_source_sha256": "85f59faf7f4d6fc32a79ef4443f9e96bc2b0e433d1fe015dc5bf6883b3034c2b",
+  "risk_release_unchanged": true,
+  "six_arm_context_modified": false
+}

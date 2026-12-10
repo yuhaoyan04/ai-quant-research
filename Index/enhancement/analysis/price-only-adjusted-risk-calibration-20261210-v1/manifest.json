@@ -1,0 +1,30 @@
+{
+  "scope": "fixed_book_forward_risk_calibration",
+  "holdout_accessed": false,
+  "formal_trading_admission": false,
+  "weights_changed_between_models": false,
+  "parameters_selected_from_forward_labels": false,
+  "overlapping_windows": true,
+  "horizon": 20,
+  "last_label_end": "2024-12-27",
+  "fixed_active_book": "previously constructed blend_optimized minus matched passive; fixed before fresh forecasts evaluated",
+  "old_risk": "archived EWMA120 F/D",
+  "fresh_risk": "rebuilt adjusted-proxy risk, 252day LedoitWolf F and residual-shrunk D",
+  "source_sha256": {
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/audit_price_only_adjusted_risk.py": "59a8c849a16dc51dbff091c976217f01151fe4be960b8f941b17a80d2d2eb4ab",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/fresh-adjusted-risk-20261210-v5/risk_contexts.pkl": "70a6bd240910c72f89efb911a932225582818ba88f998c2aab077a7cd29535cc",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/csi1000-adjusted-weekly-20261210-v3/targets.parquet": "b468c3f181f6ec5d7d4e62ff1a728add821828425ddb364cfa251f8616f0f58b"
+  },
+  "files_sha256": {
+    "paired_forecasts.csv": "5e487b5525b51a40f72b9ff5b91b9866c64c77a2b835e0a6aadfda8cdc2f345e",
+    "summary.json": "ab7ecde1e9624c096cee0de21cb80d18516073bb7892fd3247ad6307a6eac215",
+    "risk_calibration.png": "84a8c88ac38e32ffe1f67582267dc92ad8afd6e560f4f4fcf61290c47ba1b602",
+    "excluded_windows.csv": "d85a2429fae558d24bebccc53d8a5b42a2e1ae169179adc72b9246933e0b298d",
+    "interface_validation.csv": "cb80ee2083bf177094282a88ae931a040295104823a0dde5fcdc324201bd466a",
+    "annual_calibration.csv": "1de298ad2b48cef42c567c4582a6247fe88cdfea477bd79759e0ad4eb90a5cce",
+    "summary.csv": "1bf52003d325d5a1e6a7bde8e5c05f7698dcfca66a4f0c3dfc46f6322e6574c0",
+    "beta_constraint_validation.csv": "877a603dd82c22c72dcbef0cfd62b9390d84117277d5afabe11db5457cbc50b7"
+  },
+  "upstream_risk_manifest_sha256": "78a509419820f9e782db76b5749ae2b88d42012cd9b38f8e0ff96303aae4779f",
+  "test_source_sha256": "08a4fde7acef10b236951a9766d6f59be3860fe426f24bef55fc7e0599b0cb15"
+}

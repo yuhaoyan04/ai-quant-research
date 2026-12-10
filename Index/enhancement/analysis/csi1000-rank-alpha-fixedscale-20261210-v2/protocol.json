@@ -1,0 +1,28 @@
+{
+  "scope": "One observed-development mechanism follow-up; not an unseen holdout",
+  "identity": "expected_alpha=0 for original 15 warm-up decisions; otherwise .0025*frozen causal_blend; every other score/ID/date unchanged",
+  "fixed_scale": 0.0025,
+  "warmup_training_weeks": 13,
+  "warmup_dates": [
+    "2020-01-02",
+    "2020-01-06",
+    "2020-01-13",
+    "2020-01-20",
+    "2020-02-03",
+    "2020-02-10",
+    "2020-02-17",
+    "2020-02-24",
+    "2020-03-02",
+    "2020-03-09",
+    "2020-03-16",
+    "2020-03-23",
+    "2020-03-30",
+    "2020-04-07",
+    "2020-04-13"
+  ],
+  "parent_scores_sha256": "2ddfbbdf175c5946cb0eb5c92120a49e6e5c1763aef6b537bcd47d675e6a01c0",
+  "parent_manifest_sha256": "d3bc713688cf083451a1c45460e8d5f1e5adca9c92c22b29d9cbfbbae6149c81",
+  "source_sha256": "dc3d72f59dd1eb520713376845e8444a3b691cf7216d5b2775df706b78e0329c",
+  "all_other_columns_exact": true,
+  "reserved_partitions_opened": 0
+}

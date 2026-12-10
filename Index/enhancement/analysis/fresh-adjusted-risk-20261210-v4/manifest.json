@@ -1,0 +1,22 @@
+{
+  "protocol": "fresh_adjusted_risk_v1",
+  "holdout_accessed": false,
+  "formal_trading_admission": false,
+  "first_decision": "2020-01-02",
+  "last_decision": "2024-12-30",
+  "decisions": 257,
+  "covariance_units": "daily decimal variance; annualization=252",
+  "beta_units": "beta and beta_raw are raw market beta; beta_style is standardized legacy constraint exposure",
+  "private_interfaces": {
+    "risk_contexts": {
+      "path": "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/fresh-adjusted-risk-20261210-v4/risk_contexts.pkl",
+      "sha256": "d9457287783f17003bd31237102d25dc7bc23bf12f5b4bd2db42fc7ecd66f2ce"
+    }
+  },
+  "files_sha256": {
+    "fit_diagnostics.csv": "e4633c58ba29d3d829dee2989d8ce53798810f989d33f001d553df06ddeef6bc",
+    "protocol.json": "ff01cc400425fb0f4cc0b1e421a7559351ca4e892a1c807ae6172c56589a3338",
+    "coverage.csv": "a60a5ef986537bbdd7f5a125c7b0dff437c2750052f7e8f118b7c7126ebafc42",
+    "risk_contexts.pkl": "d9457287783f17003bd31237102d25dc7bc23bf12f5b4bd2db42fc7ecd66f2ce"
+  }
+}

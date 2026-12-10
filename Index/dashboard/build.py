@@ -173,7 +173,11 @@ def build():
     quote_root=INDEX/full_stage['research_quote_release']['bundle']
     fixed_research={'baseline':read('enhancement/analysis/csi1000-adjusted-baseline-20261210-v7/metrics.csv'),
         'weekly':read('enhancement/analysis/csi1000-adjusted-weekly-20261210-v3/metrics.csv')}
-    full_history={'fixed_research':fixed_research,'research_release':json.loads((quote_root/'summary.json').read_text()),'summary':json.loads((full_root/'summary.json').read_text()),
+    alpha_research={'metrics':read('enhancement/analysis/csi1000-alpha-allocation-20261210-v3/metrics.csv'),
+        'execution':read('enhancement/analysis/csi1000-alpha-allocation-20261210-v3/execution_summary.csv'),
+        'followup':read('enhancement/analysis/csi1000-newrank-guarded-20261210-v2/combined_holm7_metrics.csv'),
+        'risk':read('enhancement/analysis/price-only-adjusted-risk-calibration-20261210-v1/summary.csv')}
+    full_history={'alpha_research':alpha_research,'fixed_research':fixed_research,'research_release':json.loads((quote_root/'summary.json').read_text()),'summary':json.loads((full_root/'summary.json').read_text()),
                   'decision':json.loads((full_root/'decision.json').read_text())}
     return {"replication": replication, "enhancement": enhancement, "readiness": readiness,
             "timing": timing["lags"], "uncertainty": uncertainty, 'retrospective': retrospective,

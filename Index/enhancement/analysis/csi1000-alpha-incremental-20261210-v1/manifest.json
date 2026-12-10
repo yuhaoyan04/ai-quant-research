@@ -1,0 +1,33 @@
+{
+  "scope": "same_calendar_incremental_development_comparisons",
+  "source_daily_sha256": "2b48d1cf54ea1c2dab6208f4102d436d5ce6a9b8d272093a907c6f0a29062305",
+  "source_manifest_sha256": "f56d5a5ac6990c8f7e1a682b2765337bf70773b1f488e3e7d66628de04bc7f56",
+  "windows": [
+    [
+      "all_development",
+      "2020-01-01",
+      "2024-12-31"
+    ],
+    [
+      "common_post_warmup",
+      "2021-01-01",
+      "2024-12-31"
+    ],
+    [
+      "previously_viewed_diagnostics",
+      "2022-01-01",
+      "2024-12-31"
+    ]
+  ],
+  "multiple_comparison_family": 5,
+  "bootstrap_block_sessions": 20,
+  "bootstrap_draws": 2000,
+  "previously_viewed_periods": true,
+  "holdout_accessed": false,
+  "interpretation": "Paired net-return improvements over controls; no independent final-test evidence",
+  "files": {
+    "incremental_vs_old.csv": "9f50df06795d5b3383756a98069604d2f1fe52894b5be25c314f408afac73df4",
+    "paired_mechanism_effects.csv": "eab7e6ca4d16a117da5f192762de866ef9e9da974ddb1d2349153a877d3aa61f"
+  },
+  "source_code_sha256": "955e599c0e89c6aaa47fbefe9e6e3b9c930cda05c55063950a01dfd352999573"
+}

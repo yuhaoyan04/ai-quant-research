@@ -1,0 +1,68 @@
+{
+  "scope": "mature_label_fixed_book_risk_scale_diagnostic",
+  "holdout_accessed": false,
+  "formal_trading_admission": false,
+  "strategy_candidate": false,
+  "changes_to_six_arm_context": false,
+  "selected_parameter_search": false,
+  "motivation": "Previously observed underforecasting motivates an independently fixed mechanism diagnostic; this is not a new holdout or an automatic model promotion.",
+  "grouping": "Separate fixed active/passive books and separate old/fresh models; identical current book and realized label across models",
+  "scale": "(26 + n * sum(mature realized variance) / sum(mature raw forecast variance)) / (26+n)",
+  "prior_windows": 26,
+  "minimum_mature_windows": 13,
+  "lookback_calendar_days": 364,
+  "eligibility": "label_end strictly before current decision and label start >= current decision minus 364 calendar days; only raw forecasts enter historical ratio",
+  "warmup": "scale=1 until 13 eligible mature windows; no cap or floor",
+  "evaluation": "Current fixed book 20-session future variance; mature-window calibration does not use current or future labels",
+  "overlapping_windows": true,
+  "effective_sample_warning": "26-window prior is a fixed shrinkage strength, not 26 independent observations; overlapping labels are not independent",
+  "sources_sha256": {
+    "Index/enhancement/analysis/price-only-adjusted-risk-calibration-20261210-v1/paired_forecasts.csv": "5e487b5525b51a40f72b9ff5b91b9866c64c77a2b835e0a6aadfda8cdc2f345e",
+    "Index/enhancement/analysis/price-only-adjusted-risk-calibration-20261210-v1/manifest.json": "38ea247711580ab403cf0250f16ca3fd82dd07e2c028102876e51bbca9bf9afa",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/audit_mature_risk_calibration.py": "cf2f56bb36d95c2f78b5789f0657879ec7e31f81e47c6067afe49a918c6d7842"
+  },
+  "factor_names": [
+    "market",
+    "industry_A",
+    "industry_B",
+    "industry_C",
+    "industry_D",
+    "industry_E",
+    "industry_F",
+    "industry_G",
+    "industry_H",
+    "industry_I",
+    "industry_J",
+    "industry_K",
+    "industry_L",
+    "industry_M",
+    "industry_N",
+    "industry_O",
+    "industry_P",
+    "industry_Q",
+    "industry_R",
+    "industry_S",
+    "industry_LEGACY_SOCIAL_SERVICES",
+    "industry_UNKNOWN",
+    "size",
+    "momentum"
+  ],
+  "factor_count": 24,
+  "forbidden_financial_styles": [
+    "value"
+  ],
+  "financial_value_exposure_excluded": true,
+  "main_beta_constraint": "beta_style=beta_style_legacy, independent standardized CSI300 price beta unchanged across six arms; beta_style_new only diagnostic",
+  "legacy_beta_source_evidence": {
+    "mapping": "build_factor_risk.py:20 maps beta=market_beta_60d then exposures() independently standardizes",
+    "price_implementation": "A-Share/src/quant_research/daily_factors_v2.py:93-100 uses rolling60 cov(stock price return, CSI300 price return)/var(CSI300); load_market() lines151-168 builds benchmark close/pre_close return",
+    "market_benchmark": "sh.000300",
+    "estimated_from_old_value_containing_factor_market": false,
+    "source_sha256": {
+      "A-Share/src/quant_research/daily_factors_v2.py": "911784960fbf1636266f8cc6034eb84fa405eab3322966e3b3c383c517505b81",
+      "Index/enhancement/scripts/build_factor_risk.py": "00dddcacf4387e3632bce7af7149bf9f5bc70d6b22cad604008153f95eecd139"
+    }
+  },
+  "upstream_price_only_risk_manifest_sha256": "78a509419820f9e782db76b5749ae2b88d42012cd9b38f8e0ff96303aae4779f",
+  "legacy_control_limitation": "Old F/D still includes financial value and is a legacy diagnostic; only the fresh side is the corrected 24-factor source."
+}

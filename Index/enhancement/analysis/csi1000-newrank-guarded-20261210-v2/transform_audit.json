@@ -1,0 +1,11 @@
+{
+  "scope": "Local private vector verification; public anonymous aggregates only",
+  "rows": 257000,
+  "dates": 257,
+  "all_other_columns_exact": true,
+  "max_vector_identity_error": 0.0,
+  "original_payload_sha256": "2ddfbbdf175c5946cb0eb5c92120a49e6e5c1763aef6b537bcd47d675e6a01c0",
+  "derived_payload_sha256": "fc8e2c7f61503a36d8a3505ff4b939ef4f918aa896f4a8a0c82fcab598e41941",
+  "source_sha256": "700bc75acef0ea38969b988c4e5a34d8dd40670cbacbab538dd1db6e92d8de9b",
+  "aggregate_sha256": "891ec8355961fbe3ce5256bd825928bd42dbec70bbbb733226290e11a0895b1e"
+}

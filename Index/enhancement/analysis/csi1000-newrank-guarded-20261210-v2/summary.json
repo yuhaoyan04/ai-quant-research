@@ -1,0 +1,31 @@
+{
+  "holdout_accessed": false,
+  "wrapper_source_sha256": "dc3d72f59dd1eb520713376845e8444a3b691cf7216d5b2775df706b78e0329c",
+  "engine_private_output": "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/csi1000-newrank-guarded-20261210-v2/work/csi1000-newrank-guarded-20261210-v2-engine",
+  "engine_summary_sha256": "e95307971d34a5047e73ec6c209f6f4753f01a090155698a13bb7b7c27d3a18e",
+  "parent_manifest_sha256": "f56d5a5ac6990c8f7e1a682b2765337bf70773b1f488e3e7d66628de04bc7f56",
+  "passive_daily_exactly_equal": true,
+  "transform_identity_verified": true,
+  "frozen_source_pins": {
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/study_alpha_allocation.py": "b50ecda616c7ad28f2a3beb4ee841a8d45db6199b87f37594adfd523b8be9467",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/guarded_impact_optimizer.py": "09cedadf7f8d8d3b07a37d834f52ac9532ac3f7cb23232e2664aa8a0c7f02520",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/analysis/csi1000-alpha-allocation-20261210-v3/manifest.json": "f56d5a5ac6990c8f7e1a682b2765337bf70773b1f488e3e7d66628de04bc7f56",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/analysis/csi1000-causal-alpha-20261210-v1/manifest.json": "d3bc713688cf083451a1c45460e8d5f1e5adca9c92c22b29d9cbfbbae6149c81",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/analysis/csi1000-causal-alpha-20261210-v1/causal_weights.csv": "8fbb1aab5909598ebe86a3f8b305dc0f18bb9a5073f50324cc88c31f26596f1e",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/analysis/fresh-adjusted-risk-20261210-v5/manifest.json": "78a509419820f9e782db76b5749ae2b88d42012cd9b38f8e0ff96303aae4779f"
+  },
+  "output_sha256": {
+    "metrics.csv": "e54e9eed25128179315a1b7a9995b5e6f3b74291fd38db1eca78136cf10240b2",
+    "paired_vs_calibrated.csv": "314ebb8fb848819defe7a8ceeb0a9ab80a3cf7ec2c1b66682c55e2b54ecce5d9",
+    "comparison.png": "a3ce064cf8a5b8a402926a543162e080ff8b1726b01c277b9440bae6116f2041",
+    "execution_summary.csv": "a3be97147d34fd1c0c836ed1286e0b73496373076f0547c19cfa3105043a76f0",
+    "combined_daily.csv": "b381c03eb92952400a19abb9876f3f66ca9daf338dd4b6ef35350b35aae29d6d",
+    "daily.csv": "93860f32978c36a3c4da9b6bd3548818249e34eea1bb76094208942a78f19dda",
+    "combined_holm7_metrics.csv": "50c378afcea932c110f32cdef07403cb403859ddc9607bbd55c10039d7e6e783",
+    "protocol.json": "edcbf415fa3e2d29ade698772575dde49fe886e3a7766475cab0a06a3b1ab1a4",
+    "decisions.csv": "98b68d299c4ea7d602c0f15bbadf19bee3f2f3feb24c29a287eb7d76c721f0d3",
+    "coverage.csv": "f462446732d7cc687c34ed94770e35b7ec6bd9ef8ddea73cc9cf4c0f512136f5",
+    "transform_audit.csv": "891ec8355961fbe3ce5256bd825928bd42dbec70bbbb733226290e11a0895b1e",
+    "transform_audit.json": "05df7f05bea95fb440d8c8f6b9a4e0c4bdf78272b27fbacb94b5281503ba8b82"
+  }
+}

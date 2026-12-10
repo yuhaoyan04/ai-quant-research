@@ -1,0 +1,57 @@
+{
+  "protocol": "price_only_adjusted_risk_v5",
+  "holdout_accessed": false,
+  "formal_trading_admission": false,
+  "first_decision": "2020-01-02",
+  "last_decision": "2024-12-30",
+  "decisions": 257,
+  "covariance_units": "daily decimal variance; annualization=252",
+  "beta_units": "beta/beta_raw are raw price-only market beta; beta_style=beta_style_legacy is old standardized CSI300 price beta for all main constraints; beta_style_new is standardized fresh price beta diagnostic only",
+  "private_interfaces": {
+    "risk_contexts": {
+      "path": "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/fresh-adjusted-risk-20261210-v5/risk_contexts.pkl",
+      "sha256": "70a6bd240910c72f89efb911a932225582818ba88f998c2aab077a7cd29535cc"
+    }
+  },
+  "files_sha256": {
+    "initial_attempt_status.json": "39d9112147b2131a1c78fbd58b94238fe8aca7825a6d04fc3ed2861e22e07b78",
+    "fit_diagnostics.csv": "749bfdeaac5ddbc64c085d612bd16987d7ac8e79e61342357ce6a90fb70662b4",
+    "protocol.json": "0c7bef561d06d2335cc3631772ba1e1d018e5db4c7d93e25de1e0846d2b5df1e",
+    "coverage.csv": "712a5c6db60c2fd2e8f96fcfd80022f7ed2b66b5d9b9656e11cecbff401c93cc",
+    "interrupted_initial_protocol.json": "6d001fe65e344abf343fd2c0e01800bfe04ffcbb8b135ca039ccfa1a954bcc00",
+    "risk_contexts.pkl": "70a6bd240910c72f89efb911a932225582818ba88f998c2aab077a7cd29535cc"
+  },
+  "factor_names": [
+    "market",
+    "industry_A",
+    "industry_B",
+    "industry_C",
+    "industry_D",
+    "industry_E",
+    "industry_F",
+    "industry_G",
+    "industry_H",
+    "industry_I",
+    "industry_J",
+    "industry_K",
+    "industry_L",
+    "industry_M",
+    "industry_N",
+    "industry_O",
+    "industry_P",
+    "industry_Q",
+    "industry_R",
+    "industry_S",
+    "industry_LEGACY_SOCIAL_SERVICES",
+    "industry_UNKNOWN",
+    "size",
+    "momentum"
+  ],
+  "forbidden_financial_styles": [
+    "value"
+  ],
+  "financial_value_exposure_excluded": true,
+  "main_beta_constraint_field": "beta_style",
+  "main_beta_constraint_source": "beta_style_legacy, independent CSI300 price-return beta standardized by legacy exposure pipeline",
+  "fresh_beta_diagnostic_field": "beta_style_new"
+}

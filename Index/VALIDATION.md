@@ -8,6 +8,8 @@
 
 本轮固定后复权另用 `verify_causal_adjustment_release.py` 校验公开清单和源码摘要。指数与增强结果分别绑定复权manifest、基准篮子和实验协议。[最新实验](ADJUSTED_RESEARCH.md)
 
+本轮收益预测与配权的公开验收运行 `check_alpha_research.py`，重算成熟标签时点、账本、全部候选统计及匹配控制；完整股票级F/D重建需私有数据。外线约束通过与最终策略收益验收各有对应记录。[研究与假设](ALPHA_ALLOCATION_RESEARCH.md)
+
 ## 当前开发门禁
 
 先通过静态输入审计和冻结持仓数据核验，再在同版数据上检查策略开发门槛。2020–2024 条件研究数据已通过；八个重训方案的三年主动 Sharpe 最高 1.826，开发验收 **0/8**。旧 36 个方案保留归档，累计 44 个参与探索比较，旧版较高点估计不能给新版放行。[当前数据与结果](DATA_RELEASE.md) · [机器状态](enhancement/config/research-stage.json)

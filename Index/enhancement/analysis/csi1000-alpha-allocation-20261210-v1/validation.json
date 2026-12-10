@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "public_aggregates_only": true,
+  "private_inputs_opened": 0,
+  "holdout_accessed": false,
+  "accounting": {
+    "arms": 7,
+    "days": 1212,
+    "rows": 8484,
+    "cash_stock_and_pnl_conservation": true
+  },
+  "statistics": {
+    "windows": 7,
+    "holm_family_size": 6,
+    "all_cells_reported": true,
+    "core_metrics_independently_recomputed": true
+  },
+  "legacy_exact_daily_and_core_metrics": true,
+  "old_control_daily_sha256": "aefffecb183773f0b0e3f28e2709e4cb34e73040fef98dc2530e2fd29e374ae4",
+  "complete_whole_risk": true,
+  "whole_account_budget_breaches": {
+    "newalpha_freshcost": {
+      "whole_risk_breach": 0,
+      "whole_share_breach": 133,
+      "whole_name_breach": 9,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 17
+    },
+    "newalpha_guarded": {
+      "whole_risk_breach": 2,
+      "whole_share_breach": 2,
+      "whole_name_breach": 2,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "newalpha_oldcost": {
+      "whole_risk_breach": 0,
+      "whole_share_breach": 133,
+      "whole_name_breach": 11,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 17
+    },
+    "old_exact": {
+      "whole_risk_breach": 0,
+      "whole_share_breach": 127,
+      "whole_name_breach": 14,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 17
+    },
+    "oldalpha_freshcost": {
+      "whole_risk_breach": 0,
+      "whole_share_breach": 127,
+      "whole_name_breach": 15,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 17
+    },
+    "oldalpha_guarded": {
+      "whole_risk_breach": 6,
+      "whole_share_breach": 9,
+      "whole_name_breach": 6,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "passive_weekly": {
+      "whole_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    }
+  },
+  "execution_admitted": false,
+  "checker_sha256": "a64953029ad5ddb51fd7fdf29eb848707e4b13d3a18dac2468ddb3bb0ce72561",
+  "risk_diagnostic_scope": "Five-session net dynamic strategy path including trades/fees; use separate fixed-book audit for F/D attribution"
+}

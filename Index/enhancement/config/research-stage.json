@@ -64,5 +64,13 @@
   "adjusted_quote_release": {
     "bundle": "enhancement/analysis/causal-adjusted-quotes-20261210-v1",
     "manifest_sha256": "1e628e080ed7cfa74917f9aaf874283f341ddba5c1884b1643012febdef5eca9"
+  },
+  "latest_alpha_allocation_research": {
+    "bundle": "enhancement/analysis/csi1000-alpha-allocation-20261210-v3",
+    "manifest_sha256": "f56d5a5ac6990c8f7e1a682b2765337bf70773b1f488e3e7d66628de04bc7f56",
+    "scope": "conditional_development_only",
+    "strategy_promoted": false,
+    "final_test_access_authorized": false,
+    "followup_bundle": "enhancement/analysis/csi1000-newrank-guarded-20261210-v2"
   }
 }

@@ -1,0 +1,17 @@
+{
+  "scope": "mature_label_fixed_book_risk_scale_diagnostic",
+  "holdout_accessed": false,
+  "strategy_candidate": false,
+  "files_sha256": {
+    "summary.json": "ad4753e6aa1290fa38c737a2c8bdaa02fc6eb76ae751ee3bab8927b7f834586c",
+    "warmup_summary.csv": "de61f878ce80b218ce3f79593c20ba22ae834a5b295119b8b85dd2f96c67f296",
+    "post_warmup_summary.csv": "6ded85a87e5b54a2c19627e0b97c58f4f87ee4f084e1bd1b9c4d7d7c53989a7b",
+    "validation.json": "78639c46be36f7239b4d4fa11420ede86b21262d9440fefd6a18ed5c8acebdfa",
+    "scales.csv": "a82129227343032806267d6112bbc483798c931cccc1dccaf6fd8f925742de7f",
+    "protocol.json": "7b217a129c437730246a9e4e982b01832ead88d5510d9f6748f36849b6319c73",
+    "annual_calibration.csv": "c3bbd363098b62ad487861fb98ec14a559ef1740d8ecff7f2165d2e4f3bb88c1",
+    "paired_calibrated_forecasts.csv": "3dade4cb0d61c8cc04ba7a86f4dbb6141af45de93760e9af8bbff89365d95b4f",
+    "summary.csv": "ccbe84058c6dcc65a5c18baafb1a683d1d1de85b432c01fdb12e98494da5c46c",
+    "mature_calibration.png": "bcbbe84dea6d033392dfb48bb22d05aa5a6d873c6caf474a4cec7a9945bbaca3"
+  }
+}

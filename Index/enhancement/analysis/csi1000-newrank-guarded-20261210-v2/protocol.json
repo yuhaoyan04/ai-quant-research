@@ -1,0 +1,71 @@
+{
+  "scope": "Single prespecified follow-up after observing v3, development only",
+  "candidate": "newrank_guarded",
+  "control": "passive_weekly",
+  "paired_frozen_comparator": "newalpha_guarded",
+  "first": "2020-01-02",
+  "last": "2024-12-31",
+  "capital_cny": 1000000000.0,
+  "hypothesis": "Separate ranking signal strength from return-unit calibration after ranking IC exceeded calibrated-return IC; one candidate, no grid",
+  "signal_transform": {
+    "scope": "One observed-development mechanism follow-up; not an unseen holdout",
+    "identity": "expected_alpha=0 for original 15 warm-up decisions; otherwise .0025*frozen causal_blend; every other score/ID/date unchanged",
+    "fixed_scale": 0.0025,
+    "warmup_training_weeks": 13,
+    "warmup_dates": [
+      "2020-01-02",
+      "2020-01-06",
+      "2020-01-13",
+      "2020-01-20",
+      "2020-02-03",
+      "2020-02-10",
+      "2020-02-17",
+      "2020-02-24",
+      "2020-03-02",
+      "2020-03-09",
+      "2020-03-16",
+      "2020-03-23",
+      "2020-03-30",
+      "2020-04-07",
+      "2020-04-13"
+    ],
+    "parent_scores_sha256": "2ddfbbdf175c5946cb0eb5c92120a49e6e5c1763aef6b537bcd47d675e6a01c0",
+    "parent_manifest_sha256": "d3bc713688cf083451a1c45460e8d5f1e5adca9c92c22b29d9cbfbbae6149c81",
+    "source_sha256": "dc3d72f59dd1eb520713376845e8444a3b691cf7216d5b2775df706b78e0329c",
+    "all_other_columns_exact": true,
+    "reserved_partitions_opened": 0
+  },
+  "engine_runtime_arms": [
+    "passive_weekly",
+    "newalpha_guarded"
+  ],
+  "published_alias": {
+    "newalpha_guarded": "newrank_guarded"
+  },
+  "runtime_override": "Only immutable engine ARMS selection and derived alpha package path; price/solver/risk/cost functions unchanged",
+  "common_risk": "fresh v5, value excluded; common legacy price beta; same SOC/cost/cash/budgets as frozen expected-alpha guarded",
+  "primary_multiplicity_family_size": 7,
+  "combined_report": "All six frozen active cells plus this one follow-up versus the same passive",
+  "windows": [
+    "2020-2024",
+    "2021-2024",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024"
+  ],
+  "training_or_parameter_search": false,
+  "holdout_accessed": false,
+  "formal_trading_admission": false,
+  "source_pins": {
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/study_alpha_allocation.py": "b50ecda616c7ad28f2a3beb4ee841a8d45db6199b87f37594adfd523b8be9467",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/guarded_impact_optimizer.py": "09cedadf7f8d8d3b07a37d834f52ac9532ac3f7cb23232e2664aa8a0c7f02520",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/analysis/csi1000-alpha-allocation-20261210-v3/manifest.json": "f56d5a5ac6990c8f7e1a682b2765337bf70773b1f488e3e7d66628de04bc7f56",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/analysis/csi1000-causal-alpha-20261210-v1/manifest.json": "d3bc713688cf083451a1c45460e8d5f1e5adca9c92c22b29d9cbfbbae6149c81",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/analysis/csi1000-causal-alpha-20261210-v1/causal_weights.csv": "8fbb1aab5909598ebe86a3f8b305dc0f18bb9a5073f50324cc88c31f26596f1e",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/analysis/fresh-adjusted-risk-20261210-v5/manifest.json": "78a509419820f9e782db76b5749ae2b88d42012cd9b38f8e0ff96303aae4779f"
+  },
+  "wrapper_source_sha256": "dc3d72f59dd1eb520713376845e8444a3b691cf7216d5b2775df706b78e0329c",
+  "derived_alpha_manifest_sha256": "aeb88c87417d7d78d8cd78dc240e218baae37cac35f9519f4395c0d3ea557388"
+}
