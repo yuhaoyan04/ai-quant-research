@@ -1,0 +1,10 @@
+{
+  "initial_checker_error": "Absolute CNY 1e-5 zero-trade gate was stricter than the already declared 2e-6 target-weight feasibility tolerance and the simulated fractional-account representation.",
+  "correction": "Normalize actual fill CNY to prior-equivalent weight using the saved opening exposure and prior NAV, compare to the existing 2e-6 weight tolerance, verify fills do not exceed frozen target quantities, and publish raw CNY residuals without asserting exact zero.",
+  "observed_raw_residuals": {
+    "outside_buy_max_cny": 0.0006234150350792333,
+    "restricted_inherited_buy_max_cny": 0.0005102986469864845,
+    "locked_sell_max_cny": 0.0015750279333389267
+  },
+  "model_and_strategy_changes": false
+}

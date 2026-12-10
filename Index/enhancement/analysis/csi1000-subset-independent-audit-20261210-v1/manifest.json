@@ -1,0 +1,26 @@
+{
+  "scope": "independent_subset_fixed_design_audit",
+  "holdout_accessed": false,
+  "source_study_receipt_name": "manifest.json",
+  "source_study_receipt_sha256": "9d84e7b7596f392a843d27aa987ab1a3be24830f3e415feb2c51dc71d504d86c",
+  "reference_manifest_sha256": "2195743e45dc11bc0b9611e202dee5a9de217456f90a675d0bc27256d7420f61",
+  "private_inputs_sha256": {
+    "plans": "1cbc4b4c7f07bc34c069ed09a91868cccf12b471df132134200175c1a5e60cca",
+    "signals": "210615561bdbbc2de4648823cffc52d5eea79fb1daf82908cac457dce3e24ba8",
+    "risk_contexts": "70a6bd240910c72f89efb911a932225582818ba88f998c2aab077a7cd29535cc"
+  },
+  "files_sha256": {
+    "summary.json": "1cad7ff9471eea3b537ba2e66242cec5044b68b0e102af8fd92c4421114aa29e",
+    "private_state_checks_2023.csv": "8f02678ce83085c9731e300149649a29670f3eeb48cfd1dbcc0266c4b77d5d61",
+    "private_state_checks_2021.csv": "f87c3a72a5a9a029b43450341c80e49986d439adeca0df889c95fcb2735e5b88",
+    "currency_roundoff_note.json": "f1afe24625610a48790a018149b797acdebddd0fb2cbbd298ae33da4e286a199",
+    "schema_clarification_before_results.json": "88264093ae2d4373567f5e948f9d571c5f0f7f9e595edbfecb6acf4a2852d10e",
+    "private_state_checks_2020.csv": "1081ce241b557171dd67ec08cf286171763e369cda049b24551c3e8f8f686db5",
+    "metric_roundtrip_note.json": "8e6bbed3542ff1bb1e02ad30aa9363e1b190aff51280a87c3f665f2e45ee39db",
+    "risk_semantics.json": "1063ddbaeadca539edcaa7d78ec45a217984cbcbb9ebea24a1dc1d56f29cfdd1",
+    "private_state_checks_2024.csv": "3d6b3f393c9e7b2ae31408079efb0e4db7ba78b95629fdd8f179f40bc329e184",
+    "private_state_aggregate_checks.csv": "012c63ea2e37df77f754fd3d6210d50537e7889d175d9d1bfc358da18b468cd1",
+    "private_state_checks_2022.csv": "6dffce240f78d4238d368d10731786d26704f07f7a3c696e03473e518c284afc",
+    "predeclared_audit.json": "eb87e007cc21f821f16962321d9367a5cc11caab887bd90c68e21fbc0cc81181"
+  }
+}

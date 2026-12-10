@@ -1,0 +1,20 @@
+{
+  "scope": "Predeclared independent read-only audit of six subset/diffuse candidates plus matched passive",
+  "expected_arms": [
+    "causal_diffuse",
+    "causal_subset",
+    "momentum_diffuse",
+    "momentum_subset",
+    "passive_weekly",
+    "trend_diffuse",
+    "trend_subset"
+  ],
+  "reference": "Index/enhancement/analysis/csi1000-newrank-guarded-20261210-v2",
+  "reference_manifest_sha256": "2195743e45dc11bc0b9611e202dee5a9de217456f90a675d0bc27256d7420f61",
+  "exact_comparison": "causal_diffuse maps to frozen newrank_guarded; passive maps unchanged; compare every original daily/decision/core metric field exactly, only family-adjusted Holm may change",
+  "private_interface_requested": "Per-decision per-security b/current/target/selected/locked/outside/mask policy; optional post-fill and benchmark-open weights for independent full-account F/D reconstruction",
+  "private_stock_results_published": false,
+  "no_owner_source_edits": true,
+  "holdout_accessed": false,
+  "maximum_research_date": "2024-12-31"
+}

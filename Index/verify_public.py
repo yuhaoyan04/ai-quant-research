@@ -36,7 +36,9 @@ def main():
                    "enhancement/tests/test_fresh_adjusted_risk.py",
                    "enhancement/tests/test_price_only_adjusted_risk.py",
                    "enhancement/tests/test_guarded_impact_optimizer.py",
-                   "enhancement/tests/test_mature_risk_calibration.py"]
+                   "enhancement/tests/test_mature_risk_calibration.py",
+                   "enhancement/tests/test_subset_impact_optimizer.py",
+                   "enhancement/tests/test_subset_independent_audit.py"]
     run([sys.executable, "-m", "pytest", "-q", "replication/tests", *release_tests], cwd=ROOT, check=True, env=env)
     run([sys.executable, "enhancement/scripts/check_cost_aware_execution.py", "--output", str(synthetic)],
         cwd=ROOT, check=True, env=env)
@@ -169,6 +171,7 @@ def main():
     run([sys.executable, 'enhancement/scripts/check_research_quote_release.py', '--require-release'], cwd=ROOT, check=True, env=env)
     run([sys.executable, 'enhancement/scripts/check_adjusted_research.py'], cwd=ROOT, check=True, env=env)
     run([sys.executable, 'enhancement/scripts/check_alpha_research.py'], cwd=ROOT, check=True, env=env)
+    run([sys.executable, 'enhancement/scripts/check_subset_research.py'], cwd=ROOT, check=True, env=env)
     full_stage=json.loads((ROOT/'enhancement/config/research-stage.json').read_text())
     release_dir=ROOT/full_stage['research_quote_release']['bundle']
     inputs += [p.relative_to(ROOT).as_posix() for p in sorted(release_dir.glob('*.json'))]
@@ -195,6 +198,15 @@ def main():
         inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'enhancement/analysis'/name).glob('*')) if p.is_file()]
     inputs += release_tests
     for name in ['csi1000-newrank-guarded-20261210-v2','csi1000-rank-alpha-fixedscale-20261210-v2']:
+        inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'enhancement/analysis'/name).glob('*')) if p.is_file()]
+    inputs += ['STOCK_SELECTION_RESEARCH.md', 'dashboard/subset_comparison.png',
+               'replication/tests/test_industry_subsets.py']
+    for name in ['build_industry_subsets','subset_impact_optimizer','study_weekly_subsets',
+                 'check_weekly_subsets','audit_weekly_subsets_independent',
+                 'summarize_subset_allocation','check_subset_research']:
+        inputs += [f'enhancement/scripts/{name}.py']
+    for name in ['csi1000-industry-subsets-20261210-v1', 'csi1000-weekly-subsets-20261210-v1',
+                 'csi1000-subset-independent-audit-20261210-v1','csi1000-subset-comparisons-20261210-v1']:
         inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'enhancement/analysis'/name).glob('*')) if p.is_file()]
     digests = {}
     for name in inputs:

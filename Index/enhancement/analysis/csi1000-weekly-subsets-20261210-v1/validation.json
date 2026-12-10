@@ -1,0 +1,132 @@
+{
+  "passed": true,
+  "public_only": true,
+  "private_payloads_opened": 0,
+  "holdout_accessed": false,
+  "accounting": {
+    "arms": 7,
+    "days": 1212,
+    "rows": 8484,
+    "cash_stock_and_pnl_conservation": true
+  },
+  "statistics": {
+    "windows": 7,
+    "holm_family_size": 6,
+    "all_cells_reported": true,
+    "core_metrics_independently_recomputed": true,
+    "risk_audit_scope": "public thresholds recomputed; underlying F/D not independently reconstructed in this public checker"
+  },
+  "causal_diffuse_and_passive_exact": true,
+  "source_scope": "Mask source and aggregate thresholds verified; per-stock hard bounds/F/D reconstruction require separate private plans audit",
+  "accepted_active_decisions": 1542,
+  "total_active_decisions": 1542,
+  "status_counts": {
+    "causal_diffuse": {
+      "AlmostSolved": 16,
+      "Solved": 241,
+      "carry_AlmostSolved": 0,
+      "carry_Solved": 0,
+      "passive": 0
+    },
+    "causal_subset": {
+      "AlmostSolved": 11,
+      "Solved": 110,
+      "carry_AlmostSolved": 12,
+      "carry_Solved": 124,
+      "passive": 0
+    },
+    "momentum_diffuse": {
+      "AlmostSolved": 37,
+      "Solved": 220,
+      "carry_AlmostSolved": 0,
+      "carry_Solved": 0,
+      "passive": 0
+    },
+    "momentum_subset": {
+      "AlmostSolved": 12,
+      "Solved": 147,
+      "carry_AlmostSolved": 19,
+      "carry_Solved": 79,
+      "passive": 0
+    },
+    "passive_weekly": {
+      "AlmostSolved": 0,
+      "Solved": 0,
+      "carry_AlmostSolved": 0,
+      "carry_Solved": 0,
+      "passive": 257
+    },
+    "trend_diffuse": {
+      "AlmostSolved": 45,
+      "Solved": 212,
+      "carry_AlmostSolved": 0,
+      "carry_Solved": 0,
+      "passive": 0
+    },
+    "trend_subset": {
+      "AlmostSolved": 17,
+      "Solved": 139,
+      "carry_AlmostSolved": 8,
+      "carry_Solved": 93,
+      "passive": 0
+    }
+  },
+  "mask_carry_decisions": {
+    "causal_subset": 136,
+    "momentum_subset": 98,
+    "trend_subset": 101
+  },
+  "outer_postfill_forecast_budget_breaches": {
+    "causal_diffuse": {
+      "whole_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "causal_subset": {
+      "whole_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "momentum_diffuse": {
+      "whole_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "momentum_subset": {
+      "whole_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "passive_weekly": {
+      "whole_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "trend_diffuse": {
+      "whole_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "trend_subset": {
+      "whole_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    }
+  },
+  "execution_admitted": false,
+  "checker_sha256": "a7add59398c0d4562182425851cac34321203e3e1685443ac2ee36eb37db286a"
+}

@@ -1,0 +1,7 @@
+{
+  "daily_all_original_fields_exact": true,
+  "common_decision_diagnostics_already_passed": true,
+  "initial_metric_bitwise_check": "annual_return differed at roughly 1e-15 while serialized daily trajectories were exactly identical",
+  "reason": "Old follow-up wrapper re-computes statistics from serialized CSV; current producer calculates in-memory. Decimal CSV parsing and floating reduction order can change last bits without changing any recorded trajectory.",
+  "audit_change": "Keep daily fully exact. Floats in core metrics require 1e-12 agreement with maximum differences published; token/count/discrete bootstrap p-values remain exact. This is numerical report validation, not parameter or candidate selection."
+}

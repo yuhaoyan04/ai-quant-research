@@ -1,0 +1,26 @@
+{
+  "scope": "Previously viewed development only; no strategy promotion",
+  "holdout_accessed": false,
+  "bootstrap_sessions": 20,
+  "bootstrap_draws": 2000,
+  "subset_effect_family_size": 3,
+  "cumulative_same_version_family_size": 12,
+  "prior_research_selection_not_erased": true,
+  "mask_summary_scope": "Only the 242 applied decisions per subset; the 15 disabled warmup decisions are excluded from mask-bound maxima.",
+  "pnl_decomposition": "Annual arithmetic net difference = observed-path gross P&L difference minus fee difference. Gross P&L adds back realized fees on each own path; it is not a fee-free target/account rerun. Added as descriptive diagnosis after observing the six cells.",
+  "valuation": "Zero-mark bounds on positions lacking return comparisons; not a valuation or loss forecast. Outside includes quoted stocks. Bounds overlap and must not be added.",
+  "duplicate_control": "causal_diffuse exactly equals frozen newrank_guarded; counted once",
+  "sources": {
+    "study": "9d84e7b7596f392a843d27aa987ab1a3be24830f3e415feb2c51dc71d504d86c",
+    "prior": "2195743e45dc11bc0b9611e202dee5a9de217456f90a675d0bc27256d7420f61",
+    "original_six": "f56d5a5ac6990c8f7e1a682b2765337bf70773b1f488e3e7d66628de04bc7f56"
+  },
+  "source_code_sha256": "670d902055cf42215298e6609618302205a0ee458595f43b162ab202e840f650",
+  "files_sha256": {
+    "combined_holm12_metrics.csv": "29caf8dbbe5b5cedaa0bda34d40b9ee706a4edfc17e5687963e6b9c0b46ee3fc",
+    "mask_execution_summary.csv": "4fe8bd2bd83cd3c51d3b46ac43486dc09efc7f6a89dcf1b5374c107bc463ae73",
+    "paired_subset_effects.csv": "2c67961464323219b0a339135e88b1941021d44b49890588d7f05d3cfb5a7ade",
+    "subset_comparison.png": "a23d5332c67217bdaaf65b5fc90dc1e38b348910ecffefd11e29e6023063a580",
+    "valuation_bounds.csv": "f685ab98cbc1f949bb03e7aa6016ac0557fdd6027e8983560dae5cc7e6e5df05"
+  }
+}

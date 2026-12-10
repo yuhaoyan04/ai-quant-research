@@ -44,7 +44,17 @@
       </div>
       <div id="panel-enhancement" role="tabpanel" aria-labelledby="tab-enhancement" hidden>
         <div class="section-head">
-          <div><h2>同版数据开发回放 · 最终测试封存</h2><p>先修数据，再冻结八种配置。2020–2021选型，2022–2024诊断；累计保留44个探索比较。</p></div>
+          <div><h2>股票优选与因子风险配权</h2><p>三种信号各比较全体配权与行业前20%子集。相同10亿元、风险预算、开盘交易及费用。</p></div>
+          <label>开发样本 <select id="subset-window"><option value="development">全部2020–2024</option><option value="post_warmup_2021_2024">2021–2024同窗</option></select></label>
+        </div>
+        <div id="subset-results"></div>
+        <p class="note">表 S1｜全部六个预设候选相对同执行被动账户的扣费结果。子集只限制当期成分股的新增超配，受限旧仓单列。全部属于反复查看的开发历史，最终测试封存。</p>
+        <div id="subset-effects"></div>
+        <p class="note">表 S2｜子集相对同信号全体配权的配对增量，20日块、2,000次重采样。Holm校正覆盖本轮三组机制比较，无法消除历轮开发选择。</p>
+        <figure class="research-figure"><img src="subset_comparison.png" alt="三种信号的全体与子集净值及配对增量区间" loading="lazy"><figcaption>图 S1｜上图为六组相对被动净值比，下图为子集相对同信号全体配权的年化几何增量及95%区间。完整保留2020–2024开发区间。</figcaption></figure>
+        <a href="https://github.com/yuhaoyan04/ai-quant-research/blob/main/Index/STOCK_SELECTION_RESEARCH.md">选股、风险、优化公式与全部对照 ↗</a>
+        <div class="section-head">
+          <div><h2>此前同版数据开发回放</h2><p>先修数据，再冻结八种配置。2020–2021选型，2022–2024诊断；累计保留44个探索比较。</p></div>
           <div class="filters">
             <label>样本 <select id="native-window"><option value="diagnostic_2022_2024">2022–2024</option><option value="all_viewed_2020_2024">全部2020–2024</option><option value="year_2024">2024</option></select></label>
             <label>成本 <select id="native-cost"><option value="base">历史费率＋3bp价差＋0.5冲击</option><option value="stress">价差与冲击翻倍</option></select></label>

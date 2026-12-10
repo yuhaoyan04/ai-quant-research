@@ -72,5 +72,15 @@
     "strategy_promoted": false,
     "final_test_access_authorized": false,
     "followup_bundle": "enhancement/analysis/csi1000-newrank-guarded-20261210-v2"
+  },
+  "latest_subset_research": {
+    "bundle": "enhancement/analysis/csi1000-weekly-subsets-20261210-v1",
+    "manifest_sha256": "9d84e7b7596f392a843d27aa987ab1a3be24830f3e415feb2c51dc71d504d86c",
+    "comparisons_bundle": "enhancement/analysis/csi1000-subset-comparisons-20261210-v1",
+    "comparisons_manifest_sha256": "1ec0cc20764f354e3ecb066d38adc12b299b5f5079cdb2c89129c7c6ee933d99",
+    "independent_audit_manifest_sha256": "07d9c2daec197cf48b7d7941ed58f95dd71d62d430160d37f03228daafada895",
+    "scope": "conditional_development_only",
+    "strategy_promoted": false,
+    "final_test_access_authorized": false
   }
 }

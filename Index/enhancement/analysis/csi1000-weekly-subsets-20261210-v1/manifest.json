@@ -1,0 +1,14 @@
+{
+  "protocol": "weekly_industry_subsets_evidence_v1",
+  "validated": true,
+  "holdout_accessed": false,
+  "files_sha256": {
+    "summary.json": "cb92db0902864f7c3752aacb520b65f82a87777ae98b2cae98b46eac925372eb",
+    "metrics.csv": "44658399b22d240aa9c3a9f22add6ac214d2d682d571781d5a78a4e3044eaacd",
+    "validation.json": "3ccc1350b658a32726727bc76745a707d295e85f5e95ce35727820a4660efb20",
+    "execution_summary.csv": "3ba35d470e48d776a63acbbdbcbd603e053135ffe5222b4c77073242bc05437d",
+    "daily.csv": "ca46010619cf8972384a7d0644a36c32348ca8d009a8b3c5ee661df43cda7f71",
+    "protocol.json": "f37fb148a6399afee08176daa06d95c06a31798304399524236e0a414edfb5f5",
+    "decisions.csv": "b1bddba61aa2c7c4ef684c87d1e78e51947e828ed749738596b81e21c18f8934"
+  }
+}

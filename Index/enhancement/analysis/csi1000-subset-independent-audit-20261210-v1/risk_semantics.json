@@ -1,0 +1,47 @@
+{
+  "scope": "Factor-risk semantics used by the subset audit",
+  "B": {
+    "meaning": "Stock-by-factor exposures/loadings, not pairwise correlations",
+    "columns": "Market unit exposure, industry indicators, standardized size/momentum; values may be negative or exceed one",
+    "orientation": "N stocks by K factors"
+  },
+  "F": {
+    "meaning": "Factor-return covariance in daily decimal-return squared units",
+    "annual": "F_annual=252*F_daily"
+  },
+  "D": {
+    "meaning": "Diagonal stock-specific residual daily variance after factor regression, with shrinkage/fallback; not the stock total variance",
+    "annual": "D_annual=252*D_daily",
+    "assumption": "Residual cross-stock covariance is omitted by the model; completeness does not prove predictive calibration"
+  },
+  "root": {
+    "meaning": "K by N covariance square-root stock loading, root=F_half@B.T, where F_half.T@F_half=F",
+    "units": "daily decimal-return volatility",
+    "rows": "Eigen-risk coordinates for this implementation, not individually named original market/industry/style factors; factor_names labels B/F axes, not each root eigen-row"
+  },
+  "equations": {
+    "stock_covariance": "Sigma_daily=B@F_daily@B.T+diag(d)=root.T@root+diag(d)",
+    "stock_total_variance": "diag(Sigma_daily)=sum(root**2,axis=0)+d",
+    "portfolio_variance": "a.T@Sigma_daily@a=||root@a||\u00b2+sum(d_i*a_i\u00b2)",
+    "annual_te": "sqrt(252*(||root@a||\u00b2+sum(d_i*a_i\u00b2)))",
+    "annual_root": "sqrt(252)*root_daily",
+    "stock_correlation": "Sigma_ij/sqrt(Sigma_ii*Sigma_jj); derive this separately rather than treating B as correlation"
+  },
+  "selection": {
+    "meaning": "The industry top-20% mask restricts NEW positive active weights, not ownership of the entire benchmark; historical holdings and locks stay explicit",
+    "strict": "First attempt active<=0 for every nonselected current benchmark member. A locked inherited overweight makes that strict attempt fail; carry then explicitly permits retention without increase.",
+    "carry": "If strict attempt fails, explicitly try nonselected active<=max(0,current-b); inherited positive active cannot increase or be bought",
+    "outside": "No basket-external weight increase; retain or unwind under the same liquidity and lock conditions",
+    "warmup": "First frozen 15 decisions: masks archived for diagnostics but not applied; alpha is neutralized",
+    "failure": "A numerical first-attempt failure does not establish economic infeasibility; record strict/carry statuses and final retained-account actions separately"
+  },
+  "limitations": [
+    "Risk constraints are forecast model constraints, not guarantees on future realized TE",
+    "Reference-proxy returns and reconstructed historical benchmark availability remain conditional; physical entitlement or opening-auction certification is not established",
+    "All risk and selection inputs must precede the decision; 2025\u20132026 stock/strategy returns remain sealed"
+  ],
+  "beta_constraint": {
+    "meaning": "Legacy standardized CSI300 price-beta is an external common budget exposure. It is not a stock correlation, and is not the market-unit column of B.",
+    "source": "Price-only v5 B/F axes contain market, industry, size and momentum; beta_style is separately constrained, not an extra beta factor in this 24-factor risk covariance."
+  }
+}

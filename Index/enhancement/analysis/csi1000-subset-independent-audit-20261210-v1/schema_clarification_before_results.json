@@ -1,0 +1,9 @@
+{
+  "scope": "Clarification from the formal engine schema before any new portfolio outcomes were available",
+  "daily": "Every original daily ledger field must match exactly, as required by the engine comparator contract.",
+  "metrics": "Every original unadjusted core metric must match exactly; every Holm-prefixed family correction is excluded because six/three/twelve comparison families differ.",
+  "decisions": "Compare all shared old decision fields; tokens/flags exactly, numeric diagnostics to 1e-10 and report per-field differences. Extra zero prior holdings retained for proper full-account audit can change floating reduction order; omitted legacy_partial financial-risk diagnostics are explicitly listed and never copied to pretend recalculation.",
+  "reference_minimum_legacy_coverage": 0.989,
+  "coverage_gate_inactive": "All 257 archived control decisions exceeded its .8 coverage gate, so removal of that inactive gate has no observed-sample effect.",
+  "source_of_change": "Interface/source inspection only, no new return paths inspected"
+}

@@ -1,0 +1,56 @@
+{
+  "protocol": "industry_relative_stock_subsets_v1",
+  "rows": 257000,
+  "decisions": 257,
+  "warmup_decisions": 15,
+  "no_reserved_access": true,
+  "source_protocol_sha256": {
+    "csi1000-causal-alpha-20261210-v1": "d3bc713688cf083451a1c45460e8d5f1e5adca9c92c22b29d9cbfbbae6149c81",
+    "fresh-adjusted-risk-20261210-v5": "78a509419820f9e782db76b5749ae2b88d42012cd9b38f8e0ff96303aae4779f",
+    "causal-adjusted-quotes-20261210-v1": "23da6adfcc5e1d41458c0a63fe21807c4b9f6da1170d2ab52db40604c366c42d"
+  },
+  "quote_partitions_sha256": {
+    "2019": "3096453c1ee354c3bbfc6338ce3a14ecce043d612ebc9a7f82278b6495116f43",
+    "2020": "986236c6198ea30f2fcc630a7b80b15d15bdb48510fd1f981c63b1e11462b27b",
+    "2021": "fd46341757abaaa6a448359fce8b30acfdd544d5afd9b64442d0e706dc33171d",
+    "2022": "939c9f58e410e2c500bd061b82cddd26c827632a6b157ce7540ff9b8fec5ad20",
+    "2023": "8c43639355440132676d77fd813482d5008965c04583ad168c2250b3d1b02974",
+    "2024": "e4ba1b9891fabcf78c679463cc26ee54613a6d191bbb9060544a891c9540540f"
+  },
+  "score_source_sha256": "2ddfbbdf175c5946cb0eb5c92120a49e6e5c1763aef6b537bcd47d675e6a01c0",
+  "industry_source_sha256": "70a6bd240910c72f89efb911a932225582818ba88f998c2aab077a7cd29535cc",
+  "builder_sha256": "6caa6dc13ea15c784e074a9c0d4e8e33ef307a5dc3836276d427b6dd9859c578",
+  "scores_sha256": "210615561bdbbc2de4648823cffc52d5eea79fb1daf82908cac457dce3e24ba8",
+  "output_columns": [
+    "security_id",
+    "trade_date",
+    "signal_date",
+    "industry",
+    "warmup",
+    "score_momentum",
+    "selected_momentum",
+    "score_trend",
+    "selected_trend",
+    "score_causal",
+    "selected_causal"
+  ],
+  "public_files": {
+    "decision_counts.csv": "c32bf0b4418898a4cbe92879f68f1296892180508dcc23e2683ed1e3333d4afb",
+    "industry_counts.csv": "3e3e1f90c9ed306f75afddafd8ebbf2696ee193656a76da8126ca41b4511a54e",
+    "protocol.json": "3ab86096ea18dadbb6fe898d5c462a4572bac7b127171199f7f89abb7a34ce26"
+  },
+  "selected_range": {
+    "causal": {
+      "min": 204,
+      "max": 210
+    },
+    "momentum": {
+      "min": 204,
+      "max": 210
+    },
+    "trend": {
+      "min": 204,
+      "max": 210
+    }
+  }
+}

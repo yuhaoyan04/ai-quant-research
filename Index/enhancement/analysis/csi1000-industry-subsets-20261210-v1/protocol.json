@@ -1,0 +1,22 @@
+{
+  "scope": "Frozen membership and score input, 2020–2024 retrospective development.",
+  "candidates": [
+    "momentum",
+    "trend",
+    "causal"
+  ],
+  "momentum": "Rank the frozen rank_momentum from the existing alpha release inside the current industry.",
+  "trend": "Signed 60-session sum of log(1 + adjusted reference return) divided by the sum of absolute log returns over the same 60 sessions. All 60 returns, their preceding mark, unchanged segment, and a positive denominator are required.",
+  "causal": "Preserve the exact frozen causal_blend score. Use its raw ordering within the current industry to choose names.",
+  "ranks": "Momentum and trend score = (average ascending rank − 0.5)/n_valid − 0.5, centered within each decision-day industry. A singleton ranks at zero.",
+  "masks": "Among finite raw signals in each decision-day industry take ceil(n_valid/5), with a minimum of one if n_valid>0. Break equal scores by ascending stable security_id; missing values are ineligible. Rank and select before warmup neutralization.",
+  "timing": "Use the frozen prior-close signals, same-day frozen reconstructed basket and v5 prior-session industry. For the trend every daily return must have available_date on or before the immediately following exchange session, and the signal close strictly precedes the decision. Date receipts do not establish a time within the opening session.",
+  "warmup": "Use the first 15 decisions from frozen causal calibration. Momentum and trend output zero in warmup (missing source remains null); score_causal stays bit-exact throughout. The consuming strategy sets all three forecasts to zero on warmup. Diagnostic masks are computed every decision.",
+  "boundaries": [
+    "If n_valid=0 select zero; n_valid=1 selects one; n_valid=5 selects one; n_valid=6 selects two.",
+    "At a cutoff tie, the earlier stable security ID is selected. Missing source values do not win a tie."
+  ],
+  "sources": "2019 development history is used only for signal lookbacks. All any-year joins are date-specific. No outcomes, reserved market files, or strategy P&L are read.",
+  "search": false,
+  "reserved_partitions_opened": 0
+}
