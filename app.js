@@ -80,6 +80,11 @@ function render(data) {
     row("条件研究数据封板",["已通过 · 2020–2024；原始待核验连接保留，不伪造Y或成交"]),
     row("同版策略 / 最终测试",["0/8通过；44个累计探索比较；2025–2026测试继续封存"]),
     row("正式实盘证据",["单独验收；事后篮子、权益再投资代理与ADV容量近似继续披露"])]);
+  const adjustedResults=data.full_history.fixed_research;
+  node("adjusted-research").innerHTML=table(["固定复权后的比较","净年化超额／TE","主动Sharpe"],[
+    ...adjustedResults.baseline.filter(r=>r.basis==="total").map(r=>row(r.variant,["TE "+(Number(r.annual_tracking_error)*100).toFixed(4)+"%","—"])),
+    ...adjustedResults.weekly.filter(r=>r.window==="development"&&r.strategy!=="passive_weekly").map(r=>row(r.strategy,[
+      (Number(r.geometric_net_excess)*100).toFixed(3)+"% / "+(Number(r.tracking_error)*100).toFixed(3)+"%",Number(r.active_sharpe).toFixed(3)]))]);
   const full=data.full_history.summary;
   node("full-history-data").innerHTML=table(["全历史数据层级","本轮核验"],[
     row("范围",[full.first+" 至 "+full.last+"；"+full.original_native_rows.toLocaleString()+"行原记录全部保留；计算面归档"+full.provider_alias_original_rows_archived+"行重复身份，新增"+full.calendar_only_rows+"行停牌日历"]),
