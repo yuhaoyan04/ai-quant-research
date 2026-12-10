@@ -44,6 +44,16 @@
       </div>
       <div id="panel-enhancement" role="tabpanel" aria-labelledby="tab-enhancement" hidden>
         <div class="section-head">
+          <div><h2>定版价量特征 · 年度滚动选股</h2><p>18项特征，固定四年滚动Ridge和浅层提升树；模型分数及与旧信号融合均用相同尺度、风险和成本。</p></div>
+          <label>开发样本 <select id="supervised-window"><option value="development">全部2020–2024</option><option value="common_2021_2024">2021–2024同窗</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option></select></label>
+        </div>
+        <div id="supervised-results"></div>
+        <p class="note">表 M1｜旧控制与四个预设新分数全部展示。初始10亿元，按历史费率、价差、冲击和容量计费。标签成熟才训练，预测资格不由未来标签决定；2020–2024仍为反复查看的开发数据。</p>
+        <div id="supervised-increments"></div>
+        <p class="note">表 M2｜相对旧基线的主动Sharpe差，20日块、2,000次配对重采样，四组Holm校正；同版历史候选累计去重为19个。区间不代表已消除历轮研究选择。</p>
+        <figure class="research-figure"><img src="supervised_comparison.png" alt="旧三因子和四个年度滚动模型组合的开发期相对净值与主动Sharpe" loading="lazy"><figcaption>图 M1｜上图展示完整五年相对同执行被动账户的净值，下图比较两个预定窗口的主动Sharpe；固定展示全部五组，图形不随年度表格选择截短。</figcaption></figure>
+        <a href="https://github.com/yuhaoyan04/ai-quant-research/blob/main/Index/SUPERVISED_RESEARCH.md">特征、训练时钟、全部结果与独立复核 ↗</a>
+        <div class="section-head">
           <div><h2>保留旧信号 · 平滑与风险校准</h2><p>原动量、反转、低波动等权信号，固定比较平滑、风险校准及两者组合，仍每周更新目标。</p></div>
           <label>开发样本 <select id="oldsignal-window"><option value="development">全部2020–2024</option><option value="common_2021_2024">2021–2024同窗</option></select></label>
         </div>
