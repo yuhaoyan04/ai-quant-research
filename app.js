@@ -47,9 +47,25 @@ function render(data) {
   const chosen=dev.metrics.filter((r)=>r.window==="diagnostic_2022_2024")
     .sort((a,b)=>b.active_sharpe-a.active_sharpe || a.strategy.localeCompare(b.strategy))[0];
   const passed=dev.acceptance.filter((r)=>r.historical_checks_passed==="True").length;
+  const subset=data.full_history.subset_research;
+  const subsetBest=subset.metrics.filter(r=>r.window==="development"&&r.strategy!=="passive_weekly")
+    .sort((a,b)=>Number(b.active_sharpe)-Number(a.active_sharpe))[0];
   node("headline").innerHTML = block("中证1000 · 长期年化跟踪误差", pct(baseline.annual_tracking_error), "含两处日期规则推断 · 2014-10-31 至 2026-11-25") +
-    block("同版开发最高点 · 主动 Sharpe", nativeBest.active_sharpe.toFixed(3), "2022–2024诊断值 · 条件研究 · 旧版2.288已归档") +
-    block("开发验收 · 测试保持封存", native.summary.passing_candidates.length+" / 8", "数据与冻结持仓已通过 · 策略尚未达标",true);
+    block("最新六候选最高开发 Sharpe", Number(subsetBest.active_sharpe).toFixed(3), "2020–2024诊断值 · 全部方案见指数增强") +
+    block("最终策略测试", "继续封存", "2025–2026 · 开发结果不自动晋升策略",true);
+
+  function showSubsets() {
+    const window=node("subset-window").value;
+    const labels={momentum:"动量",trend:"趋势稳定性",causal:"截面组合"};
+    const names=(id)=>labels[id.split("_")[0]]+(id.endsWith("subset")?"／行业优选子集":"／全体配权");
+    node("subset-results").innerHTML=table(["选股与配权","年化净超额","主动Sharpe","实际收益TE","年化费用"],
+      subset.metrics.filter(r=>r.window===window&&r.strategy!=="passive_weekly")
+        .map(r=>row(names(r.strategy),[pct(Number(r.geometric_net_excess)),Number(r.active_sharpe).toFixed(3),pct(Number(r.tracking_error)),pct(Number(r.annual_cost_fraction))])));
+    node("subset-effects").innerHTML=table(["子集相对同信号全体配权","年化几何增量","95%配对区间","Holm p（三组）"],
+      subset.effects.filter(r=>r.window===window).map(r=>row(labels[r.signal],
+        [pct(Number(r.geometric_net_excess)),pct(Number(r.net_excess_ci_low))+" ～ "+pct(Number(r.net_excess_ci_high)),Number(r.holm_p_three_subset_effects).toFixed(3)])));
+  }
+  node("subset-window").addEventListener("change",showSubsets);showSubsets();
 
   function showNative() {
     const window=node("native-window").value;
