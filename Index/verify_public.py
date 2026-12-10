@@ -40,7 +40,10 @@ def main():
                    "enhancement/tests/test_subset_impact_optimizer.py",
                    "enhancement/tests/test_subset_independent_audit.py",
                    "enhancement/tests/test_mature_oldsignal_risk_scale.py",
-                   "enhancement/tests/test_oldsignal_refinement.py"]
+                   "enhancement/tests/test_oldsignal_refinement.py",
+                   "enhancement/tests/test_final_quote_models.py",
+                   "enhancement/tests/test_supervised_enhancement.py",
+                   "enhancement/tests/test_prepare_supervised_run.py"]
     run([sys.executable, "-m", "pytest", "-q", "replication/tests", *release_tests], cwd=ROOT, check=True, env=env)
     run([sys.executable, "enhancement/scripts/check_cost_aware_execution.py", "--output", str(synthetic)],
         cwd=ROOT, check=True, env=env)
@@ -176,6 +179,7 @@ def main():
     run([sys.executable, 'enhancement/scripts/check_subset_research.py'], cwd=ROOT, check=True, env=env)
     run([sys.executable, 'enhancement/scripts/check_holdings_diagnostics.py'], cwd=ROOT, check=True, env=env)
     run([sys.executable, 'enhancement/scripts/check_oldsignal_refinement_research.py'], cwd=ROOT, check=True, env=env)
+    run([sys.executable, 'enhancement/scripts/check_supervised_research.py'], cwd=ROOT, check=True, env=env)
     full_stage=json.loads((ROOT/'enhancement/config/research-stage.json').read_text())
     release_dir=ROOT/full_stage['research_quote_release']['bundle']
     inputs += [p.relative_to(ROOT).as_posix() for p in sorted(release_dir.glob('*.json'))]
@@ -229,6 +233,18 @@ def main():
                  'csi1000-oldsignal-refinement-20261210-v1','csi1000-oldsignal-refinement-20261210-v2',
                  'csi1000-oldsignal-refinement-audit-20261210-v1','csi1000-oldsignal-refinement-comparisons-20261210-v1']:
         inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'enhancement/analysis'/name).glob('*')) if p.is_file()]
+    inputs += ['SUPERVISED_RESEARCH.md', 'dashboard/supervised_comparison.png',
+               'enhancement/config/supervised-evaluation-20261210-v1.json',
+               'replication/tests/test_final_quote_supervised_features.py']
+    for name in ['build_final_quote_supervised_features', 'build_final_quote_models',
+                 'study_supervised_enhancement', 'check_supervised_enhancement',
+                 'audit_supervised_quote_study', 'summarize_supervised_enhancement', 'check_supervised_research',
+                 'prepare_supervised_run']:
+        inputs += [f'enhancement/scripts/{name}.py']
+    for name in ['final-quote-supervised-features-20261210-v1', 'csi1000-final-quote-models-20261210-v1',
+                 'csi1000-supervised-enhancement-20261210-v1', 'csi1000-supervised-independent-audit-20261210-v1',
+                 'csi1000-supervised-comparisons-20261210-v1']:
+        inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'enhancement/analysis'/name).rglob('*')) if p.is_file()]
     digests = {}
     for name in inputs:
         with (ROOT / name).open("rb") as file:

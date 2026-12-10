@@ -1,0 +1,37 @@
+{
+  "scope": "Conditional development only; prior viewed history, not independent test",
+  "candidates": [
+    "ridge_rank",
+    "hgb_rank",
+    "ridge_old_blend",
+    "hgb_old_blend"
+  ],
+  "control": "raw_old_guarded",
+  "passive": "passive_weekly",
+  "windows": [
+    [
+      "development",
+      "2020-01-01",
+      "2024-12-31"
+    ],
+    [
+      "common_2021_2024",
+      "2021-01-01",
+      "2024-12-31"
+    ]
+  ],
+  "annuals": "Every calendar year 2020–2024, all candidates retained",
+  "primary": "Active IR difference to old control; four-way Holm correction",
+  "secondary": "Paired net return increment to old control; separate four-way Holm correction",
+  "cumulative": "Prior fifteen unique same-version active + four new, total nineteen; repeated controls counted once. Earlier data-version searches remain additional unquantified research selection.",
+  "bootstrap": {
+    "block_sessions": 20,
+    "draws": 2000,
+    "seed": 852,
+    "method": "Paired circular-block percentile intervals and centered bootstrap diagnostic p; not exact finite-sample inference"
+  },
+  "no_outcome_based_parameter_changes": true,
+  "holdout_accessed": false,
+  "strategy_promoted": false,
+  "source_code_sha256": "90b6927d2986d8f5543fb2bf1d3fd694ccea4af0a075170b565e7ecee4030367"
+}

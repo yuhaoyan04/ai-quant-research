@@ -1,0 +1,13 @@
+{
+  "strategy": "ridge_old_blend",
+  "completed": true,
+  "daily_rows": 1212,
+  "decision_rows": 257,
+  "private_parts_sha256": {
+    "plans/ridge_old_blend/2020/data.parquet": "9da2e360711ba9f47fe5c17183d91ee988c5da5b61f9deb2f5bf2851f5fd1bb6",
+    "plans/ridge_old_blend/2021/data.parquet": "5415cea5044a3148c0435cd57dbca2bb2efc1418ae748cd9730f3157425b8f73",
+    "plans/ridge_old_blend/2022/data.parquet": "3c7a47af88fe3e19fb4131f5f018abb97b51d69781807b932794b316bd50ae9d",
+    "plans/ridge_old_blend/2023/data.parquet": "66a7ee6a14e469e746800c551bab5b761e4152cb90ec75ece08e62a6d707a273",
+    "plans/ridge_old_blend/2024/data.parquet": "beb1f4e0cf89e94f22fb0e1b0834b33a618933911c8c5b9f4f3d1ddca878df4d"
+  }
+}

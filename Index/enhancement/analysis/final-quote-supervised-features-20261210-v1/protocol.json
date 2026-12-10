@@ -1,0 +1,31 @@
+{
+  "scope": "All share identifiers in the frozen adjusted 2014–2024 source. Output 2016–2024; 2014–2015 for lookback.",
+  "features": {
+    "x01": "minus_log_C_C5",
+    "x02": "log_C_C20",
+    "x03": "log_C_C60",
+    "x04": "log_C20_C120",
+    "x05": "log_C_C252",
+    "x06": "std_return20",
+    "x07": "std_return60",
+    "x08": "std_return120",
+    "x09": "downside_rms60",
+    "x10": "mean_range_over_close20",
+    "x11": "signed_path_efficiency60",
+    "x12": "mean_log_close_open5",
+    "x13": "mean_log_open_previous_mark20",
+    "x14": "log_ADV20_CNY",
+    "x15": "log_ADV20_ADV60",
+    "x16": "mean_Amihud20",
+    "x17": "close_over_max252_minus_one",
+    "x18": "vol20_over_120"
+  },
+  "clock": "Feature is the prior exchange close. Every observation in X must have available_date <= the following exchange session. Length gate requires 253 consecutive positive marks and 252 comparable reference links all in one segment.",
+  "eligibility": "Security must have a source row at the feature close. Current ST unknown/positive, delayed receipt, disputed price, incomplete history or broken segment excludes X. Older disputed observations invalidate the continuous history. Older ST status does not exclude its otherwise valid price history. Include all eligible securities independently of future trading.",
+  "missing": "Finite, eligible observations ranked separately by date and feature with average tie rank and 2*(rank-1)/(n-1)-1. Singleton, missing and constant ranks are neutral zero. Ineligible X fields are null. A bitmask records original feature availability. No cross-date fill.",
+  "definitions": "C is adjusted mark close. Price ratios and trend path use natural logs. Volatility is sample SD of daily simple proxy returns; downside rms averages min(return,0)^2 over all 60 sessions. Intraday and range use observed eligible adjusted OHLC only. ADV uses disclosed nonnegative CNY traded amount; zero amount makes the Amihud observation undefined. Every rolling window requires all observations; zero denominator yields missing.",
+  "anchors": "Train on first exchange session of each W-SUN week. Predict on all frozen 2020–2024 benchmark decision dates. The partial inception week 2020-01-02 and midweek 2024-08-07 are prediction-only. Feature universe is based solely on preceding session rows.",
+  "labels": "Five exchange sessions strictly after entry, adjusted_open(exit)/adjusted_open(entry)-1. Both endpoints require true observed/executable quotes from same segment with timely receipts. Known on next session after exit. Unknown or beyond 2024 boundary is missing. Y never screens X. Only training anchors with known raw label and eligible X receive target; clip to linear cross-sectional 1%/99% and subtract clipped sample mean. Fit requires label_known < fit date.",
+  "units": "CNY and dimensionless returns. The price-only reference proxy is not actual dividend-reinvested portfolio wealth.",
+  "holdout_accessed": false
+}

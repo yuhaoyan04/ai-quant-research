@@ -1,0 +1,13 @@
+{
+  "strategy": "ridge_rank",
+  "completed": true,
+  "daily_rows": 1212,
+  "decision_rows": 257,
+  "private_parts_sha256": {
+    "plans/ridge_rank/2020/data.parquet": "8e45ce342041e93ccd92e137aba85fc27fb3fa78aa5db743afa14d6bf8e7675d",
+    "plans/ridge_rank/2021/data.parquet": "35f3e962e237c46b165cbce0b84c9aadbd5f9fd2b92c7717c0043bf4f1dcfae7",
+    "plans/ridge_rank/2022/data.parquet": "cec5bd5a1c3330fe92a862167fd3d5ca2ea262a11e6e64610ed468856791936c",
+    "plans/ridge_rank/2023/data.parquet": "07146f77b6b9c6c9c777e2c57a40bcaaa7bc7f4ee1cc436af73c70b59e9e019d",
+    "plans/ridge_rank/2024/data.parquet": "34b8264e1a7973dfe8cf75e122ca8938dec4945fca5c30c6dbb4d30a1c89cf56"
+  }
+}

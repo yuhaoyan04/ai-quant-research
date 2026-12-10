@@ -91,5 +91,16 @@
     "scope": "conditional_development_only",
     "strategy_promoted": false,
     "final_test_access_authorized": false
+  },
+  "latest_supervised_research": {
+    "bundle": "enhancement/analysis/csi1000-supervised-enhancement-20261210-v1",
+    "manifest_sha256": "55ada6997f0418a86b1ca98ecde8f389292cb6e6c9b1a679ef85be663583d167",
+    "model_manifest_sha256": "2b7a0a31163a0f2cc37eecc17044fc207d673a803ad0d803cf4abe69d7c4a48b",
+    "comparisons_manifest_sha256": "f619d8b5a71b9b81c2b056864ce6e03a2351bfb93f2d4256ade443128c06c647",
+    "audit_manifest_sha256": "e2db2c3d20dab2f8b6188bfacd50c1a8465c1da6735fbedec2f5c89c2c1d47d4",
+    "scope": "conditional_development_only",
+    "unique_same_version_active_candidates": 19,
+    "strategy_promoted": false,
+    "final_test_access_authorized": false
   }
 }

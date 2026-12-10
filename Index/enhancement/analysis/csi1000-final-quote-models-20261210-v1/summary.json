@@ -1,0 +1,22 @@
+{
+  "holdout_accessed": false,
+  "models": 10,
+  "decisions": 257,
+  "rows": 257000,
+  "first_decision": "2020-01-02",
+  "last_decision": "2024-12-30",
+  "minimum_coverage": 0.962,
+  "mean_coverage": 0.9808677042801558,
+  "date_fallbacks": 0,
+  "signal_warmup_decisions": 0,
+  "alpha_multiplier": 0.0025,
+  "already_scaled_alpha_columns": [
+    "ridge_rank",
+    "hgb_rank",
+    "ridge_old_blend",
+    "hgb_old_blend"
+  ],
+  "diagnostics_selected_models": false,
+  "strategy_replayed": false,
+  "total_seconds": 166.15194654464722
+}

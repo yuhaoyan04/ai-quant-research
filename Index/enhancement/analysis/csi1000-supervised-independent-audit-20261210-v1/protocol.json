@@ -1,0 +1,7 @@
+{
+  "scope": "Independent read-only verification of fixed supervised price-only models, deployment scores and simulated enhancement accounts through 2024.",
+  "model_checks": ["Annual rolling four-year dates, strict target maturity, equal total training weight per observed anchor", "Fixed Ridge penalty n*0.001 and HGB specification; features limited to x01..x18", "Serialized model predictions and per-decision score ranking, prior-score fallback and dispersion calibration"],
+  "account_checks": ["Whole prior/fill account risk, legacy industry/beta, capital conservation, sell tax, transaction costs, order quantities, solver certificates and budget breaches", "Archived original control and passive full ledger fields exact"],
+  "holdout_accessed": false,
+  "strategy_replayed": false
+}

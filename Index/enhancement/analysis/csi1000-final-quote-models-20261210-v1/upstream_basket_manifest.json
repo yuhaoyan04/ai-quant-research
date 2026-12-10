@@ -1,0 +1,33 @@
+{
+  "protocol": "csi1000_adjusted_baseline_release_v7",
+  "scope": "retrospective_reconstructed",
+  "first_close": "2014-10-31",
+  "last_close": "2024-12-31",
+  "holdout_accessed": false,
+  "formal_trading_admission": false,
+  "completed_variants": [
+    "corrected_events",
+    "early_rule_assisted",
+    "reference_proxy"
+  ],
+  "public_files_sha256": {
+    "summary.json": "953a7b01377dfd4d8c213df1bf6636cf2bb33a8b965f03f5dad221770fde5070",
+    "protocol.json": "21e8d203b348f95b60e6ae704e1a09d22028fb2cf7c3aa360b12bfc9a399d1e5",
+    "interface_validation.json": "aef6d0da5a75f8818d17c599ef6c08e65f5ec54c73c144ef8e17ebdc2df7e180"
+  },
+  "private_interfaces": {
+    "weekly_benchmark": {
+      "path": "Index/enhancement/data/csi1000-adjusted-baseline-20261210-v7/weekly_benchmark.parquet",
+      "sha256": "76f19ec7d0cc099e0ac05b50afa923913e328c0dfdaeaa30e24a5d8260de4f6a",
+      "rows": 257000,
+      "target_dates": 257,
+      "first_target": "2020-01-02",
+      "last_target": "2024-12-30"
+    }
+  },
+  "panel_manifest": {
+    "path": "Index/enhancement/data/causal-adjusted-quotes-20261210-v1/manifest.json",
+    "sha256": "23da6adfcc5e1d41458c0a63fe21807c4b9f6da1170d2ab52db40604c366c42d"
+  },
+  "sealed_scope": "2025–2026 individual-stock and strategy returns remain sealed; public official reference decoding in earlier failed attempts disclosed in protocol"
+}

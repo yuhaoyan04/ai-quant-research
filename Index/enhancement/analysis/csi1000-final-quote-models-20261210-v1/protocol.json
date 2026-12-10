@@ -1,0 +1,90 @@
+{
+  "protocol": "csi1000_final_quote_models_v1",
+  "scope": "Retrospective conditional CSI1000 development research, not a live point-in-time trading claim",
+  "feature_release": "final-quote-supervised-features-20261210-v1",
+  "feature_manifest_sha256": "f64bc92b77cc84ed68283850e4523be0fb86cbede4857aeadbba3ca34816ced1",
+  "feature_columns": [
+    "x01",
+    "x02",
+    "x03",
+    "x04",
+    "x05",
+    "x06",
+    "x07",
+    "x08",
+    "x09",
+    "x10",
+    "x11",
+    "x12",
+    "x13",
+    "x14",
+    "x15",
+    "x16",
+    "x17",
+    "x18"
+  ],
+  "feature_transform": "Use frozen full-A-share centered ranks as supplied. No new fit-dependent imputation or reranking of input features.",
+  "fit_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "fit_clock": "Fit on January 1; preceding four complete trade-date years, e.g. 2020 uses 2016–2019. Require training anchor AND x_eligible AND finite target AND nonmissing label_known < fit_date. feature_date < trade_date < fit_date. Unknown Y is excluded, never zero-filled.",
+  "sample_weights": "For n training rows across T dates, w_i=n/(T*n_date); weights have mean 1 and each date total n/T. Same weights for both models.",
+  "ridge": {
+    "fit_intercept": true,
+    "objective": "weighted MSE + .001*sum(coef^2), intercept unpenalized",
+    "alpha": "n_training_rows*.001",
+    "solver": "cholesky"
+  },
+  "hgb": {
+    "loss": "squared_error",
+    "learning_rate": 0.05,
+    "max_iter": 100,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 200,
+    "l2_regularization": 10,
+    "max_bins": 63,
+    "early_stopping": false,
+    "random_state": 42
+  },
+  "random_split": false,
+  "hyperparameter_search": false,
+  "threads": 2,
+  "inference": "All 257 frozen 2020–2024 benchmark decisions, exactly 1000 current members each. No label fields are read for inference and no signal warmup.",
+  "prediction_rank": "Rank finite model predictions among eligible current members, average ties: 2*(rank-1)/(n-1)-1. Center eligible ranks; singleton/constant ranks neutral 0.",
+  "fallback": "Ineligible/missing feature rows use legacy_blend. If eligible coverage < .80 all 1000 use legacy_blend. Fallback does not depend on future labels. Unexpected nonfinite eligible model prediction fails instead of silently falling back.",
+  "scale": "Center full-1000 candidate score and scale to that date legacy_blend population SD (ddof=0). If candidate is constant while legacy SD positive, use centered legacy; record degeneracy. If legacy SD zero all scores zero.",
+  "blend": "After model rank/fallback and first scale, take .5*model_score + .5*legacy_blend; recenter and rescale to same legacy population SD.",
+  "already_scaled_alpha_columns": [
+    "ridge_rank",
+    "hgb_rank",
+    "ridge_old_blend",
+    "hgb_old_blend"
+  ],
+  "unscaled_score_columns": [
+    "score_ridge_rank",
+    "score_hgb_rank",
+    "score_ridge_old_blend",
+    "score_hgb_old_blend"
+  ],
+  "alpha_multiplier": 0.0025,
+  "alpha_aliases": [
+    "alpha_ridge_rank",
+    "alpha_hgb_rank",
+    "alpha_ridge_old_blend",
+    "alpha_hgb_old_blend"
+  ],
+  "alpha_units": "Already scaled heuristic alpha inputs: .0025 times normalized scores; not calibrated model expected 5-day return.",
+  "raw_prediction_units": "Model conditional prediction of clipped, cross-sectionally centered five-open simple return target; retained separately from normalized heuristic alpha.",
+  "feature_importance": "Ridge signed coefficients and intercept; HGB training-only sum of positive split gains and split counts from fitted trees. No future permutation importance.",
+  "diagnostics": "After all fits and scores are frozen, evaluate all prespecified signals against available raw open5d labels on current benchmark members; report every development year and pooled window. Missing Y is excluded. Diagnostic results never choose hyperparameters or candidates.",
+  "availability_limitation": "Features use prior close with source available_date <= next exchange session, but no evidence of receipt by 09:15 exists. Later disclosed benchmark baskets and reconstructed valuation proxies make this retrospective conditional research.",
+  "holdout_accessed": false,
+  "reserved_partitions_opened": 0,
+  "financial_features_used": false,
+  "models_per_year": 2,
+  "signal_warmup_decisions": 0
+}

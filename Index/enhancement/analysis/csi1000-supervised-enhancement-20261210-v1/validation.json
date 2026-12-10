@@ -1,0 +1,122 @@
+{
+  "passed": true,
+  "public_only": true,
+  "private_payloads_opened": 0,
+  "holdout_accessed": false,
+  "accounting": {
+    "arms": 6,
+    "days": 1212,
+    "rows": 7272,
+    "cash_stock_and_pnl_conservation": true
+  },
+  "statistics": {
+    "windows": 7,
+    "holm_family_size": 5,
+    "all_cells_reported": true,
+    "core_metrics_independently_recomputed": true,
+    "risk_audit_scope": "public thresholds recomputed; underlying F/D not independently reconstructed in this public checker"
+  },
+  "raw_control_and_passive_exact": true,
+  "controls_are_frozen_target_replays": true,
+  "accepted_new_decisions": 1028,
+  "total_new_decisions": 1028,
+  "retained_new_decisions": 0,
+  "status_counts": {
+    "hgb_old_blend": {
+      "AlmostSolved": 14,
+      "Solved": 243,
+      "archived_AlmostSolved": 0,
+      "archived_Solved": 0,
+      "archived_passive": 0
+    },
+    "hgb_rank": {
+      "AlmostSolved": 30,
+      "Solved": 227,
+      "archived_AlmostSolved": 0,
+      "archived_Solved": 0,
+      "archived_passive": 0
+    },
+    "passive_weekly": {
+      "AlmostSolved": 0,
+      "Solved": 0,
+      "archived_AlmostSolved": 0,
+      "archived_Solved": 0,
+      "archived_passive": 257
+    },
+    "raw_old_guarded": {
+      "AlmostSolved": 0,
+      "Solved": 0,
+      "archived_AlmostSolved": 26,
+      "archived_Solved": 231,
+      "archived_passive": 0
+    },
+    "ridge_old_blend": {
+      "AlmostSolved": 15,
+      "Solved": 242,
+      "archived_AlmostSolved": 0,
+      "archived_Solved": 0,
+      "archived_passive": 0
+    },
+    "ridge_rank": {
+      "AlmostSolved": 29,
+      "Solved": 228,
+      "archived_AlmostSolved": 0,
+      "archived_Solved": 0,
+      "archived_passive": 0
+    }
+  },
+  "outer_postfill_forecast_budget_breaches": {
+    "hgb_old_blend": {
+      "used_risk_breach": 0,
+      "base_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "hgb_rank": {
+      "used_risk_breach": 0,
+      "base_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "passive_weekly": {
+      "used_risk_breach": 0,
+      "base_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "raw_old_guarded": {
+      "used_risk_breach": 0,
+      "base_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "ridge_old_blend": {
+      "used_risk_breach": 0,
+      "base_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "ridge_rank": {
+      "used_risk_breach": 0,
+      "base_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    }
+  },
+  "risk_audit_scope": "Public scalar threshold checks; independent private plans audit is required for per-stock alpha, transaction and F/D reconstruction.",
+  "execution_admitted": false,
+  "checker_sha256": "9c74927c5ae08a1696b160a70ae475fce0cf57f0bd7f8c0a0070deb55b40935b",
+  "checker_helper_sha256": "201bb1622099772ab4db8d04dc6f738027c93e2817276644cb7b26c13eef3478"
+}

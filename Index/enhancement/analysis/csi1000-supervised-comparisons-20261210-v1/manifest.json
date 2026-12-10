@@ -1,0 +1,37 @@
+{
+  "scope": "Conditional development-only supervised model comparison",
+  "candidates": [
+    "ridge_rank",
+    "hgb_rank",
+    "ridge_old_blend",
+    "hgb_old_blend"
+  ],
+  "control": "raw_old_guarded",
+  "holdout_accessed": false,
+  "strategy_promoted": false,
+  "source_pins": {
+    "csi1000-supervised-enhancement-20261210-v1": "55ada6997f0418a86b1ca98ecde8f389292cb6e6c9b1a679ef85be663583d167",
+    "csi1000-oldsignal-refinement-20261210-v2": "79cab5fc51364441c3ee5f0720532c90ce13c272b3f6ccd477965cafb9691eae",
+    "csi1000-alpha-allocation-20261210-v3": "f56d5a5ac6990c8f7e1a682b2765337bf70773b1f488e3e7d66628de04bc7f56",
+    "csi1000-newrank-guarded-20261210-v2": "2195743e45dc11bc0b9611e202dee5a9de217456f90a675d0bc27256d7420f61",
+    "csi1000-weekly-subsets-20261210-v1": "9d84e7b7596f392a843d27aa987ab1a3be24830f3e415feb2c51dc71d504d86c"
+  },
+  "source_code_sha256": {
+    "summarize_supervised_enhancement.py": "90b6927d2986d8f5543fb2bf1d3fd694ccea4af0a075170b565e7ecee4030367",
+    "summarize_oldsignal_refinement.py": "d377bb2c4ce8db289cc95d1822f66ffdca9cf2159661e4f86938501a61a78ac2"
+  },
+  "bootstrap": {
+    "block_sessions": 20,
+    "draws": 2000,
+    "seed": 852,
+    "inference": "Paired percentile interval and centered bootstrap diagnostic; not an exact finite-sample test"
+  },
+  "multiplicity": "Four IR increments primary; four net increments secondary; nineteen unique same-version active versus passive. These families cannot erase prior research selection.",
+  "gross_attribution": "Observed-path arithmetic net P&L plus fees; not a frictionless counterfactual",
+  "files_sha256": {
+    "valuation_bounds.csv": "0618f0004d5b263a799eb78ce6c7e376376706d4168c7de02d6066c65e5d4693",
+    "combined_holm19_metrics.csv": "e8da9a5fec6f6b0c2e744ccb1bb21ba4a85502448bb5dc56e78f40a6b0697a01",
+    "supervised_comparison.png": "9fbd2a0ecb47881d69ffb3dac1ca7e1088abbe70b62ba4c7dc7f96500a22dd4f",
+    "paired_increments.csv": "15c7e4958463843e8187ee5234dda84e57cea9c8807da6fc636fb6ac2bbb7d85"
+  }
+}

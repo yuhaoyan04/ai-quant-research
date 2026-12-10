@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "models": 10,
+  "annual": [
+    {
+      "year": 2020,
+      "first_calendar_year": 2016,
+      "last_calendar_year": 2019,
+      "rows": 575719,
+      "anchors": 203,
+      "excluded_unmatured_targets": 3400,
+      "last_train_anchor": "2019-12-23",
+      "last_known": "2019-12-31",
+      "penalty": 575.719,
+      "ridge_max_normal_equation_residual": 5.9800526076153604e-18,
+      "ridge_intercept_residual": 8.131516293641283e-20
+    },
+    {
+      "year": 2021,
+      "first_calendar_year": 2017,
+      "last_calendar_year": 2020,
+      "rows": 630863,
+      "anchors": 204,
+      "excluded_unmatured_targets": 3504,
+      "last_train_anchor": "2020-12-21",
+      "last_known": "2020-12-29",
+      "penalty": 630.863,
+      "ridge_max_normal_equation_residual": 4.979706696908032e-18,
+      "ridge_intercept_residual": 1.4230153513872246e-19
+    },
+    {
+      "year": 2022,
+      "first_calendar_year": 2018,
+      "last_calendar_year": 2021,
+      "rows": 689941,
+      "anchors": 205,
+      "excluded_unmatured_targets": 3894,
+      "last_train_anchor": "2021-12-20",
+      "last_known": "2021-12-28",
+      "penalty": 689.941,
+      "ridge_max_normal_equation_residual": 5.8928082140481675e-18,
+      "ridge_intercept_residual": 1.4463087574367178e-19
+    },
+    {
+      "year": 2023,
+      "first_calendar_year": 2019,
+      "last_calendar_year": 2022,
+      "rows": 743857,
+      "anchors": 204,
+      "excluded_unmatured_targets": 4465,
+      "last_train_anchor": "2022-12-19",
+      "last_known": "2022-12-27",
+      "penalty": 743.857,
+      "ridge_max_normal_equation_residual": 5.099138342470888e-18,
+      "ridge_intercept_residual": 3.05990652195616e-19
+    },
+    {
+      "year": 2024,
+      "first_calendar_year": 2020,
+      "last_calendar_year": 2023,
+      "rows": 800296,
+      "anchors": 202,
+      "excluded_unmatured_targets": 4857,
+      "last_train_anchor": "2023-12-18",
+      "last_known": "2023-12-26",
+      "penalty": 800.296,
+      "ridge_max_normal_equation_residual": 7.233661369551725e-18,
+      "ridge_intercept_residual": 1.1996104115489029e-19
+    }
+  ],
+  "all_predictions_recomputed": true,
+  "eligible_with_Y": 250625,
+  "eligible_without_Y": 1458,
+  "date_level_fallbacks": 0,
+  "max_prediction_abs_error": 0.0,
+  "max_score_abs_error": 0.0,
+  "source_model_manifest": "2b7a0a31163a0f2cc37eecc17044fc207d673a803ad0d803cf4abe69d7c4a48b",
+  "scores_sha256": "1e584a374df81a10683f99247fa0d8fdc4652ae5dcf56552dc928ede768954ad",
+  "feature_manifest_sha256": "f64bc92b77cc84ed68283850e4523be0fb86cbede4857aeadbba3ca34816ced1",
+  "limitations": "HistGradientBoostingRegressor predictions and settings checked against serialized models. Tree building was not rerun. Ridge additionally verified by independent weighted normal equations."
+}
