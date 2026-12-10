@@ -1,0 +1,20 @@
+Preflight passed: 257 decisions; no warmup or subset mask
+2020-01-02
+2020-06-04
+2020-11-03
+2021-03-31
+2021-08-25
+2022-01-24
+2022-06-28
+2022-11-23
+2023-04-21
+2023-09-15
+2024-02-21
+2024-07-18
+2024-12-16
+     window        strategy      reference      first       last  days  annual_return  annual_volatility  sharpe_rf0  max_drawdown   calmar  geometric_net_excess  tracking_error  active_sharpe  net_excess_ci_low  net_excess_ci_high  p_two_sided  top_five_zeroed_excess  annual_one_way_turnover  annual_cost_fraction  holm_p_within_this_experiment
+development  passive_weekly passive_weekly 2020-01-02 2024-12-31  1212       0.022582           0.249517    0.214327      0.455120 0.049618              0.000000        0.000000            NaN           0.000000            0.000000     1.000000                0.000000                 0.443771              0.001831                            NaN
+development raw_old_guarded passive_weekly 2020-01-02 2024-12-31  1212       0.029762           0.246304    0.242335      0.442062 0.067325              0.007021        0.006487       0.957312           0.000224            0.012804     0.029985                0.005467                 0.429895              0.001580                       0.105947
+development       risk_only passive_weekly 2020-01-02 2024-12-31  1212       0.029631           0.246468    0.241820      0.441816 0.067066              0.006893        0.006137       0.997733           0.000408            0.012561     0.026487                0.005540                 0.432496              0.001584                       0.105947
+development     smooth_only passive_weekly 2020-01-02 2024-12-31  1212       0.029487           0.246268    0.241249      0.442426 0.066648              0.006752        0.006542       0.906967          -0.000073            0.012774     0.036982                0.005237                 0.415798              0.001539                       0.105947
+development     smooth_risk passive_weekly 2020-01-02 2024-12-31  1212       0.029270           0.246441    0.240396      0.442249 0.066185              0.006541        0.006159       0.936140          -0.000021            0.012362     0.037981                0.005239                 0.418021              0.001543                       0.105947

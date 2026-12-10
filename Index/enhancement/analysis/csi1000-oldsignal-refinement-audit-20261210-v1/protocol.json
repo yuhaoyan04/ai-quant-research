@@ -1,0 +1,5 @@
+{
+  "scope": "Independent retrospective verification of the four fixed old-signal study arms and passive control, development sessions through 2024-12-31.",
+  "checks": ["Exact original 20-column daily ledger after control name mapping", "Independent weekly signal and event clock reconstruction", "Frozen security-level alpha and risk scalar assignments", "Unscaled and scaled whole-account planned and postfill risk including outside holdings, with cash included in active share", "Legacy industry and beta exposures", "Stock-level executed-dollar and account cash conservation", "Report certified plan budgets, fallback state and postfill breaches separately"],
+  "no_strategy_rerun": true
+}

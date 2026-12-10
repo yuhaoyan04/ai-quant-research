@@ -1,0 +1,19 @@
+{
+  "scope": "Prespecified scalar risk-level calibration for the old-signal 2x2 experiment",
+  "holdout_accessed": false,
+  "decisions": 257,
+  "reference_windows": 246,
+  "warmup_decisions": 17,
+  "first_scaled_decision": "2020-05-06",
+  "min_k": 1.0,
+  "max_k": 4.890716040915182,
+  "mean_k": 1.9198648814438595,
+  "maximum_train_n": 48,
+  "maximum_used_label_end": "2024-12-20",
+  "maximum_used_available_date": "2024-12-23",
+  "source_book": "active",
+  "source_model": "fresh",
+  "reference_is_constant_fixed_book_not_actual_candidate": true,
+  "correlation_structure_changed": false,
+  "baseline_reproduction_performed_here": false
+}

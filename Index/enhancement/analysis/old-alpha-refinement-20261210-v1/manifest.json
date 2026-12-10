@@ -1,0 +1,34 @@
+{
+  "protocol": "old_alpha_refinement_v1",
+  "rows": 257000,
+  "decisions": 257,
+  "standard_decisions": 255,
+  "first": "2020-01-02",
+  "last": "2024-12-30",
+  "reserved_partitions_opened": 0,
+  "total_fallback_rows": 3026,
+  "mean_rawold_std": 0.2964517787541869,
+  "mean_smoothed_std": 0.26071537469414696,
+  "source_manifest_sha256": "d3bc713688cf083451a1c45460e8d5f1e5adca9c92c22b29d9cbfbbae6149c81",
+  "source_scores_sha256": "2ddfbbdf175c5946cb0eb5c92120a49e6e5c1763aef6b537bcd47d675e6a01c0",
+  "basket_source_sha256": "76f19ec7d0cc099e0ac05b50afa923913e328c0dfdaeaa30e24a5d8260de4f6a",
+  "calendar_sha256": "7250a6330cb2794a057105c8a26bb28abaa398966d1f67dffcfb3947f5c78f2e",
+  "builder_sha256": "47aa8ced3f260af991c521f2ee323210a70dbcc19c6d6ea6f89725dc7fa7f390",
+  "scores_sha256": "07a34a8974e9d62134823684db0fbad0a8d3cf681ddf68309e7dde3fc5e062f8",
+  "output_columns": [
+    "security_id",
+    "signal_date",
+    "trade_date",
+    "previous_standard_decision",
+    "standard_week",
+    "fallback_current",
+    "rawold",
+    "smoothed",
+    "alpha_old",
+    "alpha_smooth"
+  ],
+  "files_sha256": {
+    "decisionstats.csv": "b3d3948fef4dabdf575474bc41ecf7c2167134fecc603cb2651ab52f47390bfa",
+    "protocol.json": "086f338c3825bd02482bb031d4a57ad17a919fd0487e96ae1d5d41ee3f394c99"
+  }
+}

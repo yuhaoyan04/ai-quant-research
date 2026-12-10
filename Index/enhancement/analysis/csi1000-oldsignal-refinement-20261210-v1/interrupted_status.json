@@ -1,0 +1,21 @@
+{
+  "status": "interrupted_after_complete_daily_before_private_plan_write",
+  "exit_code": 143,
+  "signal": "SIGTERM",
+  "observed_utc": "2026-12-10 13:10:34.250831+00:00",
+  "daily_rows": 6060,
+  "decisions": 1285,
+  "first": "2020-01-02",
+  "last": "2024-12-31",
+  "controls_all_20_fields_same_csv_parse_exact": true,
+  "private_plans_written": false,
+  "formal_validation": false,
+  "holdout_accessed": false,
+  "source_sha256": "6b10f6a6b6157087f70febffdc5a1d899b3d1658bd32e7a332251b720005286f",
+  "retained_files_sha256": {
+    "daily.csv": "d8606e24bbb3ea8f303c74d9e6ea01d294997c39f367ff2693d2e9d957729152",
+    "protocol.json": "f69b87b2a1efff5ce0548e4a1fe53e21a128f990dfef1b48f379795bde9bc4ca",
+    "decisions.csv": "efe87d683d8985c112fd560e699d8cd4eab5df5ff72e78b75490ce951cc33e41"
+  },
+  "recovery": "Unchanged producer and inputs rerun to new v2 output under detached session; compare all five daily ledgers against this retained interrupted attempt. No parameter or candidate changes."
+}

@@ -82,5 +82,14 @@
     "scope": "conditional_development_only",
     "strategy_promoted": false,
     "final_test_access_authorized": false
+  },
+  "latest_oldsignal_refinement": {
+    "bundle": "enhancement/analysis/csi1000-oldsignal-refinement-20261210-v2",
+    "manifest_sha256": "79cab5fc51364441c3ee5f0720532c90ce13c272b3f6ccd477965cafb9691eae",
+    "comparisons_manifest_sha256": "365b61fe031b78440c0b008fc9ae7e0c08f2b877a90f041d4746c2f44ee5e16e",
+    "audit_manifest_sha256": "22ce7fe0418994ba32d28f7f8ee4c45a7d3aa09bf1f8d436bbabca727f6c2bf6",
+    "scope": "conditional_development_only",
+    "strategy_promoted": false,
+    "final_test_access_authorized": false
   }
 }

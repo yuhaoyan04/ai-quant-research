@@ -1,0 +1,24 @@
+{
+  "protocol": "mature_oldsignal_risk_scale_v1",
+  "holdout_accessed": false,
+  "source_book": "active",
+  "source_model": "fresh",
+  "risk_scale_sha256": "8d557ba73150d8d54e3d715b2782b86dfd91b5a10ca2e49913c3330731b260b5",
+  "source_sha256": "80dbf97ddae27c6d81cffe6171aaa204fac43a5be285910ae74534aa7edac3a1",
+  "test_source_sha256": "525e993f26c0b14579000e743ce8b27d7c26cb63bbc506e04c59797a633be1c9",
+  "files_sha256": {
+    "risk_scale.csv": "8d557ba73150d8d54e3d715b2782b86dfd91b5a10ca2e49913c3330731b260b5"
+  },
+  "public_files_sha256": {
+    "summary.json": "a996e5a2ceb9e62ccf5199c2aeebed0fea96245dd8a66861fe9defd794b91d03",
+    "calendar_2019_2024.csv": "4e122c8665c1fd5a535319ddb77779005d89d96ed3975e615c78297b298c5228",
+    "calendar_provenance.json": "1c7e88d66a0c81e4be2147478e2402217a32465a22f88586a8b36ac79e892c88",
+    "source_calibration_manifest.json": "38ea247711580ab403cf0250f16ca3fd82dd07e2c028102876e51bbca9bf9afa",
+    "base_risk_manifest.json": "78a509419820f9e782db76b5749ae2b88d42012cd9b38f8e0ff96303aae4779f",
+    "source_paired_forecasts.csv": "5e487b5525b51a40f72b9ff5b91b9866c64c77a2b835e0a6aadfda8cdc2f345e",
+    "reference_windows.csv": "027a393cc34d45e671fb37d37115ef4807d84f608e2bb61be821f338a724e94d",
+    "protocol.json": "343e692bd892da78028bc9d058dd53df696667b0ee964ec1e54bec6fe483b5f5",
+    "risk_scale.csv": "8d557ba73150d8d54e3d715b2782b86dfd91b5a10ca2e49913c3330731b260b5",
+    "base_risk_coverage.csv": "712a5c6db60c2fd2e8f96fcfd80022f7ed2b66b5d9b9656e11cecbff401c93cc"
+  }
+}

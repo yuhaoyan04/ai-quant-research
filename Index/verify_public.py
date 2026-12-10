@@ -38,7 +38,9 @@ def main():
                    "enhancement/tests/test_guarded_impact_optimizer.py",
                    "enhancement/tests/test_mature_risk_calibration.py",
                    "enhancement/tests/test_subset_impact_optimizer.py",
-                   "enhancement/tests/test_subset_independent_audit.py"]
+                   "enhancement/tests/test_subset_independent_audit.py",
+                   "enhancement/tests/test_mature_oldsignal_risk_scale.py",
+                   "enhancement/tests/test_oldsignal_refinement.py"]
     run([sys.executable, "-m", "pytest", "-q", "replication/tests", *release_tests], cwd=ROOT, check=True, env=env)
     run([sys.executable, "enhancement/scripts/check_cost_aware_execution.py", "--output", str(synthetic)],
         cwd=ROOT, check=True, env=env)
@@ -173,6 +175,7 @@ def main():
     run([sys.executable, 'enhancement/scripts/check_alpha_research.py'], cwd=ROOT, check=True, env=env)
     run([sys.executable, 'enhancement/scripts/check_subset_research.py'], cwd=ROOT, check=True, env=env)
     run([sys.executable, 'enhancement/scripts/check_holdings_diagnostics.py'], cwd=ROOT, check=True, env=env)
+    run([sys.executable, 'enhancement/scripts/check_oldsignal_refinement_research.py'], cwd=ROOT, check=True, env=env)
     full_stage=json.loads((ROOT/'enhancement/config/research-stage.json').read_text())
     release_dir=ROOT/full_stage['research_quote_release']['bundle']
     inputs += [p.relative_to(ROOT).as_posix() for p in sorted(release_dir.glob('*.json'))]
@@ -215,6 +218,16 @@ def main():
         inputs += [f'enhancement/scripts/{name}.py']
     for name in ['csi1000-holdings-replay-20261210-v1','csi1000-holdings-comparison-20261210-v1',
                  'csi1000-alpha-input-changes-20261210-v1']:
+        inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'enhancement/analysis'/name).glob('*')) if p.is_file()]
+    inputs += ['OLDSIGNAL_REFINEMENT.md','dashboard/oldsignal_refinement.png',
+               'replication/tests/test_old_alpha_refinement.py']
+    for name in ['build_old_alpha_refinement','build_mature_oldsignal_risk_scale','study_oldsignal_refinement',
+                 'check_oldsignal_refinement','audit_oldsignal_refinement','summarize_oldsignal_refinement',
+                 'check_oldsignal_refinement_research']:
+        inputs += [f'enhancement/scripts/{name}.py']
+    for name in ['old-alpha-refinement-20261210-v1','mature-oldsignal-risk-scale-20261210-v1',
+                 'csi1000-oldsignal-refinement-20261210-v1','csi1000-oldsignal-refinement-20261210-v2',
+                 'csi1000-oldsignal-refinement-audit-20261210-v1','csi1000-oldsignal-refinement-comparisons-20261210-v1']:
         inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'enhancement/analysis'/name).glob('*')) if p.is_file()]
     digests = {}
     for name in inputs:

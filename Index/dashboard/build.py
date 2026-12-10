@@ -179,7 +179,9 @@ def build():
         'risk':read('enhancement/analysis/price-only-adjusted-risk-calibration-20261210-v1/summary.csv')}
     subset_research={'metrics':read('enhancement/analysis/csi1000-weekly-subsets-20261210-v1/metrics.csv'),
         'effects':read('enhancement/analysis/csi1000-subset-comparisons-20261210-v1/paired_subset_effects.csv')}
-    full_history={'subset_research':subset_research,'alpha_research':alpha_research,'fixed_research':fixed_research,'research_release':json.loads((quote_root/'summary.json').read_text()),'summary':json.loads((full_root/'summary.json').read_text()),
+    oldsignal_refinement={'metrics':read('enhancement/analysis/csi1000-oldsignal-refinement-20261210-v2/metrics.csv'),
+        'paired':read('enhancement/analysis/csi1000-oldsignal-refinement-comparisons-20261210-v1/paired_increments.csv')}
+    full_history={'oldsignal_refinement':oldsignal_refinement,'subset_research':subset_research,'alpha_research':alpha_research,'fixed_research':fixed_research,'research_release':json.loads((quote_root/'summary.json').read_text()),'summary':json.loads((full_root/'summary.json').read_text()),
                   'decision':json.loads((full_root/'decision.json').read_text())}
     return {"replication": replication, "enhancement": enhancement, "readiness": readiness,
             "timing": timing["lags"], "uncertainty": uncertainty, 'retrospective': retrospective,

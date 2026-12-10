@@ -1,0 +1,33 @@
+{
+  "scope": "Prespecified development-only four-cell comparison; no independent final test",
+  "candidates": [
+    "smooth_only",
+    "risk_only",
+    "smooth_risk"
+  ],
+  "control": "raw_old_guarded",
+  "holdout_accessed": false,
+  "strategy_promoted": false,
+  "source_pins": {
+    "csi1000-oldsignal-refinement-20261210-v2": "79cab5fc51364441c3ee5f0720532c90ce13c272b3f6ccd477965cafb9691eae",
+    "csi1000-alpha-allocation-20261210-v3": "f56d5a5ac6990c8f7e1a682b2765337bf70773b1f488e3e7d66628de04bc7f56",
+    "csi1000-newrank-guarded-20261210-v2": "2195743e45dc11bc0b9611e202dee5a9de217456f90a675d0bc27256d7420f61",
+    "csi1000-weekly-subsets-20261210-v1": "9d84e7b7596f392a843d27aa987ab1a3be24830f3e415feb2c51dc71d504d86c"
+  },
+  "source_code_sha256": "d377bb2c4ce8db289cc95d1822f66ffdca9cf2159661e4f86938501a61a78ac2",
+  "bootstrap": {
+    "block_sessions": 20,
+    "draws": 2000,
+    "seed": 852,
+    "ir_difference": "paired percentile interval and centered two-sided bootstrap diagnostic; not an exact finite-sample test"
+  },
+  "multiplicity": "Primary IR-difference family=3; secondary net-increment family=3; cumulative same-version active-vs-passive family=15. Separate families do not erase prior research selection or establish joint significance.",
+  "gross_attribution": "Observed-path arithmetic P&L plus fees; not a fee-free counterfactual simulation",
+  "valuation_bounds": "Zero-mark exposure bounds on holdings with missing comparable returns, not an economic valuation or loss forecast. Outside includes quoted former constituents; bounds overlap and must not be added.",
+  "files_sha256": {
+    "valuation_bounds.csv": "4ab32c562550ed00969a8fc6c1ab69685fc56fb5d8180ec394fb4b2774b27f46",
+    "refinement_comparison.png": "79cc171eca4fa22574a6e12c9042889e0e1015d8c4d7459415bbaf36fd79b7fe",
+    "paired_increments.csv": "6523c95511df8a10e82861a0dcde92a56fcc8b38a354d6e84c23207b845dc36b",
+    "combined_holm15_metrics.csv": "a7a8ca3ccaafdd90bdb9b6242bedf1b3cc02490c3b3d3988c8a6d76212d2b849"
+  }
+}

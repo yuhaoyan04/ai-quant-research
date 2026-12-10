@@ -1,0 +1,26 @@
+{
+  "quote_manifest_sha256": "23da6adfcc5e1d41458c0a63fe21807c4b9f6da1170d2ab52db40604c366c42d",
+  "partition_years": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "partition_sha256": {
+    "2019": "3096453c1ee354c3bbfc6338ce3a14ecce043d612ebc9a7f82278b6495116f43",
+    "2020": "986236c6198ea30f2fcc630a7b80b15d15bdb48510fd1f981c63b1e11462b27b",
+    "2021": "fd46341757abaaa6a448359fce8b30acfdd544d5afd9b64442d0e706dc33171d",
+    "2022": "939c9f58e410e2c500bd061b82cddd26c827632a6b157ce7540ff9b8fec5ad20",
+    "2023": "8c43639355440132676d77fd813482d5008965c04583ad168c2250b3d1b02974",
+    "2024": "e4ba1b9891fabcf78c679463cc26ee54613a6d191bbb9060544a891c9540540f"
+  },
+  "sessions": 1456,
+  "first": "2019-01-02",
+  "last": "2024-12-31",
+  "read_columns": [
+    "trade_date"
+  ],
+  "reserved_partitions_opened": 0
+}

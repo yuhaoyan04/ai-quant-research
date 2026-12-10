@@ -1,0 +1,22 @@
+{
+  "protocol": "oldsignal_refinement_factorial_v1",
+  "validated": true,
+  "holdout_accessed": false,
+  "private_interfaces": {
+    "plans": {
+      "path": "data/csi1000-oldsignal-refinement-20261210-v2/plans.parquet",
+      "sha256": "f08953a93f248943d7e7e35031fa6d898ae33cbbbd2139866ea7eabea2842772"
+    }
+  },
+  "files_sha256": {
+    "summary.json": "96093742a2391b1094df6358aee08de25cc175232148af7dc316c02a87c07db6",
+    "run.log": "f23a63c268ad146747f1b2805067296884c37f2e66945fd5d64633f31eb84d13",
+    "metrics.csv": "bb816ecdf6edef30b129765ae18d5f666881fb0f64395e1370e28d39d9309c9d",
+    "validation.json": "9ea3d42554ce196cc6064010ab44141aea326d8a70ef490b77ddf0dc0cb20788",
+    "execution_summary.csv": "a7bf1560df5e74f29168d5c48d043ce38ee35942de6f51683925deeea2af7186",
+    "daily.csv": "d8606e24bbb3ea8f303c74d9e6ea01d294997c39f367ff2693d2e9d957729152",
+    "protocol.json": "f69b87b2a1efff5ce0548e4a1fe53e21a128f990dfef1b48f379795bde9bc4ca",
+    "recovery_audit.json": "5f10876c09ef765daad3c57ffe3f0a36fd104b81e032f247d9096fb3c87aec42",
+    "decisions.csv": "efe87d683d8985c112fd560e699d8cd4eab5df5ff72e78b75490ce951cc33e41"
+  }
+}

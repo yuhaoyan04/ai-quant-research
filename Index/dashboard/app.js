@@ -48,11 +48,25 @@ function render(data) {
     .sort((a,b)=>b.active_sharpe-a.active_sharpe || a.strategy.localeCompare(b.strategy))[0];
   const passed=dev.acceptance.filter((r)=>r.historical_checks_passed==="True").length;
   const subset=data.full_history.subset_research;
-  const subsetBest=subset.metrics.filter(r=>r.window==="development"&&r.strategy!=="passive_weekly")
+  const refinement=data.full_history.oldsignal_refinement;
+  const refinementBest=refinement.metrics.filter(r=>r.window==="development"&&r.strategy!=="passive_weekly")
     .sort((a,b)=>Number(b.active_sharpe)-Number(a.active_sharpe))[0];
   node("headline").innerHTML = block("中证1000 · 长期年化跟踪误差", pct(baseline.annual_tracking_error), "含两处日期规则推断 · 2014-10-31 至 2026-11-25") +
-    block("最新六候选最高开发 Sharpe", Number(subsetBest.active_sharpe).toFixed(3), "2020–2024诊断值 · 全部方案见指数增强") +
+    block("旧信号四组最高开发 Sharpe", Number(refinementBest.active_sharpe).toFixed(3), "2020–2024诊断值 · 全部方案见指数增强") +
     block("最终策略测试", "继续封存", "2025–2026 · 开发结果不自动晋升策略",true);
+
+  function showOldsignalRefinement() {
+    const selected=node("oldsignal-window").value;
+    const metricWindow=selected==="common_2021_2024"?"post_warmup_2021_2024":"development";
+    const names={raw_old_guarded:"旧信号基线",smooth_only:"仅平滑分数",risk_only:"仅校准风险",smooth_risk:"平滑＋风险校准"};
+    node("oldsignal-results").innerHTML=table(["固定组合","年化净超额","主动Sharpe","实际收益TE","年化费用"],
+      refinement.metrics.filter(r=>r.window===metricWindow&&r.strategy!=="passive_weekly")
+        .map(r=>row(names[r.strategy],[pct(Number(r.geometric_net_excess)),Number(r.active_sharpe).toFixed(3),pct(Number(r.tracking_error)),pct(Number(r.annual_cost_fraction))])));
+    node("oldsignal-increments").innerHTML=table(["相对旧基线","Sharpe差","95%配对区间","Holm p（三组IR差）"],
+      refinement.paired.filter(r=>r.window===selected).map(r=>row(names[r.strategy],
+        [Number(r.active_ir_difference).toFixed(3),Number(r.active_ir_difference_ci_low).toFixed(3)+" ～ "+Number(r.active_ir_difference_ci_high).toFixed(3),Number(r.holm_p_three_ir_differences).toFixed(3)])));
+  }
+  node("oldsignal-window").addEventListener("change",showOldsignalRefinement);showOldsignalRefinement();
 
   function showSubsets() {
     const window=node("subset-window").value;

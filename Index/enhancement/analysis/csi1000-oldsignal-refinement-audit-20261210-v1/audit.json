@@ -1,0 +1,138 @@
+{
+  "passed": true,
+  "rows": 1368598,
+  "decision_groups": 1285,
+  "arms": {
+    "passive_weekly": {
+      "rows": 258260,
+      "decisions": 257,
+      "solver_status_counts": {
+        "passive": 257
+      },
+      "retain_decisions": 0,
+      "postfill_outer_breach_decisions": 0,
+      "postfill_outer_breaches": {
+        "risk": 0,
+        "share": 0,
+        "name": 0,
+        "industry": 0,
+        "beta": 0
+      },
+      "base_risk_breach_decisions": 0,
+      "max_postfill_used_forecast_te": 0.0013168196193841955,
+      "max_postfill_active_share": 0.005777042019571575,
+      "retained_periods": [],
+      "maximum_retained_decision_locked_outside_weight": 0.0
+    },
+    "raw_old_guarded": {
+      "rows": 276217,
+      "decisions": 257,
+      "solver_status_counts": {
+        "Solved": 231,
+        "AlmostSolved": 26
+      },
+      "retain_decisions": 0,
+      "postfill_outer_breach_decisions": 0,
+      "postfill_outer_breaches": {
+        "risk": 0,
+        "share": 0,
+        "name": 0,
+        "industry": 0,
+        "beta": 0
+      },
+      "base_risk_breach_decisions": 0,
+      "max_postfill_used_forecast_te": 0.006388371418868587,
+      "max_postfill_active_share": 0.04236845231192436,
+      "retained_periods": [],
+      "maximum_retained_decision_locked_outside_weight": 0.0
+    },
+    "risk_only": {
+      "rows": 278444,
+      "decisions": 257,
+      "solver_status_counts": {
+        "Solved": 217,
+        "AlmostSolved": 40
+      },
+      "retain_decisions": 0,
+      "postfill_outer_breach_decisions": 0,
+      "postfill_outer_breaches": {
+        "risk": 0,
+        "share": 0,
+        "name": 0,
+        "industry": 0,
+        "beta": 0
+      },
+      "base_risk_breach_decisions": 0,
+      "max_postfill_used_forecast_te": 0.006619744587747287,
+      "max_postfill_active_share": 0.04207629608420908,
+      "retained_periods": [],
+      "maximum_retained_decision_locked_outside_weight": 0.0
+    },
+    "smooth_only": {
+      "rows": 276940,
+      "decisions": 257,
+      "solver_status_counts": {
+        "Solved": 237,
+        "AlmostSolved": 20
+      },
+      "retain_decisions": 0,
+      "postfill_outer_breach_decisions": 0,
+      "postfill_outer_breaches": {
+        "risk": 0,
+        "share": 0,
+        "name": 0,
+        "industry": 0,
+        "beta": 0
+      },
+      "base_risk_breach_decisions": 0,
+      "max_postfill_used_forecast_te": 0.006378999453545778,
+      "max_postfill_active_share": 0.04191876473855636,
+      "retained_periods": [],
+      "maximum_retained_decision_locked_outside_weight": 0.0
+    },
+    "smooth_risk": {
+      "rows": 278737,
+      "decisions": 257,
+      "solver_status_counts": {
+        "Solved": 232,
+        "AlmostSolved": 25
+      },
+      "retain_decisions": 0,
+      "postfill_outer_breach_decisions": 0,
+      "postfill_outer_breaches": {
+        "risk": 0,
+        "share": 0,
+        "name": 0,
+        "industry": 0,
+        "beta": 0
+      },
+      "base_risk_breach_decisions": 0,
+      "max_postfill_used_forecast_te": 0.00647181563956827,
+      "max_postfill_active_share": 0.04173243263204574,
+      "retained_periods": [],
+      "maximum_retained_decision_locked_outside_weight": 0.0
+    }
+  },
+  "raw_control_ir": 0.9573123012200236,
+  "exact_control_ledger_cells": 48480,
+  "original_control_stock_rows": 276217,
+  "all_original_control_fields_exact_except_open_benchmark": true,
+  "maximum_open_benchmark_normalization_roundoff": 3.469446951953614e-18,
+  "max_stock_balance_error_cny": 4.174580681137741e-09,
+  "score_checks": 257000,
+  "holdout_accessed": false,
+  "source_sha256": {
+    "data/csi1000-oldsignal-refinement-20261210-v2/plans.parquet": "f08953a93f248943d7e7e35031fa6d898ae33cbbbd2139866ea7eabea2842772",
+    "data/csi1000-holdings-replay-20261210-v1/plans.parquet": "e907d87895112966c56dab70e1109dd900e2d2adb1dacdd6791154135dde9244",
+    "analysis/csi1000-alpha-allocation-20261210-v3/daily.csv": "2b48d1cf54ea1c2dab6208f4102d436d5ce6a9b8d272093a907c6f0a29062305",
+    "analysis/csi1000-oldsignal-refinement-20261210-v2/daily.csv": "d8606e24bbb3ea8f303c74d9e6ea01d294997c39f367ff2693d2e9d957729152",
+    "analysis/csi1000-oldsignal-refinement-20261210-v2/decisions.csv": "efe87d683d8985c112fd560e699d8cd4eab5df5ff72e78b75490ce951cc33e41",
+    "analysis/csi1000-oldsignal-refinement-20261210-v2/summary.json": "96093742a2391b1094df6358aee08de25cc175232148af7dc316c02a87c07db6",
+    "analysis/mature-oldsignal-risk-scale-20261210-v1/manifest.json": "c20e60ff4f66ea5a471a828fccf2cf71e850746837a9100a5d1a064d9b58137e",
+    "analysis/mature-oldsignal-risk-scale-20261210-v1/risk_scale.csv": "8d557ba73150d8d54e3d715b2782b86dfd91b5a10ca2e49913c3330731b260b5",
+    "data/old-alpha-refinement-20261210-v1/scores.parquet": "07a34a8974e9d62134823684db0fbad0a8d3cf681ddf68309e7dde3fc5e062f8",
+    "data/fresh-adjusted-risk-20261210-v5/risk_contexts.pkl": "70a6bd240910c72f89efb911a932225582818ba88f998c2aab077a7cd29535cc",
+    "data/csi1000-causal-alpha-20261210-v1/scores.parquet": "2ddfbbdf175c5946cb0eb5c92120a49e6e5c1763aef6b537bcd47d675e6a01c0"
+  },
+  "limitations": "The audit verifies the frozen modeled account and holding quantities valued at model quotes. Realized executions and outside-sample performance are unobserved."
+}

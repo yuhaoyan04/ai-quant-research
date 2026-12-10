@@ -1,0 +1,94 @@
+{
+  "passed": true,
+  "public_only": true,
+  "private_payloads_opened": 0,
+  "holdout_accessed": false,
+  "accounting": {
+    "arms": 5,
+    "days": 1212,
+    "rows": 6060,
+    "cash_stock_and_pnl_conservation": true
+  },
+  "statistics": {
+    "windows": 7,
+    "holm_family_size": 4,
+    "all_cells_reported": true,
+    "core_metrics_independently_recomputed": true,
+    "risk_audit_scope": "public thresholds recomputed; underlying F/D not independently reconstructed in this public checker"
+  },
+  "raw_control_and_passive_exact": true,
+  "accepted_active_decisions": 1028,
+  "total_active_decisions": 1028,
+  "status_counts": {
+    "passive_weekly": {
+      "AlmostSolved": 0,
+      "Solved": 0,
+      "passive": 257
+    },
+    "raw_old_guarded": {
+      "AlmostSolved": 26,
+      "Solved": 231,
+      "passive": 0
+    },
+    "risk_only": {
+      "AlmostSolved": 40,
+      "Solved": 217,
+      "passive": 0
+    },
+    "smooth_only": {
+      "AlmostSolved": 20,
+      "Solved": 237,
+      "passive": 0
+    },
+    "smooth_risk": {
+      "AlmostSolved": 25,
+      "Solved": 232,
+      "passive": 0
+    }
+  },
+  "outer_postfill_forecast_budget_breaches": {
+    "passive_weekly": {
+      "used_risk_breach": 0,
+      "base_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "raw_old_guarded": {
+      "used_risk_breach": 0,
+      "base_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "risk_only": {
+      "used_risk_breach": 0,
+      "base_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "smooth_only": {
+      "used_risk_breach": 0,
+      "base_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "smooth_risk": {
+      "used_risk_breach": 0,
+      "base_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    }
+  },
+  "execution_admitted": false,
+  "checker_sha256": "f4b13adf246900bcd5f07febbef2acfb3eaa92e13ed7f746ba5e81d207b57912",
+  "checker_helper_sha256": "201bb1622099772ab4db8d04dc6f738027c93e2817276644cb7b26c13eef3478"
+}

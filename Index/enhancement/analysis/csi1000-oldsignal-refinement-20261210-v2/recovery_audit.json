@@ -1,0 +1,18 @@
+{
+  "interrupted_package": "csi1000-oldsignal-refinement-20261210-v1",
+  "producer_changed": false,
+  "producer_sha256": "6b10f6a6b6157087f70febffdc5a1d899b3d1658bd32e7a332251b720005286f",
+  "all_five_daily_ledgers_exact": true,
+  "all_five_decisions_exact": true,
+  "daily_rows": 6060,
+  "decision_rows": 1285,
+  "recovery": "Same unmodified producer/inputs/options; output directory changed only; detached process session avoided tool-session termination.",
+  "holdout_accessed": false,
+  "interrupted_files_sha256": {
+    "run.log": "e8281f016c30b51f67cfb5bdc887057d6cb0f09aeaa62b9ca69bb16458d04b80",
+    "interrupted_status.json": "c15006aaef2a142121b8e79bb5dacd489b88bffd5d9921075893574246f3af19",
+    "daily.csv": "d8606e24bbb3ea8f303c74d9e6ea01d294997c39f367ff2693d2e9d957729152",
+    "protocol.json": "f69b87b2a1efff5ce0548e4a1fe53e21a128f990dfef1b48f379795bde9bc4ca",
+    "decisions.csv": "efe87d683d8985c112fd560e699d8cd4eab5df5ff72e78b75490ce951cc33e41"
+  }
+}

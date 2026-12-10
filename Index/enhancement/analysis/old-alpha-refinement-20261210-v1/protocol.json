@@ -1,0 +1,12 @@
+{
+  "scope": "Fixed old-alpha refinement on the existing 257 development decisions, with no further grid search.",
+  "formula": "rawold is the original frozen legacy_blend, the equally weighted cross-sectional momentum, reversal and low-volatility ranks with original neutral handling. smoothed=0.5*rawold+0.5*previous_standard_rawold for the same stable security ID.",
+  "fallback": "At initialization and whenever the security was absent from the previous standard-week basket, use its current rawold exactly. No searching behind a missed standard week.",
+  "calendar": "Standard decisions are first exchange sessions of W-SUN weeks on a continuous trading calendar including the end of 2019. 2020-01-02 is a partial initial week and 2024-08-07 a midweek event; neither advances stored standard-week state. Midweek decisions can use the immediately preceding standard decision, including one earlier in their calendar week.",
+  "timing": "Current score uses the original prior-close signal date, strictly before the decision. Save and use the prior standard decision only after the current output is assembled.",
+  "scale": "alpha_old=0.0025*rawold; alpha_smooth=0.0025*smoothed. Scale and coverage are allowed to change. No rescaling, reranking or 15-decision warmup. Report within-decision sample standard deviations of both scores and expected alphas.",
+  "outputs": "Private security-level scores, public decision-level counts, fallback rates and scale diagnostics. No new outcomes, fitted weights or optimizer calls.",
+  "reserved_data_opened": false,
+  "first": "2020-01-02",
+  "last": "2024-12-30"
+}

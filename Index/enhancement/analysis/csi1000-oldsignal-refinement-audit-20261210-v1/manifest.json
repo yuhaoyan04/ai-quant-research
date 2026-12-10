@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "files_sha256": {
+    "protocol.json": "59c02cbd034a9ac6b593a9c50e18186d468390b13de7d8a02a0d4017dc86fe94",
+    "audit.json": "a5040efc676e5c927b2697d29536756bcd85ceb137b2f936ecfb9b760d31b370"
+  },
+  "code_sha256": {
+    "audit_oldsignal_refinement.py": "c6581f90344eb558cd3e5835de29241675fce25cb329fb21d1d83f82f0434f0b",
+    "audit_weekly_subsets_independent.py": "72254eb7ae41d3fa23577d42570af7330191cad2afd6f748b0686ccc1d3c4d1d",
+    "study_oldsignal_refinement.py": "6b10f6a6b6157087f70febffdc5a1d899b3d1658bd32e7a332251b720005286f"
+  }
+}
