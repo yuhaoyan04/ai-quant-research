@@ -1,0 +1,18 @@
+{
+  "expected_returns_per_arm": 2474,
+  "completed_variants": [
+    "corrected_events",
+    "early_rule_assisted",
+    "reference_proxy"
+  ],
+  "weekly_target_dates": 257,
+  "all_target_baskets_have_1000_unique_positive_finite_weights": true,
+  "all_target_sums_equal_one": true,
+  "official_and_replica_start_nav": 100.0,
+  "early_rule_inferred_security_dates": 2,
+  "private_interface_sha256": {
+    "weekly_benchmark.parquet": "76f19ec7d0cc099e0ac05b50afa923913e328c0dfdaeaa30e24a5d8260de4f6a",
+    "event_targets.parquet": "753f6867c2d90eda4c522cf7050cfb0a0be9973f1ce4a2e36cd1f214cf85efd1"
+  },
+  "validator_sha256": "d573491bb0dbfe76a8bd894283675c78a2d3dac2b3d0031dae438a4d37205b81"
+}

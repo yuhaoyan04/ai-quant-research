@@ -171,7 +171,9 @@ def build():
     full_stage=json.loads((INDEX/'enhancement/config/research-stage.json').read_text())
     full_root=INDEX/full_stage['full_history_evidence_bundle']
     quote_root=INDEX/full_stage['research_quote_release']['bundle']
-    full_history={'research_release':json.loads((quote_root/'summary.json').read_text()),'summary':json.loads((full_root/'summary.json').read_text()),
+    fixed_research={'baseline':read('enhancement/analysis/csi1000-adjusted-baseline-20261210-v7/metrics.csv'),
+        'weekly':read('enhancement/analysis/csi1000-adjusted-weekly-20261210-v3/metrics.csv')}
+    full_history={'fixed_research':fixed_research,'research_release':json.loads((quote_root/'summary.json').read_text()),'summary':json.loads((full_root/'summary.json').read_text()),
                   'decision':json.loads((full_root/'decision.json').read_text())}
     return {"replication": replication, "enhancement": enhancement, "readiness": readiness,
             "timing": timing["lags"], "uncertainty": uncertainty, 'retrospective': retrospective,

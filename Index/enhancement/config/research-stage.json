@@ -60,5 +60,9 @@
   "research_quote_release": {
     "bundle": "enhancement/analysis/research-quote-release-20261209-v1",
     "manifest_sha256": "8057495400d695961c8f692108497f84dcd8249c1bfde619096aac4b52af6ef5"
+  },
+  "adjusted_quote_release": {
+    "bundle": "enhancement/analysis/causal-adjusted-quotes-20261210-v1",
+    "manifest_sha256": "1e628e080ed7cfa74917f9aaf874283f341ddba5c1884b1643012febdef5eca9"
   }
 }

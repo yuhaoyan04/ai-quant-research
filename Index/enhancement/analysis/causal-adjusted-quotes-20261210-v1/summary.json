@@ -1,0 +1,15 @@
+{
+  "rows": 13913477,
+  "sessions": 4616,
+  "first_date": "2006-01-04",
+  "last_date": "2024-12-31",
+  "missing_returns": 276,
+  "status_counts": {
+    "observed_reference": 13371332,
+    "nontrade_valuation": 536513,
+    "first_with_reference": 5356,
+    "first_without_comparison": 276
+  },
+  "reserved_returns_computed": 0,
+  "reserved_partitions_opened": 0
+}

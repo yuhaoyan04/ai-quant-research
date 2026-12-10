@@ -31,7 +31,8 @@ def main():
     a_share_src = str(ROOT.parent / "A-Share/src")
     env["PYTHONPATH"] = os.pathsep.join(filter(None, (a_share_src, env.get("PYTHONPATH"))))
     release_tests=["enhancement/tests/test_audit_retrospective_price_panel.py",
-                   "enhancement/tests/test_research_quote_release.py"]
+                   "enhancement/tests/test_research_quote_release.py",
+                   "enhancement/tests/test_adjusted_weekly.py"]
     run([sys.executable, "-m", "pytest", "-q", "replication/tests", *release_tests], cwd=ROOT, check=True, env=env)
     run([sys.executable, "enhancement/scripts/check_cost_aware_execution.py", "--output", str(synthetic)],
         cwd=ROOT, check=True, env=env)
@@ -162,6 +163,7 @@ def main():
         'collect_rights_result_proofs','merge_history_repairs','finalize_full_history_audit','check_full_history_evidence',
         'audit_native_foundation','reproduce_full_history_data','collect_remaining_history_notices','audit_history_status_proofs')]
     run([sys.executable, 'enhancement/scripts/check_research_quote_release.py', '--require-release'], cwd=ROOT, check=True, env=env)
+    run([sys.executable, 'enhancement/scripts/check_adjusted_research.py'], cwd=ROOT, check=True, env=env)
     full_stage=json.loads((ROOT/'enhancement/config/research-stage.json').read_text())
     release_dir=ROOT/full_stage['research_quote_release']['bundle']
     inputs += [p.relative_to(ROOT).as_posix() for p in sorted(release_dir.glob('*.json'))]
@@ -175,6 +177,10 @@ def main():
     inputs += ['enhancement/config/historical-reorganization-exclusions-20261209.json',
                'enhancement/config/actual_holder_stock_dividend_five_sources.json',
                'enhancement/config/actual_holder_stock_dividend_five_overlay.json']
+    inputs += ['ADJUSTED_RESEARCH.md']
+    for name in ['causal-adjusted-quotes-20261210-v1','csi1000-adjusted-baseline-20261210-v7','csi1000-adjusted-weekly-20261210-v3']:
+        inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'enhancement/analysis'/name).glob('*')) if p.is_file()]
+    inputs += ['enhancement/tests/test_adjusted_weekly.py']
     digests = {}
     for name in inputs:
         with (ROOT / name).open("rb") as file:

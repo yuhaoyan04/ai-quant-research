@@ -1,0 +1,125 @@
+{
+  "scope": "retrospective_reconstructed",
+  "holdout_accessed": false,
+  "first": "2014-10-31",
+  "last": "2024-12-31",
+  "formal_trading_admission": false,
+  "primary_variant": "early_rule_assisted",
+  "enhancement_proxy_variant": "reference_proxy",
+  "private_interface": "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/csi1000-adjusted-baseline-20261210-v7/weekly_benchmark.parquet",
+  "proxy_return_semantics": "mark_close/pre_close - 1; causal audited reference proxy, not shareholder total return",
+  "metrics": [
+    {
+      "variant": "reference_proxy",
+      "basis": "price",
+      "returns": 2474,
+      "annual_tracking_error": 0.0017593344267076525,
+      "mean_abs_daily_bp": 0.5862368000817122,
+      "max_abs_daily_bp": 9.923314053700839,
+      "worst_day": "2015-06-19",
+      "cumulative_gap_pp": 9.544570778398509
+    },
+    {
+      "variant": "corrected_events",
+      "basis": "price",
+      "returns": 2474,
+      "annual_tracking_error": 0.0016807283074433766,
+      "mean_abs_daily_bp": 0.3388015188697106,
+      "max_abs_daily_bp": 18.556810075558115,
+      "worst_day": "2015-06-24",
+      "cumulative_gap_pp": 0.7819165630015306
+    },
+    {
+      "variant": "early_rule_assisted",
+      "basis": "price",
+      "returns": 2474,
+      "annual_tracking_error": 0.0013568996301105943,
+      "mean_abs_daily_bp": 0.31365692260469313,
+      "max_abs_daily_bp": 10.619591414255392,
+      "worst_day": "2015-06-19",
+      "cumulative_gap_pp": 0.9237534033147625
+    },
+    {
+      "variant": "reference_proxy",
+      "basis": "total",
+      "returns": 2474,
+      "annual_tracking_error": 0.0013648664117057517,
+      "mean_abs_daily_bp": 0.31813274642208744,
+      "max_abs_daily_bp": 10.659305625050909,
+      "worst_day": "2015-06-19",
+      "cumulative_gap_pp": 0.8802782770205795
+    },
+    {
+      "variant": "corrected_events",
+      "basis": "total",
+      "returns": 2474,
+      "annual_tracking_error": 0.001678441238454222,
+      "mean_abs_daily_bp": 0.3359236837028467,
+      "max_abs_daily_bp": 18.500274043903516,
+      "worst_day": "2015-06-24",
+      "cumulative_gap_pp": 0.7629266610667003
+    },
+    {
+      "variant": "early_rule_assisted",
+      "basis": "total",
+      "returns": 2474,
+      "annual_tracking_error": 0.0013530578902551118,
+      "mean_abs_daily_bp": 0.31060379879594957,
+      "max_abs_daily_bp": 10.605685760218254,
+      "worst_day": "2015-06-19",
+      "cumulative_gap_pp": 0.922741839087621
+    }
+  ],
+  "capital_source": {
+    "url": "https://www.tdx.com.cn/products/data/data/dbf/gbbq.zip",
+    "sha256": "b3ee45bdb73a480af36233cd13dd3e5ed1dedb182d2fb6ca9750c97522883225",
+    "file": "gbbq.zip"
+  },
+  "outputs_sha256": {
+    "largest_error_context.csv": "205d17c29c72263abfe41759292c94ef215df3b6c6c641e753f5f67c1e52a3c5",
+    "preflight.csv": "56431dc6baea8bb682a3d3b654edf4621e601074cf4b62717eae2932fd5e1ac9",
+    "rolling_te.png": "911410ea156089a16dc6aae4f4d8f68f5fe03f44293ea8896eab3f99987c5e3e",
+    "interface_validation.json": "aef6d0da5a75f8818d17c599ef6c08e65f5ec54c73c144ef8e17ebdc2df7e180",
+    "same_period_overlap.csv": "ab4f954c570c22680c200203dc892bdefededa6af6ab4d39b2ab9552e2c42227",
+    "metrics.csv": "d933040f4338233e52f110b354d3b365630c45f7b82af338e7d87d2b205baf84",
+    "early_mechanism_paired_days.csv": "1391b7fbb12e9d75330e6b6bb17ff62573e0832d8d76a561a5fc0974905376de",
+    "rolling_te_summary.csv": "959d89407319eed1ddf9335187da3248bb7c2d8c93b79d2877e459798e9e8dae",
+    "alias_provenance.json": "27c9fd7954e5ff43f346d31735d1443b63e7a23a99b4647a699728972393e520",
+    "comparison.png": "23388f38b74174b1d07319971034266ce00a34e6ce4a8288b21e12777113d34f",
+    "rolling_te.csv": "9808fca78c97d2f6a2e0987051b5efd3dc4662512d5a5da4f60c784f655c0dab",
+    "daily.csv": "b37afff87be4a8a914a83c254f6d04b0d0fd7ed224fc5ed572e1355c226f206a",
+    "failed_candidates.json": "f740025b37c1661e06b994b65fb6806410b4c0071ca08629da428160c82bfdc9",
+    "official_event_checks.csv": "8fff5fec9e4d84964a78ddcc9fccb09f0c591c57a7072c21f1850895f56bfd38",
+    "annual_return_gaps.csv": "048fccfc2fbcd7d0fb099e0ee0576552b5a2f22a2b6e9332d1c936bc5642cd81",
+    "largest_errors.csv": "7b3df1ac96b7b26dceb94161ac73811d7d49cda66f3218ce2c423a661682ad04",
+    "protocol.json": "21e8d203b348f95b60e6ae704e1a09d22028fb2cf7c3aa360b12bfc9a399d1e5",
+    "annual_metrics.csv": "4638731db1268f8519c0ad9f2b29ababd5ae134dc6d54c4fb123b553c24274f8",
+    "error_attribution.csv": "cf69676f6b77608290a3cb02a8561f3e72ca8047cac4b044df5cee4a7710f121"
+  },
+  "completed_variants": [
+    "corrected_events",
+    "early_rule_assisted",
+    "reference_proxy"
+  ],
+  "failed_candidates": [
+    {
+      "variant": "review_all_share_proxy",
+      "effective_date": "2014-12-15",
+      "reason": "incomplete_historical_share_proxy",
+      "missing_members": 1
+    },
+    {
+      "variant": "snapshot_only",
+      "effective_date": "2018-12-26",
+      "reason": "snapshot_only_schedule_does_not_apply_legal_code_change",
+      "missing_members": 1
+    }
+  ],
+  "early_rule_inferred_security_dates": 2,
+  "early_original_official_annex_recovered": false,
+  "sealed_scope": "No 2025–2026 individual-stock return or strategy return input accessed; public official index reference rows were decoded in earlier failed runs; final run parses numeric reference values only through 2024",
+  "early_mechanism_changed_days": 24,
+  "early_mechanism_first_changed": "2014-12-15",
+  "early_mechanism_last_changed": "2015-06-30",
+  "early_mechanism_squared_error_reduction": 0.3495184355244314
+}

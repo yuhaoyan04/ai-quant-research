@@ -1,0 +1,273 @@
+{
+  "protocol": "causal_adjustment_independent_reconciliation_v1",
+  "passed": true,
+  "manifest_sha256": "23da6adfcc5e1d41458c0a63fe21807c4b9f6da1170d2ab52db40604c366c42d",
+  "parent_manifest_sha256": "7c43cd36d250f5c6088d66506a79b79f2353a7e0de4ced197e5afe507d450e32",
+  "archived_reference_implementation_sha256": "390cb7b924ff16d4ff0b235ee9fc2b1acd779e5e4fd462b8e5f346344f7a5d15",
+  "identity_evidence_manifest_sha256": "4d106f7beef803495b14fd6312ec264e24c45d050a1ad68df0a7234244b01f20",
+  "code_sha256": {
+    "build_causal_adjusted_quotes.py": "86494078fb733c5f98bdbbcfecc8754fb24a33db93396c6e3610f5fae31ba65c",
+    "read_research_quotes.py": "75868d0c6a58c489927bfc5dd127e2b3ff0f31a44cb002228afa521d3980310f",
+    "audit_causal_adjusted_quotes.py": "0199ec3d32e60dc252a9128da84b25ed4bfcb040b4bf0d2350e72211fa962601"
+  },
+  "identity_switches": [
+    {
+      "prior": "sh.600849",
+      "successor": "sh.601607",
+      "effective": "2010-03-05"
+    },
+    {
+      "prior": "sz.000022",
+      "successor": "sz.001872",
+      "effective": "2018-12-26"
+    },
+    {
+      "prior": "sz.000043",
+      "successor": "sz.001914",
+      "effective": "2019-12-16"
+    }
+  ],
+  "years": [
+    {
+      "year": 2006,
+      "rows": 328632,
+      "sessions": 241,
+      "linked": 327212,
+      "null_returns": 176,
+      "gap_anchors": 0,
+      "cross_year_links": 0,
+      "security_code_changes": 0,
+      "changed_nontrading_marks": 1,
+      "unpriced_nontrading_changes": 0
+    },
+    {
+      "year": 2007,
+      "rows": 354226,
+      "sessions": 242,
+      "linked": 354100,
+      "null_returns": 0,
+      "gap_anchors": 0,
+      "cross_year_links": 1411,
+      "security_code_changes": 0,
+      "changed_nontrading_marks": 3,
+      "unpriced_nontrading_changes": 0
+    },
+    {
+      "year": 2008,
+      "rows": 387438,
+      "sessions": 246,
+      "linked": 387361,
+      "null_returns": 0,
+      "gap_anchors": 0,
+      "cross_year_links": 1527,
+      "security_code_changes": 0,
+      "changed_nontrading_marks": 2,
+      "unpriced_nontrading_changes": 0
+    },
+    {
+      "year": 2009,
+      "rows": 395000,
+      "sessions": 244,
+      "linked": 394901,
+      "null_returns": 0,
+      "gap_anchors": 0,
+      "cross_year_links": 1602,
+      "security_code_changes": 0,
+      "changed_nontrading_marks": 0,
+      "unpriced_nontrading_changes": 0
+    },
+    {
+      "year": 2010,
+      "rows": 452712,
+      "sessions": 242,
+      "linked": 452363,
+      "null_returns": 0,
+      "gap_anchors": 0,
+      "cross_year_links": 1696,
+      "security_code_changes": 1,
+      "changed_nontrading_marks": 1,
+      "unpriced_nontrading_changes": 0
+    },
+    {
+      "year": 2011,
+      "rows": 536606,
+      "sessions": 244,
+      "linked": 536324,
+      "null_returns": 0,
+      "gap_anchors": 0,
+      "cross_year_links": 2041,
+      "security_code_changes": 0,
+      "changed_nontrading_marks": 0,
+      "unpriced_nontrading_changes": 0
+    },
+    {
+      "year": 2012,
+      "rows": 586712,
+      "sessions": 243,
+      "linked": 586557,
+      "null_returns": 0,
+      "gap_anchors": 0,
+      "cross_year_links": 2320,
+      "security_code_changes": 0,
+      "changed_nontrading_marks": 1,
+      "unpriced_nontrading_changes": 0
+    },
+    {
+      "year": 2013,
+      "rows": 587580,
+      "sessions": 238,
+      "linked": 587578,
+      "null_returns": 0,
+      "gap_anchors": 0,
+      "cross_year_links": 2472,
+      "security_code_changes": 0,
+      "changed_nontrading_marks": 47,
+      "unpriced_nontrading_changes": 0
+    },
+    {
+      "year": 2014,
+      "rows": 620068,
+      "sessions": 245,
+      "linked": 619943,
+      "null_returns": 0,
+      "gap_anchors": 0,
+      "cross_year_links": 2468,
+      "security_code_changes": 0,
+      "changed_nontrading_marks": 131,
+      "unpriced_nontrading_changes": 0
+    },
+    {
+      "year": 2015,
+      "rows": 665185,
+      "sessions": 244,
+      "linked": 664962,
+      "null_returns": 0,
+      "gap_anchors": 0,
+      "cross_year_links": 2592,
+      "security_code_changes": 0,
+      "changed_nontrading_marks": 350,
+      "unpriced_nontrading_changes": 0
+    },
+    {
+      "year": 2016,
+      "rows": 704146,
+      "sessions": 244,
+      "linked": 703919,
+      "null_returns": 0,
+      "gap_anchors": 0,
+      "cross_year_links": 2808,
+      "security_code_changes": 0,
+      "changed_nontrading_marks": 167,
+      "unpriced_nontrading_changes": 0
+    },
+    {
+      "year": 2017,
+      "rows": 799069,
+      "sessions": 244,
+      "linked": 798631,
+      "null_returns": 0,
+      "gap_anchors": 0,
+      "cross_year_links": 3034,
+      "security_code_changes": 0,
+      "changed_nontrading_marks": 148,
+      "unpriced_nontrading_changes": 0
+    },
+    {
+      "year": 2018,
+      "rows": 856805,
+      "sessions": 243,
+      "linked": 856700,
+      "null_returns": 0,
+      "gap_anchors": 0,
+      "cross_year_links": 3467,
+      "security_code_changes": 1,
+      "changed_nontrading_marks": 127,
+      "unpriced_nontrading_changes": 0
+    },
+    {
+      "year": 2019,
+      "rows": 890262,
+      "sessions": 244,
+      "linked": 890059,
+      "null_returns": 0,
+      "gap_anchors": 0,
+      "cross_year_links": 3567,
+      "security_code_changes": 1,
+      "changed_nontrading_marks": 11,
+      "unpriced_nontrading_changes": 0
+    },
+    {
+      "year": 2020,
+      "rows": 952002,
+      "sessions": 243,
+      "linked": 951606,
+      "null_returns": 0,
+      "gap_anchors": 0,
+      "cross_year_links": 3760,
+      "security_code_changes": 0,
+      "changed_nontrading_marks": 5,
+      "unpriced_nontrading_changes": 0
+    },
+    {
+      "year": 2021,
+      "rows": 1065148,
+      "sessions": 243,
+      "linked": 1064586,
+      "null_returns": 79,
+      "gap_anchors": 0,
+      "cross_year_links": 4140,
+      "security_code_changes": 0,
+      "changed_nontrading_marks": 0,
+      "unpriced_nontrading_changes": 0
+    },
+    {
+      "year": 2022,
+      "rows": 1174062,
+      "sessions": 242,
+      "linked": 1173632,
+      "null_returns": 21,
+      "gap_anchors": 0,
+      "cross_year_links": 4682,
+      "security_code_changes": 0,
+      "changed_nontrading_marks": 5,
+      "unpriced_nontrading_changes": 0
+    },
+    {
+      "year": 2023,
+      "rows": 1261029,
+      "sessions": 242,
+      "linked": 1260716,
+      "null_returns": 0,
+      "gap_anchors": 0,
+      "cross_year_links": 5067,
+      "security_code_changes": 0,
+      "changed_nontrading_marks": 3,
+      "unpriced_nontrading_changes": 0
+    },
+    {
+      "year": 2024,
+      "rows": 1296795,
+      "sessions": 242,
+      "linked": 1296695,
+      "null_returns": 0,
+      "gap_anchors": 0,
+      "cross_year_links": 5335,
+      "security_code_changes": 0,
+      "changed_nontrading_marks": 2,
+      "unpriced_nontrading_changes": 0
+    }
+  ],
+  "totals": {
+    "rows": 13913477,
+    "sessions": 4616,
+    "linked": 13907845,
+    "null_returns": 276,
+    "gap_anchors": 0,
+    "cross_year_links": 53989,
+    "security_code_changes": 3,
+    "changed_nontrading_marks": 1004,
+    "unpriced_nontrading_changes": 0
+  },
+  "reserved_partitions_opened": 0,
+  "reserved_strategy_test_state": "SEALED"
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "variant": "review_all_share_proxy",
+    "effective_date": "2014-12-15",
+    "reason": "incomplete_historical_share_proxy",
+    "missing_members": 1
+  },
+  {
+    "variant": "snapshot_only",
+    "effective_date": "2018-12-26",
+    "reason": "snapshot_only_schedule_does_not_apply_legal_code_change",
+    "missing_members": 1
+  }
+]

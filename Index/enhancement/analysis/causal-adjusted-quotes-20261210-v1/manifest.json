@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "release_id": "causal-adjusted-quotes-20261210-v1",
+  "files": {
+    "adjusted_panel_manifest.json": "23da6adfcc5e1d41458c0a63fe21807c4b9f6da1170d2ab52db40604c366c42d",
+    "audit.json": "7049c22f57c33b4217efa2d5280e00e45c9979bc0b978d831d274ba9240b0fb7",
+    "summary.json": "4e97306b2272896416aa5d788a22d9ec6f8d1fb3ddc8d1e08273e8cf63ff3d22"
+  }
+}

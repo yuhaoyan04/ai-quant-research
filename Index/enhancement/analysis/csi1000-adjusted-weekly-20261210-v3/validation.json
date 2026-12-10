@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "public_aggregates_only": true,
+  "private_inputs_opened": 0,
+  "holdout_accessed": false,
+  "accounting": {
+    "arms": 6,
+    "days": 1212,
+    "rows": 7272,
+    "cash_and_stock_conservation": true,
+    "net_pnl_conservation": true,
+    "no_fill_no_fees": true
+  },
+  "statistics": {
+    "windows": 6,
+    "all_five_active_arms_reported": true,
+    "holm_family_size": 5,
+    "metrics_recomputed": true
+  },
+  "execution_constraints_fully_satisfied": false,
+  "execution_admitted": false,
+  "constraint_flags_scope": "TE/industry/beta/name cover current benchmark; outside holdings separately reported; share includes cash/outside",
+  "realized_budget_breaches": {
+    "blend_optimized": {
+      "realized_risk_breach": 0,
+      "realized_share_breach": 127,
+      "realized_name_breach": 14,
+      "realized_industry_breach": 0,
+      "realized_beta_breach": 17
+    },
+    "blend_tilt": {
+      "realized_risk_breach": 0,
+      "realized_share_breach": 0,
+      "realized_name_breach": 0,
+      "realized_industry_breach": 0,
+      "realized_beta_breach": 17
+    },
+    "lowvol_tilt": {
+      "realized_risk_breach": 7,
+      "realized_share_breach": 172,
+      "realized_name_breach": 0,
+      "realized_industry_breach": 0,
+      "realized_beta_breach": 86
+    },
+    "momentum_tilt": {
+      "realized_risk_breach": 0,
+      "realized_share_breach": 202,
+      "realized_name_breach": 0,
+      "realized_industry_breach": 0,
+      "realized_beta_breach": 21
+    },
+    "passive_weekly": {
+      "realized_risk_breach": 0,
+      "realized_share_breach": 0,
+      "realized_name_breach": 0,
+      "realized_industry_breach": 0,
+      "realized_beta_breach": 0
+    },
+    "reversal_tilt": {
+      "realized_risk_breach": 2,
+      "realized_share_breach": 145,
+      "realized_name_breach": 0,
+      "realized_industry_breach": 3,
+      "realized_beta_breach": 7
+    }
+  },
+  "baseline_manifest_sha256": "4ae14f73bc17cf313aec2beae0ac3868e3e5462e368968b8ebf89ceac8b49d40",
+  "upstream_holdout_accessed": false,
+  "checker_sha256": "201bb1622099772ab4db8d04dc6f738027c93e2817276644cb7b26c13eef3478",
+  "audit_only_replay_comparison": {
+    "earlier": "csi1000-adjusted-weekly-20261210-v2",
+    "all_original_daily_fields_exactly_equal": true,
+    "all_metrics_exactly_equal": true,
+    "private_target_digest_identical": true,
+    "earlier_daily_sha256": "799737bf9998f5f001d16d4045c5bc7161dac26b74ece9050729ddb67483442e",
+    "earlier_metrics_sha256": "b8248c02d52b7766e896c97fdd9ca173a0757562561a8c28e3938988ef5df905"
+  }
+}

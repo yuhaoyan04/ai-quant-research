@@ -1,0 +1,17 @@
+{
+  "protocol": "adjusted_weekly_evidence_v1",
+  "holdout_accessed": false,
+  "validated": true,
+  "files_sha256": {
+    "summary.json": "8b97c4c16b4065a1736a0892c4015aa2a080f534741dc628b9f2b7c070178128",
+    "metrics.csv": "b8248c02d52b7766e896c97fdd9ca173a0757562561a8c28e3938988ef5df905",
+    "validation.json": "f13b7c29132c20e8863ce78b43e71447c052d52c7ef77f5b717bc8fa764f11db",
+    "comparison.png": "ac55f9acaf6d6253859545f181903cd9622a6281127de94606cb1ab6ebc80a85",
+    "execution_summary.csv": "b838d97a91397d2a498ca5f4b9aee0c476fd4202294bcf1807dc5496d5ae5dba",
+    "daily.csv": "aefffecb183773f0b0e3f28e2709e4cb34e73040fef98dc2530e2fd29e374ae4",
+    "protocol.json": "b5c5cc060db9f7d74d6d066c3293972900bc2ae916a2e5880ccb802bb38d0ef3",
+    "decisions.csv": "6446d6d6fcbd0c02cf987349dca6619fb40ee134401a322eb418a9ff7553a603",
+    "coverage.csv": "f462446732d7cc687c34ed94770e35b7ec6bd9ef8ddea73cc9cf4c0f512136f5"
+  },
+  "upstream_baseline_manifest_sha256": "4ae14f73bc17cf313aec2beae0ac3868e3e5462e368968b8ebf89ceac8b49d40"
+}

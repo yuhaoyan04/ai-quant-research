@@ -1,0 +1,9 @@
+{
+  "source": "check_historical_inputs.py:212 and TICKER_CHANGES",
+  "legal_dates": {
+    "sz.000043": "2019-12-16",
+    "sz.000022": "2018-12-26",
+    "sh.601313": "2018-02-28"
+  },
+  "semantics": "601360 provider backfill mapped to historical code before legal rename; prior_close lookup crosses valid rename using same security_id; reference-only copies excluded from daily return replay"
+}

@@ -13,7 +13,7 @@
 
 **表 1a｜研究估值与成交口径。** 估值与可成交性分列。使用本版本比较官方价格指数、全收益指数或实股账户时，应披露双方的股息处理口径。
 
-开发期示例（从仓库根目录运行，首行作为区间起点，收益留空）：
+开发期示例（从仓库根目录运行，查询区间直接读取冻结复权序列，首日保留全历史已确定的当日收益）：
 
 ```sh
 PYTHONPATH=Index/replication/src Index/.venv/bin/python Index/enhancement/scripts/read_research_quotes.py --instrument sz.000616 --start 2007-11-08 --end 2007-11-14
@@ -21,6 +21,8 @@ PYTHONPATH=Index/replication/src Index/.venv/bin/python Index/enhancement/script
 ```
 
 冻结的是行情与估值输入。金融因子公告时点、历史权重下单时点、个人现金到账及认购还原仍各按原证据记录。开发候选验收为 0/8，本次数据定稿没有产生新的 Sharpe 或跟踪误差。[研究验收](enhancement/analysis/research-quote-release-20261209-v1/summary.json) · [其余事项](enhancement/analysis/research-quote-release-20261209-v1/pending.json) · [原始数据审计](enhancement/analysis/full-history-data-20261209-v17/summary.json)
+
+固定后复权已独立生成19个年度分区。分段与尺度按稳定证券身份维护，跨年和合法换码连续；详见[复权公式与新版回放](ADJUSTED_RESEARCH.md)。
 
 ## 2. 从原始数据到可检查的候选
 
