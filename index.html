@@ -44,6 +44,16 @@
       </div>
       <div id="panel-enhancement" role="tabpanel" aria-labelledby="tab-enhancement" hidden>
         <div class="section-head">
+          <div><h2>保留旧信号 · 平滑与风险校准</h2><p>原动量、反转、低波动等权信号，固定比较平滑、风险校准及两者组合，仍每周更新目标。</p></div>
+          <label>开发样本 <select id="oldsignal-window"><option value="development">全部2020–2024</option><option value="common_2021_2024">2021–2024同窗</option></select></label>
+        </div>
+        <div id="oldsignal-results"></div>
+        <p class="note">表 R1｜10亿元、相同历史费用与成交模型，四组均展示。风险校准仅使用下单日前已经结束且可得的历史窗口；收益TE为实际净超额波动，区别于预测预算。</p>
+        <div id="oldsignal-increments"></div>
+        <p class="note">表 R2｜三个新候选相对旧基线的主动Sharpe差，20日块、2,000次配对重采样及三组Holm校正。属于已反复查看的开发数据，无法消除历轮选择。</p>
+        <figure class="research-figure"><img src="oldsignal_refinement.png" alt="旧信号四组的相对净值与两个共同窗口的主动Sharpe" loading="lazy"><figcaption>图 R1｜上图固定展示2020–2024完整相对被动净值，下图比较全部五年与2021–2024的主动Sharpe。表格样本可切换，图形保留两个预定窗口。</figcaption></figure>
+        <a href="https://github.com/yuhaoyan04/ai-quant-research/blob/main/Index/OLDSIGNAL_REFINEMENT.md">公式、固定参数、全部结果与复核 ↗</a>
+        <div class="section-head">
           <div><h2>股票优选与因子风险配权</h2><p>三种信号各比较全体配权与行业前20%子集。相同10亿元、风险预算、开盘交易及费用。</p></div>
           <label>开发样本 <select id="subset-window"><option value="development">全部2020–2024</option><option value="post_warmup_2021_2024">2021–2024同窗</option></select></label>
         </div>
