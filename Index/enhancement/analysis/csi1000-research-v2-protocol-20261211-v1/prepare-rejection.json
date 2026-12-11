@@ -1,0 +1,9 @@
+{
+  "operation": "model prepare",
+  "rejected_supplied_pin": "7af5707b",
+  "correct_full_pin": "aa4ace494a868844e66aeec23c29b3ccf1ae18174446c1fe433ec769a1e3b1d0",
+  "reason": "Operator supplied an incomplete incorrect SHA; registry gate rejected before I/O or fitting",
+  "models_fitted": 0,
+  "economic_runs": 0,
+  "remedy": "Invoke with exact immutable full SHA; financial settings unchanged"
+}

@@ -1,0 +1,240 @@
+{
+  "registry_sha256": "aa4ace494a868844e66aeec23c29b3ccf1ae18174446c1fe433ec769a1e3b1d0",
+  "registry": {
+    "study": "csi1000_research_v2_mechanism_batch1",
+    "training_authorized": true,
+    "scope_first": "2016-01-01",
+    "scope_last": "2024-12-31",
+    "hgb_parameters": {
+      "loss": "squared_error",
+      "learning_rate": 0.05,
+      "max_iter": 100,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 200,
+      "l2_regularization": 10,
+      "max_bins": 63,
+      "early_stopping": false,
+      "random_state": 42
+    },
+    "ridge_alpha_per_row": 0.001,
+    "candidates": {
+      "N0": {
+        "features": "base",
+        "target": "raw_matched_price",
+        "learner": "hgb"
+      },
+      "N1": {
+        "features": "base",
+        "target": "raw",
+        "learner": "hgb"
+      },
+      "N2": {
+        "features": "base",
+        "target": "price_residual",
+        "learner": "hgb"
+      },
+      "N3": {
+        "features": "base",
+        "target": "price_residual_risk",
+        "learner": "hgb"
+      },
+      "N4": {
+        "features": "rich",
+        "target": "price_residual",
+        "learner": "hgb"
+      },
+      "N5": {
+        "features": "rich",
+        "target": "price_residual",
+        "learner": "ridge"
+      },
+      "N6": {
+        "features": "rich",
+        "target": "price_residual",
+        "learner": "oof_simplex"
+      }
+    },
+    "feature_sets": {
+      "base": [
+        "x01",
+        "x02",
+        "x03",
+        "x04",
+        "x05",
+        "x06",
+        "x07",
+        "x08",
+        "x09",
+        "x10",
+        "x11",
+        "x12",
+        "x13",
+        "x14",
+        "x15",
+        "x16",
+        "x17",
+        "x18"
+      ],
+      "rich": [
+        "x01",
+        "x02",
+        "x03",
+        "x04",
+        "x05",
+        "x06",
+        "x07",
+        "x08",
+        "x09",
+        "x10",
+        "x11",
+        "x12",
+        "x13",
+        "x14",
+        "x15",
+        "x16",
+        "x17",
+        "x18",
+        "z01",
+        "z02",
+        "z03",
+        "z04",
+        "z05",
+        "z06",
+        "z07",
+        "z08",
+        "z09",
+        "z10",
+        "z11",
+        "z12",
+        "z13",
+        "z14",
+        "z15",
+        "z16",
+        "z17",
+        "z18",
+        "z19",
+        "z20",
+        "z21",
+        "z22",
+        "z23",
+        "z24",
+        "z25",
+        "z26",
+        "z27",
+        "z28",
+        "z29",
+        "z30",
+        "z31",
+        "z32",
+        "z33",
+        "z34",
+        "z35",
+        "z36",
+        "z37",
+        "z38",
+        "z39",
+        "z40",
+        "z41",
+        "z42",
+        "z43",
+        "z44",
+        "z45",
+        "z46",
+        "z47",
+        "z48",
+        "z49",
+        "z50",
+        "z51",
+        "z52",
+        "z53",
+        "z54",
+        "z55"
+      ]
+    },
+    "feature_manifest_sha256": "ec4a175442f57aebb65f2e41acca50156c1d10ca57842e4694e8934caeb18224",
+    "workers": 4,
+    "source_pins": {
+      "enhancement/scripts/research_v2_signals.py": "a07f54f6e2de818708f6668685a2fe4bafef41b7adee84478c52b96040566a25",
+      "enhancement/scripts/build_research_v2_signals.py": "44ee6ea2526325acb84fd165dfd0a773ec8e44e510ede566a3c7f8e800c7f0b1",
+      "enhancement/tests/test_research_v2_signals.py": "6af384141d077ca0f232983dcef769fc68e45dfddc98976ef6e6dc13b5a1ca40",
+      "enhancement/scripts/build_research_v2_features.py": "4884892f085b4a01357e675101ae1374ce06cb7c6dcb1587076a6428b04d5610",
+      "enhancement/tests/test_research_v2_features.py": "04eeba6f2b1fc34070791575927e35d5990cc997a152eb1488568c4a266c9135"
+    },
+    "authorization_sha256": "15556794246f43284aaa8ad2eb297abe7376598deb464d5da437049626ad11b7",
+    "design_decisions_sha256": "777459c9f607b1db6ed24bfbc273e521ee18a299f15cd8659b557b80e07d659d",
+    "fit_clock": "AnnualJan1; previous4completeyears; only training_anchor and Xeligible and label_known<fit. Rich2018/19 use2/3years for strictly forward OOF warmup, no fitted-yearY for blend. N1 archived native prediction reuse.",
+    "label": "Raw u is immutable1/99clipped then date-centered open5d. Price residual e=u\u2212Z@lstsq(Z,u), Z=[1,beta_rank,x07,x14], within each mature training date. N0 matches exactly N2 price-context training mask. N3 divides e by sqrt5*lag\u03c360 and reverses at inference.",
+    "context": "Market proxy from all date-present timely finite quotes BEFORE target-ID filtering, no future-year surviving universe. Stock\u03b260 cov/var with full60 and segment, \u03c360>0; beta_rank on Xeligible context-valid full market independentlyY. No legacy industry/size in new alpha models.",
+    "alpha": "Native transformed-target return-decimal predictions, no rank, no SD match, no.0025. Unavailable causal-X/context fallback0; model numeric nonfinite on eligibleX is an error. These estimate clipped/centered/residual target, not guaranteed calibrated true net returns.",
+    "economic_replay": {
+      "first": "2020-01-02",
+      "last": "2024-12-31",
+      "capital_cny": 1000000000.0,
+      "controls": [
+        "passive_weekly",
+        "hgb_mean_fast20"
+      ],
+      "new_accounts": [
+        "old_mean_horizon5",
+        "N0",
+        "N1",
+        "N2",
+        "N3",
+        "N4",
+        "N5",
+        "N6"
+      ],
+      "calendar": "Same257 weekly/event decisions,1212return days. Archived exact target controls; all accounts actual holdings/cash, no disappearing outside names.",
+      "horizon": "Native return alpha: daily\u03a3*k*5 and hard cap*.sqrt5 so annualTE budget unchanged; one-time trading cost only once. old_mean_horizon5 uses original heuristic alpha, explicitly different units, to isolate soft-horizon preference.",
+      "risk_scale": "Same frozen causal mean20 common k at each historical decision for every new arm. First-batch controlled risk path, not independently recalibrated for each new direction.",
+      "settings": "Same v1 guarded fixed costs, SOC solver,4%active share,0.4pp name,1.6pp sector,.04standardizedbeta,.64%forecastTE,15%turnover,cash/oldlocks,actual5%ADV/dayvolumeproxy."
+    },
+    "evaluation": {
+      "primary_window": "2020-01-02..2024-12-31",
+      "annual_windows": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "annual_only_descriptive": true,
+      "annualization": 252,
+      "comparisons": "Eight new accounts versus both archived mean20 and matched passive =16 contrasts; IR and geometric log-net differences separate families.",
+      "inference": {
+        "blocks": [
+          20,
+          60
+        ],
+        "draws": 2000,
+        "seed": 852,
+        "correction": "Holm16 per metric per block; paired same-date rows, all candidates retained"
+      },
+      "advancement": "Exploratory development only. No result can make the exposed v1 reserved period pristine or reopen it for candidate selection.",
+      "numeric_target": "IR>=2,positive geometric net active,actualTE<=0.8%,maxcomplete252TE<=0.8%,no new used/base/share/name/industry/beta postfill outer violations.",
+      "robust_increment": "For a development improvement claim require positive relative-net increment with Holm16 p<.05 under both20/60 blocks; do not treat IR point improvement alone as proven."
+    },
+    "post2024_candidate_outcomes_accessed": false,
+    "post2024_candidate_selection_allowed": false,
+    "pristine_sample_claim": false,
+    "formal_trading_admission": false,
+    "all_failures_retained": true,
+    "financial_outcomes_generated_before_registry": 0
+  },
+  "source_pins": {
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/build_research_v2_signals.py": "44ee6ea2526325acb84fd165dfd0a773ec8e44e510ede566a3c7f8e800c7f0b1",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/research_v2_signals.py": "a07f54f6e2de818708f6668685a2fe4bafef41b7adee84478c52b96040566a25",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/build_research_v2_features.py": "4884892f085b4a01357e675101ae1374ce06cb7c6dcb1587076a6428b04d5610",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/tests/test_research_v2_signals.py": "6af384141d077ca0f232983dcef769fc68e45dfddc98976ef6e6dc13b5a1ca40"
+  },
+  "scope": "2016\u20132024 development samples;2015 quote-only warmup",
+  "reserved_access": false,
+  "economic_backtests": false,
+  "context": "Pure price-only beta60/vol60; market proxy mean uses full contemporaneous timely source before selecting feature IDs; beta rank uses all Xeligible causal-context names independently of Y",
+  "industry_or_size_read": false,
+  "label": "Frozen target; mature-train-date OLS residual on [1,beta_rank,x07,x14]; matched N0 same price context; N3 risk norm sqrt(5)*lagged60day SD inverted at inference",
+  "output": "Native five-open simple-return-target prediction, no additional rank/center/SD or .0025; unavailable prediction zero",
+  "oof": "N4/N5 forecast2018(train2016\u201317),2019(train2016\u201318),then4yr annual; N6fit only prior4year already-forward OOF whose label_known<Jan1",
+  "n1": "Reuse original raw_pred_hgb/eligibility, no refit/context eligibility changes",
+  "threads": 2
+}

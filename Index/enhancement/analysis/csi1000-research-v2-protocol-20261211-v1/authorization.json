@@ -1,0 +1,18 @@
+{
+  "user_authorization": "持续迭代直到策略在留出期表现符合预期为止；打磨每个可能挖掘alpha的实验设置，整理简洁严谨报告。",
+  "interpretation": "Continue research with scientific evaluation; never relabel exposed2025–2026 as pristine holdout, never promise a market-return target or erase v1 failure. New experiments are separate development studies.",
+  "development_first": "2016-01-01",
+  "development_last": "2024-12-31",
+  "outer_replay_first": "2020-01-02",
+  "outer_replay_last": "2024-12-31",
+  "scope": "Retrospective conditional CSI1000 research using fixed reference-price quotes and reconstructed baskets",
+  "post2024_new_candidate_fitting_or_selection": false,
+  "existing_reserved_result": "Archived and immutable; not used as a hyperparameter objective",
+  "original_test_artifacts_unchanged": true,
+  "original_AGENTS_and_active_stage_pointer_unchanged": true,
+  "candidate_parameters_fixed_before_new_results": true,
+  "all_trials_and_failed_runs_retained": true,
+  "future_confirmation": "Requires a genuinely new untouched date/source interval and another precommitted protocol; current study cannot supply that evidence",
+  "formal_trading_admission": false,
+  "pristine_independent_sample_claim": false
+}

@@ -1,0 +1,37 @@
+{
+  "phase": "Before any new model fit or candidate outcome",
+  "decisions": [
+    {
+      "proposal": "Common market-relative target",
+      "decision": "Do not count as an independent candidate",
+      "reason": "Subtracting one market return from all stocks then date-centering yields the original centered target."
+    },
+    {
+      "proposal": "Industry-residual target",
+      "decision": "Exclude from primary alpha training before results",
+      "reason": "Vendor historical-asof industry is date-filtered, but original revision vintages/receipts unavailable. Dated risk-model rows alone do not certify source PIT."
+    },
+    {
+      "proposal": "Price-only residual target",
+      "decision": "Use lagged market beta, volatility rank and liquidity rank. Residualization coefficients use mature training labels only.",
+      "reason": "Inputs recomputable from fixed past quotes without financial or industry vintages."
+    },
+    {
+      "proposal": "Raw target control",
+      "decision": "Keep original raw-prediction control and add same-price-context-mask raw target control",
+      "reason": "Separate native prediction amplitude, training-universe eligibility and target residualization effects."
+    },
+    {
+      "proposal": "Both raw/scaled risk hard caps",
+      "decision": "No separate candidate in this first batch",
+      "reason": "When k>=1 this equals the existing scaled cap; no new strategy mechanism."
+    },
+    {
+      "proposal": "Feature budget",
+      "decision": "Fixed55 additional OHLC/amount formulas at5/20/60; one rich HGB and one Ridge",
+      "reason": "Mechanistic family comparison rather than model×label×window Cartesian search."
+    }
+  ],
+  "new_reserved_period_candidate_outcomes_viewed": false,
+  "new_models_trained": 0
+}

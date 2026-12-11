@@ -1,0 +1,12 @@
+{
+  "state": "V2_DEVELOPMENT_BATCH1_REGISTERED",
+  "registry": "enhancement/analysis/csi1000-research-v2-protocol-20261211-v1/registry.json",
+  "registry_sha256": "aa4ace494a868844e66aeec23c29b3ccf1ae18174446c1fe433ec769a1e3b1d0",
+  "scope_last": "2024-12-31",
+  "new_candidate_reserved_outcomes_accessed": false,
+  "models_started": false,
+  "economic_runs_started": 0,
+  "old_v1_seal_preserved": true,
+  "genuinely_new_holdout_available": false,
+  "formal_trading_admission": false
+}
