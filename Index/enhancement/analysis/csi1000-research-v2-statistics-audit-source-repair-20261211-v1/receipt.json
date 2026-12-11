@@ -1,0 +1,13 @@
+{
+  "repair": "Pre-prepare test filename collision; original committed two-test file restored byte-for-byte and new seven-test suite moved to a distinct file",
+  "original_path": "Index/enhancement/tests/test_research_v2_statistics.py",
+  "original_main_worktree": "/tmp/index-alignment-publish.divcurt7/repo",
+  "original_git_head": "3d748dd87df7692e1f399a89c0c7f2ab1c592ff1",
+  "original_restored_sha256": "f07aef3891684d847c438b48d6d151d5e8ece44effa01ee9242707f393de1fa5",
+  "new_path": "Index/enhancement/tests/test_audit_research_v2_statistics.py",
+  "new_test_sha256": "79ad3e989ccb296db3c08ed041cf3fa0cc5b93f9a74cca3a82fbff66e88c6d5f",
+  "audit_prepare_or_run_before_repair": false,
+  "financial_sources_changed": false,
+  "financial_or_statistical_algorithms_changed": false,
+  "post2024_accessed": false
+}

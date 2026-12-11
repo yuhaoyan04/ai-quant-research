@@ -1,0 +1,29 @@
+{
+  "source_pins": {
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/summarize_research_v2.py": "548a1876a7583c8073dd23b992de760d4719b401e1dd5d8358cdee4cd4ae28c6",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/summarize_combined_research_v2.py": "84256c6db313dab1ac514bd7638e3d8212abd63fd19516dfa54071747c33f48c",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/summarize_complete_research_v2.py": "77a99b279487fa3771965968b2bee2569883a3826063943b09b502a2e3b674d6",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/research_v2_statistics_core.py": "a2ecc1fee3a189c9a1d876f45ce21a580875b54cff8a35882f58384e02cc75a7",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/summarize_final_reserved.py": "5ba65465d800416f1898687e84e6af71d1572bf3bb04d480a7d1a03ac83193b1",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/audit_research_v2_statistics.py": "00c37d7619bec55144fd851815fc472d4fe3568f061b080f20ae6f159cd72541",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/tests/test_audit_research_v2_statistics.py": "79ad3e989ccb296db3c08ed041cf3fa0cc5b93f9a74cca3a82fbff66e88c6d5f",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/analysis/csi1000-research-v2-statistics-audit-source-repair-20261211-v1/receipt.json": "450b80bb6202d41cfce080809c1bc669ac2bed21bba4e96ff13fb5d06e523841"
+  },
+  "scope": "2020-2024 public complete packet and original nested evaluations only",
+  "post2024_access": false,
+  "financial_audit_gates": {
+    "csi1000-research-v2-portfolios-20261211-v1": "csi1000-research-v2-portfolios-audit-20261211-v3",
+    "csi1000-research-v2-prior-portfolios-20261211-v1": "csi1000-research-v2-prior-portfolios-audit-20261211-v2",
+    "csi1000-research-v2-ownrisk-portfolios-20261211-v1": "csi1000-research-v2-ownrisk-portfolios-audit-20261211-v1"
+  },
+  "independent_core": true,
+  "blocks": [
+    20,
+    60
+  ],
+  "draws": 2000,
+  "seed": 852,
+  "IR": "IR(candidate-passive)-IR(reference-passive), not IR(candidate-reference)",
+  "inference": "Paired circular blocks, centered one-sided approximate null, percentile intervals; Holm separately for IR/net and each block, nested28/26/20/16 plus matched1.",
+  "tolerance": "Discrete counts, p values, Holm, dates, strings, flags exact; numeric ratios/IR atol=rtol=1e-11; CNY atol1e-5 and rtol1e-13. Not a new acceptance budget."
+}
