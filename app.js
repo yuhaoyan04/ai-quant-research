@@ -55,11 +55,36 @@ function render(data) {
   const riskStudy=data.full_history.shape_risk;
   const riskNames={raw_old_guarded:"旧基线",ridge_cardinal_risk_scaled:"Ridge幅度＋校准",hgb_cardinal_risk_scaled:"提升树幅度＋校准",old_cubic_risk_scaled:"旧立方＋校准",hgb_blend_cubic_risk_scaled:"融合立方＋校准"};
   const riskSources={ridge_cardinal:"Ridge幅度",hgb_cardinal:"提升树幅度",old_cubic:"旧立方",hgb_blend_cubic:"融合立方"};
-  const riskBest=riskStudy.metrics.filter(r=>r.window==="development"&&Object.hasOwn(riskNames,r.strategy))
-    .sort((a,b)=>Number(b.active_sharpe)-Number(a.active_sharpe))[0];
+  const fast=data.full_history.fast_risk;
+  const fastNames={raw_old_guarded:"旧三因子基线",hgb_cardinal_fast20:"提升树幅度 · 20日",hgb_cardinal_fast60:"提升树幅度 · 60日",hgb_blend_cubic_fast20:"融合立方 · 20日",hgb_blend_cubic_fast60:"融合立方 · 60日"};
+  const bestFast=Math.max(...fast.metrics.filter(r=>r.window==="development"&&Object.hasOwn(fastNames,r.strategy)).map(r=>Number(r.active_sharpe)));
   node("headline").innerHTML = block("中证1000 · 长期年化跟踪误差", pct(baseline.annual_tracking_error), "含两处日期规则推断 · 2014-10-31 至 2026-11-25") +
-    block("风险校准最高开发 Sharpe", Number(riskBest.active_sharpe).toFixed(3), "2020–2024点估计 · 增量校正仍未通过") +
+    block("快速风险反馈最高开发 IR", bestFast.toFixed(3)+" < 2", "2020–2024 · 四个新方案均未达到目标") +
     block("最终策略测试", "继续封存", "2025–2026 · 开发结果不自动晋升策略",true);
+
+  function showFastStudy(){
+    const selected=node("fast-window").value,parent=node("fast-reference").value==="parent",longBlock=node("fast-block").value==="60";
+    const metrics=fast.metrics.filter(r=>r.window===selected&&Object.hasOwn(fastNames,r.strategy));
+    node("fast-results").innerHTML=table(["账户 · 反馈半衰期","年化净超额","主动IR","实际TE","年化费用"],
+      metrics.map(r=>row(fastNames[r.strategy],[pct(Number(r.geometric_net_excess)),Number(r.active_sharpe).toFixed(3),pct(Number(r.tracking_error)),pct(Number(r.annual_cost_fraction))])));
+    const pairs=(longBlock?fast.paired60:fast.paired).filter(r=>r.window===selected&&(r.is_parent_contrast==="True")===parent);
+    node("fast-increments").innerHTML=pairs.length?table(["快速反馈账户","IR差","IR差95%区间","IR Holm16 p","几何年化净增量","净增量95%区间","净增量 Holm16 p"],pairs.map(r=>{
+      const ci=Number(r.active_ir_difference_ci_low).toFixed(3)+" ～ "+Number(r.active_ir_difference_ci_high).toFixed(3);
+      return row(fastNames[r.strategy],[Number(r.active_ir_difference).toFixed(3),ci,Number(longBlock?r.holm16_ir:r.holm_p_16_ir_contrasts).toFixed(6),
+        pct(Number(longBlock?r.geometric_net_increment:r.geometric_net_excess)),pct(Number(longBlock?r.net_ci_low:r.net_excess_ci_low))+" ～ "+pct(Number(longBlock?r.net_ci_high:r.net_excess_ci_high)),Number(longBlock?r.holm16_net:r.holm_p_16_net_contrasts).toFixed(6)]);
+    })):"<p class='note'>配对检验只覆盖完整开发期和2021–2024共同窗口。年度结果仅作描述。</p>";
+    const period=selected==="development"?"2020-2024":selected==="common_2021_2024"?"2021-2024":selected;
+    const methods={raw:"原尺度",slow:"慢反馈",fast20:"快速20日",fast60:"快速60日"};
+    node("fast-forward").innerHTML=table(["固定参考簿","方差估计","可用前向窗","预测／实现方差总和","平均QLIKE"],fast.forward.filter(r=>r.period===period).map(r=>
+      row(riskSources[r.source_arm],[methods[r.model],r.paired_available_windows,Number(r.sumratio).toFixed(3),Number(r.mean_normalized_qlike).toFixed(3)])));
+  }
+  function showFastRolling(){
+    const names={...fastNames,hgb_cardinal_risk_scaled:"提升树幅度 · 慢反馈",hgb_blend_cubic_risk_scaled:"融合立方 · 慢反馈"};
+    node("fast-rolling").innerHTML=table(["账户","最高实际TE","超0.8%窗口数","完整窗口数"],fast.rolling.filter(r=>String(r.window)===node("fast-trailing").value&&Object.hasOwn(names,r.strategy)).map(r=>row(names[r.strategy],[pct(Number(r.maximum)),r.above_008,r.nonmissing])));
+  }
+  ["fast-window","fast-reference","fast-block"].forEach(id=>node(id).addEventListener("change",showFastStudy));
+  node("fast-trailing").addEventListener("change",showFastRolling);
+  showFastStudy();showFastRolling();
 
   function showRiskStudy() {
     const selected=node("risk-window").value,reference=node("risk-reference").value;

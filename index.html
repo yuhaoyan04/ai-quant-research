@@ -44,6 +44,24 @@
       </div>
       <div id="panel-enhancement" role="tabpanel" aria-labelledby="tab-enhancement" hidden>
         <div class="section-head">
+          <div><h2>快速风险反馈能否提高扣费后主动 IR？</h2><p>固定提升树信号与交易规则，将近期逐日风险反馈与各自慢反馈尺度取较高值。四个方案只改变风险尺度，半衰期预定为20或60个交易日。</p></div>
+          <label>开发样本 <select id="fast-window"><option value="development">全部2020–2024</option><option value="common_2021_2024">2021–2024同窗</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option></select></label>
+        </div>
+        <div id="fast-results"></div>
+        <p class="note">四个新账户与旧三因子基线均使用10亿元资金，按相同交易规则扣费。完整开发期最高主动IR为1.969，距目标2仍有差距。2025–2026最终策略测试继续封存。</p>
+        <label>配对对照 <select id="fast-reference"><option value="parent">各自慢反馈父账户</option><option value="old">统一旧三因子基线</option></select></label>
+        <label>重采样块长 <select id="fast-block"><option value="20">20个交易日（主检验）</option><option value="60">60个交易日（敏感性）</option></select></label>
+        <div id="fast-increments"></div>
+        <p class="note">四个新账户各对比两种基线，跨两个预设窗口做16项 Holm 校正，95%区间未经多重校正。完整开发期对慢反馈父账户，提升树幅度20日和60日方案的 IR 差在20日块长下的校正 p 分别为0.048976和0.044978，在60日块长下为0.079960和0.051974。两个块长下，四个新方案相对各自父账户的净增量均未通过5%校正检验。</p>
+        <h3>同一参考持仓的前向20日风险</h3>
+        <div id="fast-forward"></div>
+        <p class="note">每个参考簿全期共有253个完整窗口，另有4个窗口右删失。方差总和比越接近1越好，QLIKE越低越好。缺报价旧仓沿用估值，实际经济收益仍未知。</p>
+        <label>完整开发期实际跟踪误差 <select id="fast-trailing"><option value="252">252个交易日</option><option value="20">20个交易日</option></select></label>
+        <div id="fast-rolling"></div>
+        <p class="note">滚动实际TE由扣费后逐日主动收益计算。窗口相互重叠，超线次数按完整2020–2024统计。</p>
+        <figure class="research-figure"><a href="fast_risk_wealth.png" target="_blank" rel="noopener"><img src="fast_risk_wealth.png" alt="提升树幅度和融合立方账户相对被动的扣费后净值变化" loading="lazy"></a><figcaption>完整2020–2024。左图为提升树幅度，右图为融合立方；每条曲线显示账户净值除以同执行被动净值后减一。灰、蓝、棕线分别对应慢反馈、20日与60日半衰期。</figcaption></figure>
+        <figure class="research-figure"><a href="fast_risk_paths.png" target="_blank" rel="noopener"><img src="fast_risk_paths.png" alt="两种信号三个风险方案的滚动252日实际跟踪误差" loading="lazy"></a><figcaption>完整2020–2024。两面板展示同组账户滚动252个交易日的扣费后年化实际TE，红虚线为0.8%。两图均固定展示全期，独立于样本选择器。</figcaption></figure>
+        <div class="section-head">
           <div><h2>固定选股信号 · 成熟历史风险校准</h2><p>四个原信号各自用更早成熟的20日参考簿校准方差尺度。仅调整协方差水平，相关结构、股票池、alpha、费用和预算不变。</p></div>
           <label>开发样本 <select id="risk-window"><option value="development">全部2020–2024</option><option value="common_2021_2024">2021–2024同窗</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option></select></label>
         </div>
