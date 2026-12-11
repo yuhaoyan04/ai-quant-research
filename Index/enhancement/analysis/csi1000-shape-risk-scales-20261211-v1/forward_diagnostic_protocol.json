@@ -1,0 +1,24 @@
+{
+  "scope": "Fixed reference book forward risk-level diagnostics only, not reoptimized account quality",
+  "clock": "All 1028 k values are generated and serialized before diagnostic pairing; k_t uses strictly mature earlier windows only. Pair source t raw daily forecast with k_t times that forecast and its NEXT20 proxy realized daily variance.",
+  "periods": [
+    "2020-2024",
+    "2021-2024",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024"
+  ],
+  "models": [
+    "raw",
+    "scaled"
+  ],
+  "sumratio": "sum(forecast variance)/sum(realized proxy variance), identical available positive windows paired between raw and scaled",
+  "qlike": "mean(Vr/pred-log(Vr/pred)-1)",
+  "overlapping_windows": true,
+  "independent_sample_count_claimed": false,
+  "parameter_search": false,
+  "labels_used_to_update_k_before_maturity": false,
+  "holdout_accessed": false
+}

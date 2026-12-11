@@ -1,0 +1,79 @@
+{
+  "protocol": "csi1000_shape_risk_scales_v1",
+  "passed": true,
+  "holdout_accessed": false,
+  "source_pins": {
+    "source_manifest_sha256": "444b7e0abc411b93eb596b20eee35a7cab4abad015a92fce4aec29074cbb2f77",
+    "private_plan_parts_sha256": {
+      "plans/ridge_cardinal/2020/data.parquet": "74321f12a37d751c0f3b23c6041f3c75ef4c203027f23b5d78397a4d8aa12d7e",
+      "plans/ridge_cardinal/2021/data.parquet": "876eb2495c3aa9d79e8434f333243de6eae9392684011482b44785b3605890b9",
+      "plans/ridge_cardinal/2022/data.parquet": "743830afe8cd66ee3f2a6c10a4c8c3f830180cd178ff23e14cd1430ec13758f7",
+      "plans/ridge_cardinal/2023/data.parquet": "938e13e5fce35f2473bcb143d26006f49daffad060b5071f3b04fcc39fbff620",
+      "plans/ridge_cardinal/2024/data.parquet": "83756e7c85ff1f56d64229e215071e3540bbe274c2db0cb3d9afbbde86c1f362",
+      "plans/hgb_cardinal/2020/data.parquet": "543428f223b9fa79843b73f0b0e42fd07bf851e1847430558d10da0201d77a31",
+      "plans/hgb_cardinal/2021/data.parquet": "2df3233e865e276f1005319cef1c38c9f5fd1421b6b0240d25fbebc121289ccd",
+      "plans/hgb_cardinal/2022/data.parquet": "381abaff0cc261a96789b14d305ef498bbd744f21ab692678e4f07cc6ca43bdb",
+      "plans/hgb_cardinal/2023/data.parquet": "013940f1b5fa07f7ac66b71a1576fa7167be5d5ef81a74b31a9e1a77e4e9c677",
+      "plans/hgb_cardinal/2024/data.parquet": "1536ee2f005aed27a19a281a780886b832f6c2bac815431035b21825fb94acee",
+      "plans/old_cubic/2020/data.parquet": "5fcb527e0bd0c03f3717ce7ece5e329c738d726fae664640e0b9422c9c070b70",
+      "plans/old_cubic/2021/data.parquet": "9d9c7ce42bf47aaaeafa968e24ff7958efdcdea539aad709e722c4cf9a3e9538",
+      "plans/old_cubic/2022/data.parquet": "a7df5ea17af119aae969aad151d1848e7c23896f5c112975b74c318b62ec6a09",
+      "plans/old_cubic/2023/data.parquet": "10de7a47726d94e1208f7232488aba26c9804852642d31bac53074799d0ce8d1",
+      "plans/old_cubic/2024/data.parquet": "2ef0a7f4d5def0f8506f492692c4146412d4133855ec34f9cf1616134c636891",
+      "plans/hgb_blend_cubic/2020/data.parquet": "c40dc6d275133eb753a05502ffc8cc697bedccdb1f472504cb924680c93041d6",
+      "plans/hgb_blend_cubic/2021/data.parquet": "bdef0bd806272237b34d32f0b03ef36e6a9c99224f5d9d4bedd7a479c0d42998",
+      "plans/hgb_blend_cubic/2022/data.parquet": "2dd7122f773c801aa295448aa2594102de6dfaf3da2ebcf85af8434919d3956b",
+      "plans/hgb_blend_cubic/2023/data.parquet": "244dacd4af99c95da99a560ecd94aa51c459e3cb45c539a70d551ad5d8db40a2",
+      "plans/hgb_blend_cubic/2024/data.parquet": "801e563dc3b58b0342334a6210fe86c0790d39a2480e636ed0ce654b127eab20"
+    },
+    "risk_manifest_sha256": "78a509419820f9e782db76b5749ae2b88d42012cd9b38f8e0ff96303aae4779f",
+    "risk_payload_sha256": "70a6bd240910c72f89efb911a932225582818ba88f998c2aab077a7cd29535cc",
+    "panel_manifest_sha256": "23da6adfcc5e1d41458c0a63fe21807c4b9f6da1170d2ab52db40604c366c42d",
+    "quote_partitions_sha256": {
+      "2019": "3096453c1ee354c3bbfc6338ce3a14ecce043d612ebc9a7f82278b6495116f43",
+      "2020": "986236c6198ea30f2fcc630a7b80b15d15bdb48510fd1f981c63b1e11462b27b",
+      "2021": "fd46341757abaaa6a448359fce8b30acfdd544d5afd9b64442d0e706dc33171d",
+      "2022": "939c9f58e410e2c500bd061b82cddd26c827632a6b157ce7540ff9b8fec5ad20",
+      "2023": "8c43639355440132676d77fd813482d5008965c04583ad168c2250b3d1b02974",
+      "2024": "e4ba1b9891fabcf78c679463cc26ee54613a6d191bbb9060544a891c9540540f"
+    },
+    "shape_validation_manifest_sha256": "687e1493eec497520a1a158c18e3f6fe09598366a458eab3172fc21fedc535bb",
+    "gap_inventory_manifest_sha256": "0182a4463810fbaf7ec5499af74f86547697b762a42d47cfd37a0c33f6a1552f"
+  },
+  "source_shape_validation_passed": true,
+  "risk_scale_sha256": "264a86065c4864f449ed57f47beae88ff1ff2c023b766f44e04baa6e8278f987",
+  "code_sha256": "d3a2562b5b4fdcf7e94c1fef73ead1855fd6d61dac59643f69bad14a9a903935",
+  "checker_sha256": "58334a05ec8a0f543c320a4c600eb7b51e511c0cd82038a4a8a050c13bc8ec8d",
+  "test_source_sha256": "c1cab535dc7187ddbb2cd9a4811ac717beaf27f17a8585aee8ec8968c2f9015c",
+  "private_files_sha256": {
+    "reference_books.parquet": "7abbe037837e98fd38196e62d8356f6f5b84ca0d6815fd8a16700dc9fbc5c4e3"
+  },
+  "private_interfaces": {
+    "reference_books": {
+      "path": "data/csi1000-shape-risk-scales-20261211-v1/reference_books.parquet",
+      "sha256": "7abbe037837e98fd38196e62d8356f6f5b84ca0d6815fd8a16700dc9fbc5c4e3"
+    },
+    "base_risk_contexts": {
+      "path": "data/fresh-adjusted-risk-20261210-v5/risk_contexts.pkl",
+      "sha256": "70a6bd240910c72f89efb911a932225582818ba88f998c2aab077a7cd29535cc"
+    }
+  },
+  "files_sha256": {
+    "calendar_2019_2024.csv": "4e122c8665c1fd5a535319ddb77779005d89d96ed3975e615c78297b298c5228",
+    "forward_diagnostic_protocol.json": "93da5d37cb304266126f401cfe8415861e0f0890df4fecab9fdb76530be12d3a",
+    "forward_forecasts.csv": "c411dc32d30242ea6b6af4ff6d603c0eaf7547cefd2ddc29f7ea77cf443dfc5a",
+    "forward_summary.csv": "55ad0214c66b330f31d916902d47ab5f9847dd71b5f2b5a9093edb4f5c7c5d5e",
+    "gap_inventory_manifest.json": "0182a4463810fbaf7ec5499af74f86547697b762a42d47cfd37a0c33f6a1552f",
+    "input_pins.json": "b55ba85ce3acf6c95a36c6d8440f198da63e8fdbccf2ae4b5bc566359cb615a1",
+    "protocol.json": "124318634caf207e888352d89b387550fccfcae0dedb45317ea0285cabea1ecf",
+    "receipt.json": "724a1f941848dca7df847f9d9ab06b732c62c77bc8b83afbeca0d311cb2672f2",
+    "reference_windows.csv": "725a98e38d05c97587ee7edc0638dc1141165a63d5b7a822e9387fd4d77e9ede",
+    "risk_manifest.json": "78a509419820f9e782db76b5749ae2b88d42012cd9b38f8e0ff96303aae4779f",
+    "risk_scale.csv": "264a86065c4864f449ed57f47beae88ff1ff2c023b766f44e04baa6e8278f987",
+    "scale_summary.csv": "34172116436fbf56cd6b0b690b0b226bd5ffe1413175d570d5629fab2e866b32",
+    "shape_validation_manifest.json": "687e1493eec497520a1a158c18e3f6fe09598366a458eab3172fc21fedc535bb",
+    "source_portfolios_manifest.json": "444b7e0abc411b93eb596b20eee35a7cab4abad015a92fce4aec29074cbb2f77",
+    "strict_annual_diagnostic.csv": "11a1c6fc4d6f79f5119fb344ff8a2df24d8713291c48892fbf2cc874094ea9a5",
+    "strict_maturity_diagnostic.csv": "ee4d735bf82ccb8c20bafc21f574110c759677d42876e81c23906aa2071b249e"
+  }
+}

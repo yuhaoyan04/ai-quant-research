@@ -1,0 +1,13 @@
+{
+  "strategy": "old_cubic",
+  "completed": true,
+  "daily_rows": 1212,
+  "decision_rows": 257,
+  "private_parts_sha256": {
+    "plans/old_cubic/2020/data.parquet": "8cc6b23b60b345fc32af5935cfc55e1da23e91e2412083c17eaed6b6e97143ab",
+    "plans/old_cubic/2021/data.parquet": "27c200b5d2ef9f8517b6b74d2efe9bc1b2a80d84d4037b3e2e119a28e04b7a71",
+    "plans/old_cubic/2022/data.parquet": "d5af2f16cbc0ffd4adeaddfc9108e016bda565321777bc28ff48261a3014cac4",
+    "plans/old_cubic/2023/data.parquet": "7ff3b63d7b243716e5731c7c8b2b8fe3fb3e126c6d5266db03038bbe0c47b923",
+    "plans/old_cubic/2024/data.parquet": "e916a1e72def4902a36a3d2c8b5bab87aadc1c7827bc76242d48b6a5e2395af2"
+  }
+}

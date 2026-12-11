@@ -1,0 +1,12 @@
+{
+  "scope": "Post-run diagnostic only; no financial constraint or selection input",
+  "windows_sessions": [
+    20,
+    252
+  ],
+  "returns": "Daily net active return versus matched executed passive_weekly",
+  "formula": "Sample standard deviation, ddof=1, annualized sqrt(252); complete trailing window only",
+  "line": 0.008,
+  "line_is_forecast_research_reference_not_guaranteed_actual_limit": true,
+  "holdout_accessed": false
+}

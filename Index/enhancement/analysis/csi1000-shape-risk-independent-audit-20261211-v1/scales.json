@@ -1,0 +1,80 @@
+{
+  "passed": true,
+  "forward_diagnostic_cells": 56,
+  "reference_windows": 1028,
+  "scales_checked": 1028,
+  "maximum_k_absolute_difference": 1.3322676295501878e-15,
+  "reference_maximum_differences": {
+    "forecast_variance": 1.5881867761018131e-22,
+    "realized_variance": 1.0587911840678754e-21,
+    "gross_active": 2.7755575615628914e-17,
+    "lost_security_days": 0.0,
+    "missing_gross_active_max": 4.336808689942018e-19,
+    "missing_gross_active_day_sum": 1.734723475976807e-17,
+    "missing_signed_active_day_sum": 1.734723475976807e-17,
+    "missing_signed_active_maxabs": 4.336808689942018e-19,
+    "strict_observed_days": 0.0,
+    "sessions": 0.0,
+    "nonzero": 0.0,
+    "finite_leg_days": 0.0,
+    "traded_leg_days": 0.0
+  },
+  "by_source": {
+    "ridge_cardinal": {
+      "calendar_complete": 253,
+      "right_censored": 4,
+      "strict_available": 28,
+      "with_absent_legs": 225,
+      "absent_leg_days": 17029,
+      "maximum_unknown_abs_nav_weight": 0.0026116704701462804,
+      "maximum_unknown_fraction_of_gross": 0.03264878093197961,
+      "warmup_decisions": 17,
+      "first_calibrated": "2020-05-06",
+      "minimum_k": 1.0,
+      "maximum_k": 3.45709510968394
+    },
+    "hgb_cardinal": {
+      "calendar_complete": 253,
+      "right_censored": 4,
+      "strict_available": 28,
+      "with_absent_legs": 225,
+      "absent_leg_days": 17029,
+      "maximum_unknown_abs_nav_weight": 0.0025063001239732877,
+      "maximum_unknown_fraction_of_gross": 0.031334372398210714,
+      "warmup_decisions": 17,
+      "first_calibrated": "2020-05-06",
+      "minimum_k": 1.0,
+      "maximum_k": 2.757953043378544
+    },
+    "old_cubic": {
+      "calendar_complete": 253,
+      "right_censored": 4,
+      "strict_available": 28,
+      "with_absent_legs": 225,
+      "absent_leg_days": 12313,
+      "maximum_unknown_abs_nav_weight": 0.0024555679505011106,
+      "maximum_unknown_fraction_of_gross": 0.03070332850523615,
+      "warmup_decisions": 17,
+      "first_calibrated": "2020-05-06",
+      "minimum_k": 1.0,
+      "maximum_k": 3.7490555265357526
+    },
+    "hgb_blend_cubic": {
+      "calendar_complete": 253,
+      "right_censored": 4,
+      "strict_available": 28,
+      "with_absent_legs": 225,
+      "absent_leg_days": 16731,
+      "maximum_unknown_abs_nav_weight": 0.002560586026451479,
+      "maximum_unknown_fraction_of_gross": 0.03201314844310948,
+      "warmup_decisions": 17,
+      "first_calibrated": "2020-05-06",
+      "minimum_k": 1.0,
+      "maximum_k": 3.8745020344655696
+    }
+  },
+  "holdout_accessed": false,
+  "source_manifest_sha256": "a4d0ad2d8f1613988b73229d3780392d8b6d5de4c19d4180e9ea58c68fa26efd",
+  "risk_scale_sha256": "264a86065c4864f449ed57f47beae88ff1ff2c023b766f44e04baa6e8278f987",
+  "limitation": "Missing source rows use frozen valuation carry. Economic returns on absent legs and delisting payouts remain unknown. Overlapping 20-session outcomes are dependent."
+}

@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "holdout_accessed": false,
+  "source_shape_portfolio_manifest_sha256": "444b7e0abc411b93eb596b20eee35a7cab4abad015a92fce4aec29074cbb2f77",
+  "source_shape_validation_manifest_sha256": "687e1493eec497520a1a158c18e3f6fe09598366a458eab3172fc21fedc535bb",
+  "base_risk_payload_sha256": "70a6bd240910c72f89efb911a932225582818ba88f998c2aab077a7cd29535cc",
+  "risk_scale_sha256": "264a86065c4864f449ed57f47beae88ff1ff2c023b766f44e04baa6e8278f987",
+  "reference_windows_sha256": "725a98e38d05c97587ee7edc0638dc1141165a63d5b7a822e9387fd4d77e9ede",
+  "checker_sha256": "58334a05ec8a0f543c320a4c600eb7b51e511c0cd82038a4a8a050c13bc8ec8d",
+  "decisions": 1028,
+  "reference_windows": 1028,
+  "proxy_available_windows": 1012,
+  "strict_available_windows": 112,
+  "public_arithmetic_from_window_aggregates": true,
+  "stock_level_forecasts_recomputed": false,
+  "private_inputs_opened": 0,
+  "original_shape_independent_validation_passed": true,
+  "calibration_scope": "explicit absent-row valuation-carry proxy only; no economic-risk guarantee"
+}

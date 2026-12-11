@@ -1,0 +1,33 @@
+{
+  "holdout_accessed": false,
+  "labels_or_strategy_returns_generated": false,
+  "source_manifest_sha256": "444b7e0abc411b93eb596b20eee35a7cab4abad015a92fce4aec29074cbb2f77",
+  "panel_manifest_sha256": "23da6adfcc5e1d41458c0a63fe21807c4b9f6da1170d2ab52db40604c366c42d",
+  "private_book_sha256": {
+    "plans/ridge_cardinal/2020/data.parquet": "74321f12a37d751c0f3b23c6041f3c75ef4c203027f23b5d78397a4d8aa12d7e",
+    "plans/ridge_cardinal/2021/data.parquet": "876eb2495c3aa9d79e8434f333243de6eae9392684011482b44785b3605890b9",
+    "plans/ridge_cardinal/2022/data.parquet": "743830afe8cd66ee3f2a6c10a4c8c3f830180cd178ff23e14cd1430ec13758f7",
+    "plans/ridge_cardinal/2023/data.parquet": "938e13e5fce35f2473bcb143d26006f49daffad060b5071f3b04fcc39fbff620",
+    "plans/ridge_cardinal/2024/data.parquet": "83756e7c85ff1f56d64229e215071e3540bbe274c2db0cb3d9afbbde86c1f362",
+    "plans/hgb_cardinal/2020/data.parquet": "543428f223b9fa79843b73f0b0e42fd07bf851e1847430558d10da0201d77a31",
+    "plans/hgb_cardinal/2021/data.parquet": "2df3233e865e276f1005319cef1c38c9f5fd1421b6b0240d25fbebc121289ccd",
+    "plans/hgb_cardinal/2022/data.parquet": "381abaff0cc261a96789b14d305ef498bbd744f21ab692678e4f07cc6ca43bdb",
+    "plans/hgb_cardinal/2023/data.parquet": "013940f1b5fa07f7ac66b71a1576fa7167be5d5ef81a74b31a9e1a77e4e9c677",
+    "plans/hgb_cardinal/2024/data.parquet": "1536ee2f005aed27a19a281a780886b832f6c2bac815431035b21825fb94acee",
+    "plans/old_cubic/2020/data.parquet": "5fcb527e0bd0c03f3717ce7ece5e329c738d726fae664640e0b9422c9c070b70",
+    "plans/old_cubic/2021/data.parquet": "9d9c7ce42bf47aaaeafa968e24ff7958efdcdea539aad709e722c4cf9a3e9538",
+    "plans/old_cubic/2022/data.parquet": "a7df5ea17af119aae969aad151d1848e7c23896f5c112975b74c318b62ec6a09",
+    "plans/old_cubic/2023/data.parquet": "10de7a47726d94e1208f7232488aba26c9804852642d31bac53074799d0ce8d1",
+    "plans/old_cubic/2024/data.parquet": "2ef0a7f4d5def0f8506f492692c4146412d4133855ec34f9cf1616134c636891",
+    "plans/hgb_blend_cubic/2020/data.parquet": "c40dc6d275133eb753a05502ffc8cc697bedccdb1f472504cb924680c93041d6",
+    "plans/hgb_blend_cubic/2021/data.parquet": "bdef0bd806272237b34d32f0b03ef36e6a9c99224f5d9d4bedd7a479c0d42998",
+    "plans/hgb_blend_cubic/2022/data.parquet": "2dd7122f773c801aa295448aa2594102de6dfaf3da2ebcf85af8434919d3956b",
+    "plans/hgb_blend_cubic/2023/data.parquet": "244dacd4af99c95da99a560ecd94aa51c459e3cb45c539a70d551ad5d8db40a2",
+    "plans/hgb_blend_cubic/2024/data.parquet": "801e563dc3b58b0342334a6210fe86c0790d39a2480e636ed0ce654b127eab20"
+  },
+  "code_sha256": "9fe80fb5d7930dbfce8c4fd24590d0c7c33d8737e98f3180e025e11c7f24f369",
+  "files_sha256": {
+    "summary.csv": "7ad1eb36a67c74c33ab2d6ea4f18b1060c8df52244a6370882c0ca7dfd10a5e2",
+    "window_inventory.csv": "4751eccc0d09920cc70b9502467034b1d1e9e81d2f1605a18e4b096530898254"
+  }
+}

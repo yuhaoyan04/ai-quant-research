@@ -1,0 +1,82 @@
+Preflight passed; fork ten accounts, four risk-scaled optimized; private plans streamed annually
+passive_weekly 2020-01-02
+raw_old_guarded 2020-01-02
+ridge_cardinal 2020-01-02
+hgb_cardinal 2020-01-02
+old_cubic 2020-01-02
+hgb_blend_cubic 2020-01-02
+ridge_cardinal_risk_scaled 2020-01-02
+raw_old_guarded 2020-11-03
+ridge_cardinal 2020-11-03
+hgb_cardinal_risk_scaled 2020-01-02
+passive_weekly 2020-11-03
+hgb_cardinal 2020-11-03
+old_cubic_risk_scaled 2020-01-02
+hgb_blend_cubic_risk_scaled 2020-01-02
+hgb_blend_cubic 2020-11-03
+old_cubic 2020-11-03
+raw_old_guarded 2021-08-25
+ridge_cardinal 2021-08-25
+passive_weekly 2021-08-25
+hgb_cardinal 2021-08-25
+old_cubic 2021-08-25
+hgb_blend_cubic 2021-08-25
+passive_weekly 2022-06-28
+raw_old_guarded 2022-06-28
+hgb_cardinal 2022-06-28
+ridge_cardinal 2022-06-28
+old_cubic 2022-06-28
+hgb_blend_cubic 2022-06-28
+passive_weekly 2023-04-21
+hgb_cardinal 2023-04-21
+ridge_cardinal 2023-04-21
+raw_old_guarded 2023-04-21
+old_cubic 2023-04-21
+hgb_blend_cubic 2023-04-21
+passive_weekly 2024-02-21
+hgb_cardinal 2024-02-21
+ridge_cardinal 2024-02-21
+old_cubic 2024-02-21
+raw_old_guarded 2024-02-21
+hgb_blend_cubic 2024-02-21
+passive_weekly 2024-12-16
+hgb_cardinal 2024-12-16
+ridge_cardinal 2024-12-16
+hgb_blend_cubic 2024-12-16
+raw_old_guardedold_cubic  2024-12-162024-12-16
+
+hgb_blend_cubic_risk_scaled 2020-11-03
+old_cubic_risk_scaled 2020-11-03
+ridge_cardinal_risk_scaled 2020-11-03
+hgb_cardinal_risk_scaled 2020-11-03
+hgb_blend_cubic_risk_scaled 2021-08-25
+ridge_cardinal_risk_scaled 2021-08-25
+old_cubic_risk_scaled 2021-08-25
+hgb_cardinal_risk_scaled 2021-08-25
+ridge_cardinal_risk_scaled 2022-06-28
+hgb_blend_cubic_risk_scaled 2022-06-28
+old_cubic_risk_scaled 2022-06-28
+hgb_cardinal_risk_scaled 2022-06-28
+hgb_blend_cubic_risk_scaled 2023-04-21
+ridge_cardinal_risk_scaled 2023-04-21
+old_cubic_risk_scaled 2023-04-21
+hgb_cardinal_risk_scaled 2023-04-21
+hgb_blend_cubic_risk_scaled 2024-02-21
+ridge_cardinal_risk_scaled 2024-02-21
+old_cubic_risk_scaled 2024-02-21
+hgb_cardinal_risk_scaled 2024-02-21
+ridge_cardinal_risk_scaled 2024-12-16
+hgb_blend_cubic_risk_scaled 2024-12-16
+old_cubic_risk_scaled 2024-12-16
+hgb_cardinal_risk_scaled 2024-12-16
+     window                    strategy      reference      first       last  days  annual_return  annual_volatility  sharpe_rf0  max_drawdown   calmar  geometric_net_excess  tracking_error  active_sharpe  net_excess_ci_low  net_excess_ci_high  p_two_sided  top_five_zeroed_excess  annual_one_way_turnover  annual_cost_fraction  holm_p_within_this_experiment
+development             hgb_blend_cubic passive_weekly 2020-01-02 2024-12-31  1212       0.034402           0.245843    0.260613      0.437255 0.078677              0.011559        0.007598       1.394004           0.003354            0.018654     0.003998                0.009691                 0.607972              0.002224                       0.024488
+development hgb_blend_cubic_risk_scaled passive_weekly 2020-01-02 2024-12-31  1212       0.034927           0.246007    0.262662      0.437509 0.079832              0.012073        0.007137       1.560688           0.004405            0.018987     0.001000                0.010436                 0.604422              0.002206                       0.008996
+development                hgb_cardinal passive_weekly 2020-01-02 2024-12-31  1212       0.035774           0.246400    0.265930      0.437047 0.081854              0.012900        0.008749       1.376896           0.004505            0.020763     0.003498                0.010609                 0.582703              0.002148                       0.024488
+development    hgb_cardinal_risk_scaled passive_weekly 2020-01-02 2024-12-31  1212       0.036286           0.246576    0.267922      0.437053 0.083024              0.013401        0.007649       1.645259           0.005670            0.020581     0.001999                0.011573                 0.575866              0.002112                       0.015992
+development                   old_cubic passive_weekly 2020-01-02 2024-12-31  1212       0.033320           0.245812    0.256361      0.438614 0.075967              0.010501        0.007746       1.231434           0.002237            0.018316     0.006997                0.008484                 0.628429              0.002299                       0.027986
+development       old_cubic_risk_scaled passive_weekly 2020-01-02 2024-12-31  1212       0.033750           0.246052    0.258030      0.438981 0.076883              0.010921        0.007207       1.389065           0.003342            0.018138     0.003498                0.009218                 0.623574              0.002277                       0.024488
+development              passive_weekly passive_weekly 2020-01-02 2024-12-31  1212       0.022582           0.249517    0.214327      0.455120 0.049618              0.000000        0.000000            NaN           0.000000            0.000000     1.000000                0.000000                 0.443771              0.001831                            NaN
+development             raw_old_guarded passive_weekly 2020-01-02 2024-12-31  1212       0.029762           0.246304    0.242335      0.442062 0.067325              0.007021        0.006487       0.957312           0.000224            0.012804     0.029985                0.005467                 0.429895              0.001580                       0.056972
+development              ridge_cardinal passive_weekly 2020-01-02 2024-12-31  1212       0.029624           0.246236    0.241777      0.443067 0.066862              0.006887        0.006557       0.923572           0.000316            0.012997     0.028486                0.005349                 0.439859              0.001615                       0.056972
+development  ridge_cardinal_risk_scaled passive_weekly 2020-01-02 2024-12-31  1212       0.029764           0.246342    0.242330      0.443114 0.067171              0.007024        0.006217       1.000199           0.000859            0.012890     0.016992                0.005653                 0.440772              0.001615                       0.050975

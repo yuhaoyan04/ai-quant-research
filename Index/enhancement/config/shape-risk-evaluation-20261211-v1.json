@@ -1,0 +1,26 @@
+{
+  "scope": "Conditional development only; no reserved strategy access",
+  "parents": {
+    "ridge_cardinal_risk_scaled": "ridge_cardinal",
+    "hgb_cardinal_risk_scaled": "hgb_cardinal",
+    "old_cubic_risk_scaled": "old_cubic",
+    "hgb_blend_cubic_risk_scaled": "hgb_blend_cubic"
+  },
+  "windows": [
+    "development:2020–2024",
+    "common:2021–2024"
+  ],
+  "annuals": "All five years, no window choice after outcomes",
+  "multiplicity": "Eight unique parent/old contrasts across two windows =16; primary Holm16 IR; secondary separate Holm16 net. Cumulative27 active across two windows Holm54 plus within-window Holm27.",
+  "bootstrap": {
+    "block_sessions": 20,
+    "draws": 2000,
+    "seed": 852,
+    "exact_finite_sample_test": false
+  },
+  "no_outcome_based_parameter_changes": true,
+  "no_final_test_access": true,
+  "strategy_promoted": false,
+  "risk_measurements": "Daily/annual realized TE and prespecified20/252 trailing TE are diagnostics, not a promise of realized hard-risk compliance",
+  "source_code_sha256": "e6bd0f3a543bb6e9f2b352ea151b9fde4e2ac546166af961bd68cafe4a9e87f7"
+}

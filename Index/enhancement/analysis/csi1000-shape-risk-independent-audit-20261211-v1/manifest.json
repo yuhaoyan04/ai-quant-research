@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "holdout_accessed": false,
+  "scope": "Stage evidence through the 2024 final exchange session",
+  "files_sha256": {
+    "protocol.json": "a15271eedcbdc84037da289a348ca4f0884c2ec7fb7a25f07f36953755ad5da7",
+    "scales.json": "725aecfda8a1c7528b31856cf323059362eb7d38849e8d5abbe1eebe12fb6176",
+    "accounts.json": "14afcb576a77b77e69c12b5fc17576617fd01c2d070c58795d8dbcd992c3178f",
+    "allocation.csv": "2ace2baae4c60ddf07c666f0b59761cdd9877eb070f8aa054d4ab290de241289",
+    "realized_risk.csv": "4e72ada7f627832796144c10198e8392cbbe2818d1abbb29816cf80443938a01"
+  },
+  "code_sha256": {
+    "audit_shape_risk_scaling.py": "ce575e235cf1452b7a865a83201b5e5f45571a8b276ed05d1d182e88979e18ff",
+    "audit_alpha_shapes.py": "3a241a4bc87c674694a2fb4131aef4dfcf7fa6c65aef696052e55057250d7080",
+    "audit_oldsignal_refinement.py": "c6581f90344eb558cd3e5835de29241675fce25cb329fb21d1d83f82f0434f0b",
+    "audit_supervised_quote_study.py": "0e6ab31fec88cc5516994f21c4c27a2694136af1109232f5afaec0882e0dcefd",
+    "audit_weekly_subsets_independent.py": "72254eb7ae41d3fa23577d42570af7330191cad2afd6f748b0686ccc1d3c4d1d",
+    "study_shape_risk_portfolios.py": "35e57acfbcafc000e8fc22810430e56ce84a96482abfe2af2f9a26f9b60d8991",
+    "build_shape_risk_scales.py": "d3a2562b5b4fdcf7e94c1fef73ead1855fd6d61dac59643f69bad14a9a903935"
+  }
+}

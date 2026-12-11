@@ -1,0 +1,13 @@
+{
+  "strategy": "hgb_cardinal_risk_scaled",
+  "completed": true,
+  "daily_rows": 1212,
+  "decision_rows": 257,
+  "private_parts_sha256": {
+    "plans/hgb_cardinal_risk_scaled/2020/data.parquet": "c261f0928fcd1537f9525b3c0513a8ac6344c549c8ad377772f14cba789bff2f",
+    "plans/hgb_cardinal_risk_scaled/2021/data.parquet": "850b95533a0ad628dc5f7c14da509f6becdb52827fc8d18130de42e67c8d4031",
+    "plans/hgb_cardinal_risk_scaled/2022/data.parquet": "122854b98dcf5a7cd0546051cc59d7d857b14f8389fcf98db8256d71d9dee8e7",
+    "plans/hgb_cardinal_risk_scaled/2023/data.parquet": "ff154fec0ad7abe625b619eb048a242425abb2cfedb92a5cdc57a8ccbd3142cd",
+    "plans/hgb_cardinal_risk_scaled/2024/data.parquet": "dd3379aace403ea19b574759dcb2ee9f4972670a8798860baab7c438d8e3d2ef"
+  }
+}

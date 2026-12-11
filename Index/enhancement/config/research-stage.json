@@ -115,5 +115,17 @@
     "exploratory_development_candidate": "hgb_blend_cubic",
     "strategy_promoted": false,
     "final_test_access_authorized": false
+  },
+  "latest_shape_risk_research": {
+    "bundle": "enhancement/analysis/csi1000-shape-risk-portfolios-20261211-v1",
+    "manifest_sha256": "439485e777543e0520b11dad708ff1b56c333b6b74b27fe6b54a2d9d0eb21264",
+    "scales_manifest_sha256": "a4d0ad2d8f1613988b73229d3780392d8b6d5de4c19d4180e9ea58c68fa26efd",
+    "comparisons_manifest_sha256": "759a5b94208ab1608073f263a0c52e47c85aca45b4d804275e36beccd2997211",
+    "audit_manifest_sha256": "ede8785fb499b22be368d7791623574037358d35cfbaf55cd88fa5b486c3200d",
+    "scope": "conditional_development_only",
+    "unique_same_version_active_candidates": 27,
+    "exploratory_development_candidate": "hgb_cardinal_risk_scaled",
+    "strategy_promoted": false,
+    "final_test_access_authorized": false
   }
 }

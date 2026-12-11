@@ -1,0 +1,52 @@
+{
+  "protocol": "csi1000_shape_risk_scales_v1",
+  "scope": "Signal-specific proxy risk-level calibration on frozen December 11 target books; no new portfolio returns or strategy replay",
+  "source_manifest_sha256": "444b7e0abc411b93eb596b20eee35a7cab4abad015a92fce4aec29074cbb2f77",
+  "risk_manifest_sha256": "78a509419820f9e782db76b5749ae2b88d42012cd9b38f8e0ff96303aae4779f",
+  "quote_manifest_sha256": "23da6adfcc5e1d41458c0a63fe21807c4b9f6da1170d2ab52db40604c366c42d",
+  "shape_validation_manifest_sha256": "687e1493eec497520a1a158c18e3f6fe09598366a458eab3172fc21fedc535bb",
+  "source_arms": [
+    "ridge_cardinal",
+    "hgb_cardinal",
+    "old_cubic",
+    "hgb_blend_cubic"
+  ],
+  "book": "For each source arm and source decision, fixed signed stock weights a=target_weight-benchmark_weight at prior-close sizing. Full support includes outside holdings and cash implies sum(a) may be negative. Weights are held numerically constant over each reference window; no drift/reinvestment or execution replay.",
+  "raw_forecast": "Daily variance sum((root_v5 @ a)**2)+d_v5 @ a**2 on the entire original signed book at its source decision. No factor of 20 or 252. Cash risk zero under this model.",
+  "horizon_sessions": 20,
+  "label_window": "First exchange session strictly AFTER source_decision_date through the next 20 sessions; realized sample daily variance ddof=1 of fixed a dot reference proxy returns.",
+  "missing_policy": "Approved explicit absent-source-row valuation carry: only when no source row exists, that leg return is 0 as the frozen daily_market valuation continuation convention. It is unknown economic return, not observed/verified suspension/dividend/exit proceeds. Do not change source quotes or remove any stock/book/strategy decision/window.",
+  "existing_rows": "Use finite frozen reference_proxy_return, including frozen verified nontrade references. Existing row with invalid return is unavailable, never reclassified absent or filled 0. Missing availability is unavailable. Late finite quotes are used only after their actual available_date; late rows are never treated absent.",
+  "clock": "label_available_date=max(next known development exchange session after label_end, every available_date of every adopted source row on nonzero book legs). No next session, incomplete 20-session window, missing required availability, invalid existing-row return, or availability after 2024 means unavailable/right-censored and is retained.",
+  "scale_training": "Only SAME source_arm reference windows with source_decision_date >= trade_date minus 364 calendar days and source_decision_date < trade_date; proxy_available=True; label_available_date < trade_date AND label_end < risk_date. Equality available_date==risk_date is allowed. No other book labels enter.",
+  "prior_windows": 26,
+  "minimum_mature_windows": 13,
+  "lookback_calendar_days": 364,
+  "formula": "k=(26+n*sum(realized_variance_proxy)/sum(forecast_variance))/(26+n); if n<13 k=1",
+  "clipping": false,
+  "parameter_search": false,
+  "strict_diagnostic": "Retain strict_available and compute strict-only mature n/k1 counts as a missingness diagnostic only; do not run a strict alternative strategy or select policy by performance.",
+  "overlap": "Reference 20-session windows overlap; n is window count, not independent sample size.",
+  "application": "Runner alone scales root*=sqrt(k), d*=k; k=1 passes original arrays. Beta style/industry/alpha/constraints and F correlation structure remain unchanged.",
+  "transfer_limitation": "Each scalar is estimated on its own frozen original target book, then transferred to a reoptimized whole account only as a testable approximation. It calibrates the stated valuation proxy, not economic risk, dynamic account risk, exit proceeds or redemption certainty.",
+  "diagnostics": "Public per-window forecast/proxy variance, timing, observed/unknown exposure and missing reasons; all 4x257 reference windows and all 4x257 scale decisions retained. No individual stock raw data published.",
+  "source_quote_years": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "quote_return_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "holdout_accessed": false,
+  "reserved_partitions_opened": 0,
+  "models_retrained": 0,
+  "strategies_replayed": 0
+}

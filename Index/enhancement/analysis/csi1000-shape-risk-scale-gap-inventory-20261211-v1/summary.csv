@@ -1,0 +1,5 @@
+source_arm,decisions,right_censored,complete_calendar,missing_windows,strict_complete_windows,complete_after_verified_carry,missing_leg_days,verified_carry_candidate_leg_days,absent_leg_days,maximum_unknown_abs_weight,unknown_weight_day_sum
+hgb_blend_cubic,257,4,253,225,28,28,16731,0,16731,0.002560586026451479,2.548065752502677
+hgb_cardinal,257,4,253,225,28,28,17029,0,17029,0.0025063001239732877,2.830463576928854
+old_cubic,257,4,253,225,28,28,12313,0,12313,0.0024555679505011106,2.2790014487572146
+ridge_cardinal,257,4,253,225,28,28,17029,0,17029,0.0026116704701462804,2.8445124200159007

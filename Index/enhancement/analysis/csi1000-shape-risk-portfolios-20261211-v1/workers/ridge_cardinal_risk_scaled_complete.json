@@ -1,0 +1,13 @@
+{
+  "strategy": "ridge_cardinal_risk_scaled",
+  "completed": true,
+  "daily_rows": 1212,
+  "decision_rows": 257,
+  "private_parts_sha256": {
+    "plans/ridge_cardinal_risk_scaled/2020/data.parquet": "e7731f0f4530e9b556383a0bf87b1eff167f55d8734560228a550753a18f90e5",
+    "plans/ridge_cardinal_risk_scaled/2021/data.parquet": "70e680d9da931a61c91cd8fe79d09aa3b37564f458668aae93ad5e077cccfeb4",
+    "plans/ridge_cardinal_risk_scaled/2022/data.parquet": "7da6b4f8ba1810177b85dbcb4f815fcf573256187fdbdc62fb76c2b7ef816d04",
+    "plans/ridge_cardinal_risk_scaled/2023/data.parquet": "c9836d52dcc4864b0a0504fbde09fa15d4d12c5acc8f8a2a11c1546715014a2d",
+    "plans/ridge_cardinal_risk_scaled/2024/data.parquet": "4f7e6c12e32e4f2a51d457f3e8ea359c912386f1e68971228ef3c11bb30d72db"
+  }
+}
