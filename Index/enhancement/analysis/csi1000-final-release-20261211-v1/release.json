@@ -1,0 +1,13 @@
+{
+  "core_result_commit": "482a52d339fec78e31ace64f1b62a8341f273b83",
+  "frozen_source_commit": "003bfd29331ac6e1222abd4a32c66a8872d6071e",
+  "attempt_registration_commit": "c1a3ef61061870467c1c3e624565fd3928870f78",
+  "actual_git_blobs_verified": 1718,
+  "root_readme_git_blob_verified": true,
+  "research_conclusion_sealed": true,
+  "strategy_target_validated": false,
+  "formal_trading_admission": false,
+  "economic_attempts": 1,
+  "verification_sha256": "766f6b20825513c61188e4cf3289c73f6a0b8434381361048e98ce3eda3d27bf",
+  "scope": "Public release receipt added after verification; core financial artifacts remain identical to core_result_commit. Receipt files do not hash themselves."
+}
