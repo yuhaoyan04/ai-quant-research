@@ -1,0 +1,14 @@
+{
+  "display_only": true,
+  "source_manifest_sha256": "e06b7df1231e73bb0fdbc6dc1cc91f5f8fad380547f927eee00aef39e784b19c",
+  "source_code_sha256": "7730724a98cbe592aa2d905d1c32caeb83101b9c6437908d6278d6e5ff9156b2",
+  "source_raw_coverage_sha256": "9026e231609e355810da114b0683a5374f1a269259cb2d4595fcabe08260259c",
+  "financial_or_X_values_changed": false,
+  "labels_read": false,
+  "strategy_outcomes_computed": false,
+  "files_sha256": {
+    "family_coverage.png": "3dea6b31a98fdee9179bd7c26fd3935892fef9d675cf36092187cf77c887fac8",
+    "CAPTIONS.md": "26673de8010047927dc815de84478c05cff96b492dc029f5d1022ce6c807fdf2",
+    "family_correlation.png": "11df9c1ead6734044e671b0c81fea1b995d0da385209fd55c041bf410bd4abb9"
+  }
+}

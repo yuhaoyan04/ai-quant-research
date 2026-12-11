@@ -1,0 +1,23 @@
+{
+  "registry_sha256": "aa4ace494a868844e66aeec23c29b3ccf1ae18174446c1fe433ec769a1e3b1d0",
+  "before_new_candidate_economic_outcomes": true,
+  "extra_signals": [
+    "N7",
+    "N8"
+  ],
+  "new_model_fits": 0,
+  "source_sha256": "e8faf984aded58191877c97f7298b0317e30f868dad23b174400017556a0629f",
+  "tests_sha256": "0cf818bd4182622dfb922679525d01c9287d8ba995ab1c6663813835c892c7cc",
+  "synthetic_tests_passed": 3,
+  "reason": "Native return-unit predictions can still be overconfident. Original N6 convex combination forces signal mass1. Add the zero-prediction vertex to permit abstention and a single-HGB shrinkage control; no hyperparameter grid or observed new strategy performance.",
+  "definition": {
+    "N7": "Mature forward-OOF weighted least squares over aH+bR, a,b>=0,a+b<=1; no intercept; closed-form interior/all boundary candidates",
+    "N8": "Same mature OOF HGB-only slope clipped0..1, no intercept"
+  },
+  "target": "Same clipped/date-centered price-style residual open5d; not certified real economic or net return",
+  "clock": "Identical pre-fit-date4year forward OOF subset as N6, strict label_known<Jan1; no current-year outcomes.",
+  "statistical_family": "Preserve original16 contrasts; additionally report combined20=ten new accounts each vs frozen mean20 and matched passive. IR and net families separate, each block20/60,2000drawsseed852. Combined20 governs new-batch improvement claims.",
+  "original_registry_changed": false,
+  "original_n0_n6_training_unchanged": true,
+  "new_2025_2026_access": false
+}

@@ -1,0 +1,19 @@
+{
+  "source_pins": {
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/analysis/csi1000-research-v2-features-20261211-v1/manifest.json": "ec4a175442f57aebb65f2e41acca50156c1d10ca57842e4694e8934caeb18224",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/csi1000-final-quote-models-20261210-v1/scores.parquet": "1e584a374df81a10683f99247fa0d8fdc4652ae5dcf56552dc928ede768954ad",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/csi1000-adjusted-baseline-20261210-v7/weekly_benchmark.parquet": "76f19ec7d0cc099e0ac05b50afa923913e328c0dfdaeaa30e24a5d8260de4f6a",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/causal-adjusted-quotes-20261210-v1/year=2015/data.parquet": "40554d6afcadce213b7bb646dd0ac2df1c4082017f1641a7b20036ee0e6b6164",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/causal-adjusted-quotes-20261210-v1/year=2016/data.parquet": "64cdc780c59c40c06e747abb33eabba982c8428c5b854d3575d829d907c6e56d",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/causal-adjusted-quotes-20261210-v1/year=2017/data.parquet": "79fd29fbd1ad5365c82fa907bb920ca1c6dc0aa665af1becf363cd01e6ff3758",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/causal-adjusted-quotes-20261210-v1/year=2018/data.parquet": "de37e85a32aa3067ed29f7dded4c637bbb3132a73c844539fc37df43cdb8ab9c",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/causal-adjusted-quotes-20261210-v1/year=2019/data.parquet": "3096453c1ee354c3bbfc6338ce3a14ecce043d612ebc9a7f82278b6495116f43",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/causal-adjusted-quotes-20261210-v1/year=2020/data.parquet": "986236c6198ea30f2fcc630a7b80b15d15bdb48510fd1f981c63b1e11462b27b",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/causal-adjusted-quotes-20261210-v1/year=2021/data.parquet": "fd46341757abaaa6a448359fce8b30acfdd544d5afd9b64442d0e706dc33171d",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/causal-adjusted-quotes-20261210-v1/year=2022/data.parquet": "939c9f58e410e2c500bd061b82cddd26c827632a6b157ce7540ff9b8fec5ad20",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/causal-adjusted-quotes-20261210-v1/year=2023/data.parquet": "8c43639355440132676d77fd813482d5008965c04583ad168c2250b3d1b02974",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/causal-adjusted-quotes-20261210-v1/year=2024/data.parquet": "e4ba1b9891fabcf78c679463cc26ee54613a6d191bbb9060544a891c9540540f"
+  },
+  "registry_sha256": "aa4ace494a868844e66aeec23c29b3ccf1ae18174446c1fe433ec769a1e3b1d0",
+  "economic_runs": 0
+}

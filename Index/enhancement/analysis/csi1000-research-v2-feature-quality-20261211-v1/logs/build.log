@@ -1,0 +1,36 @@
+{
+  "eligible_rows": 612943,
+  "rows_by_year": {
+    "2016": {
+      "rows": 144146,
+      "eligible": 132397,
+      "ineligible": 11749
+    },
+    "2017": {
+      "rows": 166462,
+      "eligible": 142783,
+      "ineligible": 23679
+    },
+    "2018": {
+      "rows": 179710,
+      "eligible": 161362,
+      "ineligible": 18348
+    },
+    "2019": {
+      "rows": 189656,
+      "eligible": 176401,
+      "ineligible": 13255
+    }
+  },
+  "features": 73,
+  "all_zero_columns": [],
+  "constant_columns": [],
+  "correlation_candidate_pairs": 0,
+  "numerically_verified_affine_pairs": 0,
+  "bitwise_normalized_pairs": 0,
+  "x_eligible_only": true,
+  "labels_read": false,
+  "strategy_outcomes_computed": false,
+  "reserved_partitions_opened": 0,
+  "interpretation": "No feature removed or selected. Missing-neutral0 can induce correlation. Numerical affine relation on this sample is not a universal economic/formula identity."
+}

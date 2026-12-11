@@ -1,0 +1,12 @@
+{
+  "registry_sha256": "aa4ace494a868844e66aeec23c29b3ccf1ae18174446c1fe433ec769a1e3b1d0",
+  "addendum_sha256": "9b3e294055a11b5e273a4e1dbec31af331d48cb91a46dafa274abd7a435e81e6",
+  "source_sha256": "e8faf984aded58191877c97f7298b0317e30f868dad23b174400017556a0629f",
+  "target": "Same price-style residual of clipped/date-centered open5d",
+  "n7": "min MSE(a*H+b*R-e),a>=0,b>=0,a+b<=1; fixed zero-alpha vertex",
+  "n8": "H-only least-squares slope clipped[0,1]; same mature OOF and target",
+  "clock": "Prior4years of genuinely forward annual OOF, label_known<Jan1, same eligible price contexts; no current-year outcomes",
+  "refits": 0,
+  "forecast_profit_search": false,
+  "post2024_access": false
+}

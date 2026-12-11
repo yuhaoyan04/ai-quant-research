@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "registry_sha256": "aa4ace494a868844e66aeec23c29b3ccf1ae18174446c1fe433ec769a1e3b1d0",
+  "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "candidates": [
+    "N0",
+    "N1",
+    "N2",
+    "N3",
+    "N4",
+    "N5",
+    "N6"
+  ],
+  "hgb_fits": 22,
+  "ridge_fits": 7,
+  "n1_refitted": false,
+  "production_math_arm": false,
+  "reserved_data_accessed": false,
+  "economic_runs": 0
+}

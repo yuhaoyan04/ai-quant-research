@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "source_manifest_sha256": "ec4a175442f57aebb65f2e41acca50156c1d10ca57842e4694e8934caeb18224",
+  "source_code_sha256": "44978c2be445e448445a93c024bced0365ce64c0e684798bf79293f638b34d93",
+  "strategy_outcomes_computed": false,
+  "labels_read": false,
+  "files_sha256": {
+    "summary.json": "2c29308ae018e4ef35f94948762706406466b16daad187225d305a7b36e910b6",
+    "affine_candidates.csv": "ceec6609c6311a17c778ad98c7ee3a7fb5538b52bfd1f648f57b00e1bc2f2d55",
+    "family_coverage.png": "97819070c6f1d770a028149c658206b0d8b3140dd814f186e3bab6ba744c2238",
+    "raw_coverage.csv": "9026e231609e355810da114b0683a5374f1a269259cb2d4595fcabe08260259c",
+    "attempt.json": "40453fb793713a969062efae2f629f2a17a8b5e540d462d954b4ee794cbd41c1",
+    "correlation_pooled.csv": "b7af5f8ddb14177055c26fee4ceab5da75528b02a3b481263e1ef40f8697396e",
+    "normalized_relation_proof.csv": "021d9bec0629a909c41cc0ba0d607ab68f289bbd7a327f90e5bf016691ee00b3",
+    "family_correlation.png": "11df9c1ead6734044e671b0c81fea1b995d0da385209fd55c041bf410bd4abb9",
+    "protocol.json": "6e2c928b764b99bb5a9036e35fe1327c24c098cb1188a4363d5e398e314b43b3",
+    "family_correlations.csv": "d6f1ee4925cd3992c0a062d6245f202eb2aae20700cfff263cf812793d2f5cc8",
+    "feature_statistics.csv": "b839d8899bd9ff16ed90edf0b16b50c5999b2ccd186f8d55763a27655ac41ee8",
+    "correlations_by_year.csv": "0043130be3b2ac94aebc6ca8267b8dfac5c7350470541297b03c43eb0276485a"
+  }
+}
