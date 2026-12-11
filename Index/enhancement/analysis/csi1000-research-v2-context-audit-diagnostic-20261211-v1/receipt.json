@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "year": 2022,
+  "wrong_finite_mask_segment_rows": 2,
+  "affected_Xeligible_rows": 0,
+  "corrected_sigma_max_abs_difference": 0.0,
+  "producer_model_or_registry_changed": false,
+  "audit_v1_source_sha256": "37b0f0758bb3ef8c48deae3216bf3521f743df52e8b72c7994d9fcc475c7de9e",
+  "old_audit_failure_sha256": "d233b0539fb2597b58ea855b280ca509c82a467eaa5e8c0885d5a4294b9e2c64"
+}

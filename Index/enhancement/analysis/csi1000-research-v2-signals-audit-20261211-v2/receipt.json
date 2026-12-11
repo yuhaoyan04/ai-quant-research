@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "source_sha256": "a3ea08f05540c32341fc9dcc46d62f50ec8701f01674ee78d711a66ea28766bd",
+  "study_manifest_sha256": "08ef42e3c3d61f383c1c137c2652632a12109559d4d7d697bd17ca9a2e4e9db3",
+  "audit_correction": "Segment identity uses declared availability, without requiring that anchor-day return be finite; return/market use timely finite observations. No producer/model/registry/tolerance change.",
+  "previous_audit_source_sha256": "37b0f0758bb3ef8c48deae3216bf3521f743df52e8b72c7994d9fcc475c7de9e",
+  "previous_audit_failure_sha256": "d233b0539fb2597b58ea855b280ca509c82a467eaa5e8c0885d5a4294b9e2c64",
+  "context_diagnostic_sha256": "1cb6eeaf7b5198e17c251b0d6913595d6753a57dd83c92a5611849b799d9b4e3",
+  "registry_sha256": "aa4ace494a868844e66aeec23c29b3ccf1ae18174446c1fe433ec769a1e3b1d0",
+  "annual_models": 29,
+  "hgb_models": 22,
+  "ridge_models": 7,
+  "n1_rows_exact": 257000,
+  "contexts": 1897466,
+  "economic_backtests": 0,
+  "IC_or_return_selection": false,
+  "method": "Independent full-source market sum/count, covariance moment identity, SVD date projections, Ridge normal equations, saved-model forward prediction, prior-year OOF simplex; no HGB retraining",
+  "limitation": "HGB fixed parameters/baseline and forward predictions audited; its greedy tree fitting algorithm is not independently rerun. Development is previously exposed research, not a new untouched holdout."
+}

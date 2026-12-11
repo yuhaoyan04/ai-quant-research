@@ -1,0 +1,46 @@
+{
+  "development_only": true,
+  "outcome_access_before_prepare": false,
+  "first": "2020-01-02",
+  "last": "2024-12-31",
+  "quote_years": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "accounts": [
+    "passive_weekly",
+    "hgb_mean_fast20",
+    "old_mean_horizon5",
+    "N0",
+    "N1",
+    "N2",
+    "N3",
+    "N4",
+    "N5",
+    "N6",
+    "N7",
+    "N8"
+  ],
+  "expected_days": 1212,
+  "expected_decisions": 257,
+  "registry_sha256": "aa4ace494a868844e66aeec23c29b3ccf1ae18174446c1fe433ec769a1e3b1d0",
+  "addendum_sha256": "9b3e294055a11b5e273a4e1dbec31af331d48cb91a46dafa274abd7a435e81e6",
+  "source_pins": {
+    "enhancement/scripts/audit_research_v2_portfolios.py": "7d83ffded71f86e2cfd23c65e939d993c5893a661e9f5a4c480c28295873c0e8",
+    "enhancement/scripts/audit_final_reserved.py": "e38772292ab3fbb494f34f964a4d82ef09e9daf6303524b5d37f427211dad55b",
+    "enhancement/tests/test_audit_research_v2_portfolios.py": "2e78ca1b7326b8074aac5b520d743cb5d57775f9a64f3b7f2414d40171212ed7"
+  },
+  "independence": "No production target/optimizer/account step/execute_funded calls. Independent dated market and full ledger reconstruction; only prior independent fee/fill/risk arithmetic reused.",
+  "tolerances": {
+    "cny": 0.0001,
+    "weight": 2e-06,
+    "equation_absolute": 1e-12,
+    "certificate_economic_gap_nav": 1e-08,
+    "certificate_direct_objective_nav": 1e-08
+  },
+  "interpretation": "Audits frozen valuation/execution proxy, not true missing-leg returns, live auction fills, industry vintage PIT or economic delisting recoveries."
+}

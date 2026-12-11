@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "independence": "Training-date projection, independent date-balanced Gram/KKT support inequalities and direct current alpha reconstruction; no producer fit function called",
+  "study_manifest_sha256": "0c2d2ce8ca654817b08ab6460b960a0dae1e9ce809cc3f4bfc3b6fdea4caf2a9",
+  "source_sha256": "6140bac3498a08a37f2e1a0c959d3e2750f5c36113c84ae3c78f140d2910353d",
+  "years": 5,
+  "alpha_rows": 257000,
+  "post2024_access": false,
+  "files_sha256": {
+    "checks.csv": "530a4af594399a9aa1c62a2b98fff58734979a09853f417bd1407d66d4103320"
+  }
+}

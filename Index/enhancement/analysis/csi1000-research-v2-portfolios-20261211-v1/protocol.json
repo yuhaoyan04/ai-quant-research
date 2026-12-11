@@ -1,0 +1,25 @@
+{
+  "arms": [
+    "passive_weekly",
+    "hgb_mean_fast20",
+    "old_mean_horizon5",
+    "N0",
+    "N1",
+    "N2",
+    "N3",
+    "N4",
+    "N5",
+    "N6",
+    "N7",
+    "N8"
+  ],
+  "registry_sha256": "aa4ace494a868844e66aeec23c29b3ccf1ae18174446c1fe433ec769a1e3b1d0",
+  "addendum_sha256": "9b3e294055a11b5e273a4e1dbec31af331d48cb91a46dafa274abd7a435e81e6",
+  "first": "2020-01-02",
+  "last": "2024-12-31",
+  "capital_cny": 1000000000.0,
+  "workers": 4,
+  "signed_alpha_source": "Old C1 retains heuristic units. Native forecasts target clipped/date-centered or residual five-session decimal returns.",
+  "risk": "Common frozen mean20 k on each date, one-time cost, five-session soft covariance for new arms and original annual hard TE budget.",
+  "post2024_access": false
+}

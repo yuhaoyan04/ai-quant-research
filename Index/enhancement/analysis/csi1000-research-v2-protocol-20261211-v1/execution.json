@@ -1,0 +1,43 @@
+{
+  "authorized": true,
+  "economic_attempts": 1,
+  "workers": 4,
+  "arms": [
+    "passive_weekly",
+    "hgb_mean_fast20",
+    "old_mean_horizon5",
+    "N0",
+    "N1",
+    "N2",
+    "N3",
+    "N4",
+    "N5",
+    "N6",
+    "N7",
+    "N8"
+  ],
+  "registry_sha256": "aa4ace494a868844e66aeec23c29b3ccf1ae18174446c1fe433ec769a1e3b1d0",
+  "addendum_sha256": "9b3e294055a11b5e273a4e1dbec31af331d48cb91a46dafa274abd7a435e81e6",
+  "source_pins": {
+    "study_development_v2_portfolios.py": "142289a499e8c089020ae83b0b0e06f9d6025a453b46a74531f4e339e3496e17",
+    "development_v2_execution.py": "ea4190000c62e45b3e2e285ef5b007ef3b577ebae6f73d266375c9fd2173090f"
+  },
+  "manifest_pins": {
+    "signals": "08ef42e3c3d61f383c1c137c2652632a12109559d4d7d697bd17ca9a2e4e9db3",
+    "calibration": "0c2d2ce8ca654817b08ab6460b960a0dae1e9ce809cc3f4bfc3b6fdea4caf2a9",
+    "signal_audit": "bd6bd383209613f4ee9b250c7166e866113d21bd06d158c6dcd972255cf72cc1"
+  },
+  "signal_audit_package": "csi1000-research-v2-signals-audit-20261211-v2",
+  "calibration_independent_audit": {
+    "path": "enhancement/analysis/csi1000-research-v2-calibration-audit-20261211-v1/manifest.json",
+    "sha256": "32e41637c60316393e08934df5320f10f2ee5342ffd4709ee131c86b3f0382f0"
+  },
+  "statistics_source_sha256": "548a1876a7583c8073dd23b992de760d4719b401e1dd5d8358cdee4cd4ae28c6",
+  "financial_audit_source_sha256": "7d83ffded71f86e2cfd23c65e939d993c5893a661e9f5a4c480c28295873c0e8",
+  "new_candidates_economic_runs_before_registration": 0,
+  "development_only": true,
+  "post2024_access": false,
+  "old_reserved_period_remains_exposed_not_selection_input": true,
+  "combined_comparisons_per_block": 20,
+  "original_comparisons_preserved": 16
+}

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/audit_research_v2_signals.py", line 214, in <module>
+    with threadpool_limits(limits=2):run()
+                                     ^^^^^
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/audit_research_v2_signals.py", line 126, in run
+    contexts.append(context_audit(f,c,year))
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/audit_research_v2_signals.py", line 81, in context_audit
+    near(c.lag_volatility_60d,std,'independent sigma60',1e-12);near(c.beta_raw_60d,br,'independent full-market beta60',1e-9)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/audit_research_v2_signals.py", line 36, in near
+    if not np.allclose(a,b,atol=tol,rtol=1e-10,equal_nan=True):raise AssertionError(where)
+                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: independent sigma60
