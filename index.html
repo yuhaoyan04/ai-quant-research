@@ -44,6 +44,22 @@
       </div>
       <div id="panel-enhancement" role="tabpanel" aria-labelledby="tab-enhancement" hidden>
         <div class="section-head">
+          <div><h2>固定选股信号 · 成熟历史风险校准</h2><p>四个原信号各自用更早成熟的20日参考簿校准方差尺度。仅调整协方差水平，相关结构、股票池、alpha、费用和预算不变。</p></div>
+          <label>开发样本 <select id="risk-window"><option value="development">全部2020–2024</option><option value="common_2021_2024">2021–2024同窗</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option></select></label>
+        </div>
+        <div id="risk-results"></div>
+        <p class="note">表 V1｜10亿元，净值含历史费用、价差、冲击和受限成交；五组全部展示。最高开发IR为1.645，未达到2。全期TE下降不代表所有滚动窗口满足0.8%参考水平。</p>
+        <label>增量对照 <select id="risk-reference"><option value="parent">各自未校准父账户</option><option value="old">统一旧三因子基线</option></select></label>
+        <div id="risk-increments"></div>
+        <p class="note">表 V2｜8个对比×2个窗口，16项IR检验统一Holm校正；95%区间未调整。累计27个同版主动候选跨两窗另做54项比较，不能代替独立测试。</p>
+        <div id="risk-forward"></div>
+        <p class="note">表 V3｜固定参考簿的因果时钟前向诊断。方差总和比以1为目标，QLIKE越低越好；原／校准配对窗口相同。每组4个末端窗右删失；缺报价旧仓只按已批准估值延续，未知经济收益没有得到验证。</p>
+        <label>完整开发期滚动风险 <select id="risk-trailing"><option value="252">252个交易日</option><option value="20">20个交易日</option></select></label>
+        <div id="risk-rolling"></div>
+        <p class="note">表 V4｜固定展示完整2020–2024，不随上方年度选择缩短。滑窗彼此重叠，超线数不是独立失败概率；预测预算检查和实际波动是两种证据。</p>
+        <figure class="research-figure"><a href="shape_risk_comparison.png" target="_blank" rel="noopener"><img src="shape_risk_comparison.png" alt="四个固定信号在风险尺度校准前后的完整扣费相对净值" loading="lazy"></a><figcaption>图 V1｜灰线为各自原信号账户，蓝线为专属成熟风险尺度校准账户；完整五年相对同执行被动净值，图不随年度表格截短。点击查看原图。</figcaption></figure>
+        <a href="https://github.com/yuhaoyan04/ai-quant-research/blob/main/Index/SHAPE_RISK_RESEARCH.md">公式、估值代理、统计与完整账户审计 ↗</a>
+        <div class="section-head">
           <div><h2>从排名到持仓 · 分数幅度与尾部</h2><p>固定原模型、风险和成本，保留原预测幅度或用三次方强调两端。所有分数与旧分数的截面标准差一致。</p></div>
           <label>开发样本 <select id="shape-window"><option value="development">全部2020–2024</option><option value="common_2021_2024">2021–2024同窗</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option></select></label>
         </div>

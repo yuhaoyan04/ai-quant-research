@@ -52,11 +52,40 @@ function render(data) {
   const supervised=data.full_history.supervised;
   const shapes=data.full_history.alpha_shapes;
   const shapeNames={raw_old_guarded:"旧基线",ridge_cardinal:"Ridge保幅度",hgb_cardinal:"提升树保幅度",old_cubic:"旧分数立方",hgb_blend_cubic:"提升树融合立方"};
-  const shapeBest=shapes.metrics.filter(r=>r.window==="development"&&Object.hasOwn(shapeNames,r.strategy))
+  const riskStudy=data.full_history.shape_risk;
+  const riskNames={raw_old_guarded:"旧基线",ridge_cardinal_risk_scaled:"Ridge幅度＋校准",hgb_cardinal_risk_scaled:"提升树幅度＋校准",old_cubic_risk_scaled:"旧立方＋校准",hgb_blend_cubic_risk_scaled:"融合立方＋校准"};
+  const riskSources={ridge_cardinal:"Ridge幅度",hgb_cardinal:"提升树幅度",old_cubic:"旧立方",hgb_blend_cubic:"融合立方"};
+  const riskBest=riskStudy.metrics.filter(r=>r.window==="development"&&Object.hasOwn(riskNames,r.strategy))
     .sort((a,b)=>Number(b.active_sharpe)-Number(a.active_sharpe))[0];
   node("headline").innerHTML = block("中证1000 · 长期年化跟踪误差", pct(baseline.annual_tracking_error), "含两处日期规则推断 · 2014-10-31 至 2026-11-25") +
-    block("形状变换最高开发 Sharpe", Number(shapeBest.active_sharpe).toFixed(3), "2020–2024点估计 · Sharpe增量验收尚未通过") +
+    block("风险校准最高开发 Sharpe", Number(riskBest.active_sharpe).toFixed(3), "2020–2024点估计 · 增量校正仍未通过") +
     block("最终策略测试", "继续封存", "2025–2026 · 开发结果不自动晋升策略",true);
+
+  function showRiskStudy() {
+    const selected=node("risk-window").value,reference=node("risk-reference").value;
+    const metrics=riskStudy.metrics.filter(r=>r.window===selected);
+    node("risk-results").innerHTML=table(["固定信号＋风险校准","年化净超额","主动Sharpe","实际TE","年化费用"],
+      Object.entries(riskNames).map(([id,label])=>{const r=metrics.find(x=>x.strategy===id);return row(label,[pct(Number(r.geometric_net_excess)),Number(r.active_sharpe).toFixed(3),pct(Number(r.tracking_error)),pct(Number(r.annual_cost_fraction))]);}));
+    const pairs=riskStudy.paired.filter(r=>r.window===selected&&(reference==="parent"?r.is_parent_contrast==="True":r.is_old_baseline_contrast==="True"));
+    node("risk-increments").innerHTML=pairs.length?table([reference==="parent"?"相对同信号未校准账户":"相对旧三因子基线","Sharpe差","95%未调整区间","Holm16 p"],
+      pairs.map(r=>row(riskNames[r.strategy],[Number(r.active_ir_difference).toFixed(3),Number(r.active_ir_difference_ci_low).toFixed(3)+" ～ "+Number(r.active_ir_difference_ci_high).toFixed(3),Number(r.holm_p_16_ir_contrasts).toFixed(3)]))):"<p class='note'>年度只作稳定性诊断；配对检验按两个预定窗口计算。</p>";
+    const period=selected==="development"?"2020-2024":selected==="common_2021_2024"?"2021-2024":selected;
+    node("risk-forward").innerHTML=table(["固定参考信号","可用窗口","方差总和比：原→校准","QLIKE：原→校准"],Object.entries(riskSources).map(([id,label])=>{
+      const a=riskStudy.forward.find(r=>r.source_arm===id&&r.period===period&&r.model==="raw");
+      const b=riskStudy.forward.find(r=>r.source_arm===id&&r.period===period&&r.model==="scaled");
+      return row(label,[b.paired_available_windows,Number(a.sumratio).toFixed(3)+" → "+Number(b.sumratio).toFixed(3),Number(a.mean_normalized_qlike).toFixed(3)+" → "+Number(b.mean_normalized_qlike).toFixed(3)]);
+    }));
+  }
+  function showRiskRolling() {
+    const sessions=Number(node("risk-trailing").value),rows=riskStudy.rolling.filter(r=>Number(r.sessions)===sessions);
+    node("risk-rolling").innerHTML=table(["信号","最高实际TE：原→校准","超0.8%窗口：原→校准／总数"],Object.entries(riskSources).map(([id,label])=>{
+      const a=rows.find(r=>r.strategy===id),b=rows.find(r=>r.strategy===id+"_risk_scaled");
+      return row(label,[pct(Number(a.maximum_realized_te))+" → "+pct(Number(b.maximum_realized_te)),a.above_008+" → "+b.above_008+" / "+b.complete_windows]);
+    }));
+  }
+  node("risk-window").addEventListener("change",showRiskStudy);
+  node("risk-reference").addEventListener("change",showRiskStudy);
+  node("risk-trailing").addEventListener("change",showRiskRolling);showRiskStudy();showRiskRolling();
 
   function showAlphaShapes() {
     const selected=node("shape-window").value,reference=node("shape-reference").value;
