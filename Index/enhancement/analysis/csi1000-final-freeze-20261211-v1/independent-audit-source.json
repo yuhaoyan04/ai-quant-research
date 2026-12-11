@@ -1,0 +1,9 @@
+{
+  "source_sha256": {
+    "enhancement/scripts/audit_final_reserved.py": "e38772292ab3fbb494f34f964a4d82ef09e9daf6303524b5d37f427211dad55b",
+    "enhancement/tests/test_audit_final_reserved.py": "548e3a6bcd37cce99072a2a8640b6b7d2fb4cda8fb445242f4e88f5445da7917"
+  },
+  "synthetic_tests_passed": 4,
+  "phase": "Registered while sole replay runs, before economic outcomes revealed",
+  "financial_policy_changed": false
+}
