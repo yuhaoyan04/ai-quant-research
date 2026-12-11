@@ -43,9 +43,32 @@
         </figure>
       </div>
       <div id="panel-enhancement" role="tabpanel" aria-labelledby="tab-enhancement" hidden>
+        <section aria-labelledby="coherent-title">
+          <div class="section-head">
+            <div><h2 id="coherent-title">本轮：共同风险对照与整向量共识</h2><p>先固定alpha只换共同κ，再固定Σ比较单源、均值和整向量惩罚。四个common方法控制、两个coherent挑战全部保留，不将最高控制点自动晋升。</p></div>
+            <label>开发样本 <select id="coherent-window"><option value="development">全部2020–2024</option><option value="common_2021_2024">2021–2024同窗</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option></select></label>
+          </div>
+          <p id="coherent-status" class="note">本轮六新均未超过上轮mean20完整开发IR2.167；最高新点2.043属于共同风险方法控制。所有配对Holm36均未通过，保留旧候选，2025–2026测试继续封存。</p>
+          <div id="coherent-results"></div>
+          <p class="note">主动IR相对同执行被动，不能当成账户总收益Sharpe。mean没有重新匹配SD，方向和幅度都可能改变；同源HGB不是两个独立模型。整向量惩罚|δ·a|对应两个完整alpha向量的最坏情景；box为Σ|δᵢaᵢ|，二者不是统计置信区间。惩罚只进入目标函数，不额外从NAV扣费，也不动态挑历史赢家。</p>
+          <label>配对问题 <select id="coherent-effect"><option value="risk_only">同alpha：原κ → 共同κ</option><option value="mean_alpha">同Σ：两个单源 → mean</option><option value="coherent_penalty">仅加整向量惩罚：mean → coherent</option><option value="uncertainty_set">仅集合几何：box → coherent</option><option value="coherent_source">同Σ：两个单源 → coherent</option><option value="old_baseline">coherent 对旧三因子</option><option value="all">全部18个预设效应</option></select></label>
+          <label>重采样块长 <select id="coherent-block"><option value="20">20个交易日（主要）</option><option value="60">60个交易日（敏感性）</option></select></label>
+          <div id="coherent-increments"></div>
+          <p class="note">净增量=expm1(252×平均[log(1+r新)−log(1+r对照)])，是净值比几何年化，不是各自对被动年化超额相减。两窗、两块全部72行调整后IR和净增量均无p&lt;0.05；部分未调整CI为正不能当作确认。年度只作描述。</p>
+          <label>完整开发期实际TE <select id="coherent-trailing"><option value="252">252个交易日</option><option value="20">20个交易日</option></select></label>
+          <div id="coherent-rolling"></div>
+          <p class="note">融合立方common20/60长252日仍有49/52窗超过0.8%；coherent20/60长窗均0/961，但短20日有105/133窗超线。2024-10-08新增成交后预测TE：融合立方common20为0.800337%、coherent20为0.819812%，计划约0.64%；方向限制651.616/633.937万元，现金0.502383%/0.495283%。前者超过计划现金0.5%，原outer未单列现金线；旧box20的0.842551%异常原样保留。证书不等于全部成交后风险通过。</p>
+          <div id="coherent-cumulative"></div>
+          <p class="note">累计41主动方案×两窗82项，包含四个方法控制。全期14个通过（六新均在内）；共同窗仅共同风险保幅度20通过。此为对被动检验，不证明新候选胜父，也不提升策略。后来披露篮子、缺源估值carry、未知退出权益与篮外旧仓限制仍在。</p>
+          <div id="coherent-figures" hidden>
+            <figure class="research-figure"><a href="coherent_attribution.png" target="_blank" rel="noopener"><img src="coherent_attribution.png" alt="两种信号与半衰期下原alpha原风险到共同风险再到均值的四面板归因路径" loading="lazy"></a><figcaption>四面板固定完整2020–2024：A为保幅度、B为融合立方，分别HL20/60。原alpha/ownκ→原alpha/commonκ只改风险倍率；再到meanalpha/commonκ同时改分数方向与幅度。纵轴为相对同执行被动净值比减1的百分比，不能按IR非线性点差分摊普适因果百分比。</figcaption></figure>
+            <figure class="research-figure"><a href="coherent_wealth.png" target="_blank" rel="noopener"><img src="coherent_wealth.png" alt="两种半衰期下冻结mean和box及新增coherent扣费相对净值" loading="lazy"></a><figcaption>完整2020–2024，左HL20、右HL60，各面板保留mean/box/coherent三条路径。纵轴为相对同执行被动净值比减1的百分比，不是主动IR；图不随年度表格截短，旧最高值与负结果保留。</figcaption></figure>
+            <figure class="research-figure"><a href="coherent_risk.png" target="_blank" rel="noopener"><img src="coherent_risk.png" alt="冻结mean和box及新增coherent的滚动252日实际主动TE" loading="lazy"></a><figcaption>完整2020–2024滚动252交易日实际净主动TE，左HL20、右HL60。红虚线0.8%是研究参考，短20日及成交后预测超线另列；共同协方差不改变相关结构，也不是未来风险保证。</figcaption></figure>
+          </div>
+        </section>
         <section aria-labelledby="consensus-title">
           <div class="section-head">
-            <div><h2 id="consensus-title">固定两源共识：平均还是惩罚逐股分歧？</h2><p>两种同源提升树打分固定50/50平均；box版本对正负主动仓都惩罚分歧。同半衰期使用相同的较高风险倍率，不搜索比例或惩罚系数。</p></div>
+            <div><h2 id="consensus-title">上轮：固定两源共识：平均还是惩罚逐股分歧？</h2><p>两种同源提升树打分固定50/50平均；box版本对正负主动仓都惩罚分歧。同半衰期使用相同的较高风险倍率，不搜索比例或惩罚系数。</p></div>
             <label>开发样本 <select id="consensus-window"><option value="development">全部2020–2024</option><option value="common_2021_2024">2021–2024同窗</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option></select></label>
           </div>
           <p id="consensus-status" class="note">完整2020–2024等权mean20主动IR为2.167，是开发点估计而非稳定胜父；box负结果和一次成交后预测超线均保留。相关约0.69不证明独立，分歧宽度不是置信区间，2025–2026最终测试继续封存。</p>
