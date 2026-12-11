@@ -1,0 +1,19 @@
+{
+  "arms": [
+    "passive_weekly",
+    "hgb_mean_fast20",
+    "N9",
+    "N10",
+    "N11"
+  ],
+  "workers": 3,
+  "first": "2020-01-02",
+  "last": "2024-12-31",
+  "capital_cny": 1000000000,
+  "original_inputs_sha256": "7b486fa0d6f7b29deb5b95ef43b5660efa53699a0b0c10d193893d3862e6fadc",
+  "source_parent_sha256": "142289a499e8c089020ae83b0b0e06f9d6025a453b46a74531f4e339e3496e17",
+  "post2024_access": false,
+  "reference": "Both archived d270 controls replayed independently from cash.",
+  "mechanism": "Same five-session objective, single trading cost, original hard annual TE, inherited common historical mean20 multiplier.",
+  "isolation": "Separate output, authorization, economic attempt, positions, and process from the original twelve accounts."
+}

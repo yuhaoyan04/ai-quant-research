@@ -1,0 +1,42 @@
+{
+  "addendum_sha256": "81c71152e2322a26fe9b97c8cb121ae5d9ac8a5c7305bcef3959ed4c59ae9c1e",
+  "addendum": {
+    "registry_sha256": "aa4ace494a868844e66aeec23c29b3ccf1ae18174446c1fe433ec769a1e3b1d0",
+    "before_new_candidate_economic_outcomes_viewed": true,
+    "prior_primary_run_in_progress": true,
+    "primary_run_unchanged": true,
+    "motivation": "The earlier frozen mean signal explicitly includes momentum/reversal/lowvol; the new generic models omit that fixed prior. Test a calibrated analytic prior and a matched OOFPredictions+prior model without selecting a formula from new returns.",
+    "signal_package": "csi1000-research-v2-prior-signals-20261211-v1",
+    "signals": [
+      "N9",
+      "N10",
+      "N11"
+    ],
+    "formula": "P=(x04+x01\u2212x07)/3, fixed full-market causal rank momentum/reversal/lowvol, no window/exponent/sign search.",
+    "N9": "Prior4year mature clipped/date-centered open5d rawtarget and causalX/context; equaldate weights; c=max(0,sum(w*P*y)/sum(w*P^2)),alpha=cP. No fit intercept.",
+    "N11": "Same strictly prior4year annual forwardOOF rich HGB/Ridge predictions as existing calibration, raw clipped/centered target y; nonnegative weighted least squares of [H,R].",
+    "N10": "Exact same training rows,target,date weights as N11, add fixed P column to NNLS. This matched contrast identifies the added prior, rather than conflating target changes.",
+    "numerical": "Positive training column norms for NNLS numerical scaling, then invert scale; zero norm coefficient0; no manualalpha multiplier/ridge/grid. Check nonnegative KKT and maturity.",
+    "post2024_access": false,
+    "extra_hgb_or_ridge_fits": 0,
+    "alpha_units": "Estimated clipped/date-centered open5d return-decimals; not certified real net return forecasts",
+    "primary_evaluation": "2020\u20132024, same1bn/sharedcausal\u03ba/annualTE/constraints/fees;3new and2archived controls in independent exclusive attempt/outputs. Do not overwrite any initial12-account output.",
+    "inference": "Combined26 contrasts =13new accounts each vs matchedpassive and frozenmean; preserve original20 and16 results. IR/net separate, paired20/60blocks2000drawsseed852. No pristine holdout claim.",
+    "source_design_reason_not_new_return_selection": true,
+    "all_new_economic_results_still_unviewed": true
+  },
+  "source_pins": {
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/build_research_v2_prior.py": "0acd8f051cd0d4024b922f8512353f13a39343db0c8427c84d6234a8ee836107",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/tests/test_research_v2_prior.py": "ae3bc385c27002a4a25edf52f44dded6094e8ea7b6f012793ef72709d36183fe",
+    "Index/enhancement/analysis/csi1000-research-v2-protocol-20261211-v1/prior-addendum.json": "81c71152e2322a26fe9b97c8cb121ae5d9ac8a5c7305bcef3959ed4c59ae9c1e"
+  },
+  "source_parent_manifest_sha256": "08ef42e3c3d61f383c1c137c2652632a12109559d4d7d697bd17ca9a2e4e9db3",
+  "formula": "P=(x04+x01-x07)/3; native rank-X values, no window/sign/exponent selection",
+  "N9": "Prior4year mature raw target, same causal price context; nonnegative single slope; no intercept",
+  "matched_N10_N11": "One shared prior4year strictly forward OOF sample/raw target/date weights; N10 adds P to [HGB,Ridge]",
+  "numerical": "Weighted training-only column L2 normalization and inverse scaling, zero-norm0; scipy.nnls maxiter1000 and KKT1e-8*(1+norm(weightedY)); no regularizer or multiplier",
+  "alpha_units": "Estimated clipped/date-centered five-open simple-return target decimals, not certified actual net expected returns",
+  "fallback": "Ex-ante unavailable X/context/prediction ->0. Unexpected nonfinite eligible input/model output hardfails.",
+  "economic_runs": 0,
+  "reserved_access": false
+}

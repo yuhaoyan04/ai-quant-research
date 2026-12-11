@@ -1,0 +1,38 @@
+{
+  "purpose": "Terminal valuation sensitivity only; not a strategy, selection rule or acceptance criterion",
+  "arms": [
+    "passive_weekly",
+    "hgb_mean_fast20",
+    "old_mean_horizon5",
+    "N0",
+    "N1",
+    "N2",
+    "N3",
+    "N4",
+    "N5",
+    "N6",
+    "N7",
+    "N8"
+  ],
+  "terminal": "2024-12-31",
+  "last_postfill": "2024-12-30",
+  "quote_years_read": [
+    2024
+  ],
+  "reserved_data_accessed": false,
+  "source_pins": {
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/terminal_common_recovery.py": "15b3ba10281526f9bf47eaf182bcc81b1f157f5d85900b8bef0b93672f438d6b",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/tests/test_terminal_common_recovery.py": "ee34a953f98bec0d06b5410443a6bdaf865a984b40a3b390a55a572d73d17fad",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/analysis/csi1000-research-v2-protocol-20261211-v1/registry.json": "aa4ace494a868844e66aeec23c29b3ccf1ae18174446c1fe433ec769a1e3b1d0",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/analysis/csi1000-research-v2-protocol-20261211-v1/calibration-addendum.json": "9b3e294055a11b5e273a4e1dbec31af331d48cb91a46dafa274abd7a435e81e6"
+  },
+  "reconstruction": "Dec30 postfill weight*NAV, Dec30 raw close/open where original execution marking mask is valid, then Dec31(1+reference_proxy_return); missing return preserves original carry mark, never modifies base",
+  "uncertain_or_unexecutable_assets": "Global per-security terminal classification: absent/invalid reference_proxy_return(<=-1 or nonfinite), or not observed_trade, or not executable under date-model execution_eligible+validreference+knownST+positive open/close. Classified once for all accounts. A true observable price can still belong to the execution/information stress set.",
+  "category_overlap": "No-valid-reference/no-observed-trade/execution-ineligible weights overlap and must not be added as unique assets. Union and overlapping weights/counts separately retained.",
+  "known": "Cash plus all marked assets outside the declared unknown set",
+  "common_recovery": "One same-security r_i in[0,1] shared by every account. Pairwise extrema separately optimized; no claim all extrema jointly attainable.",
+  "extrema": "Fmin(q)=knownN-q*knownRef+sum(min(0,uN-q*uRef)); Fmax with max. Fixed100-step bisection and shared vertex witness.",
+  "pairs": "Each nonpassive account versus passive and oldmean; oldmean-self identity retained as consistency control",
+  "annualization": "(terminal_ratio/initial_NAV_ratio)^(252/full_common_return_sessions)-1",
+  "limitation": "No change to orders, fees, raw data, published NAV, gates or timing of earlier cashflows. r_i is a terminal mark haircut, not an estimate of actual delisting recovery or settlement time."
+}

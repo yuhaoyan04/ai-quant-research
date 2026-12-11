@@ -1,0 +1,25 @@
+{
+  "registry_sha256": "aa4ace494a868844e66aeec23c29b3ccf1ae18174446c1fe433ec769a1e3b1d0",
+  "before_new_candidate_economic_outcomes_viewed": true,
+  "prior_primary_run_in_progress": true,
+  "primary_run_unchanged": true,
+  "motivation": "The earlier frozen mean signal explicitly includes momentum/reversal/lowvol; the new generic models omit that fixed prior. Test a calibrated analytic prior and a matched OOFPredictions+prior model without selecting a formula from new returns.",
+  "signal_package": "csi1000-research-v2-prior-signals-20261211-v1",
+  "signals": [
+    "N9",
+    "N10",
+    "N11"
+  ],
+  "formula": "P=(x04+x01−x07)/3, fixed full-market causal rank momentum/reversal/lowvol, no window/exponent/sign search.",
+  "N9": "Prior4year mature clipped/date-centered open5d rawtarget and causalX/context; equaldate weights; c=max(0,sum(w*P*y)/sum(w*P^2)),alpha=cP. No fit intercept.",
+  "N11": "Same strictly prior4year annual forwardOOF rich HGB/Ridge predictions as existing calibration, raw clipped/centered target y; nonnegative weighted least squares of [H,R].",
+  "N10": "Exact same training rows,target,date weights as N11, add fixed P column to NNLS. This matched contrast identifies the added prior, rather than conflating target changes.",
+  "numerical": "Positive training column norms for NNLS numerical scaling, then invert scale; zero norm coefficient0; no manualalpha multiplier/ridge/grid. Check nonnegative KKT and maturity.",
+  "post2024_access": false,
+  "extra_hgb_or_ridge_fits": 0,
+  "alpha_units": "Estimated clipped/date-centered open5d return-decimals; not certified real net return forecasts",
+  "primary_evaluation": "2020–2024, same1bn/sharedcausalκ/annualTE/constraints/fees;3new and2archived controls in independent exclusive attempt/outputs. Do not overwrite any initial12-account output.",
+  "inference": "Combined26 contrasts =13new accounts each vs matchedpassive and frozenmean; preserve original20 and16 results. IR/net separate, paired20/60blocks2000drawsseed852. No pristine holdout claim.",
+  "source_design_reason_not_new_return_selection": true,
+  "all_new_economic_results_still_unviewed": true
+}
