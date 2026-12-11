@@ -1,0 +1,13 @@
+{
+  "rows": 16424251,
+  "test_rows": 2510774,
+  "prefix_parts_byte_exact": 19,
+  "missing_returns_test": 1,
+  "bridge_rows": 11103,
+  "missing_or_gap_rows": 1,
+  "sessions_test": 459,
+  "first_test": "2025-01-02",
+  "last_test": "2026-11-25",
+  "authorized_reserved_quote_access": true,
+  "strategy_outcomes_computed": false
+}

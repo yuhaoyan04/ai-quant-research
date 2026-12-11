@@ -1,0 +1,14 @@
+{
+  "economic_attempts": 0,
+  "applicable_lock": "inputs-v2.json",
+  "applicable_sha256": "13267b61a1a36586b860f28e018d6bc87e173bcef795bb194bc22e735760ece1",
+  "archived_files_sha256": {
+    "inputs.json": "f458fd7e3cc3bb4f15e57a43974f968b23f82d39b12428e2485d16810f327e1c",
+    "preflight-v1/diagnostic.json": "160dadb82de6dc576223420f259db345070ccb9c6f45b6c98fe9c3687f6dc697",
+    "preflight-v1/inspection_final_reserved.py": "fbdd16e24ba2a7adc7ef4fa9e84e5d85eb90cf0efd4d62e65e73bf3f20564f20",
+    "preflight-v1/study_final_reserved.py": "57ae3035d55072bf58c9d3f3246cb8e6ea239df7d6383b4aaeffff36440a6e74"
+  },
+  "independent_fresh_process_lock_checks": 2,
+  "both_passed": true,
+  "financial_parameters_changed": false
+}

@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "old_contexts_exact": 257,
+  "new_contexts": 98,
+  "contexts": 355,
+  "value_PB_read": false,
+  "legacy_beta_retained": true,
+  "final_protocol_sha256": "a7f3dcec4849a8726a3d332f1e900437687cfa8655722a330205926af27871ed",
+  "no_strategy_returns_or_IC": true,
+  "factor_names": [
+    "market",
+    "industry_A",
+    "industry_B",
+    "industry_C",
+    "industry_D",
+    "industry_E",
+    "industry_F",
+    "industry_G",
+    "industry_H",
+    "industry_I",
+    "industry_J",
+    "industry_K",
+    "industry_L",
+    "industry_M",
+    "industry_N",
+    "industry_O",
+    "industry_P",
+    "industry_Q",
+    "industry_R",
+    "industry_S",
+    "industry_LEGACY_SOCIAL_SERVICES",
+    "industry_UNKNOWN",
+    "size",
+    "momentum"
+  ],
+  "financial_value_exposure_excluded": true,
+  "private_interfaces": {
+    "risk_contexts": {
+      "path": "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/csi1000-final-risk-inputs-20261211-v2/risk_contexts.pkl",
+      "sha256": "9d7805227ddb003992563ebaf85abc3288f57dd4063a1c120a8482aca6e25d7e"
+    }
+  },
+  "private_files_sha256": {
+    "risk_contexts.pkl": "9d7805227ddb003992563ebaf85abc3288f57dd4063a1c120a8482aca6e25d7e",
+    "continuation_state.pkl": "fda5a2424dd7a3b57884295e5f7bddb29abbcd36d6e2784da2d2c76b29e2dcd5",
+    "factor_returns.csv": "6e162b835f4e5b27abc1bff536f4b732004115f67dc178b815fff0db0f7a5875"
+  },
+  "files_sha256": {
+    "inputs.json": "700f9b5f0e989a85873df601c1bcd4950eb912faf467e81417105ac51f461c75",
+    "original_source_reconciliation.json": "cd1dfd1c872a23881c913ba02b24f4741095cef6947214289f6221d4a4217504",
+    "runtime_environment.json": "8810a7bf9f61da191af492eb646d93ab5998737b68dc863bdc8c7bf0b07fcb1d",
+    "receipt.json": "1e78abd57e7eb786421f09ef75b11de9ac150417f62d89dacf7df554bee46dec",
+    "protocol.json": "51d6953446e2d4bd9129ee74b0dd81b39dbef8b61f3edd9c68a3e6512d79146c",
+    "coverage.csv": "a0bf7c0c0adb1c8012c6ec1e1832035df0167af6d854c72a77f4b865fe09c7a4",
+    "source_clock.csv": "68be39c7f3eb9e0254ff9aed9e491cf291ed4ee1f126bb4a3bdae10379e66068"
+  }
+}

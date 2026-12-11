@@ -1,0 +1,11 @@
+{
+  "stage": "preparation_source_pin_inventory",
+  "failure_evidence": "console_transcript_not_original_stream",
+  "strategy_outcomes_computed": false,
+  "quote_partitions_opened": 0,
+  "financial_method_changed": false,
+  "files_sha256": {
+    "failed_prepare_source.py": "15078e3e1771f280d8f9475c420d3704bdda76ff928845dafdd3c1f4fa390aa3",
+    "failure.log": "163610ebbeec30303df00b248cc4a6033ea614db77a5face81b7ba365d164536"
+  }
+}

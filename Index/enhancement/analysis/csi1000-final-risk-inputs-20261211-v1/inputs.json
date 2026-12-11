@@ -1,0 +1,29 @@
+{
+  "source_pins": {
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/csi1000-final-baseline-inputs-20261211-v1/weekly_benchmark.parquet": "e98287c93c1af09c7b451e8a2230d81f12c4ab57308267d6e824d2723d4ffeb5",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/analysis/csi1000-final-quote-inputs-20261211-v1/manifest.json": "af8bcd6bd8590232d0d2c934f4b2ee53294a7de8c3d4620f1d118957fcec31ef",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/analysis/csi1000-final-baseline-inputs-20261211-v1/manifest.json": "ae2e221504aae7ea4b8cbbf89e5ff94c90d3185e13225b1c330343f2a52d4f16",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/fresh-adjusted-risk-20261210-v5/risk_contexts.pkl": "70a6bd240910c72f89efb911a932225582818ba88f998c2aab077a7cd29535cc",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/risk/csi1000-factor-with_beta-v2/manifest.json": "48042e65297d52fd1bb187c70345e7ae8b39f44e8b72a5128aab7d1a275f40b7",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/inception/20261125/calendar.csv": "7250a6330cb2794a057105c8a26bb28abaa398966d1f67dffcfb3947f5c78f2e",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/csi1000-final-quote-inputs-20261211-v1/year=2018/data.parquet": "de37e85a32aa3067ed29f7dded4c637bbb3132a73c844539fc37df43cdb8ab9c",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/csi1000-final-quote-inputs-20261211-v1/year=2019/data.parquet": "3096453c1ee354c3bbfc6338ce3a14ecce043d612ebc9a7f82278b6495116f43",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/csi1000-final-quote-inputs-20261211-v1/year=2020/data.parquet": "986236c6198ea30f2fcc630a7b80b15d15bdb48510fd1f981c63b1e11462b27b",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/csi1000-final-quote-inputs-20261211-v1/year=2021/data.parquet": "fd46341757abaaa6a448359fce8b30acfdd544d5afd9b64442d0e706dc33171d",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/csi1000-final-quote-inputs-20261211-v1/year=2022/data.parquet": "939c9f58e410e2c500bd061b82cddd26c827632a6b157ce7540ff9b8fec5ad20",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/csi1000-final-quote-inputs-20261211-v1/year=2023/data.parquet": "8c43639355440132676d77fd813482d5008965c04583ad168c2250b3d1b02974",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/csi1000-final-quote-inputs-20261211-v1/year=2024/data.parquet": "e4ba1b9891fabcf78c679463cc26ee54613a6d191bbb9060544a891c9540540f",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/csi1000-final-quote-inputs-20261211-v1/year=2025/data.parquet": "b4ebb5c78a462191d72e6d476ad11598ee7f0698080a9143280786cc3ad68ed7",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/csi1000-final-quote-inputs-20261211-v1/year=2026/data.parquet": "6e58ae8a651328deed5a14a83c55f4bff243c0f95a6f7a1d5651000e7c07a7a9",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/risk/csi1000-factor-with_beta-v2/stock_risk/2018.parquet": "6493d31aa733d005e16f6bf744f8048b092e1b9f6696e8e3a0d93e0448d86224",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/risk/csi1000-factor-with_beta-v2/stock_risk/2019.parquet": "0eb2cd2fa3ea4662fdf01b0415ad8e9595f77f79d7bc767cff069972b84b4418",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/risk/csi1000-factor-with_beta-v2/stock_risk/2020.parquet": "722ba319d4f783c9911f2568d12a9b7a7a67215307d14ccb152414abeaa78f71",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/risk/csi1000-factor-with_beta-v2/stock_risk/2021.parquet": "f34dc5b74d68ca5013f94029392741e50b7b415ff65207451a082468841edfdb",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/risk/csi1000-factor-with_beta-v2/stock_risk/2022.parquet": "cf73454023c61194e580bffb4ae64a112fd0ea6732ac5212208136e4658a6f27",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/risk/csi1000-factor-with_beta-v2/stock_risk/2023.parquet": "5f4d953ffd96f8d6db4b48bec44dd92e590f7b1bf7ce823c5ac90a79bcd28be8",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/risk/csi1000-factor-with_beta-v2/stock_risk/2024.parquet": "8f742aa10b7a1adc9ed005b3acd1a21639179faad9c7f1ba17a9236ae6f8ac50",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/risk/csi1000-factor-with_beta-v2/stock_risk/2025.parquet": "18ce1112b9845238835ecc1ebbc3fb9f764293ef1af70bc66e4aefb97f31cce7",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/risk/csi1000-factor-with_beta-v2/stock_risk/2026.parquet": "093ab7436e2e0d1a18022ab5967fcfb40f9ba776368e0df61f3a92e422c70814"
+  },
+  "final_protocol_sha256": "a7f3dcec4849a8726a3d332f1e900437687cfa8655722a330205926af27871ed"
+}

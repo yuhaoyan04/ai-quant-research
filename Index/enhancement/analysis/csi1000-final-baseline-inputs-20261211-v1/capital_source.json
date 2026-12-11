@@ -1,0 +1,18 @@
+{
+  "cached_parquet_sha256": "922112385271555a142ba54056adfdd4af616ad903f386c9ee62bf8eac8e06ce",
+  "network_accessed": false,
+  "matched_event_not_after_prior": true,
+  "source_events_after_test_end": 38,
+  "fallback_partitions_sha256": {
+    "A-Share/data/processed/daily_qfq_rebuilt_v1/daily/year=2014/data.parquet": "9dec5b82323d38d7db7df066832a690fec46631a58d5c793d5d3af80aae8b5c0",
+    "A-Share/data/processed/daily_qfq_rebuilt_v1/daily/year=2015/data.parquet": "b7e0b7c32eaa3828e276edd9261dc68cd6345d1fe85b0eb8298fccd386e56363",
+    "A-Share/data/processed/daily_qfq_rebuilt_v1/daily/year=2016/data.parquet": "538dd960f0c4682052a0dc107dc923ea78d65ec58e8fa987ffd520548d1cc505",
+    "A-Share/data/processed/daily_qfq_rebuilt_v1/daily/year=2017/data.parquet": "ae061dfd574635a41d2dfd9616779fb484e0f8ebb1031e9e503ba59be1d3b613",
+    "A-Share/data/processed/daily_qfq_rebuilt_v1/daily/year=2018/data.parquet": "0f5dd264372e53fb2bde6bd237ce572bc668d23fa68afdd8296d5bfa9cc6f91d",
+    "A-Share/data/processed/daily_qfq_rebuilt_v1/daily/year=2019/data.parquet": "8b5f931ed7493eab94e5b2f090f78412ae5cee01687fd1da888fcc4ec21ae27b",
+    "A-Share/data/processed/daily_qfq_rebuilt_v1/daily/year=2020/data.parquet": "c2542962b92626eed8b59ba259f12aca3a1bd66829255ea74759d21b38f591bf",
+    "A-Share/data/processed/daily_qfq_rebuilt_v1/daily/year=2021/data.parquet": "a37082b0361881dfdb0289c9ac1fde39be0ddc8623499622f9df87a58544e35c",
+    "A-Share/data/processed/daily_qfq_rebuilt_v1/daily/year=2022/data.parquet": "b4031c0848cabc31bfb61bab0db6db6397d2734d61b01251841c22ef48eb8584",
+    "A-Share/data/processed/daily_qfq_rebuilt_v1/daily/year=2023/data.parquet": "51cb6d37011ee65032c587f914c6e2f7a6ee70afe8175f7eee1f5ffd1664a416"
+  }
+}

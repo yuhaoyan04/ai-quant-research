@@ -1,0 +1,18 @@
+{
+  "python": "3.12.14",
+  "executable": "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/.venv/bin/python",
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "sklearn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "thread_environment": {
+    "OMP_NUM_THREADS": null,
+    "OPENBLAS_NUM_THREADS": null,
+    "MKL_NUM_THREADS": null
+  },
+  "test_command": "PYTHONPATH=Index/replication/src:Index/enhancement/scripts Index/.venv/bin/python -m unittest discover -s Index/enhancement/tests -p test_final_input_continuation.py -v",
+  "tests_passed": 6,
+  "strategy_outcomes_computed": false
+}

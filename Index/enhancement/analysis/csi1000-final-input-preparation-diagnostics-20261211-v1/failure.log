@@ -1,0 +1,3 @@
+Console-transcribed final exception from initial --kind quotes --prepare, after8 tests passed:
+FileNotFoundError: Index/index_paths.py
+Actual module is Index/enhancement/scripts/index_paths.py. The source-pin dependency path was wrong. No prepared package, private directory, quote read or strategy outcome had been created.

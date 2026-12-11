@@ -1,0 +1,12 @@
+{
+  "protocol": "single_final_weekly_benchmark_v1",
+  "authorization_protocol_sha256": "a7f3dcec4849a8726a3d332f1e900437687cfa8655722a330205926af27871ed",
+  "quote_manifest_sha256": "236c0927a747f39fcdea76ed0fb47ee80e394599df0de8d74810912acf83b763",
+  "development_source_sha256": "76f19ec7d0cc099e0ac05b50afa923913e328c0dfdaeaa30e24a5d8260de4f6a",
+  "prefix_rows_exact": 257000,
+  "weekly_benchmark_sha256": "e98287c93c1af09c7b451e8a2230d81f12c4ab57308267d6e824d2723d4ffeb5",
+  "test_weekly_benchmark_sha256": "f03b395dbc440e87193bc006e5212ae0dc2d90d21282684f620a723f8681e615",
+  "calendar_sha256": "7250a6330cb2794a057105c8a26bb28abaa398966d1f67dffcfb3947f5c78f2e",
+  "strategy_outcomes_computed": false,
+  "reference_proxy_is_not_shareholder_wealth": true
+}

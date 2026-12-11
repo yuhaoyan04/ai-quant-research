@@ -1,0 +1,12 @@
+{
+  "existing_ledger_events": 2,
+  "existing_latest": "2024-08-26",
+  "new_test_events": 0,
+  "no_test_temporary_events_proven": false,
+  "extra_2026_snapshot_dates": [
+    "2026-06-15",
+    "2026-10-12",
+    "2026-10-19"
+  ],
+  "treatment": "All existing dated snapshots and regular events follow original v7 rules. Missing temporary ledger coverage remains an explicit retrospective limitation, not an invented no-event assertion."
+}

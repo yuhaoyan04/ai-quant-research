@@ -1,0 +1,9 @@
+{
+  "status": "technical_failure_preserved",
+  "first_mismatch": "2020-01-02/root",
+  "different_elements": 43,
+  "maximum_absolute_difference": 3.469446951953614e-18,
+  "reserved_forecasts_computed": 0,
+  "failure_log_sha256": "2f3111651c26d03bfc729a592a5d4118f63107fbc3a277d666cd92b2a86e7538",
+  "diagnostic": "analysis/csi1000-final-risk-prefix-diagnostic-20261211-v1/diagnostic.json"
+}

@@ -1,0 +1,9 @@
+{
+  "prior_inputs_sha256": "f458fd7e3cc3bb4f15e57a43974f968b23f82d39b12428e2485d16810f327e1c",
+  "old_inspection_sha256": "fbdd16e24ba2a7adc7ef4fa9e84e5d85eb90cf0efd4d62e65e73bf3f20564f20",
+  "old_runner_sha256": "57ae3035d55072bf58c9d3f3246cb8e6ea239df7d6383b4aaeffff36440a6e74",
+  "observed": "Read-only verification returned build_lock()==prior_inputs False. The only differing root key was runtime. In the stored lock the BLAS backends were OpenBLAS 0.3.28, 0.3.29; in a fresh process enumeration returned OpenBLAS 0.3.29, 0.3.28. Both backends used one thread.",
+  "correction": "Sort the BLAS inventory on (api,version,threads), bind the amended verifier/runner, and exclusively create inputs-v2.json. Preserve the original inputs.json and preflight code.",
+  "economic_attempt_started": false,
+  "original_lock_and_sources_preserved": true
+}

@@ -1,0 +1,33 @@
+{
+  "final_protocol_sha256": "a7f3dcec4849a8726a3d332f1e900437687cfa8655722a330205926af27871ed",
+  "calendar_addendum_sha256": "fbc11930250a3e809ffca5548e19bda97c9f33df18f1038d683da63900fbb537",
+  "cutoff": "2026-11-25",
+  "source_pins": {
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/build_final_model_inputs.py": "a7c21b5938539e9b9130a708a932263bf33433682f94c8df25cf4fdfb233575a",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/build_final_quote_supervised_features.py": "0e15d39ecc5fc0dbe0a124b88a76adb0bcb6099fc38b75579e1f749752e12a6e",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/build_final_quote_models.py": "e46fb32bae4973b8094e08d5d26e81b09e3c8fa8df6f56d21a6d98e892c0d27e",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/build_alpha_shapes.py": "7e6e4a682e862602f9418d2bbed7298dfdcc94be82c7cee89b74d61c51c3ff73",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/study_adjusted_weekly.py": "348ecd775dce52d4d0a3c59033b3d3d7e0337200b3b1869063ac1de3f978ca5f",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/study_causal_alpha.py": "6dcbaa653535a73211108c1eb606ea3819fce065c1473b5e91ff55b6ffbfd1f7",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/tests/test_final_input_continuation.py": "db1e707780737d725c14ea28af26209168742539aecb3825647d794504b2db69",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/check_final_input_packages.py": "ac40b491e8ba24da4dac2ccbdb6dd1d2b10da2e607baf6241738dbbc33f37bbf",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/analysis/csi1000-final-freeze-20261211-v1/authorization.json": "03517110e66f7709611e9dd35b1854a90a36d54c4b42b4a010b3f4cea79ffe27",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/analysis/csi1000-final-freeze-20261211-v1/calendar-addendum.json": "fbc11930250a3e809ffca5548e19bda97c9f33df18f1038d683da63900fbb537"
+  },
+  "hgb_parameters": {
+    "loss": "squared_error",
+    "learning_rate": 0.05,
+    "max_iter": 100,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 200,
+    "l2_regularization": 10,
+    "max_bins": 63,
+    "early_stopping": false,
+    "random_state": 42
+  },
+  "old_feature_parts": "Byte copies, unchanged; newly matured late2024 labels in separate overlay",
+  "fitting": "Only HGB2025/2026, preceding four years, strict label_known<Jan1, equal date weights",
+  "alpha": "Original cardinal and HGB rank-blend-cubic, .0025 each; mean=.5*(A+B)",
+  "outcomes": "No strategy replay or IC computation",
+  "holdout_authorized": true
+}

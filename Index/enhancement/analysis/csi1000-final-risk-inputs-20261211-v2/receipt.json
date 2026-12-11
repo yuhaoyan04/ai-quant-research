@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "old_contexts_exact": 257,
+  "new_contexts": 98,
+  "contexts": 355,
+  "value_PB_read": false,
+  "legacy_beta_retained": true,
+  "final_protocol_sha256": "a7f3dcec4849a8726a3d332f1e900437687cfa8655722a330205926af27871ed",
+  "no_strategy_returns_or_IC": true
+}

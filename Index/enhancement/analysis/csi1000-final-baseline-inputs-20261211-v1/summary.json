@@ -1,0 +1,13 @@
+{
+  "rows": 355000,
+  "prefix_rows_exact": 257000,
+  "test_rows": 98000,
+  "test_decisions": 98,
+  "test_sessions": 459,
+  "test_first": "2025-01-02",
+  "test_last": "2026-11-25",
+  "benchmark_daily_preflight_passed": true,
+  "official_index_returns_opened": false,
+  "strategy_outcomes_computed": false,
+  "authorized_reserved_quote_access": true
+}

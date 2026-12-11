@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "old_scores_exact_rows": 257000,
+  "old_feature_parts_byte_exact": 9,
+  "old_models_refitted": 0,
+  "new_hgb_fits": 2,
+  "new_prediction_rows": 98000,
+  "no_strategy_returns_computed": true,
+  "no_IC_computed": true,
+  "final_protocol_sha256": "a7f3dcec4849a8726a3d332f1e900437687cfa8655722a330205926af27871ed"
+}

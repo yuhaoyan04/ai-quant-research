@@ -1,0 +1,39 @@
+{
+  "date": "2024-12-31",
+  "by_account": {
+    "hgb_mean_fast20": {
+      "nav": 1191082271.8203828,
+      "cash_cny": 13066.683155959938,
+      "stock_cny": 1191069205.1372268,
+      "max_original_ledger_error_cny": 2.384185791015625e-07,
+      "source_parts_sha256": "b4033c87029242afc71c3404269fecd0c43091d7d3eb0db6608d2571bd88e153",
+      "source_daily_sha256": "a91fd2d2c66f5217f9d69b432174d27c2bb7a4253600b3f59088bdfa5499e8da"
+    },
+    "passive_weekly": {
+      "nav": 1113380774.3634741,
+      "cash_cny": 3.054519766010344e-07,
+      "stock_cny": 1113380774.363474,
+      "max_original_ledger_error_cny": 2.384185791015625e-07,
+      "source_parts_sha256": "8933b3bb8ae4609c015eb25076d45528cfc69ed2ed2ebfd5055662aa26437e72",
+      "source_daily_sha256": "a91fd2d2c66f5217f9d69b432174d27c2bb7a4253600b3f59088bdfa5499e8da"
+    },
+    "hgb_cardinal_unscaled": {
+      "nav": 1184178606.329362,
+      "cash_cny": 442323.9578190744,
+      "stock_cny": 1183736282.371543,
+      "max_original_ledger_error_cny": 0.0,
+      "source_parts_sha256": "1536ee2f005aed27a19a281a780886b832f6c2bac815431035b21825fb94acee",
+      "source_daily_sha256": "05d76b597df9a7a894072d8b3e28782017c80650017b9a0fad61901296a812eb"
+    },
+    "hgb_blend_cubic_unscaled": {
+      "nav": 1176652535.682656,
+      "cash_cny": 35833.74951002374,
+      "stock_cny": 1176616701.933146,
+      "max_original_ledger_error_cny": 0.0,
+      "source_parts_sha256": "801e563dc3b58b0342334a6210fe86c0790d39a2480e636ed0ce654b127eab20",
+      "source_daily_sha256": "05d76b597df9a7a894072d8b3e28782017c80650017b9a0fad61901296a812eb"
+    }
+  },
+  "private_state_sha256": "dee753314f330843b1523f020939fcff2dcfd8c3bcdac13891632c472a5a4076",
+  "reconstruction": "Last archived full-support postfill holdings in CNY multiplied by remaining session marks, no rescaling."
+}

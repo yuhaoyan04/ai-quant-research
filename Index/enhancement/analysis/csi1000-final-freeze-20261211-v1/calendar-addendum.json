@@ -1,0 +1,25 @@
+{
+  "protocol_sha256": "a7f3dcec4849a8726a3d332f1e900437687cfa8655722a330205926af27871ed",
+  "scope": "Correct metadata count before any strategy outcome; preserve original continuous weekly rule",
+  "created_at_utc": "2026-12-11T10:41:05.535880+00:00",
+  "source_calendar_sha256": "7250a6330cb2794a057105c8a26bb28abaa398966d1f67dffcfb3947f5c78f2e",
+  "source_weekly_helper_sha256": "0b518af84367ea214712d32553c94a6d7efa66740c34af62adbb353c9613203a",
+  "declared_metadata_count": 99,
+  "correct_continuation_count": 98,
+  "reason": "Calling rebalance_dates on2025test-range alone resets partialW-SUNweek and addsJan2. The actual frozen strategy started2020-01-02 and already rebalanced2024-12-30 in the same week; noJan2retrade.",
+  "calendar_rule": "rebalance_dates(fullcalendar,2020-01-02,2026-11-25) union original evidenced event dates; preserve2024-08-07 extra old decision. No endpoint-driven new trade.",
+  "test_sessions": 459,
+  "decision_counts_by_year": {
+    "2025": 52,
+    "2026": 46
+  },
+  "first_new_decision": "2025-01-06",
+  "last_new_decision": "2026-11-23",
+  "first_test_session": "2025-01-02",
+  "first_test_session_action": "carry2024-12-31actualpositions andcash; daily calibration uses priorDec30sourcebook",
+  "combined_decisions": 355,
+  "old_prefix_decisions": 257,
+  "financial_rule_changed": false,
+  "outcomes_inspected_to_choose_calendar": false,
+  "additional_future_event_policy": "Only already-evidenced events under the frozen original rule may add dates; absence of temporary-event rows is a coverage limitation, not proof none occurred"
+}

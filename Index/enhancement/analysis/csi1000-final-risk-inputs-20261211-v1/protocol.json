@@ -1,0 +1,34 @@
+{
+  "final_protocol_sha256": "a7f3dcec4849a8726a3d332f1e900437687cfa8655722a330205926af27871ed",
+  "calendar_addendum_sha256": "fbc11930250a3e809ffca5548e19bda97c9f33df18f1038d683da63900fbb537",
+  "cutoff": "2026-11-25",
+  "source_pins": {
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/build_final_risk_inputs.py": "74bdfb94c8fa205fd162e9d5fa3ea03dad29b62d82f9dd8cc01b539136f9d517",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/build_price_only_adjusted_risk.py": "9536ee4c6cb08a7fe5b5860c86cf60af8ace85df183abc798af4e576068ab461",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/build_factor_risk.py": "00dddcacf4387e3632bce7af7149bf9f5bc70d6b22cad604008153f95eecd139",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/build_final_quote_supervised_features.py": "0e15d39ecc5fc0dbe0a124b88a76adb0bcb6099fc38b75579e1f749752e12a6e",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/tests/test_final_input_continuation.py": "db1e707780737d725c14ea28af26209168742539aecb3825647d794504b2db69",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/analysis/csi1000-final-freeze-20261211-v1/authorization.json": "03517110e66f7709611e9dd35b1854a90a36d54c4b42b4a010b3f4cea79ffe27",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/analysis/csi1000-final-freeze-20261211-v1/calendar-addendum.json": "fbc11930250a3e809ffca5548e19bda97c9f33df18f1038d683da63900fbb537",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/check_final_input_packages.py": "ac40b491e8ba24da4dac2ccbdb6dd1d2b10da2e607baf6241738dbbc33f37bbf"
+  },
+  "base_risk_payload_sha256": "70a6bd240910c72f89efb911a932225582818ba88f998c2aab077a7cd29535cc",
+  "method": "Identical raw v5 helper functions,252day factor/residual history,LW and specific shrink",
+  "legacy_prefix": "Reconstruct2018–2024 internal state, exact compare all257 old contexts before any new forecast; keep canonical original objects",
+  "source_fields": [
+    "risk_date",
+    "exposure_date",
+    "instrument_id",
+    "industry",
+    "beta",
+    "size",
+    "momentum",
+    "size_observed",
+    "momentum_observed"
+  ],
+  "financial_value_read": false,
+  "legacy_beta_unchanged": true,
+  "exposure_policy": "Same dated legacy exposures and last-known stale carry; no new source substitution",
+  "no_strategy_returns_or_IC": true,
+  "holdout_authorized": true
+}

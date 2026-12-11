@@ -1,0 +1,389 @@
+{
+  "protocol": "causal_reference_adjustment_v1",
+  "scope": "single_final_authorized_quote_continuation",
+  "selected_candidate": "hgb_mean_fast20",
+  "authorization_protocol_sha256": "a7f3dcec4849a8726a3d332f1e900437687cfa8655722a330205926af27871ed",
+  "parent_manifest_sha256": "7c43cd36d250f5c6088d66506a79b79f2353a7e0de4ced197e5afe507d450e32",
+  "development_parent_manifest_sha256": "23da6adfcc5e1d41458c0a63fe21807c4b9f6da1170d2ab52db40604c366c42d",
+  "years": [
+    {
+      "year": 2006,
+      "rows": 328632,
+      "sessions": 241,
+      "first_date": "2006-01-04",
+      "last_date": "2006-12-29",
+      "parent_sha256": "65cd6c9f05a5c63b6bcbfc115d1111d0112a42b088781b671324e8cf9fba8149",
+      "sha256": "506b9d60823fff753326019c402b5f102b62f3f4d3ff8386081181e990755582",
+      "missing_returns": 176,
+      "status_counts": {
+        "observed_reference": 286626,
+        "nontrade_valuation": 40586,
+        "first_with_reference": 1244,
+        "first_without_comparison": 176
+      },
+      "prefix_byte_exact": true
+    },
+    {
+      "year": 2007,
+      "rows": 354226,
+      "sessions": 242,
+      "first_date": "2007-01-04",
+      "last_date": "2007-12-28",
+      "parent_sha256": "9003b5eb7f05245e1a8cd8350709ccd75b8820d74b4f5f7b5bf04e0b0c708cec",
+      "sha256": "bd335e601fba0722a357bd551d9e776cfaee56f28e8cefb2fd54ed09df6a1ab8",
+      "missing_returns": 0,
+      "status_counts": {
+        "observed_reference": 323244,
+        "nontrade_valuation": 30856,
+        "first_with_reference": 126
+      },
+      "prefix_byte_exact": true
+    },
+    {
+      "year": 2008,
+      "rows": 387438,
+      "sessions": 246,
+      "first_date": "2008-01-02",
+      "last_date": "2008-12-31",
+      "parent_sha256": "4165e31cd1dcf012c2b108343a49ffcfa51fc317aed63d2832e48fbb4958ebfd",
+      "sha256": "552791021fe02d58839181b19e0eac81c04e9112403d81f7c4ab8929d9743977",
+      "missing_returns": 0,
+      "status_counts": {
+        "observed_reference": 360251,
+        "nontrade_valuation": 27110,
+        "first_with_reference": 77
+      },
+      "prefix_byte_exact": true
+    },
+    {
+      "year": 2009,
+      "rows": 395000,
+      "sessions": 244,
+      "first_date": "2009-01-05",
+      "last_date": "2009-12-31",
+      "parent_sha256": "fc60db4b1c01c790bbb23981e36a7c990076c0a24732ed3726bfade46628f7e6",
+      "sha256": "cefc96edf89c8e184bf7ebf2875bffa9bbf1adaebec9aa83242f14e36d5ec613",
+      "missing_returns": 0,
+      "status_counts": {
+        "observed_reference": 375209,
+        "nontrade_valuation": 19692,
+        "first_with_reference": 99
+      },
+      "prefix_byte_exact": true
+    },
+    {
+      "year": 2010,
+      "rows": 452712,
+      "sessions": 242,
+      "first_date": "2010-01-04",
+      "last_date": "2010-12-31",
+      "parent_sha256": "826cfffd48ed30192754078c74063ca312c2d35f7f88e4ccb27804152ca82957",
+      "sha256": "ef6d829b38c8b7c574d1a0ccaa781b478d7990972383a85fb0dbc400b80d7ad8",
+      "missing_returns": 0,
+      "status_counts": {
+        "observed_reference": 431218,
+        "nontrade_valuation": 21145,
+        "first_with_reference": 349
+      },
+      "prefix_byte_exact": true
+    },
+    {
+      "year": 2011,
+      "rows": 536606,
+      "sessions": 244,
+      "first_date": "2011-01-04",
+      "last_date": "2011-12-30",
+      "parent_sha256": "e3abdd13370c0dc805a1b5efecaed1c0b7a031c51c543a49fc9a1315f262dc5d",
+      "sha256": "a095266e27e482e96fc55fd624cc0263496b6eb6482d17724ba349e2b2b1f1ae",
+      "missing_returns": 0,
+      "status_counts": {
+        "observed_reference": 511173,
+        "nontrade_valuation": 25151,
+        "first_with_reference": 282
+      },
+      "prefix_byte_exact": true
+    },
+    {
+      "year": 2012,
+      "rows": 586712,
+      "sessions": 243,
+      "first_date": "2012-01-04",
+      "last_date": "2012-12-31",
+      "parent_sha256": "9ca2d02d67de12bda89bc06a88c66fa402e3cc8d3eaf780380540537c92cc23d",
+      "sha256": "12b11a22df1b75fcb07c83ebc600379ed8d4083a9f373591acf2b716895be167",
+      "missing_returns": 0,
+      "status_counts": {
+        "observed_reference": 565520,
+        "nontrade_valuation": 21037,
+        "first_with_reference": 155
+      },
+      "prefix_byte_exact": true
+    },
+    {
+      "year": 2013,
+      "rows": 587580,
+      "sessions": 238,
+      "first_date": "2013-01-04",
+      "last_date": "2013-12-31",
+      "parent_sha256": "b08118bfb0cb58232ea76e6687fbfbc327ee4d90faae37b4eaa0a32b8cb21a28",
+      "sha256": "d6f43f24497ebfb81b79af8072356d24b3e2d1d1d5108383e5eb678d07913991",
+      "missing_returns": 0,
+      "status_counts": {
+        "observed_reference": 564166,
+        "nontrade_valuation": 23412,
+        "first_with_reference": 2
+      },
+      "prefix_byte_exact": true
+    },
+    {
+      "year": 2014,
+      "rows": 620068,
+      "sessions": 245,
+      "first_date": "2014-01-02",
+      "last_date": "2014-12-31",
+      "parent_sha256": "2683037fa699e842ae3d72730b9b79df5c708dc0234bca43168aafa74083673c",
+      "sha256": "a9adcd209a2e91ecc2aae948077cd19dec273d67cc19b8a7ac757a6a67e12888",
+      "missing_returns": 0,
+      "status_counts": {
+        "observed_reference": 569823,
+        "nontrade_valuation": 50120,
+        "first_with_reference": 125
+      },
+      "prefix_byte_exact": true
+    },
+    {
+      "year": 2015,
+      "rows": 665185,
+      "sessions": 244,
+      "first_date": "2015-01-05",
+      "last_date": "2015-12-31",
+      "parent_sha256": "d915a3d9bbb0b9ec9949fe71f7ccbb8678b5a8e4fca3e54b23ca204fc482c46d",
+      "sha256": "40554d6afcadce213b7bb646dd0ac2df1c4082017f1641a7b20036ee0e6b6164",
+      "missing_returns": 0,
+      "status_counts": {
+        "observed_reference": 569475,
+        "nontrade_valuation": 95487,
+        "first_with_reference": 223
+      },
+      "prefix_byte_exact": true
+    },
+    {
+      "year": 2016,
+      "rows": 704146,
+      "sessions": 244,
+      "first_date": "2016-01-04",
+      "last_date": "2016-12-30",
+      "parent_sha256": "f4f2deb2405514d251291a09dd9c3e5e4eae29c5864283780c1b1e7fc23c1606",
+      "sha256": "64cdc780c59c40c06e747abb33eabba982c8428c5b854d3575d829d907c6e56d",
+      "missing_returns": 0,
+      "status_counts": {
+        "observed_reference": 641319,
+        "nontrade_valuation": 62600,
+        "first_with_reference": 227
+      },
+      "prefix_byte_exact": true
+    },
+    {
+      "year": 2017,
+      "rows": 799069,
+      "sessions": 244,
+      "first_date": "2017-01-03",
+      "last_date": "2017-12-29",
+      "parent_sha256": "878d1d081f8b71173cfafcc0ec5f699926d69d777c6f9a569e3633788d4393bb",
+      "sha256": "79fd29fbd1ad5365c82fa907bb920ca1c6dc0aa665af1becf363cd01e6ff3758",
+      "missing_returns": 0,
+      "status_counts": {
+        "observed_reference": 742801,
+        "nontrade_valuation": 55830,
+        "first_with_reference": 438
+      },
+      "prefix_byte_exact": true
+    },
+    {
+      "year": 2018,
+      "rows": 856805,
+      "sessions": 243,
+      "first_date": "2018-01-02",
+      "last_date": "2018-12-28",
+      "parent_sha256": "358d69c46cce581a15d252e9bc9c5506a835e76f21b9098550eac19d2a4c680b",
+      "sha256": "de37e85a32aa3067ed29f7dded4c637bbb3132a73c844539fc37df43cdb8ab9c",
+      "missing_returns": 0,
+      "status_counts": {
+        "observed_reference": 816883,
+        "nontrade_valuation": 39817,
+        "first_with_reference": 105
+      },
+      "prefix_byte_exact": true
+    },
+    {
+      "year": 2019,
+      "rows": 890262,
+      "sessions": 244,
+      "first_date": "2019-01-02",
+      "last_date": "2019-12-31",
+      "parent_sha256": "cfcc25e00b10306e1b5abb28505fadb72cf2686eeccc6a45844ce04ed679142a",
+      "sha256": "3096453c1ee354c3bbfc6338ce3a14ecce043d612ebc9a7f82278b6495116f43",
+      "missing_returns": 0,
+      "status_counts": {
+        "observed_reference": 884664,
+        "nontrade_valuation": 5395,
+        "first_with_reference": 203
+      },
+      "prefix_byte_exact": true
+    },
+    {
+      "year": 2020,
+      "rows": 952002,
+      "sessions": 243,
+      "first_date": "2020-01-02",
+      "last_date": "2020-12-31",
+      "parent_sha256": "36a847b57e93997e0f8006532728174a20cd48e3f55a798e508c08cb81ae71d8",
+      "sha256": "986236c6198ea30f2fcc630a7b80b15d15bdb48510fd1f981c63b1e11462b27b",
+      "missing_returns": 0,
+      "status_counts": {
+        "observed_reference": 945566,
+        "nontrade_valuation": 6040,
+        "first_with_reference": 396
+      },
+      "prefix_byte_exact": true
+    },
+    {
+      "year": 2021,
+      "rows": 1065148,
+      "sessions": 243,
+      "first_date": "2021-01-04",
+      "last_date": "2021-12-31",
+      "parent_sha256": "0772374919bd7136b68f359ba115e5dc354fdfdcc55c92b6c492f3eca23fac8a",
+      "sha256": "fd46341757abaaa6a448359fce8b30acfdd544d5afd9b64442d0e706dc33171d",
+      "missing_returns": 79,
+      "status_counts": {
+        "observed_reference": 1061044,
+        "nontrade_valuation": 3542,
+        "first_with_reference": 483,
+        "first_without_comparison": 79
+      },
+      "prefix_byte_exact": true
+    },
+    {
+      "year": 2022,
+      "rows": 1174062,
+      "sessions": 242,
+      "first_date": "2022-01-04",
+      "last_date": "2022-12-30",
+      "parent_sha256": "c9260225b3c242f52efdf5157d41b28cf4ddba271660447b5c1977989bb0d2a1",
+      "sha256": "939c9f58e410e2c500bd061b82cddd26c827632a6b157ce7540ff9b8fec5ad20",
+      "missing_returns": 21,
+      "status_counts": {
+        "observed_reference": 1170610,
+        "nontrade_valuation": 3022,
+        "first_with_reference": 409,
+        "first_without_comparison": 21
+      },
+      "prefix_byte_exact": true
+    },
+    {
+      "year": 2023,
+      "rows": 1261029,
+      "sessions": 242,
+      "first_date": "2023-01-03",
+      "last_date": "2023-12-29",
+      "parent_sha256": "1cfe17c9d701abce0d43af91028556ad0164fcf2a5351a0d8ee8ccfae2f7225d",
+      "sha256": "8c43639355440132676d77fd813482d5008965c04583ad168c2250b3d1b02974",
+      "missing_returns": 0,
+      "status_counts": {
+        "observed_reference": 1258189,
+        "nontrade_valuation": 2527,
+        "first_with_reference": 313
+      },
+      "prefix_byte_exact": true
+    },
+    {
+      "year": 2024,
+      "rows": 1296795,
+      "sessions": 242,
+      "first_date": "2024-01-02",
+      "last_date": "2024-12-31",
+      "parent_sha256": "732efdb038e44604d5c858ab5da10006d4b32f9c99ba7b281965383a723d57c7",
+      "sha256": "e4ba1b9891fabcf78c679463cc26ee54613a6d191bbb9060544a891c9540540f",
+      "missing_returns": 0,
+      "status_counts": {
+        "observed_reference": 1293551,
+        "nontrade_valuation": 3144,
+        "first_with_reference": 100
+      },
+      "prefix_byte_exact": true
+    },
+    {
+      "year": 2025,
+      "rows": 1317196,
+      "sessions": 243,
+      "first_date": "2025-01-02",
+      "last_date": "2025-12-31",
+      "parent_sha256": "b9606bcce33024dcb3b56c4411802a435429af3593778398b2c88c3031c7362e",
+      "sha256": "b4ebb5c78a462191d72e6d476ad11598ee7f0698080a9143280786cc3ad68ed7",
+      "prefix_byte_exact": false,
+      "missing_returns": 0,
+      "status_counts": {
+        "observed_reference": 1313664,
+        "nontrade_valuation": 3416,
+        "first_with_reference": 116
+      }
+    },
+    {
+      "year": 2026,
+      "rows": 1193578,
+      "sessions": 216,
+      "first_date": "2026-01-05",
+      "last_date": "2026-11-25",
+      "parent_sha256": "36d53ec739c89d06e0625ce6f42f17c5c7799ebcd94eb528262234d3e4b5c452",
+      "sha256": "6e58ae8a651328deed5a14a83c55f4bff243c0f95a6f7a1d5651000e7c07a7a9",
+      "prefix_byte_exact": false,
+      "missing_returns": 1,
+      "status_counts": {
+        "observed_reference": 1191013,
+        "nontrade_valuation": 2428,
+        "first_with_reference": 136,
+        "calendar_gap_anchor": 1
+      }
+    }
+  ],
+  "output_columns": [
+    "security_id",
+    "instrument_id",
+    "trade_date",
+    "available_date",
+    "observed_trade",
+    "trade_status",
+    "is_st",
+    "open",
+    "high",
+    "low",
+    "close",
+    "pre_close",
+    "volume",
+    "amount",
+    "execution_eligible",
+    "modeled_volume_capacity",
+    "mark_close",
+    "price_treatment",
+    "adjustment_segment",
+    "adjustment_scale",
+    "reference_proxy_return",
+    "adjustment_linked",
+    "adjustment_status",
+    "adjusted_open",
+    "adjusted_high",
+    "adjusted_low",
+    "adjusted_close",
+    "adjusted_mark_close"
+  ],
+  "prefix_partitions_byte_exact": 19,
+  "development_sessions": 4616,
+  "total_sessions": 5075,
+  "strategy_outcomes_computed": false,
+  "account_wealth_certified": false,
+  "private_files_sha256": {
+    "missing_or_gap_rows.parquet": "c33cb603c9c9913d79f6bfbff8fa80b86dadfb27b7cc0cd350aae093b97693b3",
+    "cross_year_bridges.parquet": "15036669aa99cf5d19e177c9c4aa8127228ac270e6b06418562f25bf409c9fe2"
+  }
+}
