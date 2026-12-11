@@ -1,0 +1,17 @@
+{
+  "state": "SELECTED_STRATEGY_FROZEN_FINAL_EVALUATION_AUTHORIZED",
+  "candidate": "hgb_mean_fast20",
+  "authorization_bundle": "enhancement/analysis/csi1000-final-freeze-20261211-v1",
+  "authorization_sha256": "03517110e66f7709611e9dd35b1854a90a36d54c4b42b4a010b3f4cea79ffe27",
+  "protocol_sha256": "a7f3dcec4849a8726a3d332f1e900437687cfa8655722a330205926af27871ed",
+  "formal_trading_admission": false,
+  "pristine_independent_holdout_claim": false,
+  "default_other_candidate_test_access": false,
+  "selected_candidate_test_access_authorized": true,
+  "outcomes_revealed": false,
+  "test_based_model_selection_allowed": false,
+  "attempts_started": 0,
+  "research_conclusion_sealed": false,
+  "historical_development_state": "enhancement/config/research-stage.json",
+  "historical_development_stage_sha256": "967d9aa5c5f1a02b56ed6c13d50491c3bc1d9a51747a9e023b4edd7a029f6d5b"
+}

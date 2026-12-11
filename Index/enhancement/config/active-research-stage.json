@@ -1,0 +1,5 @@
+{
+  "active_stage": "final-evaluation-stage.json",
+  "legacy_development_snapshot": "research-stage.json",
+  "explanation": "The development stage is retained unchanged as historical evidence; only the selected final evaluation has user-authorized access."
+}

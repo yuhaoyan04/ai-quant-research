@@ -1,0 +1,87 @@
+{
+  "protocol": "csi1000_selected_strategy_final_evaluation_v1",
+  "authorization_sha256": "03517110e66f7709611e9dd35b1854a90a36d54c4b42b4a010b3f4cea79ffe27",
+  "purpose": "One frozen-method historical reserved-period evaluation, no test-based strategy selection or subsequent tuning",
+  "candidate": "hgb_mean_fast20",
+  "scope": "Retrospective/reconstructed CSI1000 basket, reference-price-adjusted valuation proxy, funded conditional execution. Not a formal historical trading admission or pristine independent holdout.",
+  "test_first": "2025-01-02",
+  "test_last": "2026-11-25",
+  "test_sessions_metadata_expected": 459,
+  "test_decisions_metadata_expected": 99,
+  "development_last": "2024-12-31",
+  "calendar": "Same first exchange session of every week and existing event schedule; preserve new event/membership evidence and coverage gaps, no performance-driven date drops",
+  "capital": "OriginalCNY1e9 started2020; continue each account actual2024year-end stocks/cash/NAV. Normalize charts only, never reset money or positions.",
+  "outcome_accounts": [
+    "hgb_mean_fast20",
+    "passive_weekly"
+  ],
+  "auxiliary_reference_accounts": [
+    "hgb_cardinal_unscaled",
+    "hgb_blend_cubic_unscaled"
+  ],
+  "auxiliary_scope": "Required deterministic inputs of existing calibration algorithm, not extra test challengers; do not select from their performances",
+  "models": {
+    "type": "HistGradientBoostingRegressor",
+    "parameters": {
+      "loss": "squared_error",
+      "learning_rate": 0.05,
+      "max_iter": 100,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 200,
+      "l2_regularization": 10,
+      "max_bins": 63,
+      "early_stopping": false,
+      "random_state": 42
+    },
+    "annual_fit_dates": [
+      "2025-01-01",
+      "2026-01-01"
+    ],
+    "training": "Same preceding4complete calendar years, train anchors and eligibleX with finite clipped/centered open5d target, label_known strictly before fitdate; equal total sample weight perdate",
+    "updates": "2026fit may use2025 labels only once matured before2026-01-01. No2025performance-dependent override, no hyperparameter search or model comparison",
+    "features": "Frozen18 full-market past-only quote ranks; source code and formulas unchanged. Reuse2016–24 partitions/2020–24 models unchanged. FutureY never filters current X.",
+    "labels": "Fixed open-to-open5exchange sessions. Late2024 censored labels that mature2025 are an immutable overlay, not a rewrite; ineligible for2025fit if not known before Jan1.",
+    "old_score": "Frozen20-to120 momentum,5day reversal,60day lowvol, legacy current-basket rank(pct=True) recipe; never substitute feature-rank normalization",
+    "alpha": "Frozen cardinal_map and blend-rank/cubic transforms; .5*(alpha_cardinal+alpha_blend_cubic), already0.0025 scaled; no SD rematch/extra normalization/uncertainty penalty"
+  },
+  "risk": "Exact rawv5 market+industry+size+momentum F/D and independently dated standardized legacyCSI300 pricebeta; no value/PB/new beta substitution, same252hist/LW/specific shrink. Restore old internal state via prefix-reconciled replay, append only.",
+  "calibration": "Continue original unscaled sourcebook states. Daily label uses most recent source decision tau<day, rawSigma_tau, strict known/label clocks. Slow20-next-session windows inclcross-year mature only after source receipt; last364calendar/min13/prior26. FastEWMA20,last252exchange-labeldays,min60,finite-weight correction, max(slow,rho). Mean uses max bothsource effectivek. Never freeze2024k or use future outcomes.",
+  "execution": "Exactly frozen guarded SOC optimizer, budgets and prior-close frozen quantities, historical fees, lagged stock impact volatility/ADV,5% ADV and observed-volume proxy, funded cash, locks and all outside positions. No parameter changes after testing.",
+  "budgets": {
+    "active_share": 0.04,
+    "individual_active": 0.004,
+    "industry_active": 0.016,
+    "standardized_legacy_price_beta": 0.04,
+    "target_forecast_annual_te": 0.0064,
+    "postfill_forecast_outer": 0.008,
+    "cash_target_max": 0.005,
+    "oneway_turnover_max": 0.15
+  },
+  "strict_primary_acceptance": {
+    "full_geometric_net_active_positive": true,
+    "full_active_ir_min": 2.0,
+    "full_realized_annual_te_max": 0.008
+  },
+  "stability_and_execution_acceptance": {
+    "year2025_net_active_positive": true,
+    "year2026_ytd_net_active_positive": true,
+    "maximum_complete252day_realized_te": 0.008,
+    "new_postfill_existing_outer_breaches_max": 0,
+    "all_accounting_and_input_audits_pass": true
+  },
+  "report": "Full period,2025,2026YTD; arithmetic activeIR and TE at252, geometric relativeNAV annualization, absolute/relative drawdown, totalSharpe, costs/turnover/capacity/missing/outside/ST,20/252realizedrisk, top5relative-log-neutralization. Official gross index comparison separate from same-execution passive.",
+  "inference": "Paired circular-block20 primary/60 sensitivity,2000draws seed852; one selected strategy vs passive,2blocks and3reported windows retained; total3window Holm for net tests perblock, descriptive CIs/IR intervals, no p-based alternate selection. No pristine-holdout or exactfinite-sample claims.",
+  "once_only": "Exclusive-create attempt registration binds protocol/code/inputmanifest before replay. One economic test. Retain all outputs/exceptions. Resume only identical financial policy and checkpoint or documented technical correction, never change parameters/candidate or erase viewed outcomes.",
+  "failure": "Do not optimize using results. If strict/quality gates fail, archive failure and finalize honest research conclusion, not a validated live strategy. If protocol inputs cannot be reconciled, stop outcome generation rather than invent substitutions.",
+  "publication": "Commit protocol and frozen code hashes before outcome replay; public aggregate outputs/code/reports only, private raw quotes/weights/scores stay local",
+  "formal_trading_admission": false,
+  "pristine_independent_holdout_claim": false,
+  "source_bindings": {
+    "enhancement/analysis/csi1000-consensus-portfolios-20261211-v1/protocol.json": "02fd4c37aa96fc23d05b63dc8fd9406ea09f0a1ef2c853bcbeb562317c288704",
+    "enhancement/analysis/csi1000-consensus-portfolios-20261211-v1/manifest.json": "d270a748f0b0f078e086b2581fb4b0b3a2032c26b6054251e063c6cc0dcfb53a",
+    "enhancement/analysis/csi1000-alpha-shape-portfolios-20261211-v1/manifest.json": "444b7e0abc411b93eb596b20eee35a7cab4abad015a92fce4aec29074cbb2f77",
+    "enhancement/analysis/csi1000-fast-shape-risk-scales-20261211-v1/manifest.json": "57dd0f0f963fc52fdfc9cd7a4f1d34acca98b3e15ca76f75f9af0ad9664cc213",
+    "enhancement/analysis/fresh-adjusted-risk-20261210-v5/manifest.json": "78a509419820f9e782db76b5749ae2b88d42012cd9b38f8e0ff96303aae4779f",
+    "enhancement/config/coherent-evaluation-20261211-v1.json": "5133800aec0849191b0c9082d4043bfd5c71630f766e5c5700339b63724b25a3"
+  }
+}

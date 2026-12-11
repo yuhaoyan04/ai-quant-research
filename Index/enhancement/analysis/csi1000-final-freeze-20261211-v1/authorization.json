@@ -1,0 +1,17 @@
+{
+  "scope": "Single selected Index strategy historical reserved-period validation; not general A-Share test/model selection access",
+  "user_instruction": "那么尝试封板策略，进行一次测试，如果测试结果尚可，就可以整理完整实验报告并封板定论整理项目",
+  "authorized_at_utc": "2026-12-11T10:32:41.747245+00:00",
+  "supersedes": "Prior Index-only instruction to keep2025–2026 strategy outcomes sealed, solely for this frozen evaluation; all other candidates/general A-Share access remain sealed",
+  "selected_candidate": "hgb_mean_fast20",
+  "development_bundle": "csi1000-consensus-portfolios-20261211-v1",
+  "development_manifest_sha256": "d270a748f0b0f078e086b2581fb4b0b3a2032c26b6054251e063c6cc0dcfb53a",
+  "development_incremental_gates_passed": false,
+  "user_authorized_evaluation_despite_failed_incremental_gates": true,
+  "formal_trading_admission": false,
+  "pristine_independent_holdout_claim": false,
+  "prior_exposure": "A-Share policy records2021-01-01 through2026-09-30 previously inspected in legacy work; current isolation does not erase that history",
+  "source_access_policy_sha256": "258a597b1983669ebab54146e4be8a68e250385c19563d13fb3450b9e396ac15",
+  "historical_development_stage_sha256": "967d9aa5c5f1a02b56ed6c13d50491c3bc1d9a51747a9e023b4edd7a029f6d5b",
+  "source_git_commit": "f4d3551bd636331302ed040a5eaf99f0eafc9116"
+}
