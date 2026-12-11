@@ -166,5 +166,24 @@
     "strategy_promoted": false,
     "final_test_access_authorized": false,
     "scope": "Conditional development: full-window activeIR2.166590 point estimate; incremental source-parent confidence gates not passed, final test sealed"
+  },
+  "latest_coherent_research": {
+    "manifest_sha256": "46394240592bf78f39474795aa5e261c3ad077bbdda509942f953f570e7b3741",
+    "audit_manifest_sha256": "974b16fb44438a0e4ef0dd7d93c2d765ebcd69e4b6983de426fe20414a4ff7ab",
+    "comparisons_manifest_sha256": "d611bb25d6ebbc41450b29d9acbf4c538b5c29b72daa7ddba4253b65016dd335",
+    "bundle": "enhancement/analysis/csi1000-coherent-portfolios-20261211-v1",
+    "active_candidates_in_family": 41,
+    "primary_ir_contrasts": 36,
+    "cumulative_candidate_window_tests": 82,
+    "bootstrap_blocks": [
+      20,
+      60
+    ],
+    "exploratory_candidate": "hgb_mean_fast20",
+    "retained_candidate_source": "csi1000-consensus-portfolios-20261211-v1",
+    "new_candidates_promoted": false,
+    "strategy_promoted": false,
+    "final_test_access_authorized": false,
+    "scope": "Conditional2020–2024development; none of six new accounts beats prior mean20 fullIR2.166590; all paired adjusted effects fail;retain prior exploratory candidate, finaltestsealed"
   }
 }

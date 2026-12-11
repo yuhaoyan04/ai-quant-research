@@ -218,7 +218,18 @@ def build():
             'cumulative': read((consensus_comparisons / 'combined_holm35_metrics.csv').relative_to(INDEX)),
             'rolling': list(aggregates.values()),
         }
-    full_history={'consensus':consensus,'fast_risk':fast_risk,'shape_risk':shape_risk,'alpha_shapes':shapes,'supervised':supervised,'oldsignal_refinement':oldsignal_refinement,'subset_research':subset_research,'alpha_research':alpha_research,'fixed_research':fixed_research,'research_release':json.loads((quote_root/'summary.json').read_text()),'summary':json.loads((full_root/'summary.json').read_text()),
+    coherent_root = INDEX / 'enhancement/analysis/csi1000-coherent-portfolios-20261211-v1'
+    coherent_comparisons = INDEX / 'enhancement/analysis/csi1000-coherent-comparisons-20261211-v1'
+    coherent_audit = INDEX / 'enhancement/analysis/csi1000-coherent-independent-audit-20261211-v1'
+    coherent = None
+    if all((p / 'manifest.json').exists() for p in (coherent_root, coherent_comparisons, coherent_audit)):
+        coherent = {
+            'metrics': read((coherent_root / 'metrics.csv').relative_to(INDEX)),
+            'paired': read((coherent_comparisons / 'paired_contrasts.csv').relative_to(INDEX)),
+            'cumulative': read((coherent_comparisons / 'combined_holm41_metrics.csv').relative_to(INDEX)),
+            'rolling': read((coherent_audit / 'realized.csv').relative_to(INDEX)),
+        }
+    full_history={'coherent':coherent,'consensus':consensus,'fast_risk':fast_risk,'shape_risk':shape_risk,'alpha_shapes':shapes,'supervised':supervised,'oldsignal_refinement':oldsignal_refinement,'subset_research':subset_research,'alpha_research':alpha_research,'fixed_research':fixed_research,'research_release':json.loads((quote_root/'summary.json').read_text()),'summary':json.loads((full_root/'summary.json').read_text()),
                   'decision':json.loads((full_root/'decision.json').read_text())}
     return {"replication": replication, "enhancement": enhancement, "readiness": readiness,
             "timing": timing["lags"], "uncertainty": uncertainty, 'retrospective': retrospective,

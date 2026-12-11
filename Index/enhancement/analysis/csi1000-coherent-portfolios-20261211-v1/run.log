@@ -1,0 +1,98 @@
+Preflight passed; fork twelve accounts, six coherent/common optimized; private plans streamed annually
+passive_weekly 2020-01-02
+raw_old_guarded 2020-01-02
+hgb_mean_fast20 2020-01-02
+hgb_mean_fast60 2020-01-02
+hgb_box_fast20 2020-01-02
+hgb_box_fast60 2020-01-02
+hgb_blend_common60 2020-01-02
+hgb_blend_common20 2020-01-02
+hgb_cardinal_common60 2020-01-02
+hgb_coherent_fast60 2020-01-02
+hgb_cardinal_common20 2020-01-02
+hgb_coherent_fast20 2020-01-02
+raw_old_guarded 2020-11-03
+hgb_box_fast20 2020-11-03
+passive_weekly 2020-11-03
+hgb_mean_fast20 2020-11-03
+hgb_mean_fast60 2020-11-03
+hgb_box_fast60 2020-11-03
+hgb_box_fast20 2021-08-25
+raw_old_guarded 2021-08-25
+passive_weekly 2021-08-25
+hgb_box_fast20 2022-06-28
+raw_old_guarded 2022-06-28
+hgb_box_fast60 2021-08-25
+passive_weekly 2022-06-28
+hgb_mean_fast60 2021-08-25
+hgb_mean_fast20 2021-08-25
+hgb_box_fast20 2023-04-21
+raw_old_guarded 2023-04-21
+passive_weekly 2023-04-21
+hgb_box_fast60 2022-06-28
+hgb_mean_fast60 2022-06-28
+hgb_mean_fast20 2022-06-28
+hgb_box_fast20 2024-02-21
+hgb_box_fast60 2023-04-21
+passive_weekly 2024-02-21
+raw_old_guarded 2024-02-21
+hgb_mean_fast60 2023-04-21
+hgb_box_fast60 2024-02-21
+hgb_mean_fast20 2023-04-21
+passive_weekly 2024-12-16
+raw_old_guarded 2024-12-16
+hgb_box_fast20 2024-12-16
+hgb_mean_fast20 2024-02-21
+hgb_mean_fast60 2024-02-21
+hgb_box_fast60 2024-12-16
+hgb_mean_fast60 2024-12-16
+hgb_mean_fast20 2024-12-16
+hgb_blend_common60 2020-11-03
+hgb_blend_common20 2020-11-03
+hgb_cardinal_common60 2020-11-03
+hgb_cardinal_common20 2020-11-03
+hgb_coherent_fast20 2020-11-03
+hgb_coherent_fast60 2020-11-03
+hgb_blend_common20 2021-08-25
+hgb_blend_common60 2021-08-25
+hgb_cardinal_common60 2021-08-25
+hgb_cardinal_common20 2021-08-25
+hgb_blend_common20 2022-06-28
+hgb_coherent_fast20 2021-08-25
+hgb_blend_common60 2022-06-28
+hgb_coherent_fast60 2021-08-25
+hgb_cardinal_common20 2022-06-28
+hgb_cardinal_common60 2022-06-28
+hgb_blend_common20 2023-04-21
+hgb_blend_common60 2023-04-21
+hgb_cardinal_common20 2023-04-21
+hgb_cardinal_common60 2023-04-21
+hgb_blend_common20 2024-02-21
+hgb_blend_common60 2024-02-21
+hgb_coherent_fast20 2022-06-28
+hgb_coherent_fast60 2022-06-28
+hgb_cardinal_common60 2024-02-21
+hgb_cardinal_common20 2024-02-21
+hgb_blend_common60 2024-12-16
+hgb_blend_common20 2024-12-16
+hgb_cardinal_common20 2024-12-16
+hgb_coherent_fast60 2023-04-21
+hgb_cardinal_common60 2024-12-16
+hgb_coherent_fast20 2023-04-21
+hgb_coherent_fast20 2024-02-21
+hgb_coherent_fast60 2024-02-21
+hgb_coherent_fast20 2024-12-16
+hgb_coherent_fast60 2024-12-16
+     window              strategy      reference      first       last  days  annual_return  annual_volatility  sharpe_rf0  max_drawdown   calmar  geometric_net_excess  tracking_error  active_sharpe  net_excess_ci_low  net_excess_ci_high  p_two_sided  top_five_zeroed_excess  annual_one_way_turnover  annual_cost_fraction  holm_p_within_this_experiment
+development    hgb_blend_common20 passive_weekly 2020-01-02 2024-12-31  1212       0.035864           0.246366    0.266304      0.437303 0.082013              0.012989        0.006357       1.908266           0.006189            0.019377     0.000500                0.011504                 0.604243              0.002196                       0.005497
+development    hgb_blend_common60 passive_weekly 2020-01-02 2024-12-31  1212       0.035319           0.246320    0.264171      0.437740 0.080685              0.012456        0.006393       1.813227           0.005503            0.018862     0.000500                0.010976                 0.598614              0.002179                       0.005497
+development        hgb_box_fast20 passive_weekly 2020-01-02 2024-12-31  1212       0.034096           0.246564    0.259350      0.439168 0.077639              0.011260        0.005646       1.853979           0.005142            0.016616     0.000500                0.010012                 0.497938              0.001813                       0.005497
+development        hgb_box_fast60 passive_weekly 2020-01-02 2024-12-31  1212       0.033620           0.246497    0.257485      0.439580 0.076482              0.010794        0.005728       1.744350           0.004655            0.016161     0.000500                0.009558                 0.495010              0.001806                       0.005497
+development hgb_cardinal_common20 passive_weekly 2020-01-02 2024-12-31  1212       0.036923           0.246759    0.270395      0.435851 0.084714              0.014024        0.006483       2.042984           0.007158            0.020312     0.000500                0.012597                 0.573426              0.002089                       0.005497
+development hgb_cardinal_common60 passive_weekly 2020-01-02 2024-12-31  1212       0.036514           0.246685    0.268805      0.436421 0.083667              0.013624        0.006597       1.945225           0.006613            0.020014     0.000500                0.012195                 0.569982              0.002080                       0.005497
+development   hgb_coherent_fast20 passive_weekly 2020-01-02 2024-12-31  1212       0.036166           0.246375    0.267481      0.437060 0.082749              0.013284        0.006245       1.989265           0.006640            0.019392     0.000500                0.011914                 0.567983              0.002058                       0.005497
+development   hgb_coherent_fast60 passive_weekly 2020-01-02 2024-12-31  1212       0.035759           0.246298    0.265891      0.437440 0.081745              0.012885        0.006327       1.898376           0.006152            0.019133     0.000500                0.011468                 0.563591              0.002046                       0.005497
+development       hgb_mean_fast20 passive_weekly 2020-01-02 2024-12-31  1212       0.037027           0.246481    0.270836      0.435333 0.085053              0.014125        0.006129       2.166590           0.007475            0.019932     0.000500                0.012812                 0.543613              0.001978                       0.005497
+development       hgb_mean_fast60 passive_weekly 2020-01-02 2024-12-31  1212       0.036447           0.246417    0.268578      0.435923 0.083610              0.013559        0.006205       2.047263           0.006914            0.019452     0.000500                0.012198                 0.539212              0.001966                       0.005497
+development        passive_weekly passive_weekly 2020-01-02 2024-12-31  1212       0.022582           0.249517    0.214327      0.455120 0.049618              0.000000        0.000000            NaN           0.000000            0.000000     1.000000                0.000000                 0.443771              0.001831                            NaN
+development       raw_old_guarded passive_weekly 2020-01-02 2024-12-31  1212       0.029762           0.246304    0.242335      0.442062 0.067325              0.007021        0.006487       0.957312           0.000224            0.012804     0.029985                0.005467                 0.429895              0.001580                       0.029985

@@ -7,9 +7,15 @@
 
 **定版结果。** 中证1000在2014–2024年全收益年化TE为0.135306%，最高63日滚动TE为0.363059%；早期两处事件仍含规则推断。增强采用10亿元、历史费用、价差、冲击和容量限制，2020–2024旧三因子约束基线主动Sharpe为0.9573，净年化超额+0.7021%。仅风险尺度校准的IR为0.9977，增量区间跨零。
 
-**最新迭代：固定等权与逐股box共识。** 两种同源HGB打分固定50/50平均，并统一同HL下较高k的共同协方差。mean20/60完整2020–2024主动IR为 **2.166590/2.047263**，mean20净年化超额+1.4125%、实际TE0.6129%；共同窗mean20为2.056174。账户总收益Sharpe仅0.270836、年总波动24.6481%、总回撤43.5333%，不把主动IR当作总Sharpe。box20/60 IR1.853979/1.744350，四新均完整保留。[方法、全部对照和风险](CONSENSUS_RESEARCH.md) · [完整流程](PROJECT.md)
+**本轮：共同风险对照与整向量共识，未刷新纪录。** 四个共同风险单源控制、两个coherent挑战均未超过上轮mean20完整2020–2024主动IR **2.166590**。共同风险保幅度20为2.042984，coherent20/60为1.989265/1.898376、净年化超额+1.3284%/+1.2885%；两块长全部配对Holm36均未通过。保留旧候选，不把最高方法控制点自动晋升。[全部对照、风险与36/82项统计](COHERENT_RESEARCH.md)
 
-对两个同HL源父账户，全期IR/净Holm28均为1，不能称稳定胜父。相同μ/Σ/预算下，box比mean全期相对mean净值比几何年化退步约0.2825%/0.2728%，两块长均检出负效应：本轮不采纳此区间构造，不表示稳健优化普遍无效。累计35候选×两窗70项对被动净超额中，全期四新p均0.034983、共同窗无通过；主要20日与敏感性60日不挑有利结果。
+固定alpha的保幅度20从原κ的1.968970到共同κ的2.042984，再以同Σ平均alpha得到2.166590；这条开发路径揭示风险混淆，不能将IR非线性点差换算成普适因果占比。共同窗单源2.116529反高于mean2.056174，融合并非稳定胜单源。coherent只改整向量情景惩罚，较box温和但仍逊mean；它不是统计置信集、手续费或动态挑历史赢家。
+
+新两组coherent长252日实际TE均0/961窗超过0.8%，短20日仍105/133窗超线；共同风险融合立方长窗还49/52窗超线。2024-10-08新增成交后预测TE0.800337%/0.819812%两次异常完整保留。累计41×两窗82项对被动检验全期14个通过、共同窗仅共同风险保幅度20通过，不替代增量检验，也不开放最终测试。
+
+**上轮：固定等权与逐股box共识。** 两种同源HGB打分固定50/50平均，并统一同HL下较高k的共同协方差。mean20/60完整2020–2024主动IR为 **2.166590/2.047263**，mean20净年化超额+1.4125%、实际TE0.6129%；共同窗mean20为2.056174。账户总收益Sharpe仅0.270836、年总波动24.6481%、总回撤43.5333%，不把主动IR当作总Sharpe。box20/60 IR1.853979/1.744350，四新均完整保留。[方法、全部对照和风险](CONSENSUS_RESEARCH.md) · [完整流程](PROJECT.md)
+
+对两个同HL源父账户，全期IR/净Holm28均为1，不能称稳定胜父。相同μ/Σ/预算下，box比mean全期相对mean净值比几何年化退步约0.2825%/0.2728%，两块长均检出负效应：该轮不采纳此区间构造，不表示稳健优化普遍无效。累计35候选×两窗70项对被动净超额中，全期四新p均0.034983、共同窗无通过；主要20日与敏感性60日不挑有利结果。
 
 四新252日实际TE均0/961窗超过0.8%，短20日仍有超线；box20在2024-10-08还保留一次成交后预测TE0.842551%的异常，不能宣布全部风险通过。原fast最高全期IR1.968970和更早slow/形状/旧基线仍为父证据。[上轮快速反馈](FAST_RISK_RESEARCH.md)
 
@@ -22,7 +28,8 @@
 | 模块 | 入口 |
 | --- | --- |
 | 统一研究报告 | [PROJECT.md](PROJECT.md) |
-| 最新：等权与box共识 | [共同协方差、负机制反例及28/70项统计](CONSENSUS_RESEARCH.md) |
+| 本轮：共同风险与整向量共识 | [六新对照、否证结果及36/82项统计](COHERENT_RESEARCH.md) |
+| 上轮：等权与box共识 | [共同协方差、负机制反例及28/70项统计](CONSENSUS_RESEARCH.md) |
 | 上轮：快速风险反馈 | [daily标签、HL20/60、完整对照与统计敏感性](FAST_RISK_RESEARCH.md) |
 | 上轮：成熟风险校准 | [固定alpha、专属尺度、参考簿与实际风险](SHAPE_RISK_RESEARCH.md) |
 | 上轮：分数幅度与尾部 | [保留幅度、固定立方、实际持仓和统计边界](ALPHA_SHAPE_RESEARCH.md) |
@@ -38,16 +45,29 @@
 | 为什么是 0/145、如何补证 | [数据准入说明与来源核查](DATA_ADMISSION.md) |
 | 交互证据看板 | [在线展示](https://yuhaoyan04.github.io/ai-quant-research/) · [源码与数据构建](dashboard/) |
 | 指数复现、规则和自编股票池 | [开发指南](replication/GUIDE.md) · [详细报告](replication/REPORT.md) |
-| 当前周频共识执行 | [执行入口](enhancement/scripts/study_consensus_portfolios.py) · [mean/box优化器](enhancement/scripts/consensus_impact_optimizer.py) · [本轮协议](enhancement/analysis/csi1000-consensus-portfolios-20261211-v1/protocol.json) |
+| 保留候选构建：hgb_mean_fast20 | [原共识执行入口](enhancement/scripts/study_consensus_portfolios.py) · [mean/box优化器](enhancement/scripts/consensus_impact_optimizer.py) · [冻结协议](enhancement/analysis/csi1000-consensus-portfolios-20261211-v1/protocol.json) |
+| 本轮受控实验：六新均未入选 | [研究执行入口](enhancement/scripts/study_coherent_portfolios.py) · [整向量优化器](enhancement/scripts/coherent_impact_optimizer.py) · [本轮协议](enhancement/analysis/csi1000-coherent-portfolios-20261211-v1/protocol.json) |
 | 历史周频规格 | [旧weekly_enhancement规格](replication/src/index_build/weekly_enhancement.py) · [历史策略清单](STRATEGY_CATALOG.md) |
+
+![固定alpha更改风险倍率再固定协方差平均的对照路径](enhancement/analysis/csi1000-coherent-comparisons-20261211-v1/coherent_attribution.png)
+
+**本轮图1｜四面板完整2020–2024路径。** A为保幅度、B为融合立方，各列HL20/60。原alpha/ownκ→原alpha/commonκ→meanalpha/commonκ，纵轴为相对同执行被动净值比减1的百分比；先只改κ，再同时改变alpha方向和幅度，不能当作纯分散收益。
+
+![整向量与冻结mean和box的扣费相对净值](enhancement/analysis/csi1000-coherent-comparisons-20261211-v1/coherent_wealth.png)
+
+**本轮图2｜完整2020–2024扣费相对净值。** 左HL20、右HL60，三条路径为mean/box/coherent；纵轴为相对被动净值比减1的百分比，不是IR。六新没有刷新原mean2.167的开发纪录，结果不随年度表格截短。
+
+![整向量与冻结对照的252日实际TE](enhancement/analysis/csi1000-coherent-comparisons-20261211-v1/coherent_risk.png)
+
+**本轮图3｜滚动252交易日实际净主动TE。** 左HL20、右HL60，同组mean/box/coherent。0.8%红线仅作研究参考，短窗和成交后预测超线另披露；长窗通过不等于所有风险通过。
 
 ![同HL下原信号源、等权和box的扣费相对净值](enhancement/analysis/csi1000-consensus-comparisons-20261211-v1/consensus_wealth.png)
 
-**图 1｜本轮完整2020–2024相对同执行被动净值。** 左HL20、右HL60；灰/棕是两个原源父账户，蓝为mean，紫为box，纵轴是净值比减1的百分比。图不随年度表格截短，负结果和父源全部保留。
+**上轮共识图 1｜完整2020–2024相对同执行被动净值。** 左HL20、右HL60；灰/棕是两个原源父账户，蓝为mean，紫为box，纵轴是净值比减1的百分比。图不随年度表格截短，负结果和父源全部保留。
 
 ![共识和box的252日滚动实际主动TE](enhancement/analysis/csi1000-consensus-comparisons-20261211-v1/consensus_risk.png)
 
-**图 2｜同组账户252交易日滚动实际净主动TE。** 红线0.8%仅作研究参考，短20日与成交后预测超线另行披露，长窗通过不等于所有风险通过。
+**上轮共识图 2｜同组账户252交易日滚动实际净主动TE。** 红线0.8%仅作研究参考，短20日与成交后预测超线另行披露，长窗通过不等于所有风险通过。
 
 ![固定两种提升树信号slow与fast扣费相对净值](enhancement/analysis/csi1000-fast-risk-figures-20261211-v2/fast_risk_wealth.png)
 
@@ -69,7 +89,7 @@ SETUPTOOLS_USE_DISTUTILS=local .venv/bin/python -m pip install --no-build-isolat
 .venv/bin/python verify_public.py --output /tmp/index-public-verification
 ~~~
 
-复现指南中的相对数据和配置路径以 Index/replication 为运行目录。增强脚本可从 Index 调用，输出路径及输入说明见[统一报告](PROJECT.md)。 本轮完整公开验收入口为 `Index/.venv/bin/python Index/enhancement/scripts/check_consensus_research.py`（从仓库根目录并按报告设置PYTHONPATH）。完整账户重跑需私有数据，先用 `prepare_consensus_run.py --output <fresh-dir>` 准备新目录，已有目录拒绝覆盖；[完整命令及范围](CONSENSUS_RESEARCH.md#10-审计来源与完整复核)。
+复现指南中的相对数据和配置路径以 Index/replication 为运行目录。增强脚本可从 Index 调用，输出路径及输入说明见[统一报告](PROJECT.md)。 本轮完整公开验收入口为 `Index/.venv/bin/python Index/enhancement/scripts/check_coherent_research.py`（从仓库根目录并按报告设置PYTHONPATH）。完整账户重跑需私有数据，先用 `prepare_coherent_run.py --output <fresh-dir>` 准备新目录，已有目录拒绝覆盖；[完整命令及范围](COHERENT_RESEARCH.md#11-当前代码与公开复核)。
 
 已提供[公开验证 CI 模板](ci/)，当前 OAuth 凭据缺少工作流写权限，尚未启用远端 Index 工作流；本地与干净代码副本的公开检查均已通过。
 

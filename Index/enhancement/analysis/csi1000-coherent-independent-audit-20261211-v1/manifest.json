@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "holdout_accessed": false,
+  "files_sha256": {
+    "protocol.json": "40cddb1bfe9b9c321a694758f5f2f8585353e746391aca69d06b3e5e2221032a",
+    "exceptions.csv": "68db612b95e8dbb7cc68f00741a7870b32a233202c956631cceb7111fd205490",
+    "realized.csv": "1e1d32b801e3c50c8dd1c9b49dcafe383b1895eb22edb4e71e588c61a21bac70",
+    "accounts.csv": "96c30289dd699d3571d5cb06eea2e14f2213c954d008da76a3e2ac7af62bd96a",
+    "accounts.json": "fe823f556252aafbd4c169a4bca6f4f495f398b53a10ff1d6872190e10f4486a"
+  },
+  "code_sha256": {
+    "audit_coherent_portfolios.py": "a4fe5a8fbff954352f9c037e56e2b4cca430eb8f4d323b3e70e7e9a53c090964",
+    "audit_consensus_portfolios.py": "127a75bcaa872d066fba97e2b0f963a8f4b28e5d3b72ceeec095a9e5ba9b4beb",
+    "study_coherent_portfolios.py": "c9a8a3f4e2a247bdb537d321ba321e102946598c04334cfc65b042cff8cd72e7",
+    "coherent_impact_optimizer.py": "0b107867df3cbe9873e7fc376ab34c7d88155e82f5754541609f9472588f70a1",
+    "guarded_impact_optimizer.py": "09cedadf7f8d8d3b07a37d834f52ac9532ac3f7cb23232e2664aa8a0c7f02520",
+    "audit_oldsignal_refinement.py": "c6581f90344eb558cd3e5835de29241675fce25cb329fb21d1d83f82f0434f0b",
+    "audit_shape_risk_scaling.py": "ce575e235cf1452b7a865a83201b5e5f45571a8b276ed05d1d182e88979e18ff",
+    "audit_supervised_quote_study.py": "0e6ab31fec88cc5516994f21c4c27a2694136af1109232f5afaec0882e0dcefd",
+    "audit_weekly_subsets_independent.py": "72254eb7ae41d3fa23577d42570af7330191cad2afd6f748b0686ccc1d3c4d1d"
+  }
+}

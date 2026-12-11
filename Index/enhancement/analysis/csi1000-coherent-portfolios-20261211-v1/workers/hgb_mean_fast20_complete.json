@@ -1,0 +1,13 @@
+{
+  "strategy": "hgb_mean_fast20",
+  "completed": true,
+  "daily_rows": 1212,
+  "decision_rows": 257,
+  "private_parts_sha256": {
+    "plans/hgb_mean_fast20/2020/data.parquet": "8f8785246742cf8b58c39038f1f9f28336fe056be4a367b67b0ae4cdc2b0b665",
+    "plans/hgb_mean_fast20/2021/data.parquet": "df1c5213d2c75a30d16412eecbc7ff33eade49892af476c2aced01209018b2a1",
+    "plans/hgb_mean_fast20/2022/data.parquet": "fe2ed9760a00ec0e34ff04e7506fd89b8a247fad7bf02bd531025c16a145449c",
+    "plans/hgb_mean_fast20/2023/data.parquet": "d65fd752faf5fd6895e69f2dd4672cf290a4b54595a9b53244dbbebdd015a785",
+    "plans/hgb_mean_fast20/2024/data.parquet": "92b261a195357fc419e424ad8230f1876dc404563f94ba712952808fd78511ed"
+  }
+}

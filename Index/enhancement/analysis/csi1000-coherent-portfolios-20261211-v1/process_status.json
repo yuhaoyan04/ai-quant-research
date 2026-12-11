@@ -1,0 +1,14 @@
+{
+  "passive_weekly": 0,
+  "raw_old_guarded": 0,
+  "hgb_mean_fast20": 0,
+  "hgb_mean_fast60": 0,
+  "hgb_box_fast20": 0,
+  "hgb_box_fast60": 0,
+  "hgb_cardinal_common20": 0,
+  "hgb_cardinal_common60": 0,
+  "hgb_blend_common20": 0,
+  "hgb_blend_common60": 0,
+  "hgb_coherent_fast20": 0,
+  "hgb_coherent_fast60": 0
+}

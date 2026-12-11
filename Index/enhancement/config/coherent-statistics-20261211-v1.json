@@ -1,0 +1,117 @@
+{
+  "scope": "Fixed before new common-risk/coherent results;conditional2020\u20132024development only",
+  "financial_plan_sha256": "5133800aec0849191b0c9082d4043bfd5c71630f766e5c5700339b63724b25a3",
+  "source_code_sha256": "020e4fc7ad389d1e005c8a1fc4c0dda480dfefec46a8d5396398f506a57c4815",
+  "effects": [
+    {
+      "strategy": "hgb_cardinal_common20",
+      "reference": "hgb_cardinal_fast20",
+      "effect": "risk_only"
+    },
+    {
+      "strategy": "hgb_blend_common20",
+      "reference": "hgb_blend_cubic_fast20",
+      "effect": "risk_only"
+    },
+    {
+      "strategy": "hgb_mean_fast20",
+      "reference": "hgb_cardinal_common20",
+      "effect": "mean_alpha"
+    },
+    {
+      "strategy": "hgb_mean_fast20",
+      "reference": "hgb_blend_common20",
+      "effect": "mean_alpha"
+    },
+    {
+      "strategy": "hgb_coherent_fast20",
+      "reference": "hgb_mean_fast20",
+      "effect": "coherent_penalty"
+    },
+    {
+      "strategy": "hgb_coherent_fast20",
+      "reference": "hgb_box_fast20",
+      "effect": "uncertainty_set"
+    },
+    {
+      "strategy": "hgb_coherent_fast20",
+      "reference": "hgb_cardinal_common20",
+      "effect": "coherent_source"
+    },
+    {
+      "strategy": "hgb_coherent_fast20",
+      "reference": "hgb_blend_common20",
+      "effect": "coherent_source"
+    },
+    {
+      "strategy": "hgb_coherent_fast20",
+      "reference": "raw_old_guarded",
+      "effect": "old_baseline"
+    },
+    {
+      "strategy": "hgb_cardinal_common60",
+      "reference": "hgb_cardinal_fast60",
+      "effect": "risk_only"
+    },
+    {
+      "strategy": "hgb_blend_common60",
+      "reference": "hgb_blend_cubic_fast60",
+      "effect": "risk_only"
+    },
+    {
+      "strategy": "hgb_mean_fast60",
+      "reference": "hgb_cardinal_common60",
+      "effect": "mean_alpha"
+    },
+    {
+      "strategy": "hgb_mean_fast60",
+      "reference": "hgb_blend_common60",
+      "effect": "mean_alpha"
+    },
+    {
+      "strategy": "hgb_coherent_fast60",
+      "reference": "hgb_mean_fast60",
+      "effect": "coherent_penalty"
+    },
+    {
+      "strategy": "hgb_coherent_fast60",
+      "reference": "hgb_box_fast60",
+      "effect": "uncertainty_set"
+    },
+    {
+      "strategy": "hgb_coherent_fast60",
+      "reference": "hgb_cardinal_common60",
+      "effect": "coherent_source"
+    },
+    {
+      "strategy": "hgb_coherent_fast60",
+      "reference": "hgb_blend_common60",
+      "effect": "coherent_source"
+    },
+    {
+      "strategy": "hgb_coherent_fast60",
+      "reference": "raw_old_guarded",
+      "effect": "old_baseline"
+    }
+  ],
+  "windows": [
+    "development",
+    "common_2021_2024"
+  ],
+  "ir_family_per_block": 36,
+  "net_family_per_block": 36,
+  "cumulative_active": 41,
+  "cumulative_candidate_windows": 82,
+  "bootstrap": {
+    "primary_block_sessions": 20,
+    "sensitivity_block_sessions": 60,
+    "draws": 2000,
+    "seed": 852
+  },
+  "inference": "Unadjusted95% paired circular-block percentiles, centered bootstrap diagnostic p, Holm36IR/36net separately perblock; not exact finite-sample inference",
+  "candidate_accounting": "Count all6 newly optimized accounts, including the4 methodological common-risk controls; all previous35 retained. No selective omission of weak controls.",
+  "attribution": "Risk-only fixes alpha; mean-alpha effects fix covariance but change direction and amplitude; coherent-mean changes only global uncertainty; coherent-box changes set geometry; no independence or confidence-set claim.",
+  "reporting": "Both blocks/windows/all annuals/20and252realizedrisk; no favorable reference/block substitution, no formal promotion or finaltest opening",
+  "holdout_accessed": false,
+  "strategy_promoted": false
+}

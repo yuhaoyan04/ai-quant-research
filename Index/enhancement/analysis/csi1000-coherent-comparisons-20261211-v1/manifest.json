@@ -1,0 +1,40 @@
+{
+  "scope": "Prespecified fixed-alpha risk attribution and coherent uncertainty, conditional development only",
+  "holdout_accessed": false,
+  "strategy_promoted": false,
+  "source_pins": {
+    "csi1000-coherent-portfolios-20261211-v1": "46394240592bf78f39474795aa5e261c3ad077bbdda509942f953f570e7b3741",
+    "csi1000-consensus-portfolios-20261211-v1": "d270a748f0b0f078e086b2581fb4b0b3a2032c26b6054251e063c6cc0dcfb53a",
+    "csi1000-fast-risk-portfolios-20261211-v1": "56bf53419fa0a191b19e21607296e8ff59b7ed1b4a9daa84fdf801c6fad6a98d",
+    "csi1000-shape-risk-portfolios-20261211-v1": "439485e777543e0520b11dad708ff1b56c333b6b74b27fe6b54a2d9d0eb21264",
+    "csi1000-alpha-shape-portfolios-20261211-v1": "444b7e0abc411b93eb596b20eee35a7cab4abad015a92fce4aec29074cbb2f77",
+    "csi1000-supervised-enhancement-20261210-v1": "55ada6997f0418a86b1ca98ecde8f389292cb6e6c9b1a679ef85be663583d167",
+    "csi1000-oldsignal-refinement-20261210-v2": "79cab5fc51364441c3ee5f0720532c90ce13c272b3f6ccd477965cafb9691eae",
+    "csi1000-alpha-allocation-20261210-v3": "f56d5a5ac6990c8f7e1a682b2765337bf70773b1f488e3e7d66628de04bc7f56",
+    "csi1000-newrank-guarded-20261210-v2": "2195743e45dc11bc0b9611e202dee5a9de217456f90a675d0bc27256d7420f61",
+    "csi1000-weekly-subsets-20261210-v1": "9d84e7b7596f392a843d27aa987ab1a3be24830f3e415feb2c51dc71d504d86c"
+  },
+  "source_code_sha256": {
+    "summarize_coherent.py": "020e4fc7ad389d1e005c8a1fc4c0dda480dfefec46a8d5396398f506a57c4815",
+    "summarize_consensus.py": "3016f49bc72a75cfc04d38c78c95784a741791154ab54f9a7d9750c9c62e4c78",
+    "summarize_fast_risk.py": "ac90995bcb8aabed4b8cd695975c0fad516ee026e6438b517b3186b3ded3881d",
+    "summarize_shape_risk.py": "e6bd0f3a543bb6e9f2b352ea151b9fde4e2ac546166af961bd68cafe4a9e87f7",
+    "summarize_alpha_shapes.py": "53f0778f672b3243b96e756ea5842d9500bb206bb093fc1651d18b566690b632",
+    "summarize_supervised_enhancement.py": "90b6927d2986d8f5543fb2bf1d3fd694ccea4af0a075170b565e7ecee4030367",
+    "summarize_oldsignal_refinement.py": "d377bb2c4ce8db289cc95d1822f66ffdca9cf2159661e4f86938501a61a78ac2"
+  },
+  "statistical_plan_sha256": "03b24a03098adae7e9edd537837e4accf11533f3dae6ed48eb20953542c73f4b",
+  "primary_block_sessions": 20,
+  "sensitivity_block_sessions": 60,
+  "draws": 2000,
+  "seed": 852,
+  "multiplicity": "Each block:18 effects times2 windows Holm36 IR and separately Holm36 net. Cumulative41active times2windows Holm82. Both blocks always reported; no favorable block/window substitution.",
+  "limitations": "Bootstrap p values are diagnostics, not exact finite-sample inference. Prior development selection is not erased. Whole-head convex-hull uncertainty is not a confidence interval. Gross attribution is observed net plus fees, not frictionless replay.",
+  "files_sha256": {
+    "coherent_risk.png": "6d99de324cac8586d734c2f7e75e2ff4677b574cb55e399d4b79d8dbf65777b5",
+    "coherent_wealth.png": "902b5f0bb66c8a910e556544dc9c4b09f23de8a91d37fcf85e725554865334c7",
+    "coherent_attribution.png": "ec24c3f67cc9882bfde9ab89bd513b2f672eb6445e8e6a732133fd0dc9c7a90d",
+    "combined_holm41_metrics.csv": "d9d53bcb39834748a85458f292e186b5a23928b1dfdeea2160d317ecdbfc75da",
+    "paired_contrasts.csv": "822ae3a07f55397d64e6b198175a2b9d976adf73f59a2da3709f9e08ff3facef"
+  }
+}

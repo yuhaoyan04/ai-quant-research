@@ -1,0 +1,257 @@
+{
+  "passed": true,
+  "public_only": true,
+  "private_payloads_opened": 0,
+  "holdout_accessed": false,
+  "accounting": {
+    "arms": 12,
+    "days": 1212,
+    "rows": 14544,
+    "cash_stock_and_pnl_conservation": true
+  },
+  "statistics": {
+    "windows": 7,
+    "holm_family_size": 11,
+    "all_cells_reported": true,
+    "core_metrics_independently_recomputed": true,
+    "risk_audit_scope": "public thresholds recomputed; underlying F/D not independently reconstructed in this public checker"
+  },
+  "all_six_controls_exact": true,
+  "controls_are_frozen_target_replays": true,
+  "fast_source_original_builtin_check_failed": true,
+  "fast_source_independent_check_passed": true,
+  "used_covariance_budget_enforced_base_forecasts_reported_only": true,
+  "actual_risk_windows_sessions": [
+    20,
+    252
+  ],
+  "source_shape_original_builtin_check_failed": true,
+  "source_shape_independent_check_passed": true,
+  "accepted_new_decisions": 1542,
+  "total_new_decisions": 1542,
+  "retained_new_decisions": 0,
+  "status_counts": {
+    "hgb_blend_common20": {
+      "AlmostSolved": 81,
+      "Solved": 176,
+      "archived_AlmostSolved": 0,
+      "archived_Solved": 0,
+      "archived_archived_archived_AlmostSolved": 0,
+      "archived_archived_archived_Solved": 0,
+      "archived_archived_archived_passive": 0
+    },
+    "hgb_blend_common60": {
+      "AlmostSolved": 80,
+      "Solved": 177,
+      "archived_AlmostSolved": 0,
+      "archived_Solved": 0,
+      "archived_archived_archived_AlmostSolved": 0,
+      "archived_archived_archived_Solved": 0,
+      "archived_archived_archived_passive": 0
+    },
+    "hgb_box_fast20": {
+      "AlmostSolved": 0,
+      "Solved": 0,
+      "archived_AlmostSolved": 89,
+      "archived_Solved": 168,
+      "archived_archived_archived_AlmostSolved": 0,
+      "archived_archived_archived_Solved": 0,
+      "archived_archived_archived_passive": 0
+    },
+    "hgb_box_fast60": {
+      "AlmostSolved": 0,
+      "Solved": 0,
+      "archived_AlmostSolved": 79,
+      "archived_Solved": 178,
+      "archived_archived_archived_AlmostSolved": 0,
+      "archived_archived_archived_Solved": 0,
+      "archived_archived_archived_passive": 0
+    },
+    "hgb_cardinal_common20": {
+      "AlmostSolved": 89,
+      "Solved": 168,
+      "archived_AlmostSolved": 0,
+      "archived_Solved": 0,
+      "archived_archived_archived_AlmostSolved": 0,
+      "archived_archived_archived_Solved": 0,
+      "archived_archived_archived_passive": 0
+    },
+    "hgb_cardinal_common60": {
+      "AlmostSolved": 89,
+      "Solved": 168,
+      "archived_AlmostSolved": 0,
+      "archived_Solved": 0,
+      "archived_archived_archived_AlmostSolved": 0,
+      "archived_archived_archived_Solved": 0,
+      "archived_archived_archived_passive": 0
+    },
+    "hgb_coherent_fast20": {
+      "AlmostSolved": 176,
+      "Solved": 81,
+      "archived_AlmostSolved": 0,
+      "archived_Solved": 0,
+      "archived_archived_archived_AlmostSolved": 0,
+      "archived_archived_archived_Solved": 0,
+      "archived_archived_archived_passive": 0
+    },
+    "hgb_coherent_fast60": {
+      "AlmostSolved": 170,
+      "Solved": 87,
+      "archived_AlmostSolved": 0,
+      "archived_Solved": 0,
+      "archived_archived_archived_AlmostSolved": 0,
+      "archived_archived_archived_Solved": 0,
+      "archived_archived_archived_passive": 0
+    },
+    "hgb_mean_fast20": {
+      "AlmostSolved": 0,
+      "Solved": 0,
+      "archived_AlmostSolved": 71,
+      "archived_Solved": 186,
+      "archived_archived_archived_AlmostSolved": 0,
+      "archived_archived_archived_Solved": 0,
+      "archived_archived_archived_passive": 0
+    },
+    "hgb_mean_fast60": {
+      "AlmostSolved": 0,
+      "Solved": 0,
+      "archived_AlmostSolved": 73,
+      "archived_Solved": 184,
+      "archived_archived_archived_AlmostSolved": 0,
+      "archived_archived_archived_Solved": 0,
+      "archived_archived_archived_passive": 0
+    },
+    "passive_weekly": {
+      "AlmostSolved": 0,
+      "Solved": 0,
+      "archived_AlmostSolved": 0,
+      "archived_Solved": 0,
+      "archived_archived_archived_AlmostSolved": 0,
+      "archived_archived_archived_Solved": 0,
+      "archived_archived_archived_passive": 257
+    },
+    "raw_old_guarded": {
+      "AlmostSolved": 0,
+      "Solved": 0,
+      "archived_AlmostSolved": 0,
+      "archived_Solved": 0,
+      "archived_archived_archived_AlmostSolved": 26,
+      "archived_archived_archived_Solved": 231,
+      "archived_archived_archived_passive": 0
+    }
+  },
+  "outer_postfill_forecast_budget_breaches": {
+    "hgb_blend_common20": {
+      "used_risk_breach": 1,
+      "base_risk_breach": 0,
+      "slow_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "hgb_blend_common60": {
+      "used_risk_breach": 0,
+      "base_risk_breach": 0,
+      "slow_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "hgb_box_fast20": {
+      "used_risk_breach": 1,
+      "base_risk_breach": 0,
+      "slow_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "hgb_box_fast60": {
+      "used_risk_breach": 0,
+      "base_risk_breach": 0,
+      "slow_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "hgb_cardinal_common20": {
+      "used_risk_breach": 0,
+      "base_risk_breach": 0,
+      "slow_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "hgb_cardinal_common60": {
+      "used_risk_breach": 0,
+      "base_risk_breach": 0,
+      "slow_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "hgb_coherent_fast20": {
+      "used_risk_breach": 1,
+      "base_risk_breach": 0,
+      "slow_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "hgb_coherent_fast60": {
+      "used_risk_breach": 0,
+      "base_risk_breach": 0,
+      "slow_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "hgb_mean_fast20": {
+      "used_risk_breach": 0,
+      "base_risk_breach": 0,
+      "slow_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "hgb_mean_fast60": {
+      "used_risk_breach": 0,
+      "base_risk_breach": 0,
+      "slow_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "passive_weekly": {
+      "used_risk_breach": 0,
+      "base_risk_breach": 0,
+      "slow_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    },
+    "raw_old_guarded": {
+      "used_risk_breach": 0,
+      "base_risk_breach": 0,
+      "slow_risk_breach": 0,
+      "whole_share_breach": 0,
+      "whole_name_breach": 0,
+      "whole_industry_breach": 0,
+      "whole_beta_breach": 0
+    }
+  },
+  "risk_audit_scope": "Public scalar threshold checks; independent private plans audit is required for per-stock alpha, transaction and F/D reconstruction.",
+  "execution_admitted": false,
+  "checker_sha256": "f3f64d1644a3031787f0484e194624ac54be2d266ddc7bf2d39e7ca19b65fd71",
+  "checker_helper_sha256": "201bb1622099772ab4db8d04dc6f738027c93e2817276644cb7b26c13eef3478"
+}
