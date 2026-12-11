@@ -87,7 +87,7 @@ function render(data) {
   ["coherent-window","coherent-effect","coherent-block"].forEach(id=>node(id).addEventListener("change",showCoherent));
   node("coherent-trailing").addEventListener("change",showCoherentRolling);
   if(coherent){
-    node("coherent-status").textContent="本轮六新均未超过上轮mean20的完整开发IR2.167；共同风险保幅度20为2.043，coherent20/60为1.989/1.898。两块长全部配对Holm36未通过；保留旧候选，最终测试继续封存。";
+    node("coherent-status").textContent="本轮六新均未超过上轮mean20的完整开发IR2.167；共同风险保幅度20为2.043，coherent20/60为1.989/1.898。两块长全部配对Holm36未通过；保留旧候选。此为历史开发轮，当时测试封存；当前见最终验证。";
     node("coherent-figures").hidden=false;showCoherent();showCoherentRolling();
   }
   function showConsensus(){
@@ -109,13 +109,75 @@ function render(data) {
   ["consensus-window","consensus-effect","consensus-block"].forEach(id=>node(id).addEventListener("change",showConsensus));
   node("consensus-trailing").addEventListener("change",showConsensusRolling);
   if(consensus){
-    node("consensus-status").textContent="完整开发期mean20主动IR2.167，但对两个源父账户增量未稳定通过。box净退步和一次成交后预测超线均保留；u非置信区间，2025–2026最终测试继续封存。";
+    node("consensus-status").textContent="完整开发期mean20主动IR2.167，但对两个源父账户增量未稳定通过。box净退步和一次成交后预测超线均保留；u非置信区间；此为历史开发轮，当时2025–2026封存，当前见最终验证。";
     node("consensus-figures").hidden=false;
     showConsensus();showConsensusRolling();
   }
   node("headline").innerHTML = block("中证1000 · 长期年化跟踪误差", pct(baseline.annual_tracking_error), "含两处日期规则推断 · 2014-10-31 至 2026-11-25") +
-    (consensus?(()=>{const best=Math.max(...consensus.metrics.filter(r=>r.window==="development"&&consensusNew.includes(r.strategy)).map(r=>Number(r.active_sharpe)));return block("保留纪录 · 原mean20最高开发 IR",best.toFixed(3)+(best>=2?" ≥ 2":" < 2"),"完整2020–2024 · 本轮六新未刷新；开发点估计，测试封存");})():block("快速风险反馈最高开发 IR", bestFast.toFixed(3)+" < 2", "2020–2024 · 四个新方案均未达到目标")) +
-    block("最终策略测试", "继续封存", "2025–2026 · 开发结果不自动晋升策略",true);
+    (consensus?(()=>{const best=Math.max(...consensus.metrics.filter(r=>r.window==="development"&&consensusNew.includes(r.strategy)).map(r=>Number(r.active_sharpe)));return block("保留纪录 · 原mean20最高开发 IR",best.toFixed(3)+(best>=2?" ≥ 2":" < 2"),"完整2020–2024 · 历史开发点估计，不是最终验证结果");})():block("快速风险反馈最高开发 IR", bestFast.toFixed(3)+" < 2", "2020–2024 · 四个新方案均未达到目标")) +
+    block("冻结候选单次验证", "已封板 · 目标未达", "2025–2026YTD · 完整结果与独立审计见最终页",true);
+
+  const finalView=data.final_validation||{stage:null,results:null,gross_reference:null};
+  const finalStage=finalView.stage,finalResults=finalView.results;
+  const finalNumber=(v,d=6)=>consFixed(v,d);
+  const finalPercent=(v,d=6)=>Number.isFinite(consNumber(v))?(100*consNumber(v)).toFixed(d)+"%":"—";
+  const finalMoney=v=>Number.isFinite(consNumber(v))?(consNumber(v)/10000).toFixed(3)+"万元":"—";
+  const finalWindows={full:"完整2025–2026YTD","2025":"2025","2026_YTD":"2026YTD（截至11-25）"};
+  node("final-scope").innerHTML=table(["冻结范围","定义"],[
+    row("唯一候选",["hgb_mean_fast20 · 固定HGB两形状50/50均值，不重新排名或SD配准"]),
+    row("预登记测试",["2025-01-02至2026-11-25 · 459会话、98调仓；Jan2承接旧仓/现金，Jan6首次新调仓"]),
+    row("资金连续",["2020年10亿元模拟账户接续2024年末回放持仓/现金/NAV；归一化只为展示，不重置资金"]),
+    row("开发档案",["2020–2024 · mean20主动IR2.166590只是开发纪录，非最终验证结果"])]);
+  if(finalStage&&finalStage.selected_candidate_test_access_authorized&&!finalResults){
+    node("final-status").textContent=finalStage.research_conclusion_sealed?"唯一冻结验证已完成，研究结论已封板；完整结果尚未载入，请核对公开数据文件，不展示部分收益。":"已授权唯一冻结验证；等待完整回放、独立审计与最终封板，不展示部分收益。其他候选与通用A-Share测试未授权。";
+  }
+  function showFinal(){
+    if(!finalResults)return;
+    const window=node("final-window").value,blockSize=node("final-block").value;
+    const r=finalResults.metrics.find(x=>x.window===window);
+    node("final-metrics").innerHTML=table(["固定窗口","净年化主动","主动IR","实际年化TE","总收益年化","总Sharpe(rf=0)","年总波动","总最大回撤","相对最大回撤"],[row(finalWindows[window],[finalPercent(r.geometric_net_active),finalNumber(r.active_ir),finalPercent(r.realized_annual_te),finalPercent(r.annual_total_return),finalNumber(r.total_sharpe_zero_rf),finalPercent(r.annual_total_vol),finalPercent(r.absolute_max_drawdown),finalPercent(r.relative_max_drawdown)])]);
+    const pairs=finalResults.inference.filter(x=>x.window===window&&(blockSize==="all"||String(x.block)===blockSize));
+    node("final-inference").innerHTML=table(["循环块长","净年化主动95%区间","主动IR95%区间","净正值单侧p","净 Holm3 p"],pairs.map(x=>{
+      const net=JSON.parse(x.geometric_net_active_ci95),active=JSON.parse(x.active_ir_ci95);
+      return row(x.block+"交易日",[finalPercent(net[0])+" ～ "+finalPercent(net[1]),finalNumber(active[0])+" ～ "+finalNumber(active[1]),finalNumber(x.net_positive_centered_one_sided_p),finalNumber(x.holm3_net_positive_p)]);
+    }));
+    node("final-costs").innerHTML=table(["固定窗口","候选扣费","被动扣费","候选年化费率","被动年化费率","候选年化单边换手","top5相对log置零后年化主动"],[row(finalWindows[window],[finalMoney(r.strategy_fees_cny),finalMoney(r.passive_fees_cny),finalPercent(r.annual_strategy_cost_fraction),finalPercent(r.annual_passive_cost_fraction),finalPercent(r.annual_oneway_turnover),finalPercent(r.top5_log_relative_neutralized_geometric_net_active)])]);
+  }
+  function showFinalRolling(){
+    if(!finalResults)return;
+    const r=finalResults.rolling.find(x=>String(x.window)===node("final-trailing").value);
+    node("final-risks").innerHTML=table(["完整测试期滚动窗","最大实际TE","超0.8%窗口","完整窗口数","协议含义"],[row(r.window+"交易日",[finalPercent(r.maximum),r.above_008,r.nonmissing,r.window===252?"252日峰值是预登记稳定性门槛":"短20日只作描述，不新增门槛"])]);
+  }
+  if(finalResults){
+    node("panel-final").dataset.finalReady="true";
+    const seal=finalResults.seal,full=finalResults.metrics.find(r=>r.window==="full");
+    node("final-status").textContent="研究结论已封板：唯一冻结验证完成，目标未达。完整期主动IR0.779755低于2；净年化主动+0.624485%、实际TE0.665104%。仅IR门槛失败；输入/账务独立审计通过。两种块长净区间均跨0，不按本期再调参或重试，不宣称实盘验证。";
+    node("headline").innerHTML=block("最终验证 · 主动IR",Number(full.active_ir).toFixed(3)+" < 2","459会话 · 2025–2026YTD · 预登记目标未达",true)+
+      block("完整期净年化主动",finalPercent(full.geometric_net_active,3),"实际TE "+finalPercent(full.realized_annual_te,3)+" · 总Sharpe "+Number(full.total_sharpe_zero_rf).toFixed(3))+
+      block("研究结论",seal.strategy_target_validated?"达到数值门槛":"已封板 · 目标未达","唯一经济回放；不依据测试调参，非实盘准入",true);
+    node("final-controls").innerHTML='<label>固定报告窗口 <select id="final-window"><option value="full">完整2025–2026YTD</option><option value="2025">2025</option><option value="2026_YTD">2026YTD（截至11-25）</option></select></label> <label>推断块长 <select id="final-block"><option value="all">20日主要与60日敏感性</option><option value="20">20交易日（主要）</option><option value="60">60交易日（敏感性）</option></select></label>';
+    const gates={full_geometric_net_active_positive:"全期净年化主动 > 0",full_active_ir_at_least_2:"全期主动IR ≥ 2",full_realized_annual_te_at_most_0_8pct:"全期实际TE ≤ 0.8%",year2025_net_active_positive:"2025净主动 > 0",year2026_ytd_net_active_positive:"2026YTD净主动 > 0",maximum_complete252_te_at_most_0_8pct:"完整252日TE峰值 ≤ 0.8%",no_new_postfill_existing_outer_breach:"新增成交后既有outer违约 = 0"};
+    node("final-gates").innerHTML=table(["预登记门槛","最终结果"],Object.entries(seal.performance_gates).map(([k,v])=>row(gates[k]||k,[v?"通过":"未通过"])) .concat([row("全部输入/账务独立审计",[seal.accounting_and_input_audits_passed?"通过":"未通过"])]));
+    node("final-quality").innerHTML=table(["固定完整期 / 账户","缺来源收益峰值 / 天数","ST未知峰值 / 天数","篮外峰值 / 天数","已识别ST峰值 / 天数"],["hgb_mean_fast20","passive_weekly"].map(id=>{
+      const value=measure=>{const q=finalResults.quality.find(x=>x.strategy===id&&x.measure===measure);return finalPercent(q.maximum)+" / "+q.positive_days+"天";};
+      return row(id==="hgb_mean_fast20"?"冻结mean20":"同执行被动",[value("missing_held_return_weight"),value("unknown_st_held_weight"),value("outside_weight"),value("st_held_weight")]);
+    }));
+    const a=finalResults.account_audit;
+    node("final-audit").innerHTML=table(["独立审计与封板","范围 / 结论"],[row("逐股与日账",[a.stock_rows.toLocaleString()+"股次 · "+a.account_days+"账户日 · "+a.decision_groups+"决策组（含两固定校准参考账户）"]),row("求解/既有outer flags",[a.retained_decisions+" retain · "+a.outer_breach_flags+" flags；不等于无缺来源或真实成交证明"]),row("独立统计复算",[finalResults.statistics_audit_passed?"通过：3窗、20/60块、费用/风险/覆盖全部保留":"未通过"]),row("封板状态",["研究结论已封板；目标未达；非pristine holdout、非live策略准入"])]);
+    node("final-figures").innerHTML='<figure class="research-figure"><a href="final_absolute_nav.png" target="_blank" rel="noopener"><img src="final_absolute_nav.png" alt="冻结候选与同执行被动完整测试期绝对净值" loading="lazy"></a><figcaption>图F1｜固定2025-01-02至2026-11-25，两账户各以前收2024-12-31净值=100展示，首个Jan2当日收益保留。实际2020资金/旧仓/现金连续，只归一化图轴；不是账户重置。蓝为候选、灰为同执行被动，均扣费用模型成本。</figcaption></figure>'+ 
+      '<figure class="research-figure"><a href="final_relative_nav.png" target="_blank" rel="noopener"><img src="final_relative_nav.png" alt="冻结候选相对同执行被动的完整期净值比" loading="lazy"></a><figcaption>图F2｜同一固定完整期间，归一化候选净值/被动净值减1，单位%。从Dec31共同0点开始，末值+1.140371%；这是累计净值比，不是年化超额或主动IR。图不随表格年度窗口截短。</figcaption></figure>'+ 
+      '<figure class="research-figure"><a href="final_realized_te.png" target="_blank" rel="noopener"><img src="final_realized_te.png" alt="完整测试期间20和252交易日实际主动TE" loading="lazy"></a><figcaption>图F3｜上20日、下252日实际扣费主动收益TE，只画完整测试滚动窗，分别440/208个；初期未满窗保持缺值。0.8%红线是研究参考，252日峰值0.726475%通过原稳定性门槛，短20日另作描述。缺来源旧仓仍按原估值carry，并非原行情没有零收益代理。</figcaption></figure>'+ 
+      '<figure class="research-figure"><a href="final_costs.png" target="_blank" rel="noopener"><img src="final_costs.png" alt="冻结候选与被动模型扣费及缺来源ST未知和篮外持仓暴露" loading="lazy"></a><figcaption>图F4｜上为完整期累计模型扣费（万元），候选331.935、被动251.265；下为候选缺来源收益、ST未知、篮外持仓占NAV。两账户459天均有少量缺来源旧仓沿估值，不是实际退出兑付或无数据缺口证明；图不随表格窗口裁剪。</figcaption></figure>';
+    node("final-figures").hidden=false;
+    ["final-window","final-block"].forEach(id=>node(id).addEventListener("change",showFinal));
+    node("final-trailing").addEventListener("change",showFinalRolling);
+    showFinal();showFinalRolling();
+  }
+  if(finalView.gross_reference){
+    const gross=finalView.gross_reference;
+    node("final-gross").innerHTML=table(["固定窗口 / 官方参考","年化TE","最大日差","累计NAV差(pp)"],gross.metrics.map(r=>row(({full_test:"完整2025–2026YTD","2025":"2025","2026_YTD":"2026YTD"}[r.window]||r.window)+" / "+(r.basis==="total"?"官方grossTR":"官方价格指数"),[finalPercent(r.annual_tracking_error),finalNumber(r.max_abs_daily_bp)+"bp",finalNumber(r.cumulative_nav_gap_pp)])));
+    node("final-gross-figure").hidden=false;
+  }
 
   function showFastStudy(){
     const selected=node("fast-window").value,parent=node("fast-reference").value==="parent",longBlock=node("fast-block").value==="60";
@@ -244,7 +306,7 @@ function render(data) {
     row("X / 配对标签 / 风险记录",[[clean.feature_rows,clean.paired_labels,clean.risk_stock_rows].map((x)=>x.toLocaleString()).join(" / ")]),
     row("冻结配置、拟合与估值",["8种主动＋被动；20次拟合；每种1212日；未核验持仓报价数0"]),
     row("条件研究数据封板",["已通过 · 2020–2024；原始待核验连接保留，不伪造Y或成交"]),
-    row("同版策略 / 最终测试",["0/8通过；44个累计探索比较；2025–2026测试继续封存"]),
+    row("同版策略 / 最终测试",["0/8通过；44个累计探索比较；当轮2025–2026测试封存（历史状态）"]),
     row("正式实盘证据",["单独验收；事后篮子、权益再投资代理与ADV容量近似继续披露"])]);
   const alphaNames={old_exact:"原信号／旧模型",newalpha_oldcost:"新收益预测／旧模型",oldalpha_freshcost:"原信号／新风险",newalpha_freshcost:"新收益预测／新风险",oldalpha_guarded:"原信号／资金与冲击约束",newalpha_guarded:"新收益预测／资金与冲击约束",newrank_guarded:"组合排名固定尺度／资金与冲击约束"};
   const alphaCells=data.full_history.alpha_research.followup.filter(r=>r.window==="development"&&r.strategy!=="passive_weekly");
@@ -280,7 +342,7 @@ function render(data) {
     row("成交量单位",[full.reserved_volume_formats_independently_resolved===undefined?"继续核验":full.reserved_volume_formats_independently_resolved+"组整手舍入格式已核对；保留本地股数，不以舍入量覆盖"]),
     row("研究行情定稿",[data.full_history.research_release.total_rows.toLocaleString()+" 条，已封板；保留期仅作行情质检"]),
     row("逐户实股验收",[full.complete_global_history_sealed?"已通过":"未通过；参考价待核"+full.remaining_unknown_connections+"条，ST待核"+full.independent_ST_date_or_state_cases_open+"项，公司行动账户权益另验"]),
-    row("最终测试",["继续封存；本轮模型拟合0、策略回测0；新候选未替换旧输入"])]);
+    row("该轮最终测试（历史状态）",["该轮当时封存；本轮模型拟合0、策略回测0；新候选未替换旧输入"])]);
 
   function showDevelopment() {
     const family=node("development-family").value,window=node("development-window").value;
@@ -303,7 +365,7 @@ function render(data) {
       '<p class="note">累计36个候选校正后的 p 值：'+
       (r.old_holm_p!=="" && Number.isFinite(Number(r.old_holm_p))?Number(r.old_holm_p).toFixed(3):"不适用")+' / '+
       (r.previous_holm_p!=="" && Number.isFinite(Number(r.previous_holm_p))?Number(r.previous_holm_p).toFixed(3):"不适用")+
-      '。这是旧数据36候选档案，不具备新版最终测试准入资格；当前累计44个比较见上方同版验收。</p>';
+      '。这是旧数据36候选档案，不具备新版最终测试准入资格；该开发轮累计44个比较见上方同版验收。</p>';
   }
   node("development-family").addEventListener("change",showDevelopment);
   node("development-window").addEventListener("change",showDevelopment);

@@ -1,0 +1,19 @@
+{
+  "source_pins": {
+    "enhancement/config/final-evaluation-stage.json": "16081cc6a02a3730e94d4701dc5f5ad77b2faba636d5f75afc2c2bfdbe8a2803",
+    "dashboard/build_final_figures.py": "697124e033a33b20c975d22f9588ba1f5119571e5da93c564a785258d02adb6f",
+    "enhancement/analysis/csi1000-final-evaluation-20261211-v1/seal.json": "a05fc9e386f5bc3606110759fb5608d2c42ed7794d28670eea60968fda5fc197",
+    "enhancement/analysis/csi1000-final-evaluation-20261211-v1/summary.json": "c1eed2686f92a550736bd09ff24111f739413db10b3c9df678cb2b58cedba34d",
+    "enhancement/analysis/csi1000-final-evaluation-20261211-v1/metrics.csv": "12b4279261cd99a1b5ef648ccecfb84390ed7f359532bb2a1f22d7afd9667dd3",
+    "enhancement/analysis/csi1000-final-evaluation-20261211-v1/realized_risk.csv": "6fef265ca6d7ffa49f4fe9ff248f0cc206cb5fae0c96f82bdd4365c4c7d9118f",
+    "enhancement/analysis/csi1000-final-reserved-20261211-v1/daily.csv": "43d4a70a5872d2423f3bcb69bc96ff40c285cc49ba1623ce28ceeb0ab9418105",
+    "enhancement/analysis/csi1000-final-reserved-20261211-v1/quality.csv": "705515f44f4199fd28aa4098845768bb06bd2ff95fbc6d3b361c5c93d398b12f"
+  },
+  "files_sha256": {
+    "final_absolute_nav.png": "e39386b0558255cf810316bfb33b15d21146dafae9a4bdc0b44bc36cf2e8287e",
+    "final_relative_nav.png": "1bc09b6ca1256cce95e232e923a03cc5776f33400d618525fe392ba21b692fce",
+    "final_realized_te.png": "8197e8c6a4d240e025ef271112bc9e708e0427ae899c2928311ce4269a09e51c",
+    "final_costs.png": "ee315308f88ef41e764d221e48f78183651a514b81c238bbcf541569bcc3d33d",
+    "final_chart_data.json": "427b11b3024e0a3e59560e34662f92eae0ecb2c8f2c48e20468a56552d4019bb"
+  }
+}

@@ -23,12 +23,40 @@
     </section>
     <section class="workbench" aria-label="研究结果">
       <nav class="tabs" role="tablist" aria-label="数据视图">
-        <button id="tab-replication" role="tab" aria-controls="panel-replication" aria-selected="true">指数复现</button>
-        <button id="tab-enhancement" role="tab" aria-controls="panel-enhancement" aria-selected="false" tabindex="-1">指数增强</button>
+        <button id="tab-final" role="tab" aria-controls="panel-final" aria-selected="true">最终冻结验证</button>
+        <button id="tab-replication" role="tab" aria-controls="panel-replication" aria-selected="false" tabindex="-1">指数复现</button>
+        <button id="tab-enhancement" role="tab" aria-controls="panel-enhancement" aria-selected="false" tabindex="-1">开发档案</button>
         <button id="tab-readiness" role="tab" aria-controls="panel-readiness" aria-selected="false" tabindex="-1">数据准入</button>
         <button id="tab-evidence" role="tab" aria-controls="panel-evidence" aria-selected="false" tabindex="-1">稳健性</button>
       </nav>
-      <div id="panel-replication" role="tabpanel" aria-labelledby="tab-replication">
+      <div id="panel-final" role="tabpanel" aria-labelledby="tab-final">
+        <div class="section-head"><div><h2 id="final-title">最终冻结验证 · 唯一候选</h2><p>仅对hgb_mean_fast20按冻结算法做一次2025–2026YTD历史验证。开发纪录与最终验证分开；旧版部分保留期结果曾被查看，不能称全新未见样本。</p></div></div>
+        <p id="final-status" class="note">研究结论已封板，目标未达：完整期主动IR0.779755低于2；净年化主动+0.624485%、实际TE0.665104%。独立审计通过，但两块长净区间均跨0；不按本期调参重试，非实盘策略验证。</p>
+        <div id="final-scope"></div>
+        <div id="final-controls"></div>
+        <div id="final-metrics"></div>
+        <p class="note">表F1｜只报告预登记完整459日、2025及2026YTD三窗。主动IR相对同执行被动，不等于总收益Sharpe；全期总Sharpe仅0.036079，总回撤37.002815%。开发IR2.166590是历史开发纪录。</p>
+        <div id="final-inference"></div>
+        <p class="note">表F2｜20日主要/60日敏感性循环块，2000次、seed852；三个预设窗口分别构成每块净正值Holm3家族。净主动=expm1(252×平均相对log收益)，并非两个年化收益直接相减。全期两块净区间均跨0；既有开发选择与旧版保留期暴露使其非pristine holdout推断。</p>
+        <div id="final-gates"></div>
+        <p class="note">表F3｜按最终seal验收：仅全期IR≥2未过。研究结论完成封板不等于达到策略目标；不据本期重选、调参或重试。</p>
+        <label>完整期实际滚动风险 <select id="final-trailing"><option value="252">252交易日（稳定性门槛）</option><option value="20">20交易日（描述）</option></select></label>
+        <div id="final-risks"></div>
+        <p class="note">表F4｜固定完整测试期，不随年度表格窗口变化。实际TE、预测目标0.64%和成交后既有outer线0.8%分别验收；零outer flags不是未来风险或真实成交保证。</p>
+        <div id="final-costs"></div>
+        <p class="note">表F5｜费用为回放模型已扣减，冲击仍属日频代理。top5压力按最大5天log(1+r候选)−log(1+r被动)置零，再几何年化；相当于这些天候选等于被动，不把账户收益置零。全期仍+0.289887%，2026YTD为−0.023005%，不作为新独立样本证据。</p>
+        <div id="final-quality"></div>
+        <p class="note">表F6｜固定完整459日的NAV暴露峰值/有暴露天数。候选缺来源峰0.423334%、ST未知0.431819%、篮外3.705048%；两账户全部459天均有少量缺来源沿估值。通过账务审计不代表数据无缺口、已证停牌或真实退出兑付。</p>
+        <div id="final-audit"></div>
+        <p class="note">表F7｜独立复核覆盖四账户（两者仅作固定校准参考、不作新挑战），1836账户日/392决策/423244股次，既有flags全0。最终seal覆盖统计原摘要生成时尚待审计的历史状态；当前已独立通过，目标仍未达。</p>
+        <div id="final-figures" hidden></div>
+        <h3>官方指数gross参考 · 单独的口径诊断</h3>
+        <div id="final-gross"></div>
+        <p class="note">同一条固定reference_proxy分别对官方000852价格指数和H00852全收益指数。无基金费用，不能替代同执行被动的最终净主动指标；不参与拟合、接受选择或新增hard acceptance。此前收盘2024-12-31为共同100锚，首个2025-01-02当日收益保留。</p>
+        <figure id="final-gross-figure" class="research-figure" hidden><a href="final_gross_reference.png" target="_blank" rel="noopener"><img src="final_gross_reference.png" alt="固定gross参考收益对官方价格和全收益指数的净值与63日TE" loading="lazy"></a><figcaption>固定2025-01-02至2026-11-25。上图共同前收100锚，蓝为reference_proxy、黑为官方grossTR、棕为官方价格指数；下图为63交易日差额年化TE，397个完整窗。价格比较含除息口径差异；估值代理不等于真实股东全收益。</figcaption></figure>
+        <p class="note">事后披露篮子、日粒度available_date无09:15证明、缺源估值carry、篮外旧仓与逐户权益未完全复原等限制仍保留。输入/账务审计通过不自动提升为实盘策略；最终结论以封板阶段和完整审计为准。</p>
+      </div>
+      <div id="panel-replication" role="tabpanel" aria-labelledby="tab-replication" hidden>
         <div class="section-head">
           <div><h2>跟踪误差</h2><p>对照官方全收益指数。各指数覆盖区间随表展示。</p></div>
           <label>滚动窗口 <select id="window"><option value="63">63 个交易日</option><option value="126">126 个交易日</option></select></label>
@@ -43,12 +71,13 @@
         </figure>
       </div>
       <div id="panel-enhancement" role="tabpanel" aria-labelledby="tab-enhancement" hidden>
+        <p class="note">历史开发档案。以下各轮的“测试封存”是当时状态；当前仅冻结候选获单次授权，状态与最终结果见“最终冻结验证”。旧表、负结果和原统计家族全部保留。</p>
         <section aria-labelledby="coherent-title">
           <div class="section-head">
-            <div><h2 id="coherent-title">本轮：共同风险对照与整向量共识</h2><p>先固定alpha只换共同κ，再固定Σ比较单源、均值和整向量惩罚。四个common方法控制、两个coherent挑战全部保留，不将最高控制点自动晋升。</p></div>
+            <div><h2 id="coherent-title">历史开发：共同风险对照与整向量共识</h2><p>先固定alpha只换共同κ，再固定Σ比较单源、均值和整向量惩罚。四个common方法控制、两个coherent挑战全部保留，不将最高控制点自动晋升。</p></div>
             <label>开发样本 <select id="coherent-window"><option value="development">全部2020–2024</option><option value="common_2021_2024">2021–2024同窗</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option></select></label>
           </div>
-          <p id="coherent-status" class="note">本轮六新均未超过上轮mean20完整开发IR2.167；最高新点2.043属于共同风险方法控制。所有配对Holm36均未通过，保留旧候选，2025–2026测试继续封存。</p>
+          <p id="coherent-status" class="note">本轮六新均未超过上轮mean20完整开发IR2.167；最高新点2.043属于共同风险方法控制。所有配对Holm36均未通过，保留旧候选，当轮2025–2026测试封存（历史状态）。</p>
           <div id="coherent-results"></div>
           <p class="note">主动IR相对同执行被动，不能当成账户总收益Sharpe。mean没有重新匹配SD，方向和幅度都可能改变；同源HGB不是两个独立模型。整向量惩罚|δ·a|对应两个完整alpha向量的最坏情景；box为Σ|δᵢaᵢ|，二者不是统计置信区间。惩罚只进入目标函数，不额外从NAV扣费，也不动态挑历史赢家。</p>
           <label>配对问题 <select id="coherent-effect"><option value="risk_only">同alpha：原κ → 共同κ</option><option value="mean_alpha">同Σ：两个单源 → mean</option><option value="coherent_penalty">仅加整向量惩罚：mean → coherent</option><option value="uncertainty_set">仅集合几何：box → coherent</option><option value="coherent_source">同Σ：两个单源 → coherent</option><option value="old_baseline">coherent 对旧三因子</option><option value="all">全部18个预设效应</option></select></label>
@@ -71,7 +100,7 @@
             <div><h2 id="consensus-title">上轮：固定两源共识：平均还是惩罚逐股分歧？</h2><p>两种同源提升树打分固定50/50平均；box版本对正负主动仓都惩罚分歧。同半衰期使用相同的较高风险倍率，不搜索比例或惩罚系数。</p></div>
             <label>开发样本 <select id="consensus-window"><option value="development">全部2020–2024</option><option value="common_2021_2024">2021–2024同窗</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option></select></label>
           </div>
-          <p id="consensus-status" class="note">完整2020–2024等权mean20主动IR为2.167，是开发点估计而非稳定胜父；box负结果和一次成交后预测超线均保留。相关约0.69不证明独立，分歧宽度不是置信区间，2025–2026最终测试继续封存。</p>
+          <p id="consensus-status" class="note">完整2020–2024等权mean20主动IR为2.167，是开发点估计而非稳定胜父；box负结果和一次成交后预测超线均保留。相关约0.69不证明独立，分歧宽度不是置信区间，当轮2025–2026测试封存（历史状态）。</p>
           <div id="consensus-results"></div>
           <p class="note">mean20的2.167是主动IR；账户总收益Sharpe（rf=0）为0.270836，年总波动24.6481%、总回撤43.5333%，不是账户总Sharpe2。开发点估计不会自动晋升策略。</p>
           <label>配对问题 <select id="consensus-effect"><option value="source_parent">两个同半衰期源父账户</option><option value="robustness">box 对同半衰期 mean</option><option value="old_baseline">统一旧三因子基线</option><option value="all">全部14个预设效应</option></select></label>
@@ -83,7 +112,7 @@
           <p class="note">0.8%只作预测研究预算对照，完整滚动窗相互重叠。box20在2024-10-08有一次成交后预测TE0.842551%超线，计划为0.64%；方向限制约630.4万元，现金0.5153%高于计划上限，另行披露。不能把四新252日0/961超线改写为所有风险通过。</p>
           <h3>累计35个主动候选、两个窗口</h3>
           <div id="consensus-cumulative"></div>
-          <p class="note">累计70项比较是相对同执行被动的净超额，与新对父增量、box对mean不同。此前反复开发和信号选择不能被Holm校正消除，2025–2026继续封存。</p>
+          <p class="note">累计70项比较是相对同执行被动的净超额，与新对父增量、box对mean不同。此前反复开发和信号选择不能被Holm校正消除，该轮当时2025–2026封存（历史状态）。</p>
           <div id="consensus-figures" hidden>
             <figure class="research-figure"><a href="consensus_wealth.png" target="_blank" rel="noopener"><img src="consensus_wealth.png" alt="两种半衰期下原信号源、等权和box账户的扣费相对净值" loading="lazy"></a><figcaption>完整2020–2024。左为HL20，右为HL60；灰/棕是两个原源父账户，蓝是等权mean，紫是逐股box。纵轴为相对同执行被动净值比减1的百分比，固定全期，不随年度表格截短。</figcaption></figure>
             <figure class="research-figure"><a href="consensus_risk.png" target="_blank" rel="noopener"><img src="consensus_risk.png" alt="共同风险包络下等权与box账户的滚动252日实际主动TE" loading="lazy"></a><figcaption>完整2020–2024滚动252交易日实际净主动TE。两面板分别为HL20/60，红虚线0.8%是研究参考；短20日风险另列表，不将相关性或共同协方差当作未来风险保证。</figcaption></figure>
@@ -95,7 +124,7 @@
           <label>开发样本 <select id="fast-window"><option value="development">全部2020–2024</option><option value="common_2021_2024">2021–2024同窗</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option></select></label>
         </div>
         <div id="fast-results"></div>
-        <p class="note">四个新账户与旧三因子基线均使用10亿元资金，按相同交易规则扣费。该轮完整开发期最高主动IR为1.969，当时未达2；本轮共识结果另列于上方。2025–2026最终策略测试继续封存。</p>
+        <p class="note">四个新账户与旧三因子基线均使用10亿元资金，按相同交易规则扣费。该轮完整开发期最高主动IR为1.969，当时未达2；本轮共识结果另列于上方。2025–2026当轮策略测试封存（历史状态）。</p>
         <label>配对对照 <select id="fast-reference"><option value="parent">各自慢反馈父账户</option><option value="old">统一旧三因子基线</option></select></label>
         <label>重采样块长 <select id="fast-block"><option value="20">20个交易日（主检验）</option><option value="60">60个交易日（敏感性）</option></select></label>
         <div id="fast-increments"></div>
@@ -160,7 +189,7 @@
           <label>开发样本 <select id="subset-window"><option value="development">全部2020–2024</option><option value="post_warmup_2021_2024">2021–2024同窗</option></select></label>
         </div>
         <div id="subset-results"></div>
-        <p class="note">表 S1｜全部六个预设候选相对同执行被动账户的扣费结果。子集只限制当期成分股的新增超配，受限旧仓单列。全部属于反复查看的开发历史，最终测试封存。</p>
+        <p class="note">表 S1｜全部六个预设候选相对同执行被动账户的扣费结果。子集只限制当期成分股的新增超配，受限旧仓单列。全部属于反复查看的开发历史，当轮最终测试封存（历史状态）。</p>
         <div id="subset-effects"></div>
         <p class="note">表 S2｜子集相对同信号全体配权的配对增量，20日块、2,000次重采样。Holm校正覆盖本轮三组机制比较，无法消除历轮开发选择。</p>
         <figure class="research-figure"><img src="subset_comparison.png" alt="三种信号的全体与子集净值及配对增量区间" loading="lazy"><figcaption>图 S1｜上图为六组相对被动净值比，下图为子集相对同信号全体配权的年化几何增量及95%区间。完整保留2020–2024开发区间。</figcaption></figure>
@@ -247,14 +276,14 @@
           </div>
         </div>
         <div id="enhancement"></div>
-        <p class="note">周频双尾为主研究口径。双周 A、B 用于调仓频率对照。历史周频包含月度更新日，区间未校正跨轮选型。2025–2026 年封存期保持封存。</p>
+        <p class="note">周频双尾为主研究口径。双周 A、B 用于调仓频率对照。历史周频包含月度更新日，区间未校正跨轮选型。该历史轮2025–2026未获授权；当前仅冻结候选单次验证另列。</p>
       </div>
       <div id="panel-readiness" role="tabpanel" aria-labelledby="tab-readiness" hidden>
         <h2>收益预测与组合配权</h2>
         <div id="alpha-allocation-research"></div>
         <p class="note">表 H0a｜2020–2024固定六组及一个追加机制对照。新信号采用已成熟标签校准，新风险已移除未验收时点的财务暴露。全部七个候选未超过旧控制主动Sharpe。资金与冲击约束两组的257次调仓点共同外线检查均通过；竞价容量和股东权益仍有研究假设。</p>
         <img src="alpha_allocation.png" alt="六种收益预测和组合优化的净值与相对净值" loading="lazy" style="max-width:100%">
-        <p class="note">图 H0a｜六组组合的扣费净值及相对被动净值。全部预设方案均展示，2025–2026最终测试继续封存。</p>
+        <p class="note">图 H0a｜六组组合的扣费净值及相对被动净值。全部预设方案均展示，当轮2025–2026测试封存（历史状态）。</p>
         <img src="alpha_risk_calibration.png" alt="新旧风险模型对同一持仓的风险校准" loading="lazy" style="max-width:100%">
         <p class="note">图 H0b｜固定同一持仓比较新旧风险预测与未来20交易日实际波动。新模型整体仍低估风险，完整结果见报告。</p>
         <a href="https://github.com/yuhaoyan04/ai-quant-research/blob/main/Index/ALPHA_ALLOCATION_RESEARCH.md">信号、风险、优化公式及全部对照结果 ↗</a>
@@ -264,10 +293,10 @@
         <img src="adjusted_baseline.png" alt="固定复权后官方与模拟指数净值" loading="lazy" style="max-width:100%">
         <p class="note">图 H1｜统一起始收盘为100的指数复现。TE下降同时须观察累计净值差。</p>
         <img src="adjusted_weekly.png" alt="五种周频信号与组合优化的净值及相对收益" loading="lazy" style="max-width:100%">
-        <p class="note">图 H2｜10亿元、相同交易日历与成本口径下的净值及相对被动净值。五方案均展示，最终测试继续封存。</p>
+        <p class="note">图 H2｜10亿元、相同交易日历与成本口径下的净值及相对被动净值。五方案均展示，当轮测试封存（历史状态）。</p>
         <h2>研究行情定稿与实股审计</h2>
         <div id="full-history-data"></div>
-        <p class="note">表 H1｜2006–2024 全部本地行情；派生数据从 2010 年起。2025–2026 年只进行获准的价量、ST 与公司行动质检。定价参考量与股东实际分配分开核验，两类待核数不可相加作为股票数。停牌日历无报价、不可成交；完整实股账户未验收，最终策略测试继续封存。</p>
+        <p class="note">表 H1｜2006–2024 全部本地行情；派生数据从 2010 年起。该历史轮2025–2026仅进行获准的价量、ST 与公司行动质检。定价参考量与股东实际分配分开核验，两类待核数不可相加作为股票数。停牌日历无报价、不可成交；完整实股账户未验收，当轮策略测试封存（历史状态）。</p>
         <a href="https://github.com/yuhaoyan04/ai-quant-research/blob/main/Index/FULL_HISTORY_DATA.md">全历史修复、真实例子、剩余逐条台账与复现 ↗</a>
         <h2>条件研究数据封板</h2>
         <div id="clean-data"></div>

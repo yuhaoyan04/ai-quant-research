@@ -36876,5 +36876,710 @@
       "test_data_remain_sealed": true,
       "formal_trading_admission": false
     }
+  },
+  "final_validation": {
+    "stage": {
+      "state": "RESEARCH_CONCLUSION_SEALED_TARGET_NOT_MET",
+      "candidate": "hgb_mean_fast20",
+      "authorization_bundle": "enhancement/analysis/csi1000-final-freeze-20261211-v1",
+      "authorization_sha256": "03517110e66f7709611e9dd35b1854a90a36d54c4b42b4a010b3f4cea79ffe27",
+      "protocol_sha256": "a7f3dcec4849a8726a3d332f1e900437687cfa8655722a330205926af27871ed",
+      "formal_trading_admission": false,
+      "pristine_independent_holdout_claim": false,
+      "default_other_candidate_test_access": false,
+      "selected_candidate_test_access_authorized": true,
+      "outcomes_revealed": true,
+      "test_based_model_selection_allowed": false,
+      "attempts_started": 1,
+      "research_conclusion_sealed": true,
+      "historical_development_state": "enhancement/config/research-stage.json",
+      "historical_development_stage_sha256": "967d9aa5c5f1a02b56ed6c13d50491c3bc1d9a51747a9e023b4edd7a029f6d5b",
+      "inputs_sha256": "13267b61a1a36586b860f28e018d6bc87e173bcef795bb194bc22e735760ece1",
+      "registered_attempt_sha256": "be14626dd29b79df98ef94dbb08160895a6f7ec709ecd9a7c6c13447335d70d0",
+      "frozen_source_commit": "003bfd29331ac6e1222abd4a32c66a8872d6071e",
+      "pretest_packet_sha256": "fbd30e7284848d9d86c51ddba13d5b2b4fa28f97b425b17da3c9ab1882a1b50b",
+      "strategy_target_validated": false,
+      "economic_attempts_completed": 1,
+      "selected_candidate_further_test_runs_allowed": false,
+      "conclusion_seal_sha256": "a05fc9e386f5bc3606110759fb5608d2c42ed7794d28670eea60968fda5fc197",
+      "independent_audit_manifest_sha256": "eced84243dba178177469a5f1ebee123cea5c54dcf207546dfc2755b9a0a004d",
+      "statistics_manifest_sha256": "55982047dec3b4f25a76d59c2a9ce77bb89d88563b8db26c797b9bca529c6d8c"
+    },
+    "results": {
+      "summary": {
+        "candidate": "hgb_mean_fast20",
+        "comparison": "passive_weekly",
+        "metrics": [
+          {
+            "window": "full",
+            "days": 459,
+            "first": "2025-01-02",
+            "last": "2026-11-25",
+            "active_ir": 0.7797551026256898,
+            "realized_annual_te": 0.006651043700014205,
+            "annual_arithmetic_active": 0.005186185262872524,
+            "geometric_net_active": 0.006244848188180185,
+            "cumulative_relative": 0.011403708072518195,
+            "annual_total_return": -0.023990322598442783,
+            "annual_passive_return": -0.030047528532507438,
+            "total_sharpe_zero_rf": 0.03607949735547347,
+            "annual_total_vol": 0.2577995569807554,
+            "absolute_max_drawdown": -0.370028148719755,
+            "passive_max_drawdown": -0.37662726004418345,
+            "relative_max_drawdown": -0.00857352393046984,
+            "total_calmar": -0.06483377732598426,
+            "relative_calmar": 0.728387561383754,
+            "strategy_fees_cny": 3319351.7822788414,
+            "passive_fees_cny": 2512647.733574841,
+            "annual_strategy_cost_fraction": 0.0012518846641352084,
+            "annual_passive_cost_fraction": 0.001009355077875858,
+            "annual_oneway_turnover": 0.4180107033655773,
+            "passive_annual_oneway_turnover": 0.2947503410814175,
+            "top5_log_relative_neutralized_geometric_net_active": 0.0028988688727060777,
+            "top5_log_relative_contribution": 0.006066731719740877,
+            "top5_days": [
+              "2026-01-13",
+              "2026-11-25",
+              "2026-07-30",
+              "2026-05-21",
+              "2026-07-17"
+            ],
+            "start_nav_cny": 1191082271.8203826,
+            "end_nav_cny": 1139549514.5681267,
+            "passive_start_nav_cny": 1113380774.3634741,
+            "passive_end_nav_cny": 1053199431.5561694
+          },
+          {
+            "window": "2025",
+            "days": 243,
+            "first": "2025-01-02",
+            "last": "2025-12-31",
+            "active_ir": 0.872027913193131,
+            "realized_annual_te": 0.005757434426814224,
+            "annual_arithmetic_active": 0.0050206435285610985,
+            "geometric_net_active": 0.0056883469783682965,
+            "cumulative_relative": 0.005484635647432532,
+            "annual_total_return": 0.3060785838706435,
+            "annual_passive_return": 0.29869117783338145,
+            "total_sharpe_zero_rf": 1.3415170482532295,
+            "annual_total_vol": 0.21705443046358594,
+            "absolute_max_drawdown": -0.1660169836383426,
+            "passive_max_drawdown": -0.16844726865886317,
+            "relative_max_drawdown": -0.004163666977458957,
+            "total_calmar": 1.8436582641292663,
+            "relative_calmar": 1.3661868274200535,
+            "strategy_fees_cny": 1703338.241716963,
+            "passive_fees_cny": 1285233.0754510676,
+            "annual_strategy_cost_fraction": 0.001325647520341289,
+            "annual_passive_cost_fraction": 0.0010819112981638127,
+            "annual_oneway_turnover": 0.43887426771540883,
+            "passive_annual_oneway_turnover": 0.31198919150959686,
+            "top5_log_relative_neutralized_geometric_net_active": 0.0010377491171420234,
+            "top5_log_relative_contribution": 0.004469482026195683,
+            "top5_days": [
+              "2025-09-04",
+              "2025-10-10",
+              "2025-02-28",
+              "2025-09-08",
+              "2025-11-21"
+            ],
+            "start_nav_cny": 1191082271.8203826,
+            "end_nav_cny": 1540881737.2354913,
+            "passive_start_nav_cny": 1113380774.3634741,
+            "passive_end_nav_cny": 1432503943.689908
+          },
+          {
+            "window": "2026_YTD",
+            "days": 216,
+            "first": "2026-01-05",
+            "last": "2026-11-25",
+            "active_ir": 0.7120774335451674,
+            "realized_annual_te": 0.007544712781060354,
+            "annual_arithmetic_active": 0.005372419713972879,
+            "geometric_net_active": 0.006871280144525817,
+            "cumulative_relative": 0.0058867855512027435,
+            "annual_total_return": -0.29672603322401464,
+            "annual_passive_return": -0.30152544754773647,
+            "total_sharpe_zero_rf": -1.0388826535143585,
+            "annual_total_vol": 0.29629407951878545,
+            "absolute_max_drawdown": -0.3700281487197554,
+            "passive_max_drawdown": -0.37662726004418323,
+            "relative_max_drawdown": -0.008503201982212327,
+            "total_calmar": -0.8019012452178148,
+            "relative_calmar": 0.808081491995569,
+            "strategy_fees_cny": 1616013.5405618784,
+            "passive_fees_cny": 1227414.6581237733,
+            "annual_strategy_cost_fraction": 0.0011689014509033682,
+            "annual_passive_cost_fraction": 0.0009277293300519092,
+            "annual_oneway_turnover": 0.3945391934720169,
+            "passive_annual_oneway_turnover": 0.2753566343497156,
+            "top5_log_relative_neutralized_geometric_net_active": -0.0002300467220363453,
+            "top5_log_relative_contribution": 0.006066731719740877,
+            "top5_days": [
+              "2026-01-13",
+              "2026-11-25",
+              "2026-07-30",
+              "2026-05-21",
+              "2026-07-17"
+            ],
+            "start_nav_cny": 1540881737.2354913,
+            "end_nav_cny": 1139549514.5681267,
+            "passive_start_nav_cny": 1432503943.6899078,
+            "passive_end_nav_cny": 1053199431.5561694
+          }
+        ],
+        "inference": [
+          {
+            "window": "full",
+            "block": 20,
+            "draws": 2000,
+            "seed": 852,
+            "geometric_net_active_ci95": [
+              -0.003959072949395088,
+              0.016550028874252894
+            ],
+            "active_ir_ci95": [
+              -0.7427249874329631,
+              2.285524362685125
+            ],
+            "net_positive_centered_one_sided_p": 0.11094452773613193,
+            "interpretation": "Descriptive circular-block inference after development selection and known legacy test exposure; not pristine holdout significance",
+            "holm3_net_positive_p": 0.3328335832083958
+          },
+          {
+            "window": "full",
+            "block": 60,
+            "draws": 2000,
+            "seed": 852,
+            "geometric_net_active_ci95": [
+              -0.005078841413738115,
+              0.016015004349354413
+            ],
+            "active_ir_ci95": [
+              -0.8955669538369305,
+              2.296182555870284
+            ],
+            "net_positive_centered_one_sided_p": 0.11044477761119441,
+            "interpretation": "Descriptive circular-block inference after development selection and known legacy test exposure; not pristine holdout significance",
+            "holm3_net_positive_p": 0.2938530734632684
+          },
+          {
+            "window": "2025",
+            "block": 20,
+            "draws": 2000,
+            "seed": 852,
+            "geometric_net_active_ci95": [
+              -0.004930494834136371,
+              0.015346071052795781
+            ],
+            "active_ir_ci95": [
+              -0.9535260691800973,
+              2.7531326679135644
+            ],
+            "net_positive_centered_one_sided_p": 0.12643678160919541,
+            "interpretation": "Descriptive circular-block inference after development selection and known legacy test exposure; not pristine holdout significance",
+            "holm3_net_positive_p": 0.3328335832083958
+          },
+          {
+            "window": "2025",
+            "block": 60,
+            "draws": 2000,
+            "seed": 852,
+            "geometric_net_active_ci95": [
+              -0.0028401200049199674,
+              0.014211921479502117
+            ],
+            "active_ir_ci95": [
+              -0.5762522359862035,
+              2.683922582954917
+            ],
+            "net_positive_centered_one_sided_p": 0.09795102448775612,
+            "interpretation": "Descriptive circular-block inference after development selection and known legacy test exposure; not pristine holdout significance",
+            "holm3_net_positive_p": 0.2938530734632684
+          },
+          {
+            "window": "2026_YTD",
+            "block": 20,
+            "draws": 2000,
+            "seed": 852,
+            "geometric_net_active_ci95": [
+              -0.011191835419411171,
+              0.025256895757143922
+            ],
+            "active_ir_ci95": [
+              -1.694290106480609,
+              2.9611760408071754
+            ],
+            "net_positive_centered_one_sided_p": 0.22588705647176413,
+            "interpretation": "Descriptive circular-block inference after development selection and known legacy test exposure; not pristine holdout significance",
+            "holm3_net_positive_p": 0.3328335832083958
+          },
+          {
+            "window": "2026_YTD",
+            "block": 60,
+            "draws": 2000,
+            "seed": 852,
+            "geometric_net_active_ci95": [
+              -0.01478321668037131,
+              0.02457105865411359
+            ],
+            "active_ir_ci95": [
+              -2.1668129961100773,
+              3.05287071338832
+            ],
+            "net_positive_centered_one_sided_p": 0.2653673163418291,
+            "interpretation": "Descriptive circular-block inference after development selection and known legacy test exposure; not pristine holdout significance",
+            "holm3_net_positive_p": 0.2938530734632684
+          }
+        ],
+        "performance_gates": {
+          "full_geometric_net_active_positive": true,
+          "full_active_ir_at_least_2": false,
+          "full_realized_annual_te_at_most_0_8pct": true,
+          "year2025_net_active_positive": true,
+          "year2026_ytd_net_active_positive": true,
+          "maximum_complete252_te_at_most_0_8pct": true,
+          "no_new_postfill_existing_outer_breach": true
+        },
+        "performance_gates_all_passed": false,
+        "accounting_and_input_audits": "Pending independent audit; statistical gates alone cannot seal validation",
+        "postfill_outer_breach_counts": {
+          "used_risk_breach": 0,
+          "base_risk_breach": 0,
+          "whole_share_breach": 0,
+          "whole_name_breach": 0,
+          "whole_industry_breach": 0,
+          "whole_beta_breach": 0
+        },
+        "max_complete252_te": 0.0072647486350732845,
+        "quality_maxima": {
+          "st_held_weight": 0.008228053975604,
+          "unknown_st_held_weight": 0.0043181884077756,
+          "missing_held_return_weight": 0.0042333396426153,
+          "outside_weight": 0.0370504765065129
+        },
+        "economic_attempts": 1,
+        "test_based_selection": false,
+        "formal_trading_admission": false,
+        "pristine_holdout": false,
+        "source_manifest_sha256": "383b4cf79ea9cff1b655a5197b1df6e6b8b0ef71f08ac6feca91bbd97485e6bf",
+        "source_inputs_sha256": "13267b61a1a36586b860f28e018d6bc87e173bcef795bb194bc22e735760ece1"
+      },
+      "seal": {
+        "sealed_at_utc": "2026-12-11T11:23:04.303490+00:00",
+        "candidate": "hgb_mean_fast20",
+        "research_conclusion_sealed": true,
+        "strategy_target_validated": false,
+        "performance_gates": {
+          "full_geometric_net_active_positive": true,
+          "full_active_ir_at_least_2": false,
+          "full_realized_annual_te_at_most_0_8pct": true,
+          "year2025_net_active_positive": true,
+          "year2026_ytd_net_active_positive": true,
+          "maximum_complete252_te_at_most_0_8pct": true,
+          "no_new_postfill_existing_outer_breach": true
+        },
+        "accounting_and_input_audits_passed": true,
+        "economic_attempts": 1,
+        "test_based_reselection_or_tuning": false,
+        "further_test_optimization_allowed": false,
+        "formal_trading_admission": false,
+        "pristine_independent_holdout_claim": false,
+        "conclusion": "The frozen conditional historical validation does not meet every registered numerical gate. Archive the negative or partial result; do not retune on this period.",
+        "statistics_manifest_sha256": "55982047dec3b4f25a76d59c2a9ce77bb89d88563b8db26c797b9bca529c6d8c",
+        "independent_statistics_receipt_sha256": "aa94d77fa2efcda7868a19969661f84ba355d5f6df3cbc8b9c954bc89a279049",
+        "independent_audit_manifest_sha256": "eced84243dba178177469a5f1ebee123cea5c54dcf207546dfc2755b9a0a004d",
+        "study_manifest_sha256": "383b4cf79ea9cff1b655a5197b1df6e6b8b0ef71f08ac6feca91bbd97485e6bf",
+        "attempt_sha256": "be14626dd29b79df98ef94dbb08160895a6f7ec709ecd9a7c6c13447335d70d0",
+        "protocol_sha256": "a7f3dcec4849a8726a3d332f1e900437687cfa8655722a330205926af27871ed"
+      },
+      "metrics": [
+        {
+          "window": "full",
+          "days": "459",
+          "first": "2025-01-02",
+          "last": "2026-11-25",
+          "active_ir": "0.7797551026256898",
+          "realized_annual_te": "0.006651043700014205",
+          "annual_arithmetic_active": "0.005186185262872524",
+          "geometric_net_active": "0.006244848188180185",
+          "cumulative_relative": "0.011403708072518195",
+          "annual_total_return": "-0.023990322598442783",
+          "annual_passive_return": "-0.030047528532507438",
+          "total_sharpe_zero_rf": "0.03607949735547347",
+          "annual_total_vol": "0.2577995569807554",
+          "absolute_max_drawdown": "-0.370028148719755",
+          "passive_max_drawdown": "-0.37662726004418345",
+          "relative_max_drawdown": "-0.00857352393046984",
+          "total_calmar": "-0.06483377732598426",
+          "relative_calmar": "0.728387561383754",
+          "strategy_fees_cny": "3319351.7822788414",
+          "passive_fees_cny": "2512647.733574841",
+          "annual_strategy_cost_fraction": "0.0012518846641352084",
+          "annual_passive_cost_fraction": "0.001009355077875858",
+          "annual_oneway_turnover": "0.4180107033655773",
+          "passive_annual_oneway_turnover": "0.2947503410814175",
+          "top5_log_relative_neutralized_geometric_net_active": "0.0028988688727060777",
+          "top5_log_relative_contribution": "0.006066731719740877",
+          "top5_days": "['2026-01-13', '2026-11-25', '2026-07-30', '2026-05-21', '2026-07-17']",
+          "start_nav_cny": "1191082271.8203826",
+          "end_nav_cny": "1139549514.5681267",
+          "passive_start_nav_cny": "1113380774.3634741",
+          "passive_end_nav_cny": "1053199431.5561694"
+        },
+        {
+          "window": "2025",
+          "days": "243",
+          "first": "2025-01-02",
+          "last": "2025-12-31",
+          "active_ir": "0.872027913193131",
+          "realized_annual_te": "0.005757434426814224",
+          "annual_arithmetic_active": "0.0050206435285610985",
+          "geometric_net_active": "0.0056883469783682965",
+          "cumulative_relative": "0.005484635647432532",
+          "annual_total_return": "0.3060785838706435",
+          "annual_passive_return": "0.29869117783338145",
+          "total_sharpe_zero_rf": "1.3415170482532295",
+          "annual_total_vol": "0.21705443046358594",
+          "absolute_max_drawdown": "-0.1660169836383426",
+          "passive_max_drawdown": "-0.16844726865886317",
+          "relative_max_drawdown": "-0.004163666977458957",
+          "total_calmar": "1.8436582641292663",
+          "relative_calmar": "1.3661868274200535",
+          "strategy_fees_cny": "1703338.241716963",
+          "passive_fees_cny": "1285233.0754510676",
+          "annual_strategy_cost_fraction": "0.001325647520341289",
+          "annual_passive_cost_fraction": "0.0010819112981638127",
+          "annual_oneway_turnover": "0.43887426771540883",
+          "passive_annual_oneway_turnover": "0.31198919150959686",
+          "top5_log_relative_neutralized_geometric_net_active": "0.0010377491171420234",
+          "top5_log_relative_contribution": "0.004469482026195683",
+          "top5_days": "['2025-09-04', '2025-10-10', '2025-02-28', '2025-09-08', '2025-11-21']",
+          "start_nav_cny": "1191082271.8203826",
+          "end_nav_cny": "1540881737.2354913",
+          "passive_start_nav_cny": "1113380774.3634741",
+          "passive_end_nav_cny": "1432503943.689908"
+        },
+        {
+          "window": "2026_YTD",
+          "days": "216",
+          "first": "2026-01-05",
+          "last": "2026-11-25",
+          "active_ir": "0.7120774335451674",
+          "realized_annual_te": "0.007544712781060354",
+          "annual_arithmetic_active": "0.005372419713972879",
+          "geometric_net_active": "0.006871280144525817",
+          "cumulative_relative": "0.0058867855512027435",
+          "annual_total_return": "-0.29672603322401464",
+          "annual_passive_return": "-0.30152544754773647",
+          "total_sharpe_zero_rf": "-1.0388826535143585",
+          "annual_total_vol": "0.29629407951878545",
+          "absolute_max_drawdown": "-0.3700281487197554",
+          "passive_max_drawdown": "-0.37662726004418323",
+          "relative_max_drawdown": "-0.008503201982212327",
+          "total_calmar": "-0.8019012452178148",
+          "relative_calmar": "0.808081491995569",
+          "strategy_fees_cny": "1616013.5405618784",
+          "passive_fees_cny": "1227414.6581237733",
+          "annual_strategy_cost_fraction": "0.0011689014509033682",
+          "annual_passive_cost_fraction": "0.0009277293300519092",
+          "annual_oneway_turnover": "0.3945391934720169",
+          "passive_annual_oneway_turnover": "0.2753566343497156",
+          "top5_log_relative_neutralized_geometric_net_active": "-0.0002300467220363453",
+          "top5_log_relative_contribution": "0.006066731719740877",
+          "top5_days": "['2026-01-13', '2026-11-25', '2026-07-30', '2026-05-21', '2026-07-17']",
+          "start_nav_cny": "1540881737.2354913",
+          "end_nav_cny": "1139549514.5681267",
+          "passive_start_nav_cny": "1432503943.6899078",
+          "passive_end_nav_cny": "1053199431.5561694"
+        }
+      ],
+      "inference": [
+        {
+          "window": "full",
+          "block": "20",
+          "draws": "2000",
+          "seed": "852",
+          "geometric_net_active_ci95": "[-0.003959072949395088, 0.016550028874252894]",
+          "active_ir_ci95": "[-0.7427249874329631, 2.285524362685125]",
+          "net_positive_centered_one_sided_p": "0.11094452773613193",
+          "interpretation": "Descriptive circular-block inference after development selection and known legacy test exposure; not pristine holdout significance",
+          "holm3_net_positive_p": "0.3328335832083958"
+        },
+        {
+          "window": "full",
+          "block": "60",
+          "draws": "2000",
+          "seed": "852",
+          "geometric_net_active_ci95": "[-0.005078841413738115, 0.016015004349354413]",
+          "active_ir_ci95": "[-0.8955669538369305, 2.296182555870284]",
+          "net_positive_centered_one_sided_p": "0.11044477761119441",
+          "interpretation": "Descriptive circular-block inference after development selection and known legacy test exposure; not pristine holdout significance",
+          "holm3_net_positive_p": "0.2938530734632684"
+        },
+        {
+          "window": "2025",
+          "block": "20",
+          "draws": "2000",
+          "seed": "852",
+          "geometric_net_active_ci95": "[-0.004930494834136371, 0.015346071052795781]",
+          "active_ir_ci95": "[-0.9535260691800973, 2.7531326679135644]",
+          "net_positive_centered_one_sided_p": "0.12643678160919541",
+          "interpretation": "Descriptive circular-block inference after development selection and known legacy test exposure; not pristine holdout significance",
+          "holm3_net_positive_p": "0.3328335832083958"
+        },
+        {
+          "window": "2025",
+          "block": "60",
+          "draws": "2000",
+          "seed": "852",
+          "geometric_net_active_ci95": "[-0.0028401200049199674, 0.014211921479502117]",
+          "active_ir_ci95": "[-0.5762522359862035, 2.683922582954917]",
+          "net_positive_centered_one_sided_p": "0.09795102448775612",
+          "interpretation": "Descriptive circular-block inference after development selection and known legacy test exposure; not pristine holdout significance",
+          "holm3_net_positive_p": "0.2938530734632684"
+        },
+        {
+          "window": "2026_YTD",
+          "block": "20",
+          "draws": "2000",
+          "seed": "852",
+          "geometric_net_active_ci95": "[-0.011191835419411171, 0.025256895757143922]",
+          "active_ir_ci95": "[-1.694290106480609, 2.9611760408071754]",
+          "net_positive_centered_one_sided_p": "0.22588705647176413",
+          "interpretation": "Descriptive circular-block inference after development selection and known legacy test exposure; not pristine holdout significance",
+          "holm3_net_positive_p": "0.3328335832083958"
+        },
+        {
+          "window": "2026_YTD",
+          "block": "60",
+          "draws": "2000",
+          "seed": "852",
+          "geometric_net_active_ci95": "[-0.01478321668037131, 0.02457105865411359]",
+          "active_ir_ci95": "[-2.1668129961100773, 3.05287071338832]",
+          "net_positive_centered_one_sided_p": "0.2653673163418291",
+          "interpretation": "Descriptive circular-block inference after development selection and known legacy test exposure; not pristine holdout significance",
+          "holm3_net_positive_p": "0.2938530734632684"
+        }
+      ],
+      "rolling": [
+        {
+          "window": 20,
+          "maximum": 0.010633927816650412,
+          "nonmissing": 440,
+          "above_008": 76
+        },
+        {
+          "window": 252,
+          "maximum": 0.0072647486350732845,
+          "nonmissing": 208,
+          "above_008": 0
+        }
+      ],
+      "quality": [
+        {
+          "strategy": "hgb_mean_fast20",
+          "measure": "st_held_weight",
+          "positive_days": 455,
+          "maximum": 0.008228053975604065,
+          "maximum_dates": [
+            "2026-05-06"
+          ]
+        },
+        {
+          "strategy": "hgb_mean_fast20",
+          "measure": "unknown_st_held_weight",
+          "positive_days": 459,
+          "maximum": 0.004318188407775688,
+          "maximum_dates": [
+            "2026-11-25"
+          ]
+        },
+        {
+          "strategy": "hgb_mean_fast20",
+          "measure": "missing_held_return_weight",
+          "positive_days": 459,
+          "maximum": 0.004233339642615354,
+          "maximum_dates": [
+            "2026-11-23"
+          ]
+        },
+        {
+          "strategy": "hgb_mean_fast20",
+          "measure": "outside_weight",
+          "positive_days": 459,
+          "maximum": 0.03705047650651295,
+          "maximum_dates": [
+            "2025-12-23"
+          ]
+        },
+        {
+          "strategy": "passive_weekly",
+          "measure": "st_held_weight",
+          "positive_days": 209,
+          "maximum": 0.007116542383727111,
+          "maximum_dates": [
+            "2026-05-06"
+          ]
+        },
+        {
+          "strategy": "passive_weekly",
+          "measure": "unknown_st_held_weight",
+          "positive_days": 459,
+          "maximum": 0.004188458534778392,
+          "maximum_dates": [
+            "2026-11-25"
+          ]
+        },
+        {
+          "strategy": "passive_weekly",
+          "measure": "missing_held_return_weight",
+          "positive_days": 459,
+          "maximum": 0.00410980597657009,
+          "maximum_dates": [
+            "2026-11-23"
+          ]
+        },
+        {
+          "strategy": "passive_weekly",
+          "measure": "outside_weight",
+          "positive_days": 459,
+          "maximum": 0.005208406841763921,
+          "maximum_dates": [
+            "2026-06-02"
+          ]
+        }
+      ],
+      "account_audit": {
+        "passed": true,
+        "accounts": 4,
+        "account_days": 1836,
+        "decision_groups": 392,
+        "stock_rows": 423244,
+        "retained_decisions": 0,
+        "outer_breach_flags": 0
+      },
+      "statistics_audit_passed": true,
+      "source_bindings": {
+        "seal_sha256": "a05fc9e386f5bc3606110759fb5608d2c42ed7794d28670eea60968fda5fc197",
+        "study_manifest_sha256": "383b4cf79ea9cff1b655a5197b1df6e6b8b0ef71f08ac6feca91bbd97485e6bf",
+        "statistics_manifest_sha256": "55982047dec3b4f25a76d59c2a9ce77bb89d88563b8db26c797b9bca529c6d8c",
+        "account_audit_manifest_sha256": "eced84243dba178177469a5f1ebee123cea5c54dcf207546dfc2755b9a0a004d",
+        "independent_statistics_receipt_sha256": "aa94d77fa2efcda7868a19969661f84ba355d5f6df3cbc8b9c954bc89a279049"
+      },
+      "figures": {
+        "source_pins": {
+          "enhancement/config/final-evaluation-stage.json": "16081cc6a02a3730e94d4701dc5f5ad77b2faba636d5f75afc2c2bfdbe8a2803",
+          "dashboard/build_final_figures.py": "697124e033a33b20c975d22f9588ba1f5119571e5da93c564a785258d02adb6f",
+          "enhancement/analysis/csi1000-final-evaluation-20261211-v1/seal.json": "a05fc9e386f5bc3606110759fb5608d2c42ed7794d28670eea60968fda5fc197",
+          "enhancement/analysis/csi1000-final-evaluation-20261211-v1/summary.json": "c1eed2686f92a550736bd09ff24111f739413db10b3c9df678cb2b58cedba34d",
+          "enhancement/analysis/csi1000-final-evaluation-20261211-v1/metrics.csv": "12b4279261cd99a1b5ef648ccecfb84390ed7f359532bb2a1f22d7afd9667dd3",
+          "enhancement/analysis/csi1000-final-evaluation-20261211-v1/realized_risk.csv": "6fef265ca6d7ffa49f4fe9ff248f0cc206cb5fae0c96f82bdd4365c4c7d9118f",
+          "enhancement/analysis/csi1000-final-reserved-20261211-v1/daily.csv": "43d4a70a5872d2423f3bcb69bc96ff40c285cc49ba1623ce28ceeb0ab9418105",
+          "enhancement/analysis/csi1000-final-reserved-20261211-v1/quality.csv": "705515f44f4199fd28aa4098845768bb06bd2ff95fbc6d3b361c5c93d398b12f"
+        },
+        "files_sha256": {
+          "final_absolute_nav.png": "e39386b0558255cf810316bfb33b15d21146dafae9a4bdc0b44bc36cf2e8287e",
+          "final_relative_nav.png": "1bc09b6ca1256cce95e232e923a03cc5776f33400d618525fe392ba21b692fce",
+          "final_realized_te.png": "8197e8c6a4d240e025ef271112bc9e708e0427ae899c2928311ce4269a09e51c",
+          "final_costs.png": "ee315308f88ef41e764d221e48f78183651a514b81c238bbcf541569bcc3d33d",
+          "final_chart_data.json": "427b11b3024e0a3e59560e34662f92eae0ecb2c8f2c48e20468a56552d4019bb"
+        }
+      }
+    },
+    "gross_reference": {
+      "metrics": [
+        {
+          "window": "full_test",
+          "basis": "price",
+          "sessions": "459",
+          "annual_tracking_error": "0.0016184348308505416",
+          "mean_error_bp": "0.4029251747537943",
+          "mean_abs_daily_bp": "0.6091013578956826",
+          "max_abs_daily_bp": "5.80738215536697",
+          "worst_day": "2026-05-29",
+          "cumulative_nav_gap_pp": "1.7482911424832381",
+          "relative_wealth_gap": "0.018795876795111743"
+        },
+        {
+          "window": "full_test",
+          "basis": "total",
+          "sessions": "459",
+          "annual_tracking_error": "0.0011914104150527413",
+          "mean_error_bp": "-0.05133727318902302",
+          "mean_abs_daily_bp": "0.28632462913601797",
+          "max_abs_daily_bp": "7.197333554453817",
+          "worst_day": "2026-06-15",
+          "cumulative_nav_gap_pp": "-0.21433967786724795",
+          "relative_wealth_gap": "-0.0022567477943458147"
+        },
+        {
+          "window": "2025",
+          "basis": "price",
+          "sessions": "243",
+          "annual_tracking_error": "0.0015576284417226102",
+          "mean_error_bp": "0.46317488253435246",
+          "mean_abs_daily_bp": "0.6065298448859523",
+          "max_abs_daily_bp": "4.841727113335387",
+          "worst_day": "2025-06-20",
+          "cumulative_nav_gap_pp": "1.4459217823509896",
+          "relative_wealth_gap": "0.01134177689452942"
+        },
+        {
+          "window": "2025",
+          "basis": "total",
+          "sessions": "243",
+          "annual_tracking_error": "0.000945884769990413",
+          "mean_error_bp": "-0.02792705896713226",
+          "mean_abs_daily_bp": "0.24173125962190842",
+          "max_abs_daily_bp": "4.223556881763589",
+          "worst_day": "2025-12-15",
+          "cumulative_nav_gap_pp": "-0.08358370251215774",
+          "relative_wealth_gap": "-0.0006478560306423242"
+        },
+        {
+          "window": "2026_YTD",
+          "basis": "price",
+          "sessions": "216",
+          "annual_tracking_error": "0.001681345210335962",
+          "mean_error_bp": "0.33514425350066623",
+          "mean_abs_daily_bp": "0.6119943100316294",
+          "max_abs_daily_bp": "5.80738215536697",
+          "worst_day": "2026-05-29",
+          "cumulative_nav_gap_pp": "0.5377553362355791",
+          "relative_wealth_gap": "0.007370505274162165"
+        },
+        {
+          "window": "2026_YTD",
+          "basis": "total",
+          "sessions": "216",
+          "annual_tracking_error": "0.0014189450085756155",
+          "mean_error_bp": "-0.07767376418865014",
+          "mean_abs_daily_bp": "0.3364921698393913",
+          "max_abs_daily_bp": "7.197333554453817",
+          "worst_day": "2026-06-15",
+          "cumulative_nav_gap_pp": "-0.11851811281488045",
+          "relative_wealth_gap": "-0.0016099347696530986"
+        }
+      ],
+      "summary": {
+        "strategy_outcomes_computed": false,
+        "official_returns_used_to_fit_weights": false,
+        "additional_hard_acceptance": false,
+        "anchor_date": "2024-12-31",
+        "first_test": "2025-01-02",
+        "last_test": "2026-11-25",
+        "sessions": 459,
+        "sealed_input_baskets_exact": 98,
+        "maximum_63day_te": {
+          "price": 0.0024742621016776143,
+          "total": 0.0020906544895593487
+        },
+        "total_proxy_equals_price_proxy": true,
+        "reference_proxy_is_not_shareholder_total_return": true,
+        "first_test_return_kept": true,
+        "initial_navs_share_previous_close_anchor": true
+      }
+    }
   }
 }
