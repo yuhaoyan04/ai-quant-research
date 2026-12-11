@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "source_manifest_sha256": "3c7254af53012e891e929ce062480572fce5caf2da90e977f8f6eaa122e6b4ee",
+  "audit_source_sha256": "a90e525e5a3a08745a47c8a5d8ba414e319378e59bbdd3942652167e756174a5",
+  "files_sha256": {
+    "receipt.json": "7d108b65bd31c333642964639ceeb99ada332db49efcad0a9b9e58057f527140",
+    "checks.csv": "71b1f2f1d690566e55d20408fe353918ee373de3e25bdd7a4d9779fc25488188"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "source_sha256": "ba1461f108408b969d569890b8764c5803649187a2a95be27f68213a520d2679",
+  "parent_manifest_sha256": "aaf3c2a5520a61b1c56087720008c7b60608aa55e1a4b662acce76c819797a0a",
+  "addendum_sha256": "72c60ef7e561f39e83ac71c0b52d987607c1a15266554b50c883b667b540f5fc",
+  "scales_sha256": "6919a4813dda76e046fc86a986644f3de58b56f0ec23c681cb63a6589f451699",
+  "decisions": 257,
+  "post2024_accessed": false,
+  "economic_replays": 0,
+  "models_fitted": 0,
+  "effect": "Only absolute raw-covariance multiplier; source-book risk proxy is not a realized-risk hard guarantee",
+  "source_decisions": 257,
+  "daily_labels": 1212,
+  "unavailable_daily_labels": 2,
+  "daily_labels_with_unknown_legs": 1062,
+  "unknown_abs_weight_day_sum": 0.2992273854823484,
+  "invalid_existing_row_leg_days": 0,
+  "missing_availability_leg_days": 0,
+  "reference_windows": 257,
+  "unavailable_reference_windows": 4,
+  "right_censored_reference_windows": 4
+}

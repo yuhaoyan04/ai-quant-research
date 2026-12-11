@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "source_manifest_sha256": "3c7254af53012e891e929ce062480572fce5caf2da90e977f8f6eaa122e6b4ee",
+  "audit_source_sha256": "a90e525e5a3a08745a47c8a5d8ba414e319378e59bbdd3942652167e756174a5",
+  "source_parent_manifest_sha256": "aaf3c2a5520a61b1c56087720008c7b60608aa55e1a4b662acce76c819797a0a",
+  "raw_covariance_sha256": "70a6bd240910c72f89efb911a932225582818ba88f998c2aab077a7cd29535cc",
+  "source_book_rows": 284449,
+  "source_decisions": 257,
+  "daily_labels": 1212,
+  "next20_reference_windows": 257,
+  "scalar_rows": 257,
+  "forward_QA_cells": 35,
+  "maximum_raw_variance_absolute_error": 7.940933880509066e-23,
+  "maximum_daily_label_absolute_error": 7.940933880509066e-23,
+  "maximum_scalar_absolute_error": 2.1316282072803006e-14,
+  "maximum_forward_QA_absolute_error": 3.3306690738754696e-16,
+  "independent_full_book_covariance": true,
+  "independent_quote_labels": true,
+  "independent_maturity_selection": true,
+  "independent_EWMA_math": true,
+  "source_private_files_sha256": {
+    "reference_windows.parquet": "4e20ecebf8a81907eeabec18ee36dc3064b530d47a6be97c7bcd44f4792ca3a3",
+    "forward_forecasts.parquet": "a7373eb017e22cadc0146017b15e46c6e43a14e46d2f21e106484b642c3eaaa9",
+    "reference_books.parquet": "213ef0f7fe0ca748f0585f21143809a9d376dc8f5585733e6959ff4731da4a72",
+    "daily_labels.parquet": "2b8590d0fd8eed59135bf74e46c61cfeee2de3384d6784a747853a750e4ab7d9"
+  },
+  "models_fitted": 0,
+  "economic_replays": 0,
+  "post2024_accessed": false,
+  "limitation": "Source-book proxy variance QA is not account performance, economic-return recovery, or a guarantee of actual tracking error."
+}

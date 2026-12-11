@@ -1,0 +1,72 @@
+{
+  "development_only": true,
+  "scope": "2020-01-02..2024-12-31",
+  "quote_years": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "accounts": [
+    "passive_weekly",
+    "hgb_mean_fast20",
+    "N1_ownrisk20"
+  ],
+  "expected_days": 1212,
+  "expected_decisions": 257,
+  "registry_sha256": "aa4ace494a868844e66aeec23c29b3ccf1ae18174446c1fe433ec769a1e3b1d0",
+  "risk_addendum_sha256": "72c60ef7e561f39e83ac71c0b52d987607c1a15266554b50c883b667b540f5fc",
+  "first_study_manifest_sha256": "aaf3c2a5520a61b1c56087720008c7b60608aa55e1a4b662acce76c819797a0a",
+  "source_pins": {
+    "enhancement/scripts/audit_research_v2_ownrisk_portfolios.py": "edc3e362c9522c8a597d6b4dabce3fbd269704aa78a58eaa3027d6a43528ba58",
+    "enhancement/scripts/audit_research_v2_portfolios.py": "7d83ffded71f86e2cfd23c65e939d993c5893a661e9f5a4c480c28295873c0e8",
+    "enhancement/scripts/audit_research_v2_portfolios_v2.py": "3881a51f97d0921d8c50f56f1443513b49a31871a5b9dd232f8645e469b934b5",
+    "enhancement/scripts/audit_research_v2_portfolios_v3.py": "4cba56ad01e7a829b5ad364a00294ffec65403c476711ccc8d1846932b6abbed",
+    "enhancement/scripts/audit_final_reserved.py": "e38772292ab3fbb494f34f964a4d82ef09e9daf6303524b5d37f427211dad55b",
+    "enhancement/tests/test_audit_research_v2_ownrisk_portfolios.py": "9e7f6b8cd9f44bf745f5025a3739d9570fadb1fb900865b3029b2b20b9618020",
+    "enhancement/tests/test_audit_research_v2_portfolios.py": "2e78ca1b7326b8074aac5b520d743cb5d57775f9a64f3b7f2414d40171212ed7",
+    "enhancement/tests/test_audit_research_v2_portfolios_v2.py": "0373bb935c763442a6f209111f0a7c5e1f0811b0ab19846060341060f36a14fc",
+    "enhancement/tests/test_audit_research_v2_portfolios_v3.py": "b4bf9ae0c276010d755a9c1768b5df3ee10cc6bde2cefe064a55e04bfde05cbf"
+  },
+  "new_financial_outcomes_read_before_prepare": false,
+  "independence": "No production target/step/optimizer/execute_funded. Independent full-account replay from marks, intended quantities, directional limits and funded fees. Same frozen v3 equations/tolerances; independent calibration is a separate input gate.",
+  "unchanged": "Native alpha/fallback exactly original N1, five-session soft covariance, annual hard TE, risk axes, budgets, liquidity, price proxy, unscaled impact volatility, funding and controls.",
+  "scale": "Use locked ownrisk effective_k=max(common_k,slow_own,fast_own20) once versus raw daily covariance. Original common slow_k remains comparative diagnostic only.",
+  "exact_control_columns": [
+    "trade_date",
+    "security_id",
+    "benchmark_weight",
+    "target_weight",
+    "current_weight",
+    "current_open_weight",
+    "postfill_weight",
+    "buy_cny",
+    "sell_cny",
+    "prior_nav_cny",
+    "prior_cash_cny",
+    "postfill_nav_cny",
+    "postfill_cash_cny",
+    "expected_alpha",
+    "outside",
+    "locked",
+    "risk_stale",
+    "prior_adv_cny",
+    "prior_volatility",
+    "execution_capacity_cny",
+    "risk_multiplier",
+    "slow_k",
+    "overnight_factor",
+    "signal_date",
+    "risk_date"
+  ],
+  "derived_bo_equation_tolerance": 1e-14,
+  "tolerances": {
+    "cny": 0.0001,
+    "weight": 2e-06,
+    "equation_absolute": 1e-12,
+    "economic_gap_nav": 1e-08
+  },
+  "interpretation": "Post-first-development risk hypothesis; not independent/unseen verification. Missing/ST/outside and all violations retained."
+}

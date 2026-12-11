@@ -1,0 +1,2 @@
+source_decisions,daily_labels,unavailable_daily_labels,daily_labels_with_unknown_legs,unknown_abs_weight_day_sum,invalid_existing_row_leg_days,missing_availability_leg_days,reference_windows,unavailable_reference_windows,right_censored_reference_windows
+257,1212,2,1062,0.2992273854823484,0,0,257,4,4

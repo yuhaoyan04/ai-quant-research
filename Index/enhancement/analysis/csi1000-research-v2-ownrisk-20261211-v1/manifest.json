@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "source_sha256": "ba1461f108408b969d569890b8764c5803649187a2a95be27f68213a520d2679",
+  "parent_manifest_sha256": "aaf3c2a5520a61b1c56087720008c7b60608aa55e1a4b662acce76c819797a0a",
+  "addendum_sha256": "72c60ef7e561f39e83ac71c0b52d987607c1a15266554b50c883b667b540f5fc",
+  "scales_sha256": "6919a4813dda76e046fc86a986644f3de58b56f0ec23c681cb63a6589f451699",
+  "raw_risk_payload_sha256": "70a6bd240910c72f89efb911a932225582818ba88f998c2aab077a7cd29535cc",
+  "private_files_sha256": {
+    "reference_windows.parquet": "4e20ecebf8a81907eeabec18ee36dc3064b530d47a6be97c7bcd44f4792ca3a3",
+    "forward_forecasts.parquet": "a7373eb017e22cadc0146017b15e46c6e43a14e46d2f21e106484b642c3eaaa9",
+    "reference_books.parquet": "213ef0f7fe0ca748f0585f21143809a9d376dc8f5585733e6959ff4731da4a72",
+    "daily_labels.parquet": "2b8590d0fd8eed59135bf74e46c61cfeee2de3384d6784a747853a750e4ab7d9"
+  },
+  "private_interfaces": {
+    "reference_windows": {
+      "path": "data/csi1000-research-v2-ownrisk-20261211-v1/reference_windows.parquet",
+      "sha256": "4e20ecebf8a81907eeabec18ee36dc3064b530d47a6be97c7bcd44f4792ca3a3"
+    },
+    "forward_forecasts": {
+      "path": "data/csi1000-research-v2-ownrisk-20261211-v1/forward_forecasts.parquet",
+      "sha256": "a7373eb017e22cadc0146017b15e46c6e43a14e46d2f21e106484b642c3eaaa9"
+    },
+    "reference_books": {
+      "path": "data/csi1000-research-v2-ownrisk-20261211-v1/reference_books.parquet",
+      "sha256": "213ef0f7fe0ca748f0585f21143809a9d376dc8f5585733e6959ff4731da4a72"
+    },
+    "daily_labels": {
+      "path": "data/csi1000-research-v2-ownrisk-20261211-v1/daily_labels.parquet",
+      "sha256": "2b8590d0fd8eed59135bf74e46c61cfeee2de3384d6784a747853a750e4ab7d9"
+    }
+  },
+  "files_sha256": {
+    "inputs.json": "eb2cd598003922971d2f5ab3d4ba1709be0865009161ef8ac1077fe72e4e693a",
+    "quality.csv": "e8573565ae6973e3ef1cad78986335894d9017b7f9b8420b2cbfeae5c2d6db08",
+    "scales.csv": "6919a4813dda76e046fc86a986644f3de58b56f0ec23c681cb63a6589f451699",
+    "receipt.json": "d9767808267fec4230d3ee4a001d7905292d375d45efdf8fb951e56eb57381ce",
+    "protocol.json": "312e9d77f691b86aedd05090a4cdeac4dbb44ba18826d864d0067d3a60fe9994",
+    "forward_summary.csv": "151a31cb82d68971b70c3016d5d1f98e21426b39e507d4b63677bd8e4ce595b9"
+  }
+}
