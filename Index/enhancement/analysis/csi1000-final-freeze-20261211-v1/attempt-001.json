@@ -1,0 +1,17 @@
+{
+  "attempt": 1,
+  "candidate": "hgb_mean_fast20",
+  "protocol_sha256": "a7f3dcec4849a8726a3d332f1e900437687cfa8655722a330205926af27871ed",
+  "authorization_sha256": "03517110e66f7709611e9dd35b1854a90a36d54c4b42b4a010b3f4cea79ffe27",
+  "calendar_addendum_sha256": "fbc11930250a3e809ffca5548e19bda97c9f33df18f1038d683da63900fbb537",
+  "pretest_packet_sha256": "fbd30e7284848d9d86c51ddba13d5b2b4fa28f97b425b17da3c9ab1882a1b50b",
+  "frozen_source_commit": "003bfd29331ac6e1222abd4a32c66a8872d6071e",
+  "inputs_sha256": "13267b61a1a36586b860f28e018d6bc87e173bcef795bb194bc22e735760ece1",
+  "statistics_source_sha256": "5ba65465d800416f1898687e84e6af71d1572bf3bb04d480a7d1a03ac83193b1",
+  "registered_at_utc": "2026-12-11T11:06:25.830087+00:00",
+  "economic_runs_previously_started": 0,
+  "outcomes_previously_revealed_for_this_frozen_run": false,
+  "legacy_test_exposure": true,
+  "pristine_holdout_claim": false,
+  "no_test_based_reselection_or_tuning": true
+}
