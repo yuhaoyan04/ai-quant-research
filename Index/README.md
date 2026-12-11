@@ -7,9 +7,11 @@
 
 **定版结果。** 中证1000在2014–2024年全收益年化TE为0.135306%，最高63日滚动TE为0.363059%；早期两处事件仍含规则推断。增强采用10亿元、历史费用、价差、冲击和容量限制，2020–2024旧三因子约束基线主动Sharpe为0.9573，净年化超额+0.7021%。仅风险尺度校准的IR为0.9977，增量区间跨零。
 
-**最新迭代：daily快速风险反馈，周频交易不变。** 固定两种提升树信号，以成熟日标签和预声明HL20/60补充slow风险尺度，使用max(slow k,代理方差比)，不改alpha或相关结构。四个新账户完整2020–2024 IR为1.969／1.921／1.760／1.720；最高IR **1.968970仍低于2**，净年化超额+1.3852%、实际TE0.6639%。共同2021–2024 IR2.012664仅作补充。[完整流程](PROJECT.md) · [公式、全部对照及统计边界](FAST_RISK_RESEARCH.md)
+**最新迭代：固定等权与逐股box共识。** 两种同源HGB打分固定50/50平均，并统一同HL下较高k的共同协方差。mean20/60完整2020–2024主动IR为 **2.166590/2.047263**，mean20净年化超额+1.4125%、实际TE0.6129%；共同窗mean20为2.056174。账户总收益Sharpe仅0.270836、年总波动24.6481%、总回撤43.5333%，不把主动IR当作总Sharpe。box20/60 IR1.853979/1.744350，四新均完整保留。[方法、全部对照和风险](CONSENSUS_RESEARCH.md) · [完整流程](PROJECT.md)
 
-保幅度两组的252日实际TE峰值为0.7418%/0.7375%，各961个窗口均未超0.8%，但短窗和融合立方仍有超线。主要20日块中部分对父IR增量通过Holm16，60日块下全期对应结论不通过；所有对父净增量区间仍跨零/Holm1。累计31候选×两窗的62项对被动净超额中，四新全期Holm均0.030985、共同窗无通过，不能混同对父增量。上轮slow、形状和旧基线证据全部保留，没有开放最终测试。
+对两个同HL源父账户，全期IR/净Holm28均为1，不能称稳定胜父。相同μ/Σ/预算下，box比mean全期相对mean净值比几何年化退步约0.2825%/0.2728%，两块长均检出负效应：本轮不采纳此区间构造，不表示稳健优化普遍无效。累计35候选×两窗70项对被动净超额中，全期四新p均0.034983、共同窗无通过；主要20日与敏感性60日不挑有利结果。
+
+四新252日实际TE均0/961窗超过0.8%，短20日仍有超线；box20在2024-10-08还保留一次成交后预测TE0.842551%的异常，不能宣布全部风险通过。原fast最高全期IR1.968970和更早slow/形状/旧基线仍为父证据。[上轮快速反馈](FAST_RISK_RESEARCH.md)
 
 **研究边界。** 权重部分为后来披露、特殊权益采用参考价代理；日频容量和比例份额不等于真实开盘实股成交。2020–2024已反复用于开发，2025–2026最终策略测试继续封存。早期旧版三年Sharpe2.288已归档，不能作为当前数据版本的结果。
 
@@ -20,7 +22,8 @@
 | 模块 | 入口 |
 | --- | --- |
 | 统一研究报告 | [PROJECT.md](PROJECT.md) |
-| 最新：快速风险反馈 | [daily标签、HL20/60、完整对照与统计敏感性](FAST_RISK_RESEARCH.md) |
+| 最新：等权与box共识 | [共同协方差、负机制反例及28/70项统计](CONSENSUS_RESEARCH.md) |
+| 上轮：快速风险反馈 | [daily标签、HL20/60、完整对照与统计敏感性](FAST_RISK_RESEARCH.md) |
 | 上轮：成熟风险校准 | [固定alpha、专属尺度、参考簿与实际风险](SHAPE_RISK_RESEARCH.md) |
 | 上轮：分数幅度与尾部 | [保留幅度、固定立方、实际持仓和统计边界](ALPHA_SHAPE_RESEARCH.md) |
 | 上轮：定版价量监督选股 | [18特征、成熟标签、四年滚动及全部负结果](SUPERVISED_RESEARCH.md) |
@@ -35,15 +38,24 @@
 | 为什么是 0/145、如何补证 | [数据准入说明与来源核查](DATA_ADMISSION.md) |
 | 交互证据看板 | [在线展示](https://yuhaoyan04.github.io/ai-quant-research/) · [源码与数据构建](dashboard/) |
 | 指数复现、规则和自编股票池 | [开发指南](replication/GUIDE.md) · [详细报告](replication/REPORT.md) |
-| 周频指增 | [规则与结果](PROJECT.md#3-从股票打分到周频目标) · [冻结规格](replication/src/index_build/weekly_enhancement.py) · [历史策略清单](STRATEGY_CATALOG.md) |
+| 当前周频共识执行 | [执行入口](enhancement/scripts/study_consensus_portfolios.py) · [mean/box优化器](enhancement/scripts/consensus_impact_optimizer.py) · [本轮协议](enhancement/analysis/csi1000-consensus-portfolios-20261211-v1/protocol.json) |
+| 历史周频规格 | [旧weekly_enhancement规格](replication/src/index_build/weekly_enhancement.py) · [历史策略清单](STRATEGY_CATALOG.md) |
+
+![同HL下原信号源、等权和box的扣费相对净值](enhancement/analysis/csi1000-consensus-comparisons-20261211-v1/consensus_wealth.png)
+
+**图 1｜本轮完整2020–2024相对同执行被动净值。** 左HL20、右HL60；灰/棕是两个原源父账户，蓝为mean，紫为box，纵轴是净值比减1的百分比。图不随年度表格截短，负结果和父源全部保留。
+
+![共识和box的252日滚动实际主动TE](enhancement/analysis/csi1000-consensus-comparisons-20261211-v1/consensus_risk.png)
+
+**图 2｜同组账户252交易日滚动实际净主动TE。** 红线0.8%仅作研究参考，短20日与成交后预测超线另行披露，长窗通过不等于所有风险通过。
 
 ![固定两种提升树信号slow与fast扣费相对净值](enhancement/analysis/csi1000-fast-risk-figures-20261211-v2/fast_risk_wealth.png)
 
-**图 1｜两面板完整2020–2024扣费相对净值。** 左为保幅度、右为融合立方；灰线是slow父账户，蓝/棕为固定HL20/60。纵轴为相对同执行被动净值比减1的百分比；alpha、周频及执行规则相同，未包含2025–2026。
+**上轮图 1｜两面板完整2020–2024扣费相对净值。** 左为保幅度、右为融合立方；灰线是slow父账户，蓝/棕为固定HL20/60。纵轴为相对同执行被动净值比减1的百分比；alpha、周频及执行规则相同，未包含2025–2026。
 
 ![两种固定信号的252日滚动实际TE](enhancement/analysis/csi1000-fast-risk-figures-20261211-v2/fast_risk_paths.png)
 
-**图 2｜两面板252交易日滚动实际主动TE。** 0.8%虚线只作预测研究预算对照；保幅度两组下降，融合立方末段仍超线。完整短窗、年度与两种块长结果见[最新报告](FAST_RISK_RESEARCH.md)。
+**上轮图 2｜两面板252交易日滚动实际主动TE。** 0.8%虚线只作预测研究预算对照；保幅度两组下降，融合立方末段仍超线。完整短窗、年度与两种块长结果见[最新报告](FAST_RISK_RESEARCH.md)。
 
 ## 开发环境
 
@@ -57,7 +69,7 @@ SETUPTOOLS_USE_DISTUTILS=local .venv/bin/python -m pip install --no-build-isolat
 .venv/bin/python verify_public.py --output /tmp/index-public-verification
 ~~~
 
-复现指南中的相对数据和配置路径以 Index/replication 为运行目录。增强脚本可从 Index 调用，输出路径及输入说明见[统一报告](PROJECT.md)。 本轮完整公开验收入口为 `Index/.venv/bin/python Index/enhancement/scripts/check_fast_risk_research.py`（从仓库根目录并按报告设置PYTHONPATH）。完整账户重跑需私有数据，先用 `prepare_fast_risk_run.py --output <fresh-dir>` 准备新目录，已有目录拒绝覆盖；[完整命令及范围](FAST_RISK_RESEARCH.md#8-证据链复核和边界)。
+复现指南中的相对数据和配置路径以 Index/replication 为运行目录。增强脚本可从 Index 调用，输出路径及输入说明见[统一报告](PROJECT.md)。 本轮完整公开验收入口为 `Index/.venv/bin/python Index/enhancement/scripts/check_consensus_research.py`（从仓库根目录并按报告设置PYTHONPATH）。完整账户重跑需私有数据，先用 `prepare_consensus_run.py --output <fresh-dir>` 准备新目录，已有目录拒绝覆盖；[完整命令及范围](CONSENSUS_RESEARCH.md#10-审计来源与完整复核)。
 
 已提供[公开验证 CI 模板](ci/)，当前 OAuth 凭据缺少工作流写权限，尚未启用远端 Index 工作流；本地与干净代码副本的公开检查均已通过。
 

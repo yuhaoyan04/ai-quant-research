@@ -1,0 +1,14 @@
+{
+  "passed_after_fix": true,
+  "source": "Console transcript of independent account audit",
+  "first_stop_year": 2022,
+  "first_failure_log_sha256": "566dc2ac57701cdd6dc49e5d8bb9166ba80996e1cc8058acdf7556a405b63263",
+  "previous_audit_source_sha256_reconstructed_from_one_line_change": "d1a43766a674d4168e04f741873324bec2e9ed6e55937ec150f19c87d970d10c",
+  "corrected_audit_source_sha256": "127a75bcaa872d066fba97e2b0f963a8f4b28e5d3b72ceeec095a9e5ba9b4beb",
+  "final_independent_manifest_sha256": "381233a962dd73fc3a7a1725ea628c1e56fa7b85c4970157bd3b9720794daa70",
+  "unchanged_portfolio_manifest_sha256": "d270a748f0b0f078e086b2581fb4b0b3a2032c26b6054251e063c6cc0dcfb53a",
+  "unchanged_adjusted_quote_manifest_sha256": "23da6adfcc5e1d41458c0a63fe21807c4b9f6da1170d2ab52db40604c366c42d",
+  "failure": "Independent two-year quote pivot omitted a security column when all source rows for that security were absent. After 2020 and 2021 passed, the audit stopped on an undefined lock flag in 2022.",
+  "correction": "After pivoting the original rows, explicitly reindex columns to the full risk ID set before rolling ADV/volatility. An entirely absent column has missing volatility, zero usable ADV, and a true lock flag.",
+  "scope": "Audit support-set reconstruction only. Source quotes, funded holdings, solver runs, statistical and financial assumptions, and numerical acceptance tolerances are unchanged. The corrected audit reread all five years and all 50 portfolio partitions."
+}

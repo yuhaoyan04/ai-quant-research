@@ -1,0 +1,13 @@
+Verified 2020
+Verified 2021
+Traceback (most recent call last):
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/audit_consensus_portfolios.py", line 334, in <module>
+    else:run()
+         ^^^^^
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/audit_consensus_portfolios.py", line 283, in run
+    obs=verify_contracts(g,dec.loc[(dt,arm)],scores,scales,risk[dt],ledger.loc[(dt,arm)],market[dt],liquidity[dt])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/audit_consensus_portfolios.py", line 188, in verify_contracts
+    assert not available.locked.isna().any()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

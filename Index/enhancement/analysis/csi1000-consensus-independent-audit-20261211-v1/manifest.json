@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "holdout_accessed": false,
+  "files_sha256": {
+    "protocol.json": "70298d4d4ec80bebe24af73f379acb54bb5ae983cba514c11b9d88e9e4d038f3",
+    "realized.csv": "2924c107d3fcefce5b0c8a545f2a62bc87139544f117790ed794f1122625190b",
+    "accounts.csv": "920a7bd1b78d5ba9c9aee4304eaa18c011d16f87567f1360ebfb627d5475b0f7",
+    "accounts.json": "d766930c93369f33d98ea52e1790444e5d4c9024d32ca93b77f53cf14753b9b9"
+  },
+  "code_sha256": {
+    "audit_consensus_portfolios.py": "127a75bcaa872d066fba97e2b0f963a8f4b28e5d3b72ceeec095a9e5ba9b4beb",
+    "study_consensus_portfolios.py": "3762bfea9dc0235f4cd7deff585f39e961660167e251e3c192d0ace0c799ad6e",
+    "consensus_impact_optimizer.py": "4f36c42af2aa0e3e899c9180de7325b8c2e7a7abdae39e68f89d290bd7a338b3",
+    "audit_oldsignal_refinement.py": "c6581f90344eb558cd3e5835de29241675fce25cb329fb21d1d83f82f0434f0b",
+    "audit_shape_risk_scaling.py": "ce575e235cf1452b7a865a83201b5e5f45571a8b276ed05d1d182e88979e18ff",
+    "audit_supervised_quote_study.py": "0e6ab31fec88cc5516994f21c4c27a2694136af1109232f5afaec0882e0dcefd",
+    "audit_weekly_subsets_independent.py": "72254eb7ae41d3fa23577d42570af7330191cad2afd6f748b0686ccc1d3c4d1d"
+  }
+}

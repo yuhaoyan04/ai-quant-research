@@ -1,0 +1,96 @@
+{
+  "scope": "Supplement and supersede the preliminary24 comparison count in financial plan; fixed before any new consensus account returns are inspected or statistics run",
+  "financial_plan_sha256": "de6ca3feb58d159b7155a5949321cd50b15f9102cfb23dd02a21702644b1607f",
+  "source_code_sha256": "3016f49bc72a75cfc04d38c78c95784a741791154ab54f9a7d9750c9c62e4c78",
+  "reason": "Include two box-versus-mean effects to identify the uncertainty-penalty mechanism, in addition to twelve new-versus-source/old effects; no outcomes used",
+  "effects": [
+    {
+      "strategy": "hgb_mean_fast20",
+      "reference": "hgb_cardinal_fast20",
+      "effect": "source_parent"
+    },
+    {
+      "strategy": "hgb_mean_fast20",
+      "reference": "hgb_blend_cubic_fast20",
+      "effect": "source_parent"
+    },
+    {
+      "strategy": "hgb_mean_fast20",
+      "reference": "raw_old_guarded",
+      "effect": "old_baseline"
+    },
+    {
+      "strategy": "hgb_mean_fast60",
+      "reference": "hgb_cardinal_fast60",
+      "effect": "source_parent"
+    },
+    {
+      "strategy": "hgb_mean_fast60",
+      "reference": "hgb_blend_cubic_fast60",
+      "effect": "source_parent"
+    },
+    {
+      "strategy": "hgb_mean_fast60",
+      "reference": "raw_old_guarded",
+      "effect": "old_baseline"
+    },
+    {
+      "strategy": "hgb_box_fast20",
+      "reference": "hgb_cardinal_fast20",
+      "effect": "source_parent"
+    },
+    {
+      "strategy": "hgb_box_fast20",
+      "reference": "hgb_blend_cubic_fast20",
+      "effect": "source_parent"
+    },
+    {
+      "strategy": "hgb_box_fast20",
+      "reference": "raw_old_guarded",
+      "effect": "old_baseline"
+    },
+    {
+      "strategy": "hgb_box_fast60",
+      "reference": "hgb_cardinal_fast60",
+      "effect": "source_parent"
+    },
+    {
+      "strategy": "hgb_box_fast60",
+      "reference": "hgb_blend_cubic_fast60",
+      "effect": "source_parent"
+    },
+    {
+      "strategy": "hgb_box_fast60",
+      "reference": "raw_old_guarded",
+      "effect": "old_baseline"
+    },
+    {
+      "strategy": "hgb_box_fast20",
+      "reference": "hgb_mean_fast20",
+      "effect": "robustness"
+    },
+    {
+      "strategy": "hgb_box_fast60",
+      "reference": "hgb_mean_fast60",
+      "effect": "robustness"
+    }
+  ],
+  "windows": [
+    "development",
+    "common_2021_2024"
+  ],
+  "ir_family_per_block": 28,
+  "net_family_per_block": 28,
+  "cumulative_active": 35,
+  "cumulative_candidate_windows": 70,
+  "bootstrap": {
+    "primary_block_sessions": 20,
+    "sensitivity_block_sessions": 60,
+    "draws": 2000,
+    "seed": 852
+  },
+  "intervals": "Unadjusted95% paired circular-block percentiles; centered bootstrap p diagnostics, not exact finite-sample tests",
+  "promotion": "Report both block lengths and both source parents; do not select weaker reference, favorable block, or common window to pass full-window target",
+  "holdout_accessed": false,
+  "strategy_promoted": false
+}

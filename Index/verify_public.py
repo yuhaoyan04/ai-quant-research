@@ -51,7 +51,9 @@ def main():
                    "enhancement/tests/test_shape_risk_portfolios.py",
                    "enhancement/tests/test_fast_shape_risk.py",
                    "enhancement/tests/test_fast_risk_parser.py",
-                   "enhancement/tests/test_fast_risk_portfolios.py"]
+                   "enhancement/tests/test_fast_risk_portfolios.py",
+                   "enhancement/tests/test_consensus_impact_optimizer.py",
+                   "enhancement/tests/test_consensus_portfolios.py"]
     run([sys.executable, "-m", "pytest", "-q", "replication/tests", *release_tests], cwd=ROOT, check=True, env=env)
     run([sys.executable, "enhancement/scripts/check_cost_aware_execution.py", "--output", str(synthetic)],
         cwd=ROOT, check=True, env=env)
@@ -191,6 +193,7 @@ def main():
     run([sys.executable, 'enhancement/scripts/check_alpha_shape_research.py'], cwd=ROOT, check=True, env=env)
     run([sys.executable, 'enhancement/scripts/check_shape_risk_research.py'], cwd=ROOT, check=True, env=env)
     run([sys.executable, 'enhancement/scripts/check_fast_risk_research.py'], cwd=ROOT, check=True, env=env)
+    run([sys.executable, 'enhancement/scripts/check_consensus_research.py'], cwd=ROOT, check=True, env=env)
     full_stage=json.loads((ROOT/'enhancement/config/research-stage.json').read_text())
     release_dir=ROOT/full_stage['research_quote_release']['bundle']
     inputs += [p.relative_to(ROOT).as_posix() for p in sorted(release_dir.glob('*.json'))]
@@ -287,6 +290,17 @@ def main():
     for name in ['csi1000-fast-shape-risk-scales-20261211-v1', 'csi1000-fast-risk-portfolios-20261211-v1',
                  'csi1000-fast-risk-independent-audit-20261211-v1', 'csi1000-fast-risk-comparisons-20261211-v1',
                  'csi1000-fast-risk-block60-20261211-v1', 'csi1000-fast-risk-figures-20261211-v2']:
+        inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'enhancement/analysis'/name).rglob('*')) if p.is_file()]
+    inputs += ['CONSENSUS_RESEARCH.md', 'dashboard/check_consensus_browser.py', 'dashboard/consensus_wealth.png', 'dashboard/consensus_risk.png',
+               'enhancement/config/consensus-evaluation-20261211-v1.json',
+               'enhancement/config/consensus-statistics-20261211-v1.json']
+    for name in ['audit_fast_risk_mechanism', 'consensus_impact_optimizer', 'study_consensus_portfolios',
+                 'check_consensus_portfolios', 'audit_consensus_portfolios', 'summarize_consensus',
+                 'check_consensus_research', 'prepare_consensus_run']:
+        inputs += [f'enhancement/scripts/{name}.py']
+    for name in ['csi1000-fast-risk-mechanism-20261211-v1', 'csi1000-consensus-portfolios-20261211-v1',
+                 'csi1000-consensus-independent-audit-20261211-v1', 'csi1000-consensus-comparisons-20261211-v1',
+                 'csi1000-consensus-audit-support-note-20261211-v1']:
         inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'enhancement/analysis'/name).rglob('*')) if p.is_file()]
     digests = {}
     for name in inputs:

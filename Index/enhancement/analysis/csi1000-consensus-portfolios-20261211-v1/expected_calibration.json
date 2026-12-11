@@ -1,0 +1,13 @@
+{
+  "manifest_sha256": "57dd0f0f963fc52fdfc9cd7a4f1d34acca98b3e15ca76f75f9af0ad9664cc213",
+  "receipt_sha256": "70eb0733d45ec6b7ae8b76d9df14630be521bc395088fdfb80f7e29a44c19c0f",
+  "scales_sha256": "3ba0eb027be41b54ca33f87015d2fffdfe588631181d9258eed5cb6f208ef5ff",
+  "producer_sha256": "5ebf4173b771a6c2398b655b328b2943367d9429b7b68c9a242a0266b650e232",
+  "original_checker_sha256": "4fd4d52fc251266c7c184beea3d49f5f5ccddacf6e9bea510ac89079509ffd59",
+  "checker_sha256": "d73fc5fc1098a1eed7a0eb6abf826ab547f045adc6559cbe218554f1c190e2d0",
+  "sealer_sha256": "0e40d72f7e1ca9594da9fbfb0ee47e22280b6d20c0d5faf2e53226e2ea4ba8bd",
+  "original_builtin_check_failed": true,
+  "numerical_payload_accepted_by_independent_check": true,
+  "private_audit_receipt_sha256": "bf05747c279f2c6d7b9336623fd508be7f32bd332a7382964f70dd3d1227135a",
+  "private_audit_source_sha256": "f939902b6deff6e29ea68a0435fffa1fd5d3650d6920bacd50f5a5634825c527"
+}

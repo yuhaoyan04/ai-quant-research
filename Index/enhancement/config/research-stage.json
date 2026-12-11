@@ -147,5 +147,24 @@
     "final_test_access_authorized": false,
     "scope": "Conditional 2020–2024 development; highest full-window IR below2; no final-test access",
     "figures_manifest_sha256": "9902324ee9e5b28921b9ad8c796b232756ff2e3c61067892a9db1f8b09529114"
+  },
+  "latest_consensus_research": {
+    "manifest_sha256": "d270a748f0b0f078e086b2581fb4b0b3a2032c26b6054251e063c6cc0dcfb53a",
+    "audit_manifest_sha256": "381233a962dd73fc3a7a1725ea628c1e56fa7b85c4970157bd3b9720794daa70",
+    "comparisons_manifest_sha256": "4d343ac0ec5d2ab48db1d2e8565c2b1db7be7e35521d06b0c876bce4676904d4",
+    "mechanism_manifest_sha256": "ef5ff1f4441308d5004f143fdb1b026a31b0210ffb2566070bbb0a2501a2dc8c",
+    "audit_support_note_manifest_sha256": "4ef34c0f6dbef82be32f98f3bb41b63cef1b3ae1085f3e8a54f4b007555f4cca",
+    "bundle": "enhancement/analysis/csi1000-consensus-portfolios-20261211-v1",
+    "active_candidates_in_family": 35,
+    "primary_ir_contrasts": 28,
+    "cumulative_candidate_window_tests": 70,
+    "bootstrap_blocks": [
+      20,
+      60
+    ],
+    "exploratory_candidate": "hgb_mean_fast20",
+    "strategy_promoted": false,
+    "final_test_access_authorized": false,
+    "scope": "Conditional development: full-window activeIR2.166590 point estimate; incremental source-parent confidence gates not passed, final test sealed"
   }
 }

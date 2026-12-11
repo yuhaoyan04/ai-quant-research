@@ -1,0 +1,7 @@
+{
+  "scope": "Conditional retrospective 2020–2024, ten accounts, four optimized arms, six frozen targets, no new solver execution.",
+  "inputs": "Verify benchmark-relative positions, lagged impact volatility and amount, both original shape alphas, separate source risk scales, raw v5 covariance, eligible direction and actual opening capacity.",
+  "objective": "Reconstruct both signed box endpoints per name and the worst return along the actual target. Check 25 times scaled daily forecast variance, unchanged expected transaction costs and sell-duty affine constant against the certified objective in NAV units.",
+  "accounts": "All 1028 newly optimized decisions, full per-stock funding/sales/locks/risk limits, exact controls, realized 20/252-session net active volatility. Retained solutions, missing quotations and any numerical disparity reported.",
+  "reserved_years_accessed": false
+}

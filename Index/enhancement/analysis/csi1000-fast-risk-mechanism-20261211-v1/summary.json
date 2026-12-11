@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "holdout_accessed": false,
+  "accounts": 4,
+  "periods": 7,
+  "pair_rows": 42,
+  "decision_pair_rows": 42,
+  "short_risk_year_rows": 20,
+  "new_mixed_return_series_computed": false,
+  "new_mixed_variance_computed": false,
+  "new_sharpe_computed": false,
+  "private_inputs_opened": 0,
+  "parameter_search": false
+}

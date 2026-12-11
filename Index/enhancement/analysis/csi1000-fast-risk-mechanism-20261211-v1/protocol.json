@@ -1,0 +1,43 @@
+{
+  "scope": "Mechanism diagnosis of frozen existing accounts only, not a new candidate experiment",
+  "source_manifest_sha256": "56bf53419fa0a191b19e21607296e8ff59b7ed1b4a9daa84fdf801c6fad6a98d",
+  "accounts": [
+    "hgb_cardinal_fast20",
+    "hgb_cardinal_fast60",
+    "hgb_blend_cubic_fast20",
+    "hgb_blend_cubic_fast60"
+  ],
+  "periods": [
+    "2020-2024",
+    "2021-2024",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024"
+  ],
+  "active_return": "Daily net_return of each original account minus the same original executed passive_weekly. Correlate existing series only; do not average/combine them into a candidate.",
+  "pairs": "All six unordered pairs of the four existing accounts, all seven fixed periods; Pearson, Spearman, sign and negative-day overlap, existing-account TE/fee/observed-path return differences.",
+  "risk": "Existing account active sample SD ddof1 annualized sqrt252; independently cross-check source metrics. Published trailing20 windows are grouped by endpoint year without resetting on January1; windows overlap, counts are not independent events.",
+  "fees": "Annual mean daily cost_fraction times252 and source annual_one_way_turnover. Observed-path gross arithmetic difference equals existing net arithmetic difference plus existing fee difference, not a frictionless counterfactual.",
+  "decisions": "Use published effective_k/slow_k and target/postfill scalar diagnostics only. No stock risk factor/idiosyncratic decomposition can be inferred from these scalar aggregates.",
+  "planned_budget_caps": {
+    "te": 0.0064,
+    "share": 0.04,
+    "name": 0.004,
+    "industry": 0.016,
+    "beta": 0.04,
+    "cash": 0.005
+  },
+  "near_cap_diagnostic_ratio": 0.95,
+  "turnover": "Exclude the initial cash deployment decision from recurring turnover summaries; initial investment is not a standard 15% rebalance.",
+  "no_new_mixed_return_series": true,
+  "no_new_mixed_variance": true,
+  "no_new_sharpe": true,
+  "no_new_alpha": true,
+  "no_optimization": true,
+  "no_parameter_search": true,
+  "private_inputs_opened": 0,
+  "holdout_accessed": false,
+  "inference": "Descriptive development diagnostics only, no new significance tests, no claim of independent HGB models or portfolio diversification already realized. Root must lock any later experiment before it is run."
+}

@@ -58,8 +58,37 @@ function render(data) {
   const fast=data.full_history.fast_risk;
   const fastNames={raw_old_guarded:"旧三因子基线",hgb_cardinal_fast20:"提升树幅度 · 20日",hgb_cardinal_fast60:"提升树幅度 · 60日",hgb_blend_cubic_fast20:"融合立方 · 20日",hgb_blend_cubic_fast60:"融合立方 · 60日"};
   const bestFast=Math.max(...fast.metrics.filter(r=>r.window==="development"&&Object.hasOwn(fastNames,r.strategy)).map(r=>Number(r.active_sharpe)));
+  const consensus=data.full_history.consensus;
+  const consensusNew=["hgb_mean_fast20","hgb_mean_fast60","hgb_box_fast20","hgb_box_fast60"];
+  const consensusNames={hgb_mean_fast20:"固定等权 mean · 20日",hgb_mean_fast60:"固定等权 mean · 60日",hgb_box_fast20:"逐股 box · 20日",hgb_box_fast60:"逐股 box · 60日",hgb_cardinal_fast20:"保幅度源 · 20日",hgb_cardinal_fast60:"保幅度源 · 60日",hgb_blend_cubic_fast20:"融合立方源 · 20日",hgb_blend_cubic_fast60:"融合立方源 · 60日",raw_old_guarded:"旧三因子基线"};
+  const consNumber=v=>v!==""&&v!==null&&v!==undefined?Number(v):NaN;
+  const consFixed=(v,d=3)=>Number.isFinite(consNumber(v))?consNumber(v).toFixed(d):"—";
+  const consPct=v=>Number.isFinite(consNumber(v))?pct(consNumber(v)):"—";
+  function showConsensus(){
+    if(!consensus)return;
+    const selected=node("consensus-window").value,effect=node("consensus-effect").value,blockSize=Number(node("consensus-block").value);
+    const metrics=consensus.metrics.filter(r=>r.window===selected);
+    node("consensus-results").innerHTML=table(["等权 / box / 两源 / 旧对照","净年化超额","主动IR","实际TE","年化费用"],Object.entries(consensusNames).map(([id,label])=>{
+      const r=metrics.find(x=>x.strategy===id);return r?row(label,[consPct(r.geometric_net_excess),consFixed(r.active_sharpe),consPct(r.tracking_error),consPct(r.annual_cost_fraction)]):"";
+    }));
+    const pairs=consensus.paired.filter(r=>r.window===selected&&Number(r.block_sessions)===blockSize&&(effect==="all"||r.effect===effect));
+    node("consensus-increments").innerHTML=pairs.length?table(["候选 → 对照","IR增量","IR差95%区间","IR Holm28 p","几何年化净增量","净增量95%区间","净 Holm28 p"],pairs.map(r=>row(consensusNames[r.strategy]+" → "+consensusNames[r.reference],[consFixed(r.active_ir_difference),consFixed(r.active_ir_difference_ci_low)+" ～ "+consFixed(r.active_ir_difference_ci_high),consFixed(r.holm28_ir,6),consPct(r.geometric_net_increment),consPct(r.net_ci_low)+" ～ "+consPct(r.net_ci_high),consFixed(r.holm28_net,6)]))):"<p class='note'>年度仅作描述；配对检验只覆盖完整开发期与2021–2024共同窗口。</p>";
+    const cumulative=consensus.cumulative.filter(r=>r.window===selected&&consensusNew.includes(r.strategy));
+    node("consensus-cumulative").innerHTML=cumulative.length?table(["本轮候选对同执行被动","净超额95%区间","累计 Holm70 p"],cumulative.map(r=>row(consensusNames[r.strategy],[consPct(r.net_excess_ci_low)+" ～ "+consPct(r.net_excess_ci_high),consFixed(r.holm_p_70_active_windows,6)]))):"<p class='note'>累计70项只按两个预设窗口计算，不能把年度描述替代全期检验。</p>";
+  }
+  function showConsensusRolling(){
+    if(!consensus)return;
+    node("consensus-rolling").innerHTML=table(["账户","最高实际TE","超0.8%窗口数","完整窗口数"],consensus.rolling.filter(r=>String(r.window)===node("consensus-trailing").value&&Object.hasOwn(consensusNames,r.strategy)).map(r=>row(consensusNames[r.strategy],[consPct(r.maximum),r.above_008,r.nonmissing])));
+  }
+  ["consensus-window","consensus-effect","consensus-block"].forEach(id=>node(id).addEventListener("change",showConsensus));
+  node("consensus-trailing").addEventListener("change",showConsensusRolling);
+  if(consensus){
+    node("consensus-status").textContent="完整开发期mean20主动IR2.167，但对两个源父账户增量未稳定通过。box净退步和一次成交后预测超线均保留；u非置信区间，2025–2026最终测试继续封存。";
+    node("consensus-figures").hidden=false;
+    showConsensus();showConsensusRolling();
+  }
   node("headline").innerHTML = block("中证1000 · 长期年化跟踪误差", pct(baseline.annual_tracking_error), "含两处日期规则推断 · 2014-10-31 至 2026-11-25") +
-    block("快速风险反馈最高开发 IR", bestFast.toFixed(3)+" < 2", "2020–2024 · 四个新方案均未达到目标") +
+    (consensus?(()=>{const best=Math.max(...consensus.metrics.filter(r=>r.window==="development"&&consensusNew.includes(r.strategy)).map(r=>Number(r.active_sharpe)));return block("本轮四个共识方案最高开发 IR",best.toFixed(3)+(best>=2?" ≥ 2":" < 2"),"完整2020–2024 · 开发点估计，不代替稳定增量或最终测试");})():block("快速风险反馈最高开发 IR", bestFast.toFixed(3)+" < 2", "2020–2024 · 四个新方案均未达到目标")) +
     block("最终策略测试", "继续封存", "2025–2026 · 开发结果不自动晋升策略",true);
 
   function showFastStudy(){

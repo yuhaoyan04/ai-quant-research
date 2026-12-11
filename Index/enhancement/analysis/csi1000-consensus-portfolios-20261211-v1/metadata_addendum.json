@@ -1,0 +1,11 @@
+{
+  "source_protocol_sha256": "02fd4c37aa96fc23d05b63dc8fd9406ea09f0a1ef2c853bcbeb562317c288704",
+  "financial_parameters_changed": false,
+  "correction": "The inherited protocol model_clock text mentioning old_cubic is legacy metadata. All four new arms use two HGB-derived source heads; both source fit dates and each new fit date are the original January 1 of execution year, strictly before execution. Original protocol is retained unchanged.",
+  "source_heads": [
+    "hgb_cardinal",
+    "hgb_blend_cubic"
+  ],
+  "new_fit_clock": "original Jan1 before execution",
+  "holdout_accessed": false
+}

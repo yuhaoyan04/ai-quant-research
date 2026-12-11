@@ -1,0 +1,22 @@
+{
+  "protocol": "fast_risk_mechanism_v1",
+  "holdout_accessed": false,
+  "source_manifest_sha256": "56bf53419fa0a191b19e21607296e8ff59b7ed1b4a9daa84fdf801c6fad6a98d",
+  "source_files_sha256": {
+    "daily.csv": "4687a8f9eaee06f863d2bd81181a5a5a051b0e4beda7526747215a21c8689cda",
+    "metrics.csv": "73174a5fdbd6e76e221b4c5a7ba9b29d009ccd9108b21ef88cd3759bc5a14b46",
+    "decisions.csv": "3c0bdb2705aa829a146877d46c2ee7d8e7fea21a1bc6f2c8d0c3a16488aada1e",
+    "realized_rolling_risk.csv": "cbb3e53f0217713624be2db2f2f087c0d816e9f1e957b329c325c096bc71c38b"
+  },
+  "code_sha256": "bb93c994fdfd5f6c0d5958641e4196117788c0029304db626808057c281e2434",
+  "files_sha256": {
+    "summary.json": "a8b29b465ff249b5027e3665dcb8a97251ff588f1c91f7196bcca2f5527dc583",
+    "account_pairs.csv": "9123eaa4ca77d6551560a3b558819bcc88fa06178c7ee0749792d33bf8fcde4a",
+    "decision_pairs.csv": "3bc36eb35b64a07d70d26106a8a5e005e9afe1646ea67c0ef84dc235c78a1207",
+    "existing_accounts.csv": "b4f0c037fcd156a9e30afcd9f16627c6d66d56522ad09a938c7945efd25d899a",
+    "protocol.json": "64277fbdf34adcb950851f61fa602d05ecf1be7c039b460d9fcc755aa18e4be8",
+    "decision_account_stats.csv": "7f81e95e1c4894509aa4f3ecbea9ecdfceccb2983c04c8b51081db8f49481dff",
+    "short_risk_years.csv": "aa834823595e4c22d69a896892330106181b1c1a35b7a997bde4f1f6b7f7016f",
+    "RECOMMENDATION.md": "ee84f110c1ac5a6c48e7185861e0b1900b2db80b9395409e4ca596c03ba269eb"
+  }
+}
