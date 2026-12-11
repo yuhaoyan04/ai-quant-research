@@ -1,0 +1,13 @@
+{
+  "strategy": "hgb_rank",
+  "completed": true,
+  "daily_rows": 1212,
+  "decision_rows": 257,
+  "private_parts_sha256": {
+    "plans/hgb_rank/2020/data.parquet": "39d287ba6ff4aec5eb9a07ea94ccbffd21e44eb9284dc49420d79f803e523f7f",
+    "plans/hgb_rank/2021/data.parquet": "eb51f4155e9e8f1202b395b5bb7499df226374e3a0dcfabb25de1a5c3e6a4e8d",
+    "plans/hgb_rank/2022/data.parquet": "d09d9f889196c294eb64885d418eb3154f1b2326f94e820f4f89611dd47cbd55",
+    "plans/hgb_rank/2023/data.parquet": "9a45bf503567a4ab4bdb8e724b5315c6d037c759df6882b4dc91107d6e11dbb2",
+    "plans/hgb_rank/2024/data.parquet": "68f19a9d9464cc01784491ba21cf9c259c5ebbc5af6f1fb5644711a9c99efcb3"
+  }
+}

@@ -102,5 +102,18 @@
     "unique_same_version_active_candidates": 19,
     "strategy_promoted": false,
     "final_test_access_authorized": false
+  },
+  "latest_alpha_shape_research": {
+    "bundle": "enhancement/analysis/csi1000-alpha-shape-portfolios-20261211-v1",
+    "manifest_sha256": "444b7e0abc411b93eb596b20eee35a7cab4abad015a92fce4aec29074cbb2f77",
+    "scores_manifest_sha256": "e0dc39277e5d89b0ed1b06ba06b9eded57a1090a04af059e14ddff1b7a662d12",
+    "validation_manifest_sha256": "687e1493eec497520a1a158c18e3f6fe09598366a458eab3172fc21fedc535bb",
+    "comparisons_manifest_sha256": "61cedaf54e047e62c463552020c73b1aec2dced4b5800002a78b5abb06ea02b5",
+    "audit_manifest_sha256": "bb9197230c4e964b6488a7eb4f6ce5d7d3ecdbb156e361a297f64ce11f4a2a9c",
+    "scope": "conditional_development_only",
+    "unique_same_version_active_candidates": 23,
+    "exploratory_development_candidate": "hgb_blend_cubic",
+    "strategy_promoted": false,
+    "final_test_access_authorized": false
   }
 }

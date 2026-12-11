@@ -50,11 +50,25 @@ function render(data) {
   const subset=data.full_history.subset_research;
   const refinement=data.full_history.oldsignal_refinement;
   const supervised=data.full_history.supervised;
-  const supervisedBest=supervised.metrics.filter(r=>r.window==="development"&&r.strategy!=="passive_weekly")
+  const shapes=data.full_history.alpha_shapes;
+  const shapeNames={raw_old_guarded:"旧基线",ridge_cardinal:"Ridge保幅度",hgb_cardinal:"提升树保幅度",old_cubic:"旧分数立方",hgb_blend_cubic:"提升树融合立方"};
+  const shapeBest=shapes.metrics.filter(r=>r.window==="development"&&Object.hasOwn(shapeNames,r.strategy))
     .sort((a,b)=>Number(b.active_sharpe)-Number(a.active_sharpe))[0];
   node("headline").innerHTML = block("中证1000 · 长期年化跟踪误差", pct(baseline.annual_tracking_error), "含两处日期规则推断 · 2014-10-31 至 2026-11-25") +
-    block("本轮五组最高开发 Sharpe", Number(supervisedBest.active_sharpe).toFixed(3), "2020–2024诊断值 · 全部方案见指数增强") +
+    block("形状变换最高开发 Sharpe", Number(shapeBest.active_sharpe).toFixed(3), "2020–2024点估计 · Sharpe增量验收尚未通过") +
     block("最终策略测试", "继续封存", "2025–2026 · 开发结果不自动晋升策略",true);
+
+  function showAlphaShapes() {
+    const selected=node("shape-window").value,reference=node("shape-reference").value;
+    node("shape-results").innerHTML=table(["固定方案","年化净超额","主动Sharpe","实际收益TE","年化费用"],
+      shapes.metrics.filter(r=>r.window===selected&&Object.hasOwn(shapeNames,r.strategy))
+        .map(r=>row(shapeNames[r.strategy],[pct(Number(r.geometric_net_excess)),Number(r.active_sharpe).toFixed(3),pct(Number(r.tracking_error)),pct(Number(r.annual_cost_fraction))])));
+    const pairs=shapes.paired.filter(r=>r.window===selected&&(reference==="parent"?r.is_parent_contrast==="True":r.is_old_baseline_contrast==="True"));
+    node("shape-increments").innerHTML=pairs.length?table([reference==="parent"?"相对直接父方案":"相对旧基线","Sharpe差","95%未调整区间","Holm14 p"],
+      pairs.map(r=>row(shapeNames[r.strategy],[Number(r.active_ir_difference).toFixed(3),Number(r.active_ir_difference_ci_low).toFixed(3)+" ～ "+Number(r.active_ir_difference_ci_high).toFixed(3),Number(r.holm_p_14_ir_contrasts).toFixed(3)]))):"<p class='note'>年度为稳定性诊断；配对检验只对两个事先固定窗口计算。</p>";
+  }
+  node("shape-window").addEventListener("change",showAlphaShapes);
+  node("shape-reference").addEventListener("change",showAlphaShapes);showAlphaShapes();
 
   function showSupervised() {
     const selected=node("supervised-window").value;

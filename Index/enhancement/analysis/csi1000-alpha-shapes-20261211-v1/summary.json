@@ -1,0 +1,25 @@
+{
+  "holdout_accessed": false,
+  "rows": 257000,
+  "decisions": 257,
+  "arms": [
+    "ridge_cardinal",
+    "hgb_cardinal",
+    "old_cubic",
+    "hgb_blend_cubic"
+  ],
+  "minimum_coverage": 0.962,
+  "mean_coverage": 0.9808677042801557,
+  "date_fallbacks": 0,
+  "maximum_rank_control_difference": 0.0,
+  "models_trained": 0,
+  "labels_read": 0,
+  "strategies_replayed": 0,
+  "alpha_multiplier": 0.0025,
+  "already_scaled_alpha_columns": [
+    "alpha_ridge_cardinal",
+    "alpha_hgb_cardinal",
+    "alpha_old_cubic",
+    "alpha_hgb_blend_cubic"
+  ]
+}

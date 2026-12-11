@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "trade_date": "2021-06-21",
+      "strategy": "hgb_cardinal",
+      "status": "locked_name_infeasible_retain_actual",
+      "locked_name_conflicts": 1,
+      "conflicts_outside": 0,
+      "locked_underweights": 1,
+      "max_bound_violation_weight": 0.00020084499853612481,
+      "largest_conflicting_absolute_active_weight": 0.004200844998536125,
+      "all_targets_equal_current": true,
+      "executed_buy_cny": 6.733898799682336e-09,
+      "executed_sell_cny": 8.316419608522807e-09
+    }
+  ],
+  "thresholds_preserved": true
+}

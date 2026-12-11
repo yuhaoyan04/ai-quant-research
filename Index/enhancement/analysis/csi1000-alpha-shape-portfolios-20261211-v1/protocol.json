@@ -1,0 +1,69 @@
+{
+  "protocol": "alpha_shape_portfolios_v1",
+  "scope": "Prespecified retrospective/reconstructed-basket development comparison, not historical trading admission",
+  "first": "2020-01-02",
+  "last": "2024-12-31",
+  "capital_cny": 1000000000.0,
+  "arms": [
+    "passive_weekly",
+    "raw_old_guarded",
+    "ridge_rank",
+    "hgb_rank",
+    "hgb_old_blend",
+    "ridge_cardinal",
+    "hgb_cardinal",
+    "old_cubic",
+    "hgb_blend_cubic"
+  ],
+  "new_active_arms": [
+    "ridge_cardinal",
+    "hgb_cardinal",
+    "old_cubic",
+    "hgb_blend_cubic"
+  ],
+  "alpha": "Consume alpha_ridge_cardinal/alpha_hgb_cardinal/alpha_old_cubic/alpha_hgb_blend_cubic directly; all already .0025 scaled. No normalization, clipping, ranking, eligibility filtering, or fitting in portfolio runner.",
+  "model_source": "csi1000-alpha-shapes-20261211-v1; upstream fixed cardinal-SD and cubic-SD transforms of frozen Dec10 predictions/scores; no refit or label access",
+  "signal_warmup": false,
+  "subset_mask": false,
+  "risk": "Frozen fresh price-only v5 root/d unchanged, k=1; common legacy price-only standardized beta and industry unchanged",
+  "control_mode": "Five archived-target replays: raw_old_guarded/passive_weekly from original v3 targets; ridge_rank/hgb_rank/hgb_old_blend from frozen Dec10 supervised private target_weight plans. All five 20-field daily ledgers must exactly reproduce same-parser original CSVs.",
+  "budgets": {
+    "active_share": 0.04,
+    "name": 0.004,
+    "industry": 0.016,
+    "beta_style": 0.04,
+    "predicted_te": 0.0064,
+    "outer_predicted_te": 0.008,
+    "cash_max": 0.005,
+    "turnover": 0.15
+  },
+  "execution": "Original prior-close adjusted-share quantities; current open never determines targets. Frozen SOC financial objective, numeric retry order, public historical fees, 5% prior ADV plus observed-volume proxy, funded cash and locks.",
+  "outside": "Whole book including exited components and cash; no new buys outside current benchmark, locked holdings retained; complete risk arrays required; failures retain actual whole account and are disclosed.",
+  "risk_reporting": "Prior-target and post-fill forecast TE are predictions, not future realized TE; stock reference-proxy valuation and inherited stale/outside holdings remain research limitations.",
+  "concurrency": "Linux fork independent per-account processes sharing read-only market/risk arrays; four optimized accounts, five frozen-target replay accounts; 45 private plan parts streamed by strategy/year",
+  "holdout_accessed": false,
+  "reserved_partitions_opened": 0,
+  "parameter_search": false,
+  "formal_trading_admission": false,
+  "failure_policy": "Preserve all arms, numerical certificates, failed solves/retains, unfilled orders and true post-fill constraint counts; no budget relaxation based on returns",
+  "helper_pins": {
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/guarded_impact_optimizer.py": "09cedadf7f8d8d3b07a37d834f52ac9532ac3f7cb23232e2664aa8a0c7f02520",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/study_adjusted_weekly.py": "348ecd775dce52d4d0a3c59033b3d3d7e0337200b3b1869063ac1de3f978ca5f",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/replication/src/index_build/execution_costs.py": "8a9448902258dd92fa9d5fb1dfc43745e150e91f36d523cb4ea07b07ded6cc7d",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/replication/src/index_build/retrospective.py": "2e5420fcda5d53b99cb303e62a1bb6fc62c07dd0e2428e500e46b85d4c49d3ce",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/analysis/fresh-adjusted-risk-20261210-v5/manifest.json": "78a509419820f9e782db76b5749ae2b88d42012cd9b38f8e0ff96303aae4779f",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/analysis/csi1000-alpha-allocation-20261210-v3/manifest.json": "f56d5a5ac6990c8f7e1a682b2765337bf70773b1f488e3e7d66628de04bc7f56",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/analysis/csi1000-alpha-allocation-20261210-v3/summary.json": "ca0b2bd1b5670f9b4ed74c1e29d1082b54cd98a0c021b7776018af00f22ca0f8",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/analysis/csi1000-supervised-enhancement-20261210-v1/manifest.json": "55ada6997f0418a86b1ca98ecde8f389292cb6e6c9b1a679ef85be663583d167",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/analysis/csi1000-supervised-enhancement-20261210-v1/summary.json": "e6bb129e0caf70466769da7ea2b33e87d49861546983f2341c9f0ed177ce8573",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/analysis/csi1000-supervised-enhancement-20261210-v1/inputs.json": "ba789a53612a17f5fd1110a97306b21187ad4c14a0165abd31e0f5dc184f457b"
+  },
+  "input_lock": "Separate inputs.json pins finalized shape manifests/payload, all frozen control plan receipts, quote/risk/benchmark sources and actual runner before the first optimized account. Engineering changes require a separate version; financial protocol stays fixed.",
+  "shape_pairs": {
+    "ridge_cardinal": "ridge_rank",
+    "hgb_cardinal": "hgb_rank",
+    "old_cubic": "raw_old_guarded",
+    "hgb_blend_cubic": "hgb_old_blend"
+  },
+  "model_clock": "Read source_model_fit_date per lane; old_cubic is model-independent with empty fit date. Other three inherit Dec10 Jan1 model fit, before execution. x_eligible/fallback are audit metadata only."
+}

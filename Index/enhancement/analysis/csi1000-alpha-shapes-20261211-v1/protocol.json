@@ -1,0 +1,70 @@
+{
+  "protocol": "csi1000_alpha_shapes_v1",
+  "scope": "Prespecified label-free score shape ablations; retrospective conditional CSI1000 research, 2020–2024 only",
+  "source_model_manifest_sha256": "2b7a0a31163a0f2cc37eecc17044fc207d673a803ad0d803cf4abe69d7c4a48b",
+  "source_model_scores_sha256": "1e584a374df81a10683f99247fa0d8fdc4652ae5dcf56552dc928ede768954ad",
+  "source_read_columns": [
+    "trade_date",
+    "security_id",
+    "signal_date",
+    "model_fit_date",
+    "x_eligible",
+    "fallback_reason",
+    "date_coverage",
+    "date_fallback",
+    "legacy_blend",
+    "raw_pred_ridge",
+    "raw_pred_hgb",
+    "score_ridge_rank",
+    "score_hgb_rank",
+    "score_hgb_old_blend"
+  ],
+  "source_old_read_columns": [
+    "trade_date",
+    "security_id",
+    "legacy_blend"
+  ],
+  "arms": [
+    "ridge_cardinal",
+    "hgb_cardinal",
+    "old_cubic",
+    "hgb_blend_cubic"
+  ],
+  "eligibility": "Retain frozen current 1000 benchmark members and original x_eligible without changing sample membership. No future target or trading outcome screens X.",
+  "eligible_rank": "Among finite eligible predictions, average-tie centered rank 2*(rank-1)/(n-1)-1, then subtract its mean. Singleton/constant rank is 0.",
+  "cardinal": "Within eligible members center raw_pred and scale to population SD of the same-date eligible centered rank. This matches eligible rank mean 0 and variance before fallback/full-book scaling. Constant or singleton predictions map to neutral 0.",
+  "fallback": "If eligible coverage < .80 use legacy_blend for the entire date; otherwise replace eligible members only with cardinal values and retain exact original legacy_blend for each ineligible member before full-book centering/scaling.",
+  "full_book_scale": "Subtract full-1000 mean and scale to original legacy_blend population SD (ddof=0). A constant candidate with positive legacy SD uses centered legacy and records degeneracy; zero legacy SD gives all zeros.",
+  "cubic": "Use fixed f(s)=s**3, then full-book centering/scaling. old_cubic starts from legacy_blend; hgb_blend_cubic starts from unscaled score_hgb_old_blend, never the .0025 alpha.",
+  "cubic_interpretation": "Odd cubic preserves source ordering and sign before the final centering; final centering can move the zero crossing. It emphasizes relative tails at fixed overall population SD. No exponent search.",
+  "reference_controls": [
+    "score_ridge_rank",
+    "score_hgb_rank",
+    "score_hgb_old_blend"
+  ],
+  "controls": "Reconstruct all three frozen controls from source raw predictions/eligibility/legacy as an input audit only. No control is refit or changed.",
+  "already_scaled_alpha_columns": [
+    "alpha_ridge_cardinal",
+    "alpha_hgb_cardinal",
+    "alpha_old_cubic",
+    "alpha_hgb_blend_cubic"
+  ],
+  "unscaled_score_columns": [
+    "score_ridge_cardinal",
+    "score_hgb_cardinal",
+    "score_old_cubic",
+    "score_hgb_blend_cubic"
+  ],
+  "alpha_multiplier": 0.0025,
+  "per_arm_model_clock": "source_model_fit_date_{arm}; old_cubic is null and uses_supervised_model_old_cubic=False; other arms retain original model_fit_date. Common source_model_fit_date is source-table provenance, not a claim that old_cubic uses a model.",
+  "fallback_columns": "Common fallback_reason is preserved source eligibility metadata. Per-arm fallback_reason_{arm} applies to that transform; old_cubic is not_applicable.",
+  "diagnostics": "Per date/arm report eligible pre-fallback mean/SD, full-book mean/SD, Pearson and Spearman against frozen rank/source controls, tail quantiles/skew/kurtosis and fixed top-10-percent absolute-score energy. These describe hypotheses; no returns/labels/IC are read.",
+  "signal_warmup_decisions": 0,
+  "models_trained": 0,
+  "labels_read": 0,
+  "strategies_replayed": 0,
+  "parameter_search": false,
+  "holdout_accessed": false,
+  "reserved_partitions_opened": 0,
+  "availability_limitation": "Source prior-close quote availability is bounded by next session without 09:15 proof; later disclosed baskets and reconstructed proxy prices retain conditional retrospective status."
+}

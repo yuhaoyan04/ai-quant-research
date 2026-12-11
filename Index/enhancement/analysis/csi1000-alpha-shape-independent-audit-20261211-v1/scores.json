@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "decisions": 257,
+  "member_rows": 257000,
+  "score_cells": 1028000,
+  "eligible_rows": 252083,
+  "member_fallback_rows": 4917,
+  "max_score_absolute_difference": 0.0,
+  "max_legacy_sd_difference": 1.1102230246251565e-16,
+  "eligible_cardinal_order_preserved": true,
+  "prediction_source_sha256": "1e584a374df81a10683f99247fa0d8fdc4652ae5dcf56552dc928ede768954ad",
+  "source_manifest_sha256": "e0dc39277e5d89b0ed1b06ba06b9eded57a1090a04af059e14ddff1b7a662d12",
+  "scores_sha256": "ee9bfa0d3a62a845e3978e3acaf0b7cd546a48ec75cc167b3d3b30988fb8a0e4",
+  "holdout_accessed": false,
+  "future_labels_read": false
+}

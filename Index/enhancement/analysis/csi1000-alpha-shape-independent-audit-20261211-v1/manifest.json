@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "holdout_accessed": false,
+  "upstream_original_builtin_check_failed": true,
+  "upstream_independent_validation_manifest_sha256": "687e1493eec497520a1a158c18e3f6fe09598366a458eab3172fc21fedc535bb",
+  "scope": "2019\u20132024 price-only development evidence",
+  "files_sha256": {
+    "protocol.json": "6af5acbac92f32e93edd9d38a7d94ea643139a3644af78596f45e7d581fc5fff",
+    "scores.json": "7a81cd6e9eb5a527540e655787e997cf5318b4e3f0ae9b73a95736a33ee01f67",
+    "accounts.json": "6c3a4f0e6988685b55ad338eb792c02f4f25aff17cfcf59659e01b59a9471866",
+    "allocation.csv": "aacc99101d05d9f287fd9bfb8d3e084453d78d91d963620e57a451e2a749bd30",
+    "order.csv": "8d2efc17f7d220882898016863feb58d30e51a08b61a44f9522c47e6e34a958b",
+    "retained.json": "c9ae6f9cc9bb2f493c75b1cd5134d3b78971dfd1f2906e3d4b4ce203b9401efe"
+  },
+  "code_sha256": {
+    "audit_alpha_shapes.py": "3a241a4bc87c674694a2fb4131aef4dfcf7fa6c65aef696052e55057250d7080",
+    "audit_oldsignal_refinement.py": "c6581f90344eb558cd3e5835de29241675fce25cb329fb21d1d83f82f0434f0b",
+    "audit_supervised_quote_study.py": "0e6ab31fec88cc5516994f21c4c27a2694136af1109232f5afaec0882e0dcefd",
+    "audit_weekly_subsets_independent.py": "72254eb7ae41d3fa23577d42570af7330191cad2afd6f748b0686ccc1d3c4d1d",
+    "study_alpha_shapes.py": "2020bfaabd8290f9d929979dcc67f3a1e073ca8993a6082693dbce808ddd1300",
+    "build_alpha_shapes.py": "7e6e4a682e862602f9418d2bbed7298dfdcc94be82c7cee89b74d61c51c3ff73"
+  }
+}

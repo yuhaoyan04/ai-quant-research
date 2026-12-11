@@ -1,0 +1,13 @@
+{
+  "strategy": "raw_old_guarded",
+  "completed": true,
+  "daily_rows": 1212,
+  "decision_rows": 257,
+  "private_parts_sha256": {
+    "plans/raw_old_guarded/2020/data.parquet": "ef0f1e075a2f5294e9b09a1b205c3cf81710a6499cc96b64349c135c4e6cc2e9",
+    "plans/raw_old_guarded/2021/data.parquet": "5f533f3318da624afc04f15406918ffc88294073258c08b8993134bcf4d7fd19",
+    "plans/raw_old_guarded/2022/data.parquet": "6bc476a5891411d524f2325b773ed85ed379914c389cc0028b8dd4b4edddf69b",
+    "plans/raw_old_guarded/2023/data.parquet": "099491cc0e020594a447c30d590d8355eb7bcadb35255082295c703a56ab6166",
+    "plans/raw_old_guarded/2024/data.parquet": "e80e9ca1d7229ee5628e30547a12f6c500dbb1bf4fbefe26070501ecbb1fc85f"
+  }
+}

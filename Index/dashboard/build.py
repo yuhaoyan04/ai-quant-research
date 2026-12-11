@@ -184,7 +184,9 @@ def build():
     supervised={'metrics':read('enhancement/analysis/csi1000-supervised-enhancement-20261210-v1/metrics.csv'),
         'paired':read('enhancement/analysis/csi1000-supervised-comparisons-20261210-v1/paired_increments.csv'),
         'ic':read('enhancement/analysis/csi1000-final-quote-models-20261210-v1/annual_ic.csv')}
-    full_history={'supervised':supervised,'oldsignal_refinement':oldsignal_refinement,'subset_research':subset_research,'alpha_research':alpha_research,'fixed_research':fixed_research,'research_release':json.loads((quote_root/'summary.json').read_text()),'summary':json.loads((full_root/'summary.json').read_text()),
+    shapes={'metrics':read('enhancement/analysis/csi1000-alpha-shape-portfolios-20261211-v1/metrics.csv'),
+        'paired':read('enhancement/analysis/csi1000-alpha-shape-comparisons-20261211-v1/paired_contrasts.csv')}
+    full_history={'alpha_shapes':shapes,'supervised':supervised,'oldsignal_refinement':oldsignal_refinement,'subset_research':subset_research,'alpha_research':alpha_research,'fixed_research':fixed_research,'research_release':json.loads((quote_root/'summary.json').read_text()),'summary':json.loads((full_root/'summary.json').read_text()),
                   'decision':json.loads((full_root/'decision.json').read_text())}
     return {"replication": replication, "enhancement": enhancement, "readiness": readiness,
             "timing": timing["lags"], "uncertainty": uncertainty, 'retrospective': retrospective,

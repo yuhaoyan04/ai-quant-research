@@ -1,0 +1,13 @@
+{
+  "strategy": "ridge_cardinal",
+  "completed": true,
+  "daily_rows": 1212,
+  "decision_rows": 257,
+  "private_parts_sha256": {
+    "plans/ridge_cardinal/2020/data.parquet": "74321f12a37d751c0f3b23c6041f3c75ef4c203027f23b5d78397a4d8aa12d7e",
+    "plans/ridge_cardinal/2021/data.parquet": "876eb2495c3aa9d79e8434f333243de6eae9392684011482b44785b3605890b9",
+    "plans/ridge_cardinal/2022/data.parquet": "743830afe8cd66ee3f2a6c10a4c8c3f830180cd178ff23e14cd1430ec13758f7",
+    "plans/ridge_cardinal/2023/data.parquet": "938e13e5fce35f2473bcb143d26006f49daffad060b5071f3b04fcc39fbff620",
+    "plans/ridge_cardinal/2024/data.parquet": "83756e7c85ff1f56d64229e215071e3540bbe274c2db0cb3d9afbbde86c1f362"
+  }
+}

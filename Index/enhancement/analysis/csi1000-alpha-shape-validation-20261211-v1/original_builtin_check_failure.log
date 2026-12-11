@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/build_alpha_shapes.py", line 229, in <module>
+    elif a.run:build()
+               ^^^^^^^
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/build_alpha_shapes.py", line 190, in build
+    check(PUB);print('READY manifest='+digest(PUB/'manifest.json')+' scores='+digest(path),flush=True)
+    ^^^^^^^^^^
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/build_alpha_shapes.py", line 208, in check
+    assert cube.spearman_to_source_control.ge(1-1e-12).all()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

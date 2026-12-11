@@ -1,0 +1,43 @@
+{
+  "scope": "Prespecified score-shape comparisons; conditional development only",
+  "candidates": [
+    "ridge_cardinal",
+    "hgb_cardinal",
+    "old_cubic",
+    "hgb_blend_cubic"
+  ],
+  "parents": {
+    "ridge_cardinal": "ridge_rank",
+    "hgb_cardinal": "hgb_rank",
+    "old_cubic": "raw_old_guarded",
+    "hgb_blend_cubic": "hgb_old_blend"
+  },
+  "holdout_accessed": false,
+  "strategy_promoted": false,
+  "source_pins": {
+    "csi1000-alpha-shape-portfolios-20261211-v1": "444b7e0abc411b93eb596b20eee35a7cab4abad015a92fce4aec29074cbb2f77",
+    "csi1000-supervised-enhancement-20261210-v1": "55ada6997f0418a86b1ca98ecde8f389292cb6e6c9b1a679ef85be663583d167",
+    "csi1000-oldsignal-refinement-20261210-v2": "79cab5fc51364441c3ee5f0720532c90ce13c272b3f6ccd477965cafb9691eae",
+    "csi1000-alpha-allocation-20261210-v3": "f56d5a5ac6990c8f7e1a682b2765337bf70773b1f488e3e7d66628de04bc7f56",
+    "csi1000-newrank-guarded-20261210-v2": "2195743e45dc11bc0b9611e202dee5a9de217456f90a675d0bc27256d7420f61",
+    "csi1000-weekly-subsets-20261210-v1": "9d84e7b7596f392a843d27aa987ab1a3be24830f3e415feb2c51dc71d504d86c"
+  },
+  "source_code_sha256": {
+    "summarize_alpha_shapes.py": "53f0778f672b3243b96e756ea5842d9500bb206bb093fc1651d18b566690b632",
+    "summarize_supervised_enhancement.py": "90b6927d2986d8f5543fb2bf1d3fd694ccea4af0a075170b565e7ecee4030367",
+    "summarize_oldsignal_refinement.py": "d377bb2c4ce8db289cc95d1822f66ffdca9cf2159661e4f86938501a61a78ac2"
+  },
+  "bootstrap": {
+    "block_sessions": 20,
+    "draws": 2000,
+    "seed": 852,
+    "inference": "Paired circular-block percentile intervals and centered bootstrap diagnostic p; not exact finite-sample inference"
+  },
+  "multiplicity": "Four parent effects + four old-baseline effects share one contrast: seven unique comparisons times two windows, Holm14 for IR and separate Holm14 for net. Cumulative 23 active times two windows Holm46, plus legacy within-window Holm23 for comparison. Earlier research selection is not erased.",
+  "gross_attribution": "Observed-path arithmetic net P&L plus fees, not a frictionless counterfactual",
+  "files_sha256": {
+    "combined_holm23_metrics.csv": "eb25dbdaa522dd33e3ef0aa6f47b9bfd6c511a74c1db1677270bdd075a0b23d8",
+    "alpha_shape_comparison.png": "81a9edefa807b89f7afc7e3d7f27d64af9c872ed259a54360317f4f1bad93890",
+    "paired_contrasts.csv": "f28e7e321decad3f2f6c6565ac0a27d1c53c2e6bad6ed759e01087df3ea61c99"
+  }
+}

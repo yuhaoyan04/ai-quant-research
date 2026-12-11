@@ -1,0 +1,261 @@
+"""Frozen alpha-shape portfolios: four optimized accounts, five exact archived-target controls."""
+import argparse,json,pickle,traceback,multiprocessing as mp
+from dataclasses import asdict
+from pathlib import Path
+import numpy as np
+import pandas as pd
+import pyarrow as pa
+import pyarrow.parquet as pq
+from study_adjusted_weekly import PROJECT,market_inputs,daily_market
+from guarded_impact_optimizer import solve_guarded
+from index_build.execution_costs import CostModel,public_rates,execute_funded
+from index_build.retrospective import paired_metrics
+from index_build.sources import digest
+import index_build.execution_costs as cost_source
+import index_build.retrospective as stats_source
+import research_csi1000_optimizer as limit_source
+
+NEW=('ridge_cardinal','hgb_cardinal','old_cubic','hgb_blend_cubic')
+MODEL_LANES=set(NEW)-{'old_cubic'}
+CONTROL_MODELS=('ridge_rank','hgb_rank','hgb_old_blend')
+ARMS=('passive_weekly','raw_old_guarded')+CONTROL_MODELS+NEW
+FIRST,LAST='2020-01-02','2024-12-31'
+STATE={}
+
+
+def seal_arrays(value):
+    """Fork children may read shared input buffers, never change them."""
+    if isinstance(value,np.ndarray):value.flags.writeable=False
+    elif isinstance(value,dict):
+        for x in value.values():seal_arrays(x)
+    elif isinstance(value,(tuple,list)):
+        for x in value:seal_arrays(x)
+
+
+def lane_fit_date(frame,lane,day):
+    """Old-score shape has no model clock; model-derived shapes inherit their source fit."""
+    if lane not in NEW:raise ValueError('Unknown new alpha lane')
+    fit=frame['source_model_fit_date_'+lane].fillna('').astype(str)
+    assert fit.nunique()==1
+    if lane in MODEL_LANES:assert fit.lt(day).all() and fit.eq(day[:4]+'-01-01').all()
+    else:assert fit.eq('').all()
+    return fit.iat[0]
+
+
+def account(arm,output,private):
+    s=STATE;ids=s['ids'];risks=s['risks'];model=CostModel(add_exchange_fees=True)
+    holds=np.zeros(len(ids));cash=1e9;ledger=[];decisions=[];writer=None;last_year=None;parts=[]
+    try:
+        for number,day in enumerate(s['calendar']):
+            over,intra,missing=s['market'][day];prior_stock=float(holds.sum());prior_cash=float(cash);prev=prior_stock+prior_cash
+            current=holds/prev;missing_weight=holds[missing].sum()/prev;holding=holds*over;opening_stock=float(holding.sum())
+            buy_cny=sell_cny=fee_cny=turn=cost=0.
+            if day in s['contexts']:
+                c=s['contexts'][day];fr=risks[day];fid=pd.Index(fr['ids']);ix=c['ids'];b=c['b'];present=ids.isin(ix)
+                adv,vol,buy_allowed,sell_allowed,capacity,locked_global=c['execution'];proof={};source_status='not_archived'
+                if arm in NEW:
+                    ti=pd.Index(sorted(set(ix)|set(ids[current>1e-12])));gl=ids.get_indexer(ti);gj=fid.get_indexer(ti);assert (gj>=0).all()
+                    full_b=pd.Series(b,index=ix).reindex(ti).fillna(0).to_numpy()
+                    alpha=pd.Series(c['alpha'][arm],index=ix).reindex(ti).fillna(0).to_numpy()
+                    stamp_bp,transfer=public_rates(day);base=(model.effective_commission_bp(day)+model.half_spread_bp+transfer)/1e4
+                    w,status,proof=solve_guarded(full_b,current[gl],alpha,fr['h'][gj],fr['beta_style'][gj],fr['root'][:,gj],fr['d'][gj],
+                        np.nan_to_num(adv[gl],nan=0.),np.nan_to_num(vol[gl],nan=0.),prev,base,stamp_bp/1e4,outside=full_b==0,locked=locked_global[gl])
+                    if w is None:w=current[gl].copy();status+='_retain_actual'
+                    target=np.zeros(len(ids));target[gl]=w
+                    alpha_global=np.zeros(len(ids));alpha_global[gl]=alpha
+                else:
+                    original='oldalpha_guarded' if arm=='raw_old_guarded' else arm
+                    target=s['targets'][(day,original)].reindex(ids).fillna(0).to_numpy(float)
+                    source_status=s['source_decisions'].loc[(day,original),'status'];status='archived_'+source_status
+                    alpha_global=np.zeros(len(ids))
+                    if arm!='passive_weekly':
+                        row=s['source_decisions'].loc[(day,original)]
+                        for key in ['primal_residual','dual_residual','economic_objective_gap','objective_gap','objective_value','numerical_retries','initial_status']:
+                            source='solver_'+key
+                            if source in row:proof[key]=row[source]
+                        for key in ['expected_cost','planned_cash']:
+                            if 'guarded_'+key in row:proof[key]=row['guarded_'+key]
+                retain=status.endswith('_retain_actual')
+                if retain:target=current.copy()
+                open_nav=holding.sum()+cash;cur_open=holding/open_nav;frozen=target*prev*over/open_nav
+                if retain:frozen=holding/open_nav
+                diag={};holding,cash,buys,sells,fees=execute_funded(holding,cash,frozen,buy_allowed,sell_allowed,capacity,adv,vol,day=day,model=model,diagnostics=diag)
+                buy_cny=float(buys.sum());sell_cny=float(sells.sum());fee_cny=float(fees.sum());turn=(buy_cny+sell_cny)/prev/2;cost=fee_cny/prev
+                pi=pd.Index(sorted(set(ix)|set(ids[target>0])|set(ids[holds>0])|set(ids[holding>0])));pl=ids.get_indexer(pi);pj=fid.get_indexer(pi);assert (pj>=0).all()
+                pb=pd.Series(b,index=ix).reindex(pi).fillna(0).to_numpy();bl=ids.get_indexer(ix);bo=b*over[bl];bo/=bo.sum()
+                pbo=pd.Series(bo,index=ix).reindex(pi).fillna(0).to_numpy();plan=target[pl];post_nav=holding.sum()+cash;post=holding[pl]/post_nav
+                a=plan-pb;actual=post-pbo;planned_cash=1-target.sum();postcash=cash/post_nav
+                planned_te=float(np.sqrt(252*(np.square(fr['root'][:,pj]@a).sum()+fr['d'][pj]@a**2)))
+                post_te=float(np.sqrt(252*(np.square(fr['root'][:,pj]@actual).sum()+fr['d'][pj]@actual**2)))
+                share=float((np.abs(actual).sum()+postcash)/2);beta=float(fr['beta_style'][pj]@actual);industry=float(np.abs(fr['h'][pj].T@actual).max());name=float(np.abs(actual).max())
+                is_new=arm in NEW
+                source_alpha=c['metadata'][arm].reindex(pi) if is_new else None
+                fit_date=c['fit_date'][arm] if is_new else str(s['source_decisions'].loc[(day,original)].get('model_fit_date',''))
+                if fit_date=='nan':fit_date='' 
+                decisions.append(dict(trade_date=day,strategy=arm,status=status,execution_mode='optimized' if is_new else 'archived_target_replay',target_source_status=source_status,
+                    signal_date=c['stamp'],risk_date=str(fr['risk_date'])[:10],model_fit_date=fit_date,source_model_fit_date=fit_date,risk_multiplier=1.,
+                    score_coverage=c['coverage'][arm] if is_new else np.nan,planned_base_forecast_te=planned_te,planned_forecast_te_used=planned_te,
+                    postfill_base_forecast_te=post_te,postfill_forecast_te_used=post_te,planned_whole_share=float((np.abs(a).sum()+planned_cash)/2),
+                    planned_whole_name=float(np.abs(a).max()),planned_whole_industry=float(np.abs(fr['h'][pj].T@a).max()),planned_whole_beta_style=float(fr['beta_style'][pj]@a),
+                    planned_turnover=float(np.abs(target-current).sum()/2),planned_cash=planned_cash,guarded_planned_cash=proof.get('planned_cash',planned_cash),
+                    guarded_expected_cost=proof.get('expected_cost',np.nan),solver_primal_residual=proof.get('primal_residual',np.nan),solver_dual_residual=proof.get('dual_residual',np.nan),
+                    solver_economic_objective_gap=proof.get('economic_objective_gap',np.nan),solver_objective_gap=proof.get('objective_gap',np.nan),solver_objective_value=proof.get('objective_value',np.nan),
+                    solver_numerical_retries=proof.get('numerical_retries',0),solver_initial_status=proof.get('initial_status','not_solver'),solver_cone_form=proof.get('cone_form','archived' if not is_new else 'unknown'),
+                    postfill_share=share,postfill_beta_style=beta,postfill_industry=industry,postfill_name=name,postfill_cash_weight=postcash,
+                    outside_weight=float(post[pb==0].sum()),postfill_stale_risk_weight=float(post[np.asarray(fr['stale'])[pj]].sum()),
+                    used_risk_breach=post_te>.008+1e-6,base_risk_breach=post_te>.008+1e-6,whole_share_breach=share>.05+1e-6,
+                    whole_name_breach=name>.005+1e-6,whole_industry_breach=industry>.02+1e-6,whole_beta_breach=abs(beta)>.05+1e-6,**diag))
+                plan_frame=pd.DataFrame(dict(trade_date=day,strategy=arm,security_id=pi,signal_date=c['stamp'],risk_date=str(fr['risk_date'])[:10],model_fit_date=fit_date,source_model_fit_date=fit_date,
+                    benchmark_weight=pb,current_weight=current[pl],target_weight=plan,postfill_weight=post,benchmark_open_weight=pbo,current_open_weight=cur_open[pl],
+                    buy_cny=buys[pl],sell_cny=sells[pl],locked=locked_global[pl],outside=pb==0,optimizer_lock_applies=arm!='passive_weekly',
+                    prior_nav_cny=prev,postfill_nav_cny=post_nav,prior_cash_cny=prior_cash,postfill_cash_cny=cash,prior_adv_cny=adv[pl],prior_volatility=vol[pl],
+                    expected_alpha=alpha_global[pl],overnight_factor=over[pl],risk_multiplier=1.,planned_cash=planned_cash,postfill_cash_weight=postcash,
+                    risk_stale=np.asarray(fr['stale'])[pj],execution_mode='optimized' if is_new else 'archived_target_replay',
+                    x_eligible=source_alpha.x_eligible.astype('boolean').fillna(False).to_numpy(bool) if is_new else False,eligibility_applies=arm in MODEL_LANES,
+                    fallback_reason=source_alpha.fallback_reason.fillna('outside').astype(str).to_numpy() if is_new else 'archived_control'))
+                year=day[:4]
+                if year!=last_year:
+                    if writer:writer.close()
+                    path=private/'plans'/arm/year/'data.parquet';path.parent.mkdir(parents=True,exist_ok=True)
+                    table=pa.Table.from_pandas(plan_frame,preserve_index=False);writer=pq.ParquetWriter(path,table.schema,compression='zstd');parts.append(path);last_year=year
+                else:table=pa.Table.from_pandas(plan_frame,preserve_index=False)
+                writer.write_table(table)
+            post_stock=float(holding.sum());post_cash=float(cash);holds=holding*intra;close_stock=float(holds.sum());nav=holds.sum()+cash
+            ledger.append(dict(trade_date=day,strategy=arm,nav=nav,net_return=nav/prev-1,prior_stock_cny=prior_stock,prior_cash_cny=prior_cash,opening_stock_cny=opening_stock,
+                buy_cny=buy_cny,sell_cny=sell_cny,fees_cny=fee_cny,post_trade_stock_cny=post_stock,post_trade_cash_cny=post_cash,close_stock_cny=close_stock,
+                overnight_pnl_cny=opening_stock-prior_stock,intraday_pnl_cny=close_stock-post_stock,turnover_one_way=turn,cost_fraction=cost,cash_weight=cash/nav,
+                outside_weight=holds[~present].sum()/nav,missing_held_return_weight=missing_weight))
+            if number%200==0:print(arm,day,flush=True)
+    finally:
+        if writer:writer.close()
+    folder=output/'workers';folder.mkdir(exist_ok=True)
+    pd.DataFrame(ledger).to_csv(folder/f'{arm}_daily.csv',index=False);pd.DataFrame(decisions).to_csv(folder/f'{arm}_decisions.csv',index=False)
+    report=dict(strategy=arm,completed=True,daily_rows=len(ledger),decision_rows=len(decisions),private_parts_sha256={str(p.relative_to(private)):digest(p) for p in parts})
+    (folder/f'{arm}_complete.json').write_text(json.dumps(report,indent=2)+'\n')
+
+
+def child(arm,output,private):
+    try:account(arm,output,private)
+    except BaseException:
+        (output/f'{arm}_failure.txt').write_text(traceback.format_exc());raise
+
+
+def run(args):
+    global STATE
+    protocol_path=args.output/'protocol.json';protocol=json.loads(protocol_path.read_text());assert tuple(protocol['arms'])==ARMS
+    assert not (args.output/'inputs.json').exists(),'Output is already locked; choose a new version for an engineering retry'
+    private=PROJECT/'data'/args.output.name;private.mkdir(exist_ok=False)
+    source=PROJECT/'analysis/csi1000-alpha-allocation-20261210-v3';target_path=PROJECT/'data'/source.name/'targets.parquet'
+    supervised=PROJECT/'analysis/csi1000-supervised-enhancement-20261210-v1';super_private=PROJECT/'data'/supervised.name
+    super_summary=json.loads((supervised/'summary.json').read_text())
+    summary=json.loads((source/'summary.json').read_text());assert digest(target_path)==summary['private_targets_sha256']
+    assert asdict(CostModel(add_exchange_fees=True))==json.loads((source/'protocol.json').read_text())['costs']
+    model_public=PROJECT/'analysis'/args.models.name;risk_public=PROJECT/'analysis'/args.risk.name
+    mm=json.loads((model_public/'manifest.json').read_text());rm=json.loads((risk_public/'manifest.json').read_text())
+    validation=json.loads((args.validation/'manifest.json').read_text());receipt=json.loads((args.validation/'receipt.json').read_text())
+    checker=Path(__file__).with_name('check_alpha_shapes.py')
+    assert receipt['passed'] and receipt['independent_check_passed'] and receipt['original_builtin_check_failed'] and receipt['numerical_payload_accepted_by_independent_check']
+    assert receipt['holdout_accessed'] is False and validation['holdout_accessed'] is False
+    assert validation['source_manifest_sha256']==receipt['source_manifest_sha256']==digest(model_public/'manifest.json')
+    assert validation['source_scores_sha256']==receipt['source_scores_sha256']==digest(args.models/'scores.parquet')
+    assert validation['checker_sha256']==receipt['checker_sha256']==digest(checker)
+    for name,pin in validation['files_sha256'].items():assert digest(args.validation/name)==pin
+    assert digest(args.models/'scores.parquet')==mm['scores_sha256']
+    assert set(mm['already_scaled_alpha_columns'])=={'alpha_'+a for a in NEW}
+    assert digest(args.risk/'risk_contexts.pkl')==rm['private_interfaces']['risk_contexts']['sha256'] and rm['financial_value_exposure_excluded'] and 'value' not in rm['factor_names']
+    assert digest(args.baseline/'weekly_benchmark.parquet')==mm['basket_source_sha256']
+    for path,pin in protocol['helper_pins'].items():assert digest(Path(path))==pin
+    files=[protocol_path,args.models/'scores.parquet',model_public/'manifest.json',model_public/'protocol.json',args.risk/'risk_contexts.pkl',risk_public/'manifest.json',
+        args.baseline/'weekly_benchmark.parquet',PROJECT/'analysis'/args.baseline.name/'manifest.json',args.panel/'manifest.json',target_path,source/'manifest.json',source/'summary.json',source/'protocol.json',source/'daily.csv',source/'decisions.csv',
+        supervised/'manifest.json',supervised/'summary.json',supervised/'inputs.json',supervised/'daily.csv',supervised/'decisions.csv',
+        Path(__file__),Path(__file__).with_name('guarded_impact_optimizer.py'),Path(__file__).with_name('study_adjusted_weekly.py'),Path(cost_source.__file__),Path(stats_source.__file__),Path(limit_source.__file__)]
+    files.extend([args.validation/'manifest.json',checker,*[args.validation/name for name in validation['files_sha256']]])
+    pins={str(p.resolve()):digest(p) for p in files}
+    for groupkey in ('files_sha256','public_files_sha256'):
+        for name,pin in mm.get(groupkey,{}).items():
+            path=model_public/name
+            if path.is_file() and path.suffix not in ('.parquet','.pkl','.npz'):assert digest(path)==pin;pins[str(path.resolve())]=pin
+    scores=pd.read_parquet(args.models/'scores.parquet');assert not scores.duplicated(['trade_date','security_id']).any()
+    scores.trade_date=scores.trade_date.astype(str);scores.signal_date=scores.signal_date.astype(str)
+    assert np.isfinite(scores[['alpha_'+a for a in NEW]]).all(axis=None)
+    byscore={day:g.set_index('security_id',verify_integrity=True) for day,g in scores.groupby('trade_date')}
+    basket=pd.read_parquet(args.baseline/'weekly_benchmark.parquet');basket=basket.loc[basket.trade_date.between(FIRST,LAST)]
+    ids=pd.Index(sorted(basket.security_id.unique()));days=sorted(basket.trade_date.unique());assert len(days)==257 and set(byscore)==set(days) and len(scores)==257000
+    target_frames=[pd.read_parquet(target_path,filters=[('strategy','in',['oldalpha_guarded','passive_weekly'])])]
+    for name,pin in super_summary['private_parts_sha256'].items():
+        if name.split('/')[1] not in CONTROL_MODELS:continue
+        path=super_private/name;assert digest(path)==pin;pins[str(path.resolve())]=pin
+        target_frames.append(pd.read_parquet(path,columns=['trade_date','strategy','security_id','target_weight']))
+    targets=pd.concat(target_frames,ignore_index=True);targets.trade_date=targets.trade_date.astype(str)
+    assert not targets.duplicated(['trade_date','strategy','security_id']).any() and np.isfinite(targets.target_weight).all() and targets.target_weight.ge(0).all()
+    targets={(d,a):g.set_index('security_id',verify_integrity=True).target_weight for (d,a),g in targets.groupby(['trade_date','strategy'])}
+    olddec=pd.read_csv(source/'decisions.csv');olddec=olddec.loc[olddec.strategy.isin(['oldalpha_guarded','passive_weekly'])]
+    modeldec=pd.read_csv(supervised/'decisions.csv');modeldec=modeldec.loc[modeldec.strategy.isin(CONTROL_MODELS)]
+    source_dec=pd.concat([olddec,modeldec],ignore_index=True).set_index(['trade_date','strategy'],verify_integrity=True)
+    assert set(targets)=={(d,a) for d in days for a in ['oldalpha_guarded','passive_weekly',*CONTROL_MODELS]}
+    for weights in targets.values():assert weights.index.isin(ids).all() and weights.sum()<=1+1e-6
+    with (args.risk/'risk_contexts.pkl').open('rb') as f:risks=pickle.load(f)
+    data,grids,quote_pins=market_inputs(args.panel,ids);pins.update(quote_pins)
+    byday={d:g.set_index('security_id',verify_integrity=True) for d,g in data.groupby('trade_date')};all_dates=pd.Index(sorted(byday));calendar=all_dates[(all_dates>=FIRST)&(all_dates<=LAST)]
+    market={};contexts={};groups=dict(tuple(basket.groupby('trade_date')))
+    for day in calendar:
+        stamp=all_dates[all_dates.get_loc(day)-1];over,intra,buya,sella,observed,missing=daily_market(byday[day].reset_index(),ids);market[day]=(over,intra,missing)
+        if day not in groups:continue
+        group=groups[day].sort_values('security_id');ix=pd.Index(group.security_id);sc=byscore[day].reindex(ix);fr=risks[day]
+        assert len(sc)==1000 and sc.signal_date.eq(stamp).all()
+        fit_dates={}
+        for lane in NEW:
+            fit_dates[lane]=lane_fit_date(sc,lane,day)
+            assert sc['fallback_reason_'+lane].notna().all()
+        assert sc.x_eligible.notna().all() and sc.fallback_reason.notna().all()
+        assert str(fr['risk_date'])[:10]==stamp and str(fr['signal_date'])[:10]<stamp and fr['factor_names']==rm['factor_names']
+        adv=grids['adv'].loc[stamp].reindex(ids).fillna(0).to_numpy(float);vol=grids['volatility'].loc[stamp].reindex(ids).to_numpy(float);previous=byday[stamp].reindex(ids)
+        locked=~(previous.execution_eligible.astype('boolean').fillna(False).to_numpy(bool)&previous.is_st.notna().to_numpy())
+        locked|=~np.isfinite(adv)|~np.isfinite(vol)|(adv<=0)
+        contexts[day]=dict(ids=ix,b=group.benchmark_weight.to_numpy(float),alpha={a:sc['alpha_'+a].to_numpy(float) for a in NEW},metadata={a:pd.DataFrame({'x_eligible':sc.x_eligible,'fallback_reason':sc['fallback_reason_'+a]},index=ix) for a in NEW},
+            fit_date=fit_dates,coverage={a:float(sc.x_eligible.mean()) if a in MODEL_LANES else 1. for a in NEW},stamp=stamp,execution=(adv,vol,buya,sella,np.minimum(.05*adv,observed),locked))
+    assert len(calendar)==1212 and len(contexts)==257
+    for path,pin in pins.items():assert digest(Path(path))==pin
+    lock=dict(holdout_accessed=False,independent_shape_gate=dict(passed=True,original_builtin_check_failed=True,receipt_sha256=digest(args.validation/'receipt.json'),checker_sha256=digest(checker),scores_sha256=receipt['source_scores_sha256']),protocol_sha256=digest(protocol_path),source_pins=pins,costs=asdict(CostModel(add_exchange_fees=True)),model_fit_clock='Per-lane source fit date: old_cubic empty/model-independent; other three inherit original Jan1 fit before execution. Prior session signal and metadata do not gate/modify alpha.',private_plan_schema='Partitioned plans/ARM/YYYY/data.parquet; all benchmark and positive prior/target/post holdings, no private holdings published')
+    (args.output/'inputs.json').write_text(json.dumps(lock,indent=2)+'\n')
+    STATE=dict(ids=ids,risks=risks,market=market,contexts=contexts,calendar=calendar,targets=targets,source_decisions=source_dec)
+    seal_arrays(STATE);del data,grids,byday,byscore,scores
+    import gc;gc.collect()
+    print('Preflight passed; fork nine accounts, four optimized; private plans streamed annually',flush=True)
+    fork=mp.get_context('fork');jobs=[fork.Process(target=child,args=(a,args.output,private),name=a) for a in ARMS]
+    for job in jobs:job.start()
+    for job in jobs:job.join()
+    statuses={job.name:job.exitcode for job in jobs}
+    (args.output/'process_status.json').write_text(json.dumps(statuses,indent=2)+'\n')
+    if any(code!=0 for code in statuses.values()):raise RuntimeError('Failed account preserved: '+str(statuses))
+    daily=pd.concat([pd.read_csv(args.output/'workers'/f'{a}_daily.csv',float_precision='round_trip') for a in ARMS],ignore_index=True)
+    dec=pd.concat([pd.read_csv(args.output/'workers'/f'{a}_decisions.csv',float_precision='round_trip',keep_default_na=False) for a in ARMS],ignore_index=True)
+    order={a:i for i,a in enumerate(ARMS)}
+    daily=daily.assign(_order=daily.strategy.map(order)).sort_values(['trade_date','_order']).drop(columns='_order');dec=dec.assign(_order=dec.strategy.map(order)).sort_values(['trade_date','_order']).drop(columns='_order')
+    daily.to_csv(args.output/'daily.csv',index=False);dec.to_csv(args.output/'decisions.csv',index=False)
+    execution=[];quality=[]
+    for arm,g in dec.groupby('strategy'):
+        sums={f:float(pd.to_numeric(g[f]).sum()) for f in ['desired_cny','filled_cny','missing_input_cny','direction_blocked_cny','capacity_blocked_cny','cash_blocked_cny']}
+        flags=['used_risk_breach','base_risk_breach','whole_share_breach','whole_name_breach','whole_industry_breach','whole_beta_breach']
+        execution.append(dict(strategy=arm,**sums,filled_fraction=sums['filled_cny']/sums['desired_cny'],retained_decisions=int(g.status.str.endswith('_retain_actual').sum()),**{f:int(g[f].sum()) for f in flags}))
+        q=daily.loc[daily.strategy.eq(arm)].sort_values('trade_date');quality.append(dict(strategy=arm,max_missing_held_return_weight=float(q.missing_held_return_weight.max()),max_outside_weight=float(q.outside_weight.max()),terminal_outside_weight=float(q.outside_weight.iat[-1]),terminal_cash_weight=float(q.cash_weight.iat[-1]),max_postfill_stale_risk_weight=float(g.postfill_stale_risk_weight.max())))
+    pd.DataFrame(execution).to_csv(args.output/'execution_summary.csv',index=False);pd.DataFrame(quality).to_csv(args.output/'quality.csv',index=False)
+    windows=[('development',FIRST,LAST),('common_2021_2024','2021-01-01',LAST)]+[(str(y),f'{y}-01-01',f'{y}-12-31') for y in range(2020,2025)]
+    metrics=pd.concat([paired_metrics(daily,'passive_weekly',start=a,end=b,label=w) for w,a,b in windows],ignore_index=True)
+    metrics.to_csv(args.output/'metrics.csv',index=False);metrics.loc[metrics.window.isin([str(y) for y in range(2020,2025)])].to_csv(args.output/'annual.csv',index=False)
+    original=pd.read_csv(source/'daily.csv');original=original.loc[original.strategy.isin(['oldalpha_guarded','passive_weekly'])].copy();original.strategy=original.strategy.replace({'oldalpha_guarded':'raw_old_guarded'})
+    model_original=pd.read_csv(supervised/'daily.csv');model_original=model_original.loc[model_original.strategy.isin(CONTROL_MODELS)]
+    original=pd.concat([original,model_original],ignore_index=True)
+    actual=pd.read_csv(args.output/'daily.csv');actual=actual.loc[actual.strategy.isin(['raw_old_guarded','passive_weekly',*CONTROL_MODELS])];keys=['trade_date','strategy']
+    pd.testing.assert_frame_equal(actual[original.columns].sort_values(keys).reset_index(drop=True),original.sort_values(keys).reset_index(drop=True),check_exact=True)
+    for path,pin in pins.items():assert digest(Path(path))==pin,'Pinned source changed: '+path
+    private_parts={str(f.relative_to(private)):digest(f) for f in sorted((private/'plans').rglob('*.parquet'))}
+    report=dict(holdout_accessed=False,all_five_controls_exact=True,days=1212,decisions=257,optimized_accounts=list(NEW),control_mode='archived targets replay',status_counts=dec.status.value_counts().to_dict(),
+        private_parts_sha256=private_parts,input_sha256=pins,output_sha256={str(f.relative_to(args.output)):digest(f) for f in args.output.rglob('*') if f.is_file()})
+    (args.output/'summary.json').write_text(json.dumps(report,indent=2)+'\n');print(metrics.loc[metrics.window.eq('development')].to_string(index=False),flush=True)
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,default=PROJECT/'analysis/csi1000-alpha-shape-portfolios-20261211-v1')
+    p.add_argument('--validation',type=Path,default=PROJECT/'analysis/csi1000-alpha-shape-validation-20261211-v1')
+    p.add_argument('--models',type=Path,default=PROJECT/'data/csi1000-alpha-shapes-20261211-v1');p.add_argument('--risk',type=Path,default=PROJECT/'data/fresh-adjusted-risk-20261210-v5')
+    p.add_argument('--baseline',type=Path,default=PROJECT/'data/csi1000-adjusted-baseline-20261210-v7');p.add_argument('--panel',type=Path,default=PROJECT/'data/causal-adjusted-quotes-20261210-v1');run(p.parse_args())

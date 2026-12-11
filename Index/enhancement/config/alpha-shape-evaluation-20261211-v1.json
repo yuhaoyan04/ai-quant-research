@@ -1,0 +1,25 @@
+{
+  "scope": "Conditional development only; already viewed 2020–2024",
+  "parents": {
+    "ridge_cardinal": "ridge_rank",
+    "hgb_cardinal": "hgb_rank",
+    "old_cubic": "raw_old_guarded",
+    "hgb_blend_cubic": "hgb_old_blend"
+  },
+  "windows": [
+    "development:2020–2024",
+    "common:2021–2024"
+  ],
+  "annuals": "All five calendar years, no outcome-based window changes",
+  "multiplicity": "Seven unique candidate-parent and candidate-old contrasts across two windows =14. Holm14 IR primary; separate Holm14 net secondary. Cumulative23 unique active across two windows Holm46 plus per-window Holm23.",
+  "bootstrap": {
+    "block_sessions": 20,
+    "draws": 2000,
+    "seed": 852,
+    "exact_finite_sample_test": false
+  },
+  "no_outcome_based_parameter_changes": true,
+  "no_final_test_access": true,
+  "strategy_promoted": false,
+  "source_code_sha256": "53f0778f672b3243b96e756ea5842d9500bb206bb093fc1651d18b566690b632"
+}

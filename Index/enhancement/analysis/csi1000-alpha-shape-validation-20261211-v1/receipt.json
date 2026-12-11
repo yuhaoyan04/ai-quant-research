@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "independent_check_passed": true,
+  "original_builtin_check_failed": true,
+  "numerical_payload_accepted_by_independent_check": true,
+  "source_manifest_sha256": "e0dc39277e5d89b0ed1b06ba06b9eded57a1090a04af059e14ddff1b7a662d12",
+  "source_scores_sha256": "ee9bfa0d3a62a845e3978e3acaf0b7cd546a48ec75cc167b3d3b30988fb8a0e4",
+  "frozen_generator_sha256": "7e6e4a682e862602f9418d2bbed7298dfdcc94be82c7cee89b74d61c51c3ff73",
+  "checker_sha256": "b8addde707cdc2cb0d462fc559501c9bba6163074f1489a3601d2a148243d93e",
+  "original_failure_log_sha256": "9718f85904a9030fc67013228118f48662c2d3f3fb5d8c93c6156d8af1c40866",
+  "maximum_score_reconstruction_error": 0.0,
+  "cubic_inversions": 0,
+  "holdout_accessed": false
+}
