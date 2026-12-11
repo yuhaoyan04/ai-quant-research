@@ -44,6 +44,17 @@
       </div>
       <div id="panel-enhancement" role="tabpanel" aria-labelledby="tab-enhancement" hidden>
         <div class="section-head">
+          <div><h2>从排名到持仓 · 分数幅度与尾部</h2><p>固定原模型、风险和成本，保留原预测幅度或用三次方强调两端。所有分数与旧分数的截面标准差一致。</p></div>
+          <label>开发样本 <select id="shape-window"><option value="development">全部2020–2024</option><option value="common_2021_2024">2021–2024同窗</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option></select></label>
+        </div>
+        <div id="shape-results"></div>
+        <p class="note">表 A1｜旧基线与四个新方案全部展示，10亿元、含历史费用及冲击。提升树保幅度的五年实际TE为0.875%；领先融合方案2024年度TE为1.014%。预测预算合格不代表实现风险必定合格。保幅度组另有一次锁仓冲突，按预设保留真实原仓。</p>
+        <label>增量对照 <select id="shape-reference"><option value="parent">各自直接父方案</option><option value="old">统一旧基线</option></select></label>
+        <div id="shape-increments"></div>
+        <p class="note">表 A2｜去重后7个对比×2个窗口，共14项IR检验统一Holm校正，区间为未调整的95%配对块重采样区间。累计23个同版主动候选跨两窗另做46项校正，不消除已查看开发集的研究选择。</p>
+        <figure class="research-figure"><a href="alpha_shape_comparison.png" target="_blank" rel="noopener"><img src="alpha_shape_comparison.png" alt="四种形状变换各自与直接父方案的完整五年扣费相对净值" loading="lazy"></a><figcaption>图 A1｜每个面板展示完整2020–2024相对被动净值；灰线是各自不同的父方案。图不随年度表格截短，点击可查看原图。</figcaption></figure>
+        <a href="https://github.com/yuhaoyan04/ai-quant-research/blob/main/Index/ALPHA_SHAPE_RESEARCH.md">形状公式、实际持仓、风险方向诊断与完整统计 ↗</a>
+        <div class="section-head">
           <div><h2>定版价量特征 · 年度滚动选股</h2><p>18项特征，固定四年滚动Ridge和浅层提升树；模型分数及与旧信号融合均用相同尺度、风险和成本。</p></div>
           <label>开发样本 <select id="supervised-window"><option value="development">全部2020–2024</option><option value="common_2021_2024">2021–2024同窗</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option></select></label>
         </div>
