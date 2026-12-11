@@ -1,0 +1,6 @@
+{
+  "status": "development_wrapper_interface_error",
+  "error": "Old archived plans lack execution_capacity_cny; independently derive it from prior ADV and actual quote volume instead",
+  "audit_source_changed": false,
+  "reserved_results_accessed": false
+}

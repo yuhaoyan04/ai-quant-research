@@ -1,0 +1,10 @@
+{
+  "source_manifest_sha256": "383b4cf79ea9cff1b655a5197b1df6e6b8b0ef71f08ac6feca91bbd97485e6bf",
+  "producer_sha256": "5ba65465d800416f1898687e84e6af71d1572bf3bb04d480a7d1a03ac83193b1",
+  "files_sha256": {
+    "summary.json": "c1eed2686f92a550736bd09ff24111f739413db10b3c9df678cb2b58cedba34d",
+    "metrics.csv": "12b4279261cd99a1b5ef648ccecfb84390ed7f359532bb2a1f22d7afd9667dd3",
+    "realized_risk.csv": "6fef265ca6d7ffa49f4fe9ff248f0cc206cb5fae0c96f82bdd4365c4c7d9118f",
+    "inference.csv": "67a12826d71068afffd0457ae3d7f35c4c216fd69b9c2ec54aa1ec0ed624de7f"
+  }
+}

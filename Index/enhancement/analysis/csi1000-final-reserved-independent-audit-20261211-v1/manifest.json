@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "study_manifest_sha256": "383b4cf79ea9cff1b655a5197b1df6e6b8b0ef71f08ac6feca91bbd97485e6bf",
+  "source_sha256": "e38772292ab3fbb494f34f964a4d82ef09e9daf6303524b5d37f427211dad55b",
+  "files_sha256": {
+    "accounting.csv": "96dbd8d9a5fa15ce5bffa1706a87de16688372432acd5dc55174b03ea2cc12a5",
+    "receipt.json": "1de7eba97281c1cec71e19d3ff79ca035320125c373e62abc30566699d9e2c90",
+    "calibration.csv": "d6e4fc96753ce21fea860e27165c8a4bc1cd132cf43fff620955dad6c94c0154",
+    "decisions.csv": "59d40b50e403887a16f733fa5bfe70d00142c22c610dae2910510a4054da8a0a"
+  }
+}

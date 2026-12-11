@@ -1,5 +1,5 @@
 {
-  "state": "FINAL_EVALUATION_REGISTERED_ONCE",
+  "state": "RESEARCH_CONCLUSION_SEALED_TARGET_NOT_MET",
   "candidate": "hgb_mean_fast20",
   "authorization_bundle": "enhancement/analysis/csi1000-final-freeze-20261211-v1",
   "authorization_sha256": "03517110e66f7709611e9dd35b1854a90a36d54c4b42b4a010b3f4cea79ffe27",
@@ -8,14 +8,20 @@
   "pristine_independent_holdout_claim": false,
   "default_other_candidate_test_access": false,
   "selected_candidate_test_access_authorized": true,
-  "outcomes_revealed": false,
+  "outcomes_revealed": true,
   "test_based_model_selection_allowed": false,
   "attempts_started": 1,
-  "research_conclusion_sealed": false,
+  "research_conclusion_sealed": true,
   "historical_development_state": "enhancement/config/research-stage.json",
   "historical_development_stage_sha256": "967d9aa5c5f1a02b56ed6c13d50491c3bc1d9a51747a9e023b4edd7a029f6d5b",
   "inputs_sha256": "13267b61a1a36586b860f28e018d6bc87e173bcef795bb194bc22e735760ece1",
   "registered_attempt_sha256": "be14626dd29b79df98ef94dbb08160895a6f7ec709ecd9a7c6c13447335d70d0",
   "frozen_source_commit": "003bfd29331ac6e1222abd4a32c66a8872d6071e",
-  "pretest_packet_sha256": "fbd30e7284848d9d86c51ddba13d5b2b4fa28f97b425b17da3c9ab1882a1b50b"
+  "pretest_packet_sha256": "fbd30e7284848d9d86c51ddba13d5b2b4fa28f97b425b17da3c9ab1882a1b50b",
+  "strategy_target_validated": false,
+  "economic_attempts_completed": 1,
+  "selected_candidate_further_test_runs_allowed": false,
+  "conclusion_seal_sha256": "a05fc9e386f5bc3606110759fb5608d2c42ed7794d28670eea60968fda5fc197",
+  "independent_audit_manifest_sha256": "eced84243dba178177469a5f1ebee123cea5c54dcf207546dfc2755b9a0a004d",
+  "statistics_manifest_sha256": "55982047dec3b4f25a76d59c2a9ce77bb89d88563b8db26c797b9bca529c6d8c"
 }

@@ -20,14 +20,54 @@ PHYSICAL = ROOT / "enhancement/analysis/csi1000-physical-weekly-v1/synthetic_wee
 READINESS = ROOT / "enhancement/analysis/csi1000-readiness-repair-v2/readiness_calendar.csv"
 
 
+def verify_final(output, env):
+    """Verify the sealed final release without reopening private data or backtesting."""
+    env = {**env, 'MKL_NUM_THREADS': '1', 'BLIS_NUM_THREADS': '1'}
+    env['PYTHONPATH'] = os.pathsep.join([str(ROOT/'replication/src'), str(ROOT/'enhancement/scripts'), env.get('PYTHONPATH', '')])
+    tests = ['test_final_quote_inputs', 'test_final_input_continuation', 'test_final_reserved_clock',
+             'test_final_reserved_statistics', 'test_audit_final_reserved', 'test_final_gross_reference']
+    run([sys.executable, '-m', 'pytest', '-q', *[f'enhancement/tests/{t}.py' for t in tests]],
+        cwd=ROOT, check=True, env=env)
+    run([sys.executable, 'enhancement/scripts/check_final_evaluation.py', '--require-seal'], cwd=ROOT, check=True, env=env)
+    run([sys.executable, 'enhancement/scripts/diagnose_final_gross_reference.py', '--check'], cwd=ROOT, check=True, env=env)
+    run([sys.executable, 'dashboard/build_final_figures.py', '--check'], cwd=ROOT, check=True, env=env)
+    run([sys.executable, 'dashboard/build.py', '--check'], cwd=ROOT, check=True, env=env)
+    packet = json.loads((ROOT/'enhancement/analysis/csi1000-final-freeze-20261211-v1/pretest-packet.json').read_text())
+    names = set(packet['files_sha256'])
+    names.update(['PROJECT.md', 'FINAL_EVALUATION.md', 'README.md', 'VALIDATION.md', 'STRATEGY_CATALOG.md',
+                  'verify_public.py', 'enhancement/config/final-evaluation-stage.json', 'dashboard/build.py',
+                  'dashboard/index.html', 'dashboard/app.js', 'dashboard/evidence.json', 'dashboard/build_final_figures.py',
+                  'dashboard/final_figures.json', 'dashboard/final_chart_data.json'])
+    names.update(str(p.relative_to(ROOT)) for p in (ROOT/'enhancement/analysis').glob('csi1000-final-*20261211-v*/*')
+                 if p.is_file() and p.suffix in {'.csv', '.json', '.png', '.md', '.log', '.py'})
+    names.update(str(p.relative_to(ROOT)) for p in (ROOT/'dashboard').glob('final_*.png'))
+    names.update(str(p.relative_to(ROOT)) for p in (ROOT/'enhancement/scripts').glob('*final*reserved*.py'))
+    names.update(['enhancement/scripts/check_final_evaluation.py', 'enhancement/scripts/seal_final_evaluation.py',
+                  'enhancement/scripts/render_final_evaluation.py', 'dashboard/check_final_browser.py'])
+    hashes = {}
+    for name in sorted(names):
+        with (ROOT/name).open('rb') as f:
+            hashes[name] = file_digest(f, 'sha256').hexdigest()
+    sealed = json.loads((ROOT/'enhancement/analysis/csi1000-final-evaluation-20261211-v1/seal.json').read_text())
+    result = dict(status='passed', scope='Final sealed public evidence, synthetic tests and independent statistics; no economic rerun',
+        sha256=hashes, private_inputs_opened=0, economic_runs_started=0,
+        research_conclusion_sealed=sealed['research_conclusion_sealed'], strategy_target_validated=sealed['strategy_target_validated'],
+        note='Validation of the archived evidence is distinct from passing the IR target. Private stock audit is hash-bound, not rerun here.')
+    (output/'verification.json').write_text(json.dumps(result, indent=2)+'\n')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument('--final-only', action='store_true', help='Read-only final evidence plus targeted tests; no private data or backtest')
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True)
     synthetic = output / "synthetic.csv"
     env = {**os.environ, "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"}
+    if args.final_only:
+        verify_final(output, env)
+        return
     a_share_src = str(ROOT.parent / "A-Share/src")
     env["PYTHONPATH"] = os.pathsep.join(filter(None, (a_share_src, env.get("PYTHONPATH"))))
     release_tests=["enhancement/tests/test_audit_retrospective_price_panel.py",
@@ -315,6 +355,10 @@ def main():
     for name in ['csi1000-coherent-portfolios-20261211-v1', 'csi1000-coherent-independent-audit-20261211-v1',
                  'csi1000-coherent-comparisons-20261211-v1']:
         inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'enhancement/analysis'/name).rglob('*')) if p.is_file()]
+    # Keep the complete historical path and also validate the authoritative final state.
+    run([sys.executable, 'enhancement/scripts/check_final_evaluation.py', '--require-seal'], cwd=ROOT, check=True, env=env)
+    inputs += ['FINAL_EVALUATION.md', 'enhancement/config/active-research-stage.json',
+               'enhancement/config/final-evaluation-stage.json', 'enhancement/analysis/csi1000-final-evaluation-20261211-v1/seal.json']
     digests = {}
     for name in inputs:
         with (ROOT / name).open("rb") as file:

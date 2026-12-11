@@ -1,0 +1,18 @@
+{
+  "strategy_outcomes_computed": false,
+  "official_returns_used_to_fit_weights": false,
+  "additional_hard_acceptance": false,
+  "anchor_date": "2024-12-31",
+  "first_test": "2025-01-02",
+  "last_test": "2026-11-25",
+  "sessions": 459,
+  "sealed_input_baskets_exact": 98,
+  "maximum_63day_te": {
+    "price": 0.0024742621016776143,
+    "total": 0.0020906544895593487
+  },
+  "total_proxy_equals_price_proxy": true,
+  "reference_proxy_is_not_shareholder_total_return": true,
+  "first_test_return_kept": true,
+  "initial_navs_share_previous_close_anchor": true
+}

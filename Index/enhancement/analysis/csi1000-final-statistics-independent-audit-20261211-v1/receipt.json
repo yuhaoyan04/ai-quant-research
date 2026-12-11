@@ -1,0 +1,213 @@
+{
+  "passed": true,
+  "source_manifests": [
+    "383b4cf79ea9cff1b655a5197b1df6e6b8b0ef71f08ac6feca91bbd97485e6bf",
+    "55982047dec3b4f25a76d59c2a9ce77bb89d88563b8db26c797b9bca529c6d8c"
+  ],
+  "checker_sha256": "73b237e7686b42b3f31681d7c28a485016d1ead2d2b0f6e861233e4d858e6e79",
+  "statistics": [
+    {
+      "window": "full",
+      "days": 459,
+      "active_ir": 0.7797551026256898,
+      "realized_annual_te": 0.006651043700014205,
+      "annual_arithmetic_active": 0.005186185262872524,
+      "geometric_net_active": 0.006244848188180718,
+      "cumulative_relative": 0.011403708072519114,
+      "top5_log_relative_neutralized_geometric_net_active": 0.002898868872706079,
+      "top5_log_relative_contribution": 0.006066731719740877
+    },
+    {
+      "window": "2025",
+      "days": 243,
+      "active_ir": 0.872027913193131,
+      "realized_annual_te": 0.005757434426814224,
+      "annual_arithmetic_active": 0.0050206435285610985,
+      "geometric_net_active": 0.005688346978368175,
+      "cumulative_relative": 0.005484635647432512,
+      "top5_log_relative_neutralized_geometric_net_active": 0.0010377491171420228,
+      "top5_log_relative_contribution": 0.004469482026195683
+    },
+    {
+      "window": "2026_YTD",
+      "days": 216,
+      "active_ir": 0.7120774335451674,
+      "realized_annual_te": 0.007544712781060354,
+      "annual_arithmetic_active": 0.005372419713972879,
+      "geometric_net_active": 0.006871280144525205,
+      "cumulative_relative": 0.005886785551202145,
+      "top5_log_relative_neutralized_geometric_net_active": -0.0002300467220363443,
+      "top5_log_relative_contribution": 0.006066731719740877
+    }
+  ],
+  "inference": [
+    {
+      "window": "full",
+      "block": 20,
+      "p": 0.11094452773613193,
+      "geometric_net_active_ci95": [
+        -0.003959072949395088,
+        0.016550028874252894
+      ],
+      "active_ir_ci95": [
+        -0.7427249874329631,
+        2.2855243626851256
+      ],
+      "holm3": 0.3328335832083958
+    },
+    {
+      "window": "full",
+      "block": 60,
+      "p": 0.11044477761119441,
+      "geometric_net_active_ci95": [
+        -0.005078841413738115,
+        0.016015004349354413
+      ],
+      "active_ir_ci95": [
+        -0.8955669538369304,
+        2.296182555870284
+      ],
+      "holm3": 0.2938530734632684
+    },
+    {
+      "window": "2025",
+      "block": 20,
+      "p": 0.12643678160919541,
+      "geometric_net_active_ci95": [
+        -0.004930494834136371,
+        0.015346071052795781
+      ],
+      "active_ir_ci95": [
+        -0.9535260691800973,
+        2.753132667913565
+      ],
+      "holm3": 0.3328335832083958
+    },
+    {
+      "window": "2025",
+      "block": 60,
+      "p": 0.09795102448775612,
+      "geometric_net_active_ci95": [
+        -0.0028401200049199674,
+        0.014211921479502117
+      ],
+      "active_ir_ci95": [
+        -0.5762522359862035,
+        2.683922582954917
+      ],
+      "holm3": 0.2938530734632684
+    },
+    {
+      "window": "2026_YTD",
+      "block": 20,
+      "p": 0.22588705647176413,
+      "geometric_net_active_ci95": [
+        -0.011191835419411171,
+        0.025256895757143922
+      ],
+      "active_ir_ci95": [
+        -1.694290106480609,
+        2.9611760408071754
+      ],
+      "holm3": 0.3328335832083958
+    },
+    {
+      "window": "2026_YTD",
+      "block": 60,
+      "p": 0.2653673163418291,
+      "geometric_net_active_ci95": [
+        -0.01478321668037131,
+        0.02457105865411359
+      ],
+      "active_ir_ci95": [
+        -2.1668129961100773,
+        3.05287071338832
+      ],
+      "holm3": 0.2938530734632684
+    }
+  ],
+  "max_complete252_te": 0.007264748635073284,
+  "breach_counts": {
+    "used_risk_breach": 0,
+    "base_risk_breach": 0,
+    "whole_share_breach": 0,
+    "whole_name_breach": 0,
+    "whole_industry_breach": 0,
+    "whole_beta_breach": 0
+  },
+  "quality": [
+    {
+      "strategy": "hgb_mean_fast20",
+      "measure": "st_held_weight",
+      "positive_days": 455,
+      "maximum": 0.008228053975604065,
+      "maximum_dates": [
+        "2026-05-06"
+      ]
+    },
+    {
+      "strategy": "hgb_mean_fast20",
+      "measure": "unknown_st_held_weight",
+      "positive_days": 459,
+      "maximum": 0.004318188407775688,
+      "maximum_dates": [
+        "2026-11-25"
+      ]
+    },
+    {
+      "strategy": "hgb_mean_fast20",
+      "measure": "missing_held_return_weight",
+      "positive_days": 459,
+      "maximum": 0.004233339642615354,
+      "maximum_dates": [
+        "2026-11-23"
+      ]
+    },
+    {
+      "strategy": "hgb_mean_fast20",
+      "measure": "outside_weight",
+      "positive_days": 459,
+      "maximum": 0.03705047650651295,
+      "maximum_dates": [
+        "2025-12-23"
+      ]
+    },
+    {
+      "strategy": "passive_weekly",
+      "measure": "st_held_weight",
+      "positive_days": 209,
+      "maximum": 0.007116542383727111,
+      "maximum_dates": [
+        "2026-05-06"
+      ]
+    },
+    {
+      "strategy": "passive_weekly",
+      "measure": "unknown_st_held_weight",
+      "positive_days": 459,
+      "maximum": 0.004188458534778392,
+      "maximum_dates": [
+        "2026-11-25"
+      ]
+    },
+    {
+      "strategy": "passive_weekly",
+      "measure": "missing_held_return_weight",
+      "positive_days": 459,
+      "maximum": 0.00410980597657009,
+      "maximum_dates": [
+        "2026-11-23"
+      ]
+    },
+    {
+      "strategy": "passive_weekly",
+      "measure": "outside_weight",
+      "positive_days": 459,
+      "maximum": 0.005208406841763921,
+      "maximum_dates": [
+        "2026-06-02"
+      ]
+    }
+  ],
+  "scope": "Public selected and passive accounts only. Missing-return marks carry prior valuation; exit proceeds are unknown."
+}

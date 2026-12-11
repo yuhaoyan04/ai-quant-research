@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "development_date": "2024-12-30",
+  "accounts": {
+    "hgb_mean_fast20": {
+      "stock_rows": 1171,
+      "actual_fee_error_cny": 0.0,
+      "funded_cash_error_cny": 0.0,
+      "forecast_TE_error": 8.673617379884035e-19
+    },
+    "passive_weekly": {
+      "stock_rows": 1006,
+      "actual_fee_error_cny": 0.0,
+      "funded_cash_error_cny": 7.275957614183426e-12,
+      "forecast_TE_error": 0.0
+    },
+    "hgb_cardinal_unscaled": {
+      "stock_rows": 1103,
+      "actual_fee_error_cny": 0.0,
+      "funded_cash_error_cny": 4.656612873077393e-10,
+      "forecast_TE_error": 0.0
+    },
+    "hgb_blend_cubic_unscaled": {
+      "stock_rows": 1107,
+      "actual_fee_error_cny": 0.0,
+      "funded_cash_error_cny": 9.313225746154785e-10,
+      "forecast_TE_error": 0.0
+    }
+  },
+  "audit_source_sha256": "e38772292ab3fbb494f34f964a4d82ef09e9daf6303524b5d37f427211dad55b",
+  "money_tolerance_cny": 0.0001,
+  "risk_tolerance": 1e-11,
+  "reserved_results_accessed": false,
+  "original_wrapper_failures_retained": true
+}

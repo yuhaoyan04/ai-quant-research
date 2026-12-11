@@ -1,0 +1,28 @@
+{
+  "sealed_at_utc": "2026-12-11T11:23:04.303490+00:00",
+  "candidate": "hgb_mean_fast20",
+  "research_conclusion_sealed": true,
+  "strategy_target_validated": false,
+  "performance_gates": {
+    "full_geometric_net_active_positive": true,
+    "full_active_ir_at_least_2": false,
+    "full_realized_annual_te_at_most_0_8pct": true,
+    "year2025_net_active_positive": true,
+    "year2026_ytd_net_active_positive": true,
+    "maximum_complete252_te_at_most_0_8pct": true,
+    "no_new_postfill_existing_outer_breach": true
+  },
+  "accounting_and_input_audits_passed": true,
+  "economic_attempts": 1,
+  "test_based_reselection_or_tuning": false,
+  "further_test_optimization_allowed": false,
+  "formal_trading_admission": false,
+  "pristine_independent_holdout_claim": false,
+  "conclusion": "The frozen conditional historical validation does not meet every registered numerical gate. Archive the negative or partial result; do not retune on this period.",
+  "statistics_manifest_sha256": "55982047dec3b4f25a76d59c2a9ce77bb89d88563b8db26c797b9bca529c6d8c",
+  "independent_statistics_receipt_sha256": "aa94d77fa2efcda7868a19969661f84ba355d5f6df3cbc8b9c954bc89a279049",
+  "independent_audit_manifest_sha256": "eced84243dba178177469a5f1ebee123cea5c54dcf207546dfc2755b9a0a004d",
+  "study_manifest_sha256": "383b4cf79ea9cff1b655a5197b1df6e6b8b0ef71f08ac6feca91bbd97485e6bf",
+  "attempt_sha256": "be14626dd29b79df98ef94dbb08160895a6f7ec709ecd9a7c6c13447335d70d0",
+  "protocol_sha256": "a7f3dcec4849a8726a3d332f1e900437687cfa8655722a330205926af27871ed"
+}

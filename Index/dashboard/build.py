@@ -1,6 +1,7 @@
 """Build a static dashboard payload from public aggregate research results."""
 
 import csv
+import hashlib
 import json
 from pathlib import Path
 
@@ -231,10 +232,55 @@ def build():
         }
     full_history={'coherent':coherent,'consensus':consensus,'fast_risk':fast_risk,'shape_risk':shape_risk,'alpha_shapes':shapes,'supervised':supervised,'oldsignal_refinement':oldsignal_refinement,'subset_research':subset_research,'alpha_research':alpha_research,'fixed_research':fixed_research,'research_release':json.loads((quote_root/'summary.json').read_text()),'summary':json.loads((full_root/'summary.json').read_text()),
                   'decision':json.loads((full_root/'decision.json').read_text())}
+    # Read complete public results only after the one economic attempt, both
+    # independent receipts, and the final conclusion seal agree with the stage.
+    stage_path = INDEX / 'enhancement/config/final-evaluation-stage.json'
+    gross_root = INDEX / 'enhancement/analysis/csi1000-final-gross-reference-diagnostic-20261211-v1'
+    stage = json.loads(stage_path.read_text()) if stage_path.exists() else None
+    final_validation = {'stage': stage, 'results': None,
+        'gross_reference': {'metrics': read((gross_root / 'metrics.csv').relative_to(INDEX)),
+                            'summary': json.loads((gross_root / 'summary.json').read_text())}
+        if (gross_root / 'manifest.json').exists() else None}
+    if stage and stage.get('research_conclusion_sealed'):
+        final_root = INDEX / 'enhancement/analysis/csi1000-final-evaluation-20261211-v1'
+        study_root = INDEX / 'enhancement/analysis/csi1000-final-reserved-20261211-v1'
+        account_root = INDEX / 'enhancement/analysis/csi1000-final-reserved-independent-audit-20261211-v1'
+        statistics_root = INDEX / 'enhancement/analysis/csi1000-final-statistics-independent-audit-20261211-v1'
+        load = lambda p: json.loads(p.read_text())
+        sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+        seal = load(final_root / 'seal.json')
+        account = load(account_root / 'receipt.json')
+        statistics = load(statistics_root / 'receipt.json')
+        assert seal['research_conclusion_sealed'] and account['passed'] and statistics['passed']
+        assert seal['economic_attempts'] == stage['economic_attempts_completed'] == 1
+        assert seal['strategy_target_validated'] == stage['strategy_target_validated']
+        assert sha(final_root / 'seal.json') == stage['conclusion_seal_sha256']
+        assert sha(study_root / 'manifest.json') == seal['study_manifest_sha256']
+        assert sha(final_root / 'manifest.json') == seal['statistics_manifest_sha256']
+        assert sha(account_root / 'manifest.json') == seal['independent_audit_manifest_sha256']
+        assert sha(statistics_root / 'receipt.json') == seal['independent_statistics_receipt_sha256']
+        risk_rows = read((final_root / 'realized_risk.csv').relative_to(INDEX))
+        rolling = []
+        for span in (20,252):
+            values = [float(r[f'realized_te_{span}']) for r in risk_rows if r[f'realized_te_{span}'] != '']
+            rolling.append(dict(window=span, maximum=max(values), nonmissing=len(values), above_008=sum(v>.008 for v in values)))
+        final_validation['results'] = {
+            'summary': load(final_root / 'summary.json'), 'seal': seal,
+            'metrics': read((final_root / 'metrics.csv').relative_to(INDEX)),
+            'inference': read((final_root / 'inference.csv').relative_to(INDEX)),
+            'rolling': rolling, 'quality': statistics['quality'],
+            'account_audit': {k:account[k] for k in ('passed','accounts','account_days','decision_groups','stock_rows','retained_decisions','outer_breach_flags')},
+            'statistics_audit_passed': statistics['passed'],
+            'source_bindings': dict(seal_sha256=sha(final_root/'seal.json'),
+                study_manifest_sha256=seal['study_manifest_sha256'], statistics_manifest_sha256=seal['statistics_manifest_sha256'],
+                account_audit_manifest_sha256=seal['independent_audit_manifest_sha256'],
+                independent_statistics_receipt_sha256=seal['independent_statistics_receipt_sha256']),
+            'figures': load(HERE / 'final_figures.json'),
+        }
     return {"replication": replication, "enhancement": enhancement, "readiness": readiness,
             "timing": timing["lags"], "uncertainty": uncertainty, 'retrospective': retrospective,
             'targeted': targeted, 'stability':stability,'development':development,
-            'clean_data':clean_data,'native':native,'full_history':full_history}
+            'clean_data':clean_data,'native':native,'full_history':full_history,'final_validation':final_validation}
 
 
 if __name__ == "__main__":

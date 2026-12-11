@@ -1,0 +1,6 @@
+{
+  "status": "development_wrapper_interface_error",
+  "error": "Old shape plans hold forecast TE in decisions rather than per-stock rows; read the declared decision field",
+  "audit_source_changed": false,
+  "reserved_results_accessed": false
+}

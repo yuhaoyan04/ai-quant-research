@@ -1,0 +1,7 @@
+{
+  "cached_parquet_sha256": "922112385271555a142ba54056adfdd4af616ad903f386c9ee62bf8eac8e06ce",
+  "network_accessed": false,
+  "matched_event_not_after_prior": true,
+  "source_events_after_test_end": 38,
+  "fallback_partitions_sha256": {}
+}
