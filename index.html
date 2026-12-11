@@ -43,12 +43,36 @@
         </figure>
       </div>
       <div id="panel-enhancement" role="tabpanel" aria-labelledby="tab-enhancement" hidden>
+        <section aria-labelledby="consensus-title">
+          <div class="section-head">
+            <div><h2 id="consensus-title">固定两源共识：平均还是惩罚逐股分歧？</h2><p>两种同源提升树打分固定50/50平均；box版本对正负主动仓都惩罚分歧。同半衰期使用相同的较高风险倍率，不搜索比例或惩罚系数。</p></div>
+            <label>开发样本 <select id="consensus-window"><option value="development">全部2020–2024</option><option value="common_2021_2024">2021–2024同窗</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option></select></label>
+          </div>
+          <p id="consensus-status" class="note">完整2020–2024等权mean20主动IR为2.167，是开发点估计而非稳定胜父；box负结果和一次成交后预测超线均保留。相关约0.69不证明独立，分歧宽度不是置信区间，2025–2026最终测试继续封存。</p>
+          <div id="consensus-results"></div>
+          <p class="note">mean20的2.167是主动IR；账户总收益Sharpe（rf=0）为0.270836，年总波动24.6481%、总回撤43.5333%，不是账户总Sharpe2。开发点估计不会自动晋升策略。</p>
+          <label>配对问题 <select id="consensus-effect"><option value="source_parent">两个同半衰期源父账户</option><option value="robustness">box 对同半衰期 mean</option><option value="old_baseline">统一旧三因子基线</option><option value="all">全部14个预设效应</option></select></label>
+          <label>重采样块长 <select id="consensus-block"><option value="20">20个交易日（主要）</option><option value="60">60个交易日（敏感性）</option></select></label>
+          <div id="consensus-increments"></div>
+          <p class="note">每种块长均为14效应×两窗：28项IR与另28项净增量分别Holm校正。95%区间未多重校正，不挑较弱父源、有利块长或共同窗口替代完整开发期。</p>
+          <label>完整开发期实际TE <select id="consensus-trailing"><option value="252">252个交易日</option><option value="20">20个交易日</option></select></label>
+          <div id="consensus-rolling"></div>
+          <p class="note">0.8%只作预测研究预算对照，完整滚动窗相互重叠。box20在2024-10-08有一次成交后预测TE0.842551%超线，计划为0.64%；方向限制约630.4万元，现金0.5153%高于计划上限，另行披露。不能把四新252日0/961超线改写为所有风险通过。</p>
+          <h3>累计35个主动候选、两个窗口</h3>
+          <div id="consensus-cumulative"></div>
+          <p class="note">累计70项比较是相对同执行被动的净超额，与新对父增量、box对mean不同。此前反复开发和信号选择不能被Holm校正消除，2025–2026继续封存。</p>
+          <div id="consensus-figures" hidden>
+            <figure class="research-figure"><a href="consensus_wealth.png" target="_blank" rel="noopener"><img src="consensus_wealth.png" alt="两种半衰期下原信号源、等权和box账户的扣费相对净值" loading="lazy"></a><figcaption>完整2020–2024。左为HL20，右为HL60；灰/棕是两个原源父账户，蓝是等权mean，紫是逐股box。纵轴为相对同执行被动净值比减1的百分比，固定全期，不随年度表格截短。</figcaption></figure>
+            <figure class="research-figure"><a href="consensus_risk.png" target="_blank" rel="noopener"><img src="consensus_risk.png" alt="共同风险包络下等权与box账户的滚动252日实际主动TE" loading="lazy"></a><figcaption>完整2020–2024滚动252交易日实际净主动TE。两面板分别为HL20/60，红虚线0.8%是研究参考；短20日风险另列表，不将相关性或共同协方差当作未来风险保证。</figcaption></figure>
+          </div>
+          <a href="https://github.com/yuhaoyan04/ai-quant-research/blob/main/Index/CONSENSUS_RESEARCH.md">方法、box集合区别、全部结果与审计 ↗</a>
+        </section>
         <div class="section-head">
-          <div><h2>快速风险反馈能否提高扣费后主动 IR？</h2><p>固定提升树信号与交易规则，将近期逐日风险反馈与各自慢反馈尺度取较高值。四个方案只改变风险尺度，半衰期预定为20或60个交易日。</p></div>
+          <div><h2>上轮：快速风险反馈能否提高扣费后主动 IR？</h2><p>固定提升树信号与交易规则，将近期逐日风险反馈与各自慢反馈尺度取较高值。该轮四个方案只改变风险尺度，半衰期预定为20或60个交易日。</p></div>
           <label>开发样本 <select id="fast-window"><option value="development">全部2020–2024</option><option value="common_2021_2024">2021–2024同窗</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option></select></label>
         </div>
         <div id="fast-results"></div>
-        <p class="note">四个新账户与旧三因子基线均使用10亿元资金，按相同交易规则扣费。完整开发期最高主动IR为1.969，距目标2仍有差距。2025–2026最终策略测试继续封存。</p>
+        <p class="note">四个新账户与旧三因子基线均使用10亿元资金，按相同交易规则扣费。该轮完整开发期最高主动IR为1.969，当时未达2；本轮共识结果另列于上方。2025–2026最终策略测试继续封存。</p>
         <label>配对对照 <select id="fast-reference"><option value="parent">各自慢反馈父账户</option><option value="old">统一旧三因子基线</option></select></label>
         <label>重采样块长 <select id="fast-block"><option value="20">20个交易日（主检验）</option><option value="60">60个交易日（敏感性）</option></select></label>
         <div id="fast-increments"></div>
