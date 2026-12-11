@@ -1,0 +1,27 @@
+{
+  "registry_sha256": "aa4ace494a868844e66aeec23c29b3ccf1ae18174446c1fe433ec769a1e3b1d0",
+  "candidate": "N1_ownrisk20",
+  "source_candidate": "N1",
+  "source_portfolio_manifest_sha256": "aaf3c2a5520a61b1c56087720008c7b60608aa55e1a4b662acce76c819797a0a",
+  "risk_package": "csi1000-research-v2-ownrisk-20261211-v1",
+  "post2024_access": false,
+  "motivation": "After first development results: N1 IR 2.377691 and TE 0.008167 exceeds development risk gate. One risk-only control, not a new unseen test.",
+  "reference": "Fixed first-study N1 prior-close planned active target. Not the new policy realized return.",
+  "coefficient": "max(common_old_mean_k, own_slow, own_fast20), absolute versus raw covariance. No clip; no repeated scaling.",
+  "slow": "Strict mature next20 fixed-book windows, trailing364 calendar source-decision days, min13; shrink variance ratio to1 with prior26.",
+  "fast": "252 exchange label days, min60, half-life20 sessions with finite-weight correction. Strict known<decision and label_day<risk_date. Unavailable contributes1.",
+  "warmup": "Slow unavailable=1; fast unavailable=1; max with frozen common multiplier.",
+  "unchanged": [
+    "N1 alpha",
+    "five-session objective",
+    "annual TE cap",
+    "individual and industry budgets",
+    "execution",
+    "cost",
+    "initial capital"
+  ],
+  "search": "Exactly one new risk candidate. No grid or post-2024 reads.",
+  "statistical_families": "Keep prior family26 and original20/16. Extended family28 =14 new candidates versus passive and old mean. Matched N1 risk contrast separately identified as post-first-development hypothesis.",
+  "unknown": "Absent quote legs retain explicit carry valuation proxy and unknown counts, not certified real returns.",
+  "independent_validation": false
+}

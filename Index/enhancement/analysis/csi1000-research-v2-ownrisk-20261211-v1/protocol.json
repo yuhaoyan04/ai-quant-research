@@ -1,0 +1,67 @@
+{
+  "addendum": {
+    "registry_sha256": "aa4ace494a868844e66aeec23c29b3ccf1ae18174446c1fe433ec769a1e3b1d0",
+    "candidate": "N1_ownrisk20",
+    "source_candidate": "N1",
+    "source_portfolio_manifest_sha256": "aaf3c2a5520a61b1c56087720008c7b60608aa55e1a4b662acce76c819797a0a",
+    "risk_package": "csi1000-research-v2-ownrisk-20261211-v1",
+    "post2024_access": false,
+    "motivation": "After first development results: N1 IR 2.377691 and TE 0.008167 exceeds development risk gate. One risk-only control, not a new unseen test.",
+    "reference": "Fixed first-study N1 prior-close planned active target. Not the new policy realized return.",
+    "coefficient": "max(common_old_mean_k, own_slow, own_fast20), absolute versus raw covariance. No clip; no repeated scaling.",
+    "slow": "Strict mature next20 fixed-book windows, trailing364 calendar source-decision days, min13; shrink variance ratio to1 with prior26.",
+    "fast": "252 exchange label days, min60, half-life20 sessions with finite-weight correction. Strict known<decision and label_day<risk_date. Unavailable contributes1.",
+    "warmup": "Slow unavailable=1; fast unavailable=1; max with frozen common multiplier.",
+    "unchanged": [
+      "N1 alpha",
+      "five-session objective",
+      "annual TE cap",
+      "individual and industry budgets",
+      "execution",
+      "cost",
+      "initial capital"
+    ],
+    "search": "Exactly one new risk candidate. No grid or post-2024 reads.",
+    "statistical_families": "Keep prior family26 and original20/16. Extended family28 =14 new candidates versus passive and old mean. Matched N1 risk contrast separately identified as post-first-development hypothesis.",
+    "unknown": "Absent quote legs retain explicit carry valuation proxy and unknown counts, not certified real returns.",
+    "independent_validation": false
+  },
+  "addendum_sha256": "72c60ef7e561f39e83ac71c0b52d987607c1a15266554b50c883b667b540f5fc",
+  "source_pins": {
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/build_research_v2_ownrisk.py": "ba1461f108408b969d569890b8764c5803649187a2a95be27f68213a520d2679",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/final_reserved_clock.py": "e214b66207b9ee36a9985129cb5a2de8643e9ef52ee93d5f13336213c46b9e53",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/build_fast_shape_risk.py": "5ebf4173b771a6c2398b655b328b2943367d9429b7b68c9a242a0266b650e232",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/build_shape_risk_scales.py": "d3a2562b5b4fdcf7e94c1fef73ead1855fd6d61dac59643f69bad14a9a903935",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/tests/test_research_v2_ownrisk.py": "d5847157f34986127093546e902a7c5dffde16f934e00facfc0c63496139aa9b",
+    "Index/enhancement/analysis/csi1000-research-v2-protocol-20261211-v1/risk-addendum.json": "72c60ef7e561f39e83ac71c0b52d987607c1a15266554b50c883b667b540f5fc"
+  },
+  "parent_manifest_sha256": "aaf3c2a5520a61b1c56087720008c7b60608aa55e1a4b662acce76c819797a0a",
+  "raw_risk_payload_sha256": "70a6bd240910c72f89efb911a932225582818ba88f998c2aab077a7cd29535cc",
+  "quote_manifest_sha256": "23da6adfcc5e1d41458c0a63fe21807c4b9f6da1170d2ab52db40604c366c42d",
+  "source_book": "Fixed first-study N1 planned target minus same prior-close benchmark on full stock support, including outside. Cash has zero covariance.",
+  "daily_clock": "Use latest source decision tau strictly before label day d; known=max(next exchange session, adopted quote availability). Both known<decision and label_day<risk_date. No same-day book or future shadow target.",
+  "slow": "NEXT20 sessions fixed weights, sample daily variance ddof1; trailing364 calendar source-decision days; min13 mature windows; prior26; (26+n*sumVr/sumVf)/(26+n), else1.",
+  "fast": "Last252 exchange label days strictly before risk_date; known<decision; original-day age weights exp2(-age/20), finite-weight variance correction; min60 valid labels; raw forecast weighted mean denominator; unavailable contributes1.",
+  "scale": "effective_k=max(frozen_common_k,slow_own,fast_own20), absolute versus raw v5 covariance, no upper clip; no coefficient multiplication by common or slow.",
+  "unchanged": "Alpha, five-session objective, annual risk budgets, beta/industry, cost, quote impact volatility, execution, liquidity, funding, initial1bn and source targets. No account replay here.",
+  "unknown": "Only an absent quote leg has explicit zero valuation proxy with unknown counts/weights; existing invalid return or missing availability stays unavailable. Right-censored records retained. Not a true return or liquidation repair.",
+  "forward": "After scales serialization/hash lock, fixed source NEXT20 windows diagnose raw/common/ownslow/ownfast/effective forecast variance and QLIKE; no gain or strategy search.",
+  "quote_return_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "calendar_years": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "post2024_access": false,
+  "models_fitted": 0,
+  "economic_replays": 0
+}

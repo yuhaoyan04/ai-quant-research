@@ -1,0 +1,21 @@
+{
+  "authorized": true,
+  "economic_attempts": 1,
+  "workers": 3,
+  "arms": [
+    "passive_weekly",
+    "hgb_mean_fast20",
+    "N9",
+    "N10",
+    "N11"
+  ],
+  "original_inputs_sha256": "7b486fa0d6f7b29deb5b95ef43b5660efa53699a0b0c10d193893d3862e6fadc",
+  "source_sha256": "0f616177a8c4e3547e085222cb475801dfa41af4c960bc8f6bac9eef302a42e0",
+  "prior_addendum_name": "prior-addendum.json",
+  "prior_addendum_sha256": "81c71152e2322a26fe9b97c8cb121ae5d9ac8a5c7305bcef3959ed4c59ae9c1e",
+  "prior_signal_package": "csi1000-research-v2-prior-signals-20261211-v1",
+  "prior_signal_manifest_sha256": "ff88e60fad95c926d52b9af7a6de95833b4394c0313b906594c49f3320169911",
+  "independent_prior_audit_package": "csi1000-research-v2-prior-audit-20261211-v2",
+  "independent_prior_audit_manifest_sha256": "5ba0f81e14bbc4958824ab04e47b44627dacdca23724d2deb4db356de59ff8a7",
+  "post2024_access": false
+}
