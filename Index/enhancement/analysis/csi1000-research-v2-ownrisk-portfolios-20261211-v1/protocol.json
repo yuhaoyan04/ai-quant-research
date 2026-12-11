@@ -1,0 +1,19 @@
+{
+  "arms": [
+    "passive_weekly",
+    "hgb_mean_fast20",
+    "N1_ownrisk20"
+  ],
+  "workers": 3,
+  "first": "2020-01-02",
+  "last": "2024-12-31",
+  "capital_cny": 1000000000,
+  "original_inputs_sha256": "7b486fa0d6f7b29deb5b95ef43b5660efa53699a0b0c10d193893d3862e6fadc",
+  "parent_manifest_sha256": "aaf3c2a5520a61b1c56087720008c7b60608aa55e1a4b662acce76c819797a0a",
+  "parent_source_sha256": "142289a499e8c089020ae83b0b0e06f9d6025a453b46a74531f4e339e3496e17",
+  "post2024_access": false,
+  "alpha_source": "Frozen N1 return-scale forecast and original fallback bit, no recalibration",
+  "mechanism": "Only replace N1 daily covariance scalar with max(common_k,slow_own,fast_own20).",
+  "old_slow_te_diagnostic": "Previous common slow multiplier remains the diagnostic comparator; actual optimization and used TE use effective_k.",
+  "hard_budget": "Annual .64% planned TE unchanged; five-session covariance in objective and unscaled quote vol in impact."
+}
