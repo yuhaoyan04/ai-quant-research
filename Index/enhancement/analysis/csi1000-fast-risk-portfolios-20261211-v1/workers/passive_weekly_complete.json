@@ -1,0 +1,13 @@
+{
+  "strategy": "passive_weekly",
+  "completed": true,
+  "daily_rows": 1212,
+  "decision_rows": 257,
+  "private_parts_sha256": {
+    "plans/passive_weekly/2020/data.parquet": "bb0bafe6faf156162df9e5f5ea209130e73282318ffe2a2a2f99c125f64709d1",
+    "plans/passive_weekly/2021/data.parquet": "3decd052d05c9b2242363a12dc1464b940183e7d75dd34fa30a26ec3a2dc9289",
+    "plans/passive_weekly/2022/data.parquet": "d132719b1d379bd1d0aeb159682ef733ab7ebdaa98b5aeda69d97051cc331f32",
+    "plans/passive_weekly/2023/data.parquet": "37a1e8d1f45df59b662fb6f3639f77b97ceb275c4fbb407dfc13b530af68ee53",
+    "plans/passive_weekly/2024/data.parquet": "a4357a479d72a2367611a1b41bc9e49c7de304559d6fd26f1e2a4a61e4f27284"
+  }
+}

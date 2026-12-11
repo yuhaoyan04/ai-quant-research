@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "holdout_accessed": false,
+  "unscaled_source_manifest_sha256": "444b7e0abc411b93eb596b20eee35a7cab4abad015a92fce4aec29074cbb2f77",
+  "slow_calibration_manifest_sha256": "a4d0ad2d8f1613988b73229d3780392d8b6d5de4c19d4180e9ea58c68fa26efd",
+  "parent_scaled_strategy_manifest_sha256": "439485e777543e0520b11dad708ff1b56c333b6b74b27fe6b54a2d9d0eb21264",
+  "base_risk_payload_sha256": "70a6bd240910c72f89efb911a932225582818ba88f998c2aab077a7cd29535cc",
+  "source_shape_validation_manifest_sha256": "687e1493eec497520a1a158c18e3f6fe09598366a458eab3172fc21fedc535bb",
+  "scales_sha256": "3ba0eb027be41b54ca33f87015d2fffdfe588631181d9258eed5cb6f208ef5ff",
+  "source_daily_proxy_sha256": "cc23bb530eeabbe1775d66d066bf26184f0b163e8b6c7cadb81a02484323cb62",
+  "checker_sha256": "d73fc5fc1098a1eed7a0eb6abf826ab547f045adc6559cbe218554f1c190e2d0",
+  "decisions": 1028,
+  "daily_labels": 2424,
+  "public_arithmetic_recomputed": true,
+  "stock_level_proxy_recomputed": false,
+  "private_inputs_opened": 0,
+  "all_effective_k_at_least_parent_slow": true,
+  "original_builtin_check_failed": true,
+  "numerical_payload_accepted_by_independent_check": true,
+  "original_checker_sha256": "4fd4d52fc251266c7c184beea3d49f5f5ccddacf6e9bea510ac89079509ffd59",
+  "original_failure_log_sha256": "d1c4703a1ed74d109ce6850eb1c4a85e31ced91eb484eb6ba24b7ea5db33a81c"
+}

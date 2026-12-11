@@ -190,7 +190,13 @@ def build():
         'paired':read('enhancement/analysis/csi1000-shape-risk-comparisons-20261211-v1/paired_contrasts.csv'),
         'forward':read('enhancement/analysis/csi1000-shape-risk-scales-20261211-v1/forward_summary.csv'),
         'rolling':read('enhancement/analysis/csi1000-shape-risk-independent-audit-20261211-v1/realized_risk.csv')}
-    full_history={'shape_risk':shape_risk,'alpha_shapes':shapes,'supervised':supervised,'oldsignal_refinement':oldsignal_refinement,'subset_research':subset_research,'alpha_research':alpha_research,'fixed_research':fixed_research,'research_release':json.loads((quote_root/'summary.json').read_text()),'summary':json.loads((full_root/'summary.json').read_text()),
+    fast_risk={
+        'metrics':read('enhancement/analysis/csi1000-fast-risk-portfolios-20261211-v1/metrics.csv'),
+        'paired':read('enhancement/analysis/csi1000-fast-risk-comparisons-20261211-v1/paired_contrasts.csv'),
+        'paired60':read('enhancement/analysis/csi1000-fast-risk-block60-20261211-v1/paired_block60.csv'),
+        'forward':read('enhancement/analysis/csi1000-fast-shape-risk-scales-20261211-v1/forward_summary.csv'),
+        'rolling':read('enhancement/analysis/csi1000-fast-risk-independent-audit-20261211-v1/realized.csv')}
+    full_history={'fast_risk':fast_risk,'shape_risk':shape_risk,'alpha_shapes':shapes,'supervised':supervised,'oldsignal_refinement':oldsignal_refinement,'subset_research':subset_research,'alpha_research':alpha_research,'fixed_research':fixed_research,'research_release':json.loads((quote_root/'summary.json').read_text()),'summary':json.loads((full_root/'summary.json').read_text()),
                   'decision':json.loads((full_root/'decision.json').read_text())}
     return {"replication": replication, "enhancement": enhancement, "readiness": readiness,
             "timing": timing["lags"], "uncertainty": uncertainty, 'retrospective': retrospective,

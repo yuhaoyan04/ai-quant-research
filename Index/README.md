@@ -7,9 +7,9 @@
 
 **定版结果。** 中证1000在2014–2024年全收益年化TE为0.135306%，最高63日滚动TE为0.363059%；早期两处事件仍含规则推断。增强采用10亿元、历史费用、价差、冲击和容量限制，2020–2024旧三因子约束基线主动Sharpe为0.9573，净年化超额+0.7021%。仅风险尺度校准的IR为0.9977，增量区间跨零。
 
-**最新迭代：专属成熟风险尺度。** 固定四个选股信号，只用各自已经成熟的历史参考簿估计协方差倍率。四组主动Sharpe由0.924／1.377／1.231／1.394提高到1.000／1.645／1.389／1.561，实际全期TE下降；最高开发点净年化超额+1.3401%，TE 0.7649%。共同2021–2024 IR为1.653，但2023仍弱，增量校正未通过。[完整流程](PROJECT.md) · [公式、估值代理、滚动风险与全部结果](SHAPE_RISK_RESEARCH.md)
+**最新迭代：daily快速风险反馈，周频交易不变。** 固定两种提升树信号，以成熟日标签和预声明HL20/60补充slow风险尺度，使用max(slow k,代理方差比)，不改alpha或相关结构。四个新账户完整2020–2024 IR为1.969／1.921／1.760／1.720；最高IR **1.968970仍低于2**，净年化超额+1.3852%、实际TE0.6639%。共同2021–2024 IR2.012664仅作补充。[完整流程](PROJECT.md) · [公式、全部对照及统计边界](FAST_RISK_RESEARCH.md)
 
-风险预测仍有低估，252日实际TE仍可能超过0.8%：最高IR方案有273/961个滚动窗口超出参考水平，峰值0.882%。没有据全期平均宣布风险封板，也没有开放最终测试。上轮形状与幅度实验保留为父对照，同版候选累计27个。
+保幅度两组的252日实际TE峰值为0.7418%/0.7375%，各961个窗口均未超0.8%，但短窗和融合立方仍有超线。主要20日块中部分对父IR增量通过Holm16，60日块下全期对应结论不通过；所有对父净增量区间仍跨零/Holm1。累计31候选×两窗的62项对被动净超额中，四新全期Holm均0.030985、共同窗无通过，不能混同对父增量。上轮slow、形状和旧基线证据全部保留，没有开放最终测试。
 
 **研究边界。** 权重部分为后来披露、特殊权益采用参考价代理；日频容量和比例份额不等于真实开盘实股成交。2020–2024已反复用于开发，2025–2026最终策略测试继续封存。早期旧版三年Sharpe2.288已归档，不能作为当前数据版本的结果。
 
@@ -20,7 +20,8 @@
 | 模块 | 入口 |
 | --- | --- |
 | 统一研究报告 | [PROJECT.md](PROJECT.md) |
-| 最新：成熟风险校准 | [固定alpha、专属尺度、参考簿与实际风险](SHAPE_RISK_RESEARCH.md) |
+| 最新：快速风险反馈 | [daily标签、HL20/60、完整对照与统计敏感性](FAST_RISK_RESEARCH.md) |
+| 上轮：成熟风险校准 | [固定alpha、专属尺度、参考簿与实际风险](SHAPE_RISK_RESEARCH.md) |
 | 上轮：分数幅度与尾部 | [保留幅度、固定立方、实际持仓和统计边界](ALPHA_SHAPE_RESEARCH.md) |
 | 上轮：定版价量监督选股 | [18特征、成熟标签、四年滚动及全部负结果](SUPERVISED_RESEARCH.md) |
 | 全历史数据修复与封板检查 | [两列颠倒、配股公告、全量重建与未解决项](FULL_HISTORY_DATA.md) |
@@ -36,9 +37,13 @@
 | 指数复现、规则和自编股票池 | [开发指南](replication/GUIDE.md) · [详细报告](replication/REPORT.md) |
 | 周频指增 | [规则与结果](PROJECT.md#3-从股票打分到周频目标) · [冻结规格](replication/src/index_build/weekly_enhancement.py) · [历史策略清单](STRATEGY_CATALOG.md) |
 
-![四种固定信号的风险校准配对比较](enhancement/analysis/csi1000-shape-risk-comparisons-20261211-v1/shape_risk_comparison.png)
+![固定两种提升树信号slow与fast扣费相对净值](enhancement/analysis/csi1000-fast-risk-figures-20261211-v2/fast_risk_wealth.png)
 
-**图 1｜四组完整开发期扣费相对净值。** 每个面板比较固定alpha在原风险和成熟尺度校准下的账户，灰线为各自父方案。净值含费用、冲击及受限成交，未包含2025–2026；预测预算通过不保证实现风险。
+**图 1｜两面板完整2020–2024扣费相对净值。** 左为保幅度、右为融合立方；灰线是slow父账户，蓝/棕为固定HL20/60。纵轴为相对同执行被动净值比减1的百分比；alpha、周频及执行规则相同，未包含2025–2026。
+
+![两种固定信号的252日滚动实际TE](enhancement/analysis/csi1000-fast-risk-figures-20261211-v2/fast_risk_paths.png)
+
+**图 2｜两面板252交易日滚动实际主动TE。** 0.8%虚线只作预测研究预算对照；保幅度两组下降，融合立方末段仍超线。完整短窗、年度与两种块长结果见[最新报告](FAST_RISK_RESEARCH.md)。
 
 ## 开发环境
 
@@ -52,7 +57,7 @@ SETUPTOOLS_USE_DISTUTILS=local .venv/bin/python -m pip install --no-build-isolat
 .venv/bin/python verify_public.py --output /tmp/index-public-verification
 ~~~
 
-复现指南中的相对数据和配置路径以 Index/replication 为运行目录。增强脚本可从 Index 调用，输出路径及输入说明见[统一报告](PROJECT.md)。
+复现指南中的相对数据和配置路径以 Index/replication 为运行目录。增强脚本可从 Index 调用，输出路径及输入说明见[统一报告](PROJECT.md)。 本轮完整公开验收入口为 `Index/.venv/bin/python Index/enhancement/scripts/check_fast_risk_research.py`（从仓库根目录并按报告设置PYTHONPATH）。完整账户重跑需私有数据，先用 `prepare_fast_risk_run.py --output <fresh-dir>` 准备新目录，已有目录拒绝覆盖；[完整命令及范围](FAST_RISK_RESEARCH.md#8-证据链复核和边界)。
 
 已提供[公开验证 CI 模板](ci/)，当前 OAuth 凭据缺少工作流写权限，尚未启用远端 Index 工作流；本地与干净代码副本的公开检查均已通过。
 
@@ -69,7 +74,9 @@ SETUPTOOLS_USE_DISTUTILS=local .venv/bin/python -m pip install --no-build-isolat
 | 历史指数收益、月末篮子、交易日历 | Index/enhancement/data/baseline 和 Index/enhancement/data/inception |
 | 全历史研究行情定稿 | Index/enhancement/data/retrospective-price-panel-20261209-v1；逐年 Parquet 与 SHA-256。开发期读取入口见 [全历史行情报告](FULL_HISTORY_DATA.md) |
 | 全历史原生矩阵核验依赖 | A-Share/data/processed/a_share_end_to_end_v60/inputs；仅审计原版本，不用于本轮训练 |
-| 当前同版 X/Y、风险、流动性、模型和目标 | Index/enhancement/data/csi1000-clean-inputs-20261208-v1；从 v60 重建，详见 [复现入口](DATA_RELEASE.md#6-复现与公开检查) |
+| 旧版同版 X/Y、风险、流动性、模型和目标 | Index/enhancement/data/csi1000-clean-inputs-20261208-v1；从 v60 重建，保留 [历史复现入口](DATA_RELEASE.md#6-复现与公开检查) |
+| 定版价量特征、标签及年度模型 | Index/enhancement/data/final-quote-supervised-features-20261210-v1 与 csi1000-final-quote-models-20261210-v1；只含2016–2024开发输入 |
+| 本轮固定形状分数、raw风险及快速尺度 | Index/enhancement/data/csi1000-alpha-shapes-20261211-v1、fresh-adjusted-risk-20261210-v5、csi1000-fast-shape-risk-scales-20261211-v1；完整路径及公开检查见 [快速风险报告](FAST_RISK_RESEARCH.md) |
 | 旧版因子风险和个股特异方差 | Index/enhancement/data/risk |
 | 其他宽基篮子、事件、股本 | Index/replication/data |
 | A 股原始行情与点时因子 | A-Share/data/processed 下的对应版本 |

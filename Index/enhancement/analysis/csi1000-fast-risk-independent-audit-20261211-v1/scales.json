@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "verified_scalar_rows": 1028,
+  "daily_proxy_rows": 2422,
+  "by_variant": {
+    "hgb_blend_cubic_fast20": {
+      "decisions": 257,
+      "unavailable": 14,
+      "first_fast_date": "2020-04-13",
+      "over_slow": 203,
+      "minimum_effective_k": 1.0,
+      "maximum_effective_k": 15.692797574150658
+    },
+    "hgb_blend_cubic_fast60": {
+      "decisions": 257,
+      "unavailable": 14,
+      "first_fast_date": "2020-04-13",
+      "over_slow": 239,
+      "minimum_effective_k": 1.0,
+      "maximum_effective_k": 8.502408666505573
+    },
+    "hgb_cardinal_fast20": {
+      "decisions": 257,
+      "unavailable": 14,
+      "first_fast_date": "2020-04-13",
+      "over_slow": 194,
+      "minimum_effective_k": 1.0,
+      "maximum_effective_k": 8.510770881526698
+    },
+    "hgb_cardinal_fast60": {
+      "decisions": 257,
+      "unavailable": 14,
+      "first_fast_date": "2020-04-13",
+      "over_slow": 242,
+      "minimum_effective_k": 1.0,
+      "maximum_effective_k": 5.368267306919598
+    }
+  },
+  "no_preceding_source_book_rows": 2,
+  "censored_rows": 2,
+  "adopted_availability_after_next_session_rows": 0,
+  "eligible_proxy_rows": 2420,
+  "strict_observed_rows": 298,
+  "daily_absent_row_carry_rows": 2124,
+  "maximum_unknown_absolute_active_weight": 0.002245255171058721,
+  "max_daily_errors": {
+    "raw_forecast_variance": 5.293955920339377e-23,
+    "z_proxy": 9.996344030316351e-17,
+    "unknown_legs": 0.0,
+    "unknown_abs_weight": 0.0,
+    "unknown_signed_weight": 0.0,
+    "active_abs_weight": 0.0,
+    "nonzero_legs": 0.0,
+    "observed_trade_legs": 0.0
+  },
+  "max_effective_k_error": 1.7763568394002505e-15,
+  "forward_summary_cells": 56,
+  "source_manifest_sha256": "57dd0f0f963fc52fdfc9cd7a4f1d34acca98b3e15ca76f75f9af0ad9664cc213",
+  "slow_source_manifest_sha256": "a4d0ad2d8f1613988b73229d3780392d8b6d5de4c19d4180e9ea58c68fa26efd",
+  "unscaled_book_manifest_sha256": "444b7e0abc411b93eb596b20eee35a7cab4abad015a92fce4aec29074cbb2f77",
+  "holdout_accessed": false,
+  "limitations": "Absent source observations carry the valuation proxy; the economic return remains unknown. Overlapping forward and rolling outcomes are dependent."
+}

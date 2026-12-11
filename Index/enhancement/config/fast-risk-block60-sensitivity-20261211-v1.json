@@ -1,0 +1,21 @@
+{
+  "scope": "Prespecified before new portfolio outcomes inspected; additional dependence sensitivity for daily EWMA half-life60",
+  "block_sessions": 60,
+  "draws": 2000,
+  "seed": 852,
+  "windows": [
+    "development",
+    "common_2021_2024"
+  ],
+  "candidates": [
+    "hgb_cardinal_fast20",
+    "hgb_cardinal_fast60",
+    "hgb_blend_cubic_fast20",
+    "hgb_blend_cubic_fast60"
+  ],
+  "contrasts": "Same eight parent/old comparisons in both windows, Holm16 for IR, separate Holm16 for geometric net increments",
+  "purpose": "Check dependence lasting longer than the primary20-session block; do not select the more favorable block length",
+  "promotion_rule": "Primary20 and sensitivity60 are both reported; no promotion based on only a favorable sensitivity; broader development and final-test gates remain unchanged",
+  "holdout_accessed": false,
+  "strategy_promoted": false
+}

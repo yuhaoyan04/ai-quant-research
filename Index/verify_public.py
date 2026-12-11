@@ -48,7 +48,10 @@ def main():
                    "enhancement/tests/test_alpha_shape_check.py",
                    "enhancement/tests/test_alpha_shape_portfolios.py",
                    "enhancement/tests/test_shape_risk_scales.py",
-                   "enhancement/tests/test_shape_risk_portfolios.py"]
+                   "enhancement/tests/test_shape_risk_portfolios.py",
+                   "enhancement/tests/test_fast_shape_risk.py",
+                   "enhancement/tests/test_fast_risk_parser.py",
+                   "enhancement/tests/test_fast_risk_portfolios.py"]
     run([sys.executable, "-m", "pytest", "-q", "replication/tests", *release_tests], cwd=ROOT, check=True, env=env)
     run([sys.executable, "enhancement/scripts/check_cost_aware_execution.py", "--output", str(synthetic)],
         cwd=ROOT, check=True, env=env)
@@ -187,6 +190,7 @@ def main():
     run([sys.executable, 'enhancement/scripts/check_supervised_research.py'], cwd=ROOT, check=True, env=env)
     run([sys.executable, 'enhancement/scripts/check_alpha_shape_research.py'], cwd=ROOT, check=True, env=env)
     run([sys.executable, 'enhancement/scripts/check_shape_risk_research.py'], cwd=ROOT, check=True, env=env)
+    run([sys.executable, 'enhancement/scripts/check_fast_risk_research.py'], cwd=ROOT, check=True, env=env)
     full_stage=json.loads((ROOT/'enhancement/config/research-stage.json').read_text())
     release_dir=ROOT/full_stage['research_quote_release']['bundle']
     inputs += [p.relative_to(ROOT).as_posix() for p in sorted(release_dir.glob('*.json'))]
@@ -271,6 +275,18 @@ def main():
     for name in ['csi1000-shape-risk-scale-gap-inventory-20261211-v1', 'csi1000-shape-risk-scales-20261211-v1',
                  'csi1000-shape-risk-portfolios-20261211-v1', 'csi1000-shape-risk-independent-audit-20261211-v1',
                  'csi1000-shape-risk-comparisons-20261211-v1']:
+        inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'enhancement/analysis'/name).rglob('*')) if p.is_file()]
+    inputs += ['FAST_RISK_RESEARCH.md', 'dashboard/fast_risk_wealth.png', 'dashboard/fast_risk_paths.png',
+               'enhancement/config/fast-risk-evaluation-20261211-v1.json',
+               'enhancement/config/fast-risk-block60-sensitivity-20261211-v1.json']
+    for name in ['build_fast_shape_risk', 'check_fast_shape_risk', 'check_fast_shape_risk_v2',
+                 'seal_fast_shape_risk', 'study_fast_risk_portfolios', 'check_fast_risk_portfolios',
+                 'audit_fast_risk', 'summarize_fast_risk', 'check_fast_risk_block60',
+                 'check_fast_risk_research', 'prepare_fast_risk_run', 'render_fast_risk_figures']:
+        inputs += [f'enhancement/scripts/{name}.py']
+    for name in ['csi1000-fast-shape-risk-scales-20261211-v1', 'csi1000-fast-risk-portfolios-20261211-v1',
+                 'csi1000-fast-risk-independent-audit-20261211-v1', 'csi1000-fast-risk-comparisons-20261211-v1',
+                 'csi1000-fast-risk-block60-20261211-v1', 'csi1000-fast-risk-figures-20261211-v2']:
         inputs += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'enhancement/analysis'/name).rglob('*')) if p.is_file()]
     digests = {}
     for name in inputs:

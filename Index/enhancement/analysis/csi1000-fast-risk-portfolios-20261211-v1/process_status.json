@@ -1,0 +1,10 @@
+{
+  "passive_weekly": 0,
+  "raw_old_guarded": 0,
+  "hgb_cardinal_risk_scaled": 0,
+  "hgb_blend_cubic_risk_scaled": 0,
+  "hgb_cardinal_fast20": 0,
+  "hgb_cardinal_fast60": 0,
+  "hgb_blend_cubic_fast20": 0,
+  "hgb_blend_cubic_fast60": 0
+}

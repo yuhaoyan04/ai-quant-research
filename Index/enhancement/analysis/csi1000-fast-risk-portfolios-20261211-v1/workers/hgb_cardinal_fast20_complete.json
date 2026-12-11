@@ -1,0 +1,13 @@
+{
+  "strategy": "hgb_cardinal_fast20",
+  "completed": true,
+  "daily_rows": 1212,
+  "decision_rows": 257,
+  "private_parts_sha256": {
+    "plans/hgb_cardinal_fast20/2020/data.parquet": "35e9d7e6eea36bf7c03c5264e24804399c37708abf1d399be2d163367568456c",
+    "plans/hgb_cardinal_fast20/2021/data.parquet": "7e4998585c0e51471e44ca9375278a7c9c5a3f4f6e0520927fabf2a4ab7a7717",
+    "plans/hgb_cardinal_fast20/2022/data.parquet": "9fc24eae94e311b3c1adea18423bcebcf1ba31e14076c96f178ff87fdcceb6e8",
+    "plans/hgb_cardinal_fast20/2023/data.parquet": "2713684f4ebf531494da9780f0b61ac6378f6a76eff7b087ef633568b958d99b",
+    "plans/hgb_cardinal_fast20/2024/data.parquet": "c62bc6b97936ff5eacbec3a2dfaacea725f1ad45fbfc3497521ac6a94d1a50d1"
+  }
+}

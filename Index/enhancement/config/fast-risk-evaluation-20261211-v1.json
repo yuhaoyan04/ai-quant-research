@@ -1,0 +1,27 @@
+{
+  "scope": "Conditional development only; already inspected 2020–2024, no final-test access",
+  "parents": {
+    "hgb_cardinal_fast20": "hgb_cardinal_risk_scaled",
+    "hgb_cardinal_fast60": "hgb_cardinal_risk_scaled",
+    "hgb_blend_cubic_fast20": "hgb_blend_cubic_risk_scaled",
+    "hgb_blend_cubic_fast60": "hgb_blend_cubic_risk_scaled"
+  },
+  "windows": [
+    "development:2020–2024",
+    "common:2021–2024"
+  ],
+  "annuals": "Every2020–2024year/all candidates; no outcome-based window choice",
+  "multiplicity": "Eight contrasts(4parent+4old) across2windows=16; primary Holm16IR, secondary separate Holm16net. Cumulative31active across2windows Holm62 pluswithin-window Holm31. No claim to erase earlier researcher selection.",
+  "bootstrap": {
+    "block_sessions": 20,
+    "draws": 2000,
+    "seed": 852,
+    "exact_finite_sample_test": false
+  },
+  "signal_selection": "Two predeclared fixed parent signals: highest prior full-windowIR and blended signal with different year pattern; not independent models. Both horizons reported, no outcome-based reselection.",
+  "no_outcome_based_parameter_changes": true,
+  "no_final_test_access": true,
+  "strategy_promoted": false,
+  "risk_diagnostics": "Prespecified20/252rolling realizedTE, annual risk and identical-reference-book NEXT20 forecasts; no hard guarantee of realized risk",
+  "source_code_sha256": "ac90995bcb8aabed4b8cd695975c0fad516ee026e6438b517b3186b3ded3881d"
+}

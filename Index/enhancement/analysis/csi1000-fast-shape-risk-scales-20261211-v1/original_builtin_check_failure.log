@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/build_fast_shape_risk.py", line 201, in <module>
+    p=argparse.ArgumentParser(description=__doc__);g=p.add_mutually_exclusive_group(required=True);g.add_argument('--prepare',action='store_true');g.add_argument('--run',action='store_true');a=p.parse_args();prepare() if a.prepare else build()
+                                                                                                                                                                                                                                            ^^^^^^^
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/build_fast_shape_risk.py", line 196, in build
+    issue_receipt(PUB)
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/check_fast_shape_risk.py", line 115, in issue_receipt
+    receipt=verify_data(public)
+            ^^^^^^^^^^^^^^^^^^^
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/check_fast_shape_risk.py", line 81, in verify_data
+    for col in ['n_eff','sum_w_squared','weighted_mean_z','v_real','v_pred','fast_ratio','effective_k']:np.testing.assert_allclose(getattr(r,col),e[col],rtol=1e-12,atol=1e-18,equal_nan=True)
+                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 1715, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 921, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-12, atol=1e-18
+
+Mismatched elements: 1 / 1 (100%)
+Max absolute difference among violations: 3.62530101e-18
+Max relative difference among violations: 2.64121447e-12
+ ACTUAL: array(1.372589e-06)
+ DESIRED: array(1.372589e-06)

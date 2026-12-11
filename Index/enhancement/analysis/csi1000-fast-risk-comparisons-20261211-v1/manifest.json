@@ -1,0 +1,48 @@
+{
+  "scope": "Prespecified fast risk-envelope comparisons; conditional development only",
+  "candidates": [
+    "hgb_cardinal_fast20",
+    "hgb_cardinal_fast60",
+    "hgb_blend_cubic_fast20",
+    "hgb_blend_cubic_fast60"
+  ],
+  "parents": {
+    "hgb_cardinal_fast20": "hgb_cardinal_risk_scaled",
+    "hgb_cardinal_fast60": "hgb_cardinal_risk_scaled",
+    "hgb_blend_cubic_fast20": "hgb_blend_cubic_risk_scaled",
+    "hgb_blend_cubic_fast60": "hgb_blend_cubic_risk_scaled"
+  },
+  "holdout_accessed": false,
+  "strategy_promoted": false,
+  "source_pins": {
+    "csi1000-fast-risk-portfolios-20261211-v1": "56bf53419fa0a191b19e21607296e8ff59b7ed1b4a9daa84fdf801c6fad6a98d",
+    "csi1000-shape-risk-portfolios-20261211-v1": "439485e777543e0520b11dad708ff1b56c333b6b74b27fe6b54a2d9d0eb21264",
+    "csi1000-alpha-shape-portfolios-20261211-v1": "444b7e0abc411b93eb596b20eee35a7cab4abad015a92fce4aec29074cbb2f77",
+    "csi1000-supervised-enhancement-20261210-v1": "55ada6997f0418a86b1ca98ecde8f389292cb6e6c9b1a679ef85be663583d167",
+    "csi1000-oldsignal-refinement-20261210-v2": "79cab5fc51364441c3ee5f0720532c90ce13c272b3f6ccd477965cafb9691eae",
+    "csi1000-alpha-allocation-20261210-v3": "f56d5a5ac6990c8f7e1a682b2765337bf70773b1f488e3e7d66628de04bc7f56",
+    "csi1000-newrank-guarded-20261210-v2": "2195743e45dc11bc0b9611e202dee5a9de217456f90a675d0bc27256d7420f61",
+    "csi1000-weekly-subsets-20261210-v1": "9d84e7b7596f392a843d27aa987ab1a3be24830f3e415feb2c51dc71d504d86c"
+  },
+  "source_code_sha256": {
+    "summarize_fast_risk.py": "ac90995bcb8aabed4b8cd695975c0fad516ee026e6438b517b3186b3ded3881d",
+    "summarize_shape_risk.py": "e6bd0f3a543bb6e9f2b352ea151b9fde4e2ac546166af961bd68cafe4a9e87f7",
+    "summarize_alpha_shapes.py": "53f0778f672b3243b96e756ea5842d9500bb206bb093fc1651d18b566690b632",
+    "summarize_supervised_enhancement.py": "90b6927d2986d8f5543fb2bf1d3fd694ccea4af0a075170b565e7ecee4030367",
+    "summarize_oldsignal_refinement.py": "d377bb2c4ce8db289cc95d1822f66ffdca9cf2159661e4f86938501a61a78ac2"
+  },
+  "bootstrap": {
+    "block_sessions": 20,
+    "draws": 2000,
+    "seed": 852,
+    "inference": "Paired circular-block percentile intervals and centered bootstrap diagnostic p; not exact finite-sample inference"
+  },
+  "multiplicity": "Four parent effects + four old-baseline effects: eight comparisons times two windows, Holm16 for IR and separate Holm16 for net. Cumulative 31 active times two windows Holm62, plus within-window Holm31 for comparison. Earlier research selection is not erased.",
+  "gross_attribution": "Observed-path arithmetic net P&L plus fees, not a frictionless counterfactual",
+  "files_sha256": {
+    "fast_risk_wealth.png": "3be99c683fc062f5434a1ebfd4724fc2d8c205d3adb3b718c771e41ad2e8b770",
+    "fast_risk_paths.png": "2889e01ad2aeffc72cd5a0d87a77f8d39c067010836b7dd4c2ddf2fed221b6cd",
+    "combined_holm31_metrics.csv": "e6e51183bdfc45b9ef6e8ea3baf5b3fd71f3f3e868b95ed10cd0b3cdfb1cde28",
+    "paired_contrasts.csv": "02a98791b205778b656ece0c25082b1e95fd9da4f09ad2822015987112f6ac65"
+  }
+}

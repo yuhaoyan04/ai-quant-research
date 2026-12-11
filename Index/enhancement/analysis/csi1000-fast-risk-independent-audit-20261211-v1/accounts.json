@@ -1,0 +1,127 @@
+{
+  "passed": true,
+  "holdout_accessed": false,
+  "by_strategy": {
+    "hgb_blend_cubic_fast20": {
+      "rows": 276574,
+      "statuses": {
+        "Solved": 188,
+        "AlmostSolved": 69
+      },
+      "retains": 0,
+      "outer_breaches": 0,
+      "max_used_postfill_te": 0.007997767140000365
+    },
+    "hgb_blend_cubic_fast60": {
+      "rows": 277342,
+      "statuses": {
+        "Solved": 188,
+        "AlmostSolved": 69
+      },
+      "retains": 0,
+      "outer_breaches": 0,
+      "max_used_postfill_te": 0.00743390960489036
+    },
+    "hgb_cardinal_fast20": {
+      "rows": 283087,
+      "statuses": {
+        "Solved": 166,
+        "AlmostSolved": 91
+      },
+      "retains": 0,
+      "outer_breaches": 0,
+      "max_used_postfill_te": 0.007278248627204177
+    },
+    "hgb_cardinal_fast60": {
+      "rows": 283910,
+      "statuses": {
+        "Solved": 163,
+        "AlmostSolved": 94
+      },
+      "retains": 0,
+      "outer_breaches": 0,
+      "max_used_postfill_te": 0.00720394746005643
+    }
+  },
+  "optimized_security_rows": 1120913,
+  "decision_groups": 1028,
+  "max_stock_balance_error_cny": 5.587935447692871e-09,
+  "control_exact_stock_rows": {
+    "raw_old_guarded": 276217,
+    "passive_weekly": 258260,
+    "hgb_cardinal_risk_scaled": 280929,
+    "hgb_blend_cubic_risk_scaled": 275167
+  },
+  "control_exact_daily_cells": 96960,
+  "warm_control_match": {
+    "hgb_cardinal_fast20": {
+      "first_available": "2020-04-13",
+      "prior_decisions": 14,
+      "prior_days": 65,
+      "exact_stock_rows": 14022
+    },
+    "hgb_cardinal_fast60": {
+      "first_available": "2020-04-13",
+      "prior_decisions": 14,
+      "prior_days": 65,
+      "exact_stock_rows": 14022
+    },
+    "hgb_blend_cubic_fast20": {
+      "first_available": "2020-04-13",
+      "prior_decisions": 14,
+      "prior_days": 65,
+      "exact_stock_rows": 14022
+    },
+    "hgb_blend_cubic_fast60": {
+      "first_available": "2020-04-13",
+      "prior_decisions": 14,
+      "prior_days": 65,
+      "exact_stock_rows": 14022
+    }
+  },
+  "retained": [],
+  "private_parts_sha256": {
+    "plans/hgb_blend_cubic_fast20/2020/data.parquet": "acb851c5ef5b3e012d923eef86e9e18c1211b0d6339d74231dd50398cc3bc77c",
+    "plans/hgb_blend_cubic_fast20/2021/data.parquet": "d21564723d6a345c4c386c7e734f96462326dc8c312862c928c0c7a6b007a5c4",
+    "plans/hgb_blend_cubic_fast20/2022/data.parquet": "75d7571a245498b3c27e8d48816e4bb5ecee170bd52d6ed24b7d3aeb85af8cb2",
+    "plans/hgb_blend_cubic_fast20/2023/data.parquet": "f458f39131445831d8c65de0a97057c4f184f8547e83006e8a149399791fa4e1",
+    "plans/hgb_blend_cubic_fast20/2024/data.parquet": "99b909e3063857c7dfd98e1280e9d8c20918aec23d728a77ffeb21c8e54992a6",
+    "plans/hgb_blend_cubic_fast60/2020/data.parquet": "17e925dfadb66e4dffeec6a61bf5f5b2b45317123b6a8eb4b1936812e6cb0bb3",
+    "plans/hgb_blend_cubic_fast60/2021/data.parquet": "f23a74123e41be2fb6eeb353ebadd5426910ee1b8b8d6a043f39c450d2841acc",
+    "plans/hgb_blend_cubic_fast60/2022/data.parquet": "0b7564b7f1d547167468fe37d35e4bca9d155c016aaa42c3e6b066dc54cdcba1",
+    "plans/hgb_blend_cubic_fast60/2023/data.parquet": "8803ccc32311f65ecf5074ce0889e7149d6b9985eb4c434d3cac8f334c39b6ed",
+    "plans/hgb_blend_cubic_fast60/2024/data.parquet": "499ffa926086341e0448b79e68af532e4ee54b2752d4d9d49fc975a2fee7e569",
+    "plans/hgb_blend_cubic_risk_scaled/2020/data.parquet": "af9e8b3c8bb800421af1ef11fd60f506a6e7ffb0466421c9afa45d3f5ad17acf",
+    "plans/hgb_blend_cubic_risk_scaled/2021/data.parquet": "a0f09f76efe8d34a897b6a02a68b4c1c0cc1addec67772ccb3f63cf0e70c4fd2",
+    "plans/hgb_blend_cubic_risk_scaled/2022/data.parquet": "06c8dc871239afe64a5455da5f5d679d2f303c6ec432852c21c3b3a277cf108d",
+    "plans/hgb_blend_cubic_risk_scaled/2023/data.parquet": "a4e401a0d3afb79ed124e45039e10e0197746fb198153cd4d9b10b4697c23912",
+    "plans/hgb_blend_cubic_risk_scaled/2024/data.parquet": "c74f9ea517ccfc6aad7fa9ed3160baa7a82856ccfa166abc8087bcec6b2d3a6f",
+    "plans/hgb_cardinal_fast20/2020/data.parquet": "35e9d7e6eea36bf7c03c5264e24804399c37708abf1d399be2d163367568456c",
+    "plans/hgb_cardinal_fast20/2021/data.parquet": "7e4998585c0e51471e44ca9375278a7c9c5a3f4f6e0520927fabf2a4ab7a7717",
+    "plans/hgb_cardinal_fast20/2022/data.parquet": "9fc24eae94e311b3c1adea18423bcebcf1ba31e14076c96f178ff87fdcceb6e8",
+    "plans/hgb_cardinal_fast20/2023/data.parquet": "2713684f4ebf531494da9780f0b61ac6378f6a76eff7b087ef633568b958d99b",
+    "plans/hgb_cardinal_fast20/2024/data.parquet": "c62bc6b97936ff5eacbec3a2dfaacea725f1ad45fbfc3497521ac6a94d1a50d1",
+    "plans/hgb_cardinal_fast60/2020/data.parquet": "ed2857579455fcace861668b784aefd11e0c7d73a92165b7bdcdd4c9c9aae5e5",
+    "plans/hgb_cardinal_fast60/2021/data.parquet": "435b81e5b4e29e9ab1f016f5ca31bc11a01b7226eac8cc1e836acf6d1c6c2f42",
+    "plans/hgb_cardinal_fast60/2022/data.parquet": "6d9bc925a98675c89b924f2e2687aacaed5dbcc798d7c7a4c53c7f82f4837627",
+    "plans/hgb_cardinal_fast60/2023/data.parquet": "01adc94cc6f56d4aa1a5db41cf87bc202259ef0de32eff2a9c7766e46ee1ae99",
+    "plans/hgb_cardinal_fast60/2024/data.parquet": "b6a40cf2b3294359ada1c67e33631185d69de6654b3b55e340cdabf1599fbe1f",
+    "plans/hgb_cardinal_risk_scaled/2020/data.parquet": "8294fb80421c30af57cf36bd31f10fa93481cd3545325637b3312d071644ae79",
+    "plans/hgb_cardinal_risk_scaled/2021/data.parquet": "51eb071706af22cd31b302540db854e6bc6b99fac02424684470820bb2ebc723",
+    "plans/hgb_cardinal_risk_scaled/2022/data.parquet": "dc37685a595b4839c5535595b34d39c56ea975b01db7b067ba0de41cbb44d737",
+    "plans/hgb_cardinal_risk_scaled/2023/data.parquet": "95efba6245512b17a2081ae28d0d1317f6b9137401dfdf010ece3576cfea70d7",
+    "plans/hgb_cardinal_risk_scaled/2024/data.parquet": "f0b9d1ee8f3859f3b0315613ac8d1455530c35a6e120dbdc04064ca3d54df3cc",
+    "plans/passive_weekly/2020/data.parquet": "bb0bafe6faf156162df9e5f5ea209130e73282318ffe2a2a2f99c125f64709d1",
+    "plans/passive_weekly/2021/data.parquet": "3decd052d05c9b2242363a12dc1464b940183e7d75dd34fa30a26ec3a2dc9289",
+    "plans/passive_weekly/2022/data.parquet": "d132719b1d379bd1d0aeb159682ef733ab7ebdaa98b5aeda69d97051cc331f32",
+    "plans/passive_weekly/2023/data.parquet": "37a1e8d1f45df59b662fb6f3639f77b97ceb275c4fbb407dfc13b530af68ee53",
+    "plans/passive_weekly/2024/data.parquet": "a4357a479d72a2367611a1b41bc9e49c7de304559d6fd26f1e2a4a61e4f27284",
+    "plans/raw_old_guarded/2020/data.parquet": "7ce1dab680dde192f912d909d246e4352a92b45cd44155e512191111ba1237ad",
+    "plans/raw_old_guarded/2021/data.parquet": "7a97ce4551659633d812e60fd9328fe4a6331faeab3452bc5fb3e902ad8444b5",
+    "plans/raw_old_guarded/2022/data.parquet": "5d6294d5bfc80e3d29edf41c80d9fb8cc7a6adadc47c89a6d798d327dedb730f",
+    "plans/raw_old_guarded/2023/data.parquet": "2d777d764e479dd1694d3364bf4f218e60218dcfb4dfa96f9258e48978fbeaea",
+    "plans/raw_old_guarded/2024/data.parquet": "89820c854253f34db0ce84c31fc54d0a70da4e222bf866d5df54d1599428515f"
+  },
+  "study_manifest_sha256": "56bf53419fa0a191b19e21607296e8ff59b7ed1b4a9daa84fdf801c6fad6a98d",
+  "source_scale_receipt_sha256": "bf05747c279f2c6d7b9336623fd508be7f32bd332a7382964f70dd3d1227135a"
+}

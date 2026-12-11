@@ -1,0 +1,58 @@
+{
+  "protocol": "csi1000_fast_shape_risk_v1",
+  "passed": true,
+  "holdout_accessed": false,
+  "original_builtin_check_failed": true,
+  "numerical_payload_accepted_by_independent_check": true,
+  "source_pins": {
+    "unscaled_source_manifest_sha256": "444b7e0abc411b93eb596b20eee35a7cab4abad015a92fce4aec29074cbb2f77",
+    "slow_manifest_sha256": "a4d0ad2d8f1613988b73229d3780392d8b6d5de4c19d4180e9ea58c68fa26efd",
+    "parent_strategy_manifest_sha256": "439485e777543e0520b11dad708ff1b56c333b6b74b27fe6b54a2d9d0eb21264",
+    "base_risk_payload_sha256": "70a6bd240910c72f89efb911a932225582818ba88f998c2aab077a7cd29535cc",
+    "original_reference_books_sha256": "7abbe037837e98fd38196e62d8356f6f5b84ca0d6815fd8a16700dc9fbc5c4e3",
+    "new_reference_books_sha256": "15c55381e1964aa910900ee995fb28a22c890c7f98b97faa526a3645fbca726e",
+    "panel_manifest_sha256": "23da6adfcc5e1d41458c0a63fe21807c4b9f6da1170d2ab52db40604c366c42d",
+    "quote_partitions_sha256": {
+      "2020": "986236c6198ea30f2fcc630a7b80b15d15bdb48510fd1f981c63b1e11462b27b",
+      "2021": "fd46341757abaaa6a448359fce8b30acfdd544d5afd9b64442d0e706dc33171d",
+      "2022": "939c9f58e410e2c500bd061b82cddd26c827632a6b157ce7540ff9b8fec5ad20",
+      "2023": "8c43639355440132676d77fd813482d5008965c04583ad168c2250b3d1b02974",
+      "2024": "e4ba1b9891fabcf78c679463cc26ee54613a6d191bbb9060544a891c9540540f"
+    },
+    "source_shape_validation_manifest_sha256": "687e1493eec497520a1a158c18e3f6fe09598366a458eab3172fc21fedc535bb"
+  },
+  "scales_sha256": "3ba0eb027be41b54ca33f87015d2fffdfe588631181d9258eed5cb6f208ef5ff",
+  "code_sha256": "5ebf4173b771a6c2398b655b328b2943367d9429b7b68c9a242a0266b650e232",
+  "original_checker_sha256": "4fd4d52fc251266c7c184beea3d49f5f5ccddacf6e9bea510ac89079509ffd59",
+  "checker_sha256": "d73fc5fc1098a1eed7a0eb6abf826ab547f045adc6559cbe218554f1c190e2d0",
+  "sealer_sha256": "0e40d72f7e1ca9594da9fbfb0ee47e22280b6d20c0d5faf2e53226e2ea4ba8bd",
+  "test_source_sha256": "58943066edd2eb444cf792a58d51b75d20d66b1f40700d10f0a9e0d05ff90b98",
+  "parser_test_source_sha256": "cf748fe58c80ccc7397eb80356fae52454be5ad64882de4589dc24691d14b34a",
+  "private_files_sha256": {
+    "reference_books.parquet": "15c55381e1964aa910900ee995fb28a22c890c7f98b97faa526a3645fbca726e"
+  },
+  "private_interfaces": {
+    "reference_books": {
+      "path": "data/csi1000-fast-shape-risk-scales-20261211-v1/reference_books.parquet",
+      "sha256": "15c55381e1964aa910900ee995fb28a22c890c7f98b97faa526a3645fbca726e"
+    }
+  },
+  "files_sha256": {
+    "calendar_2019_2024.csv": "4e122c8665c1fd5a535319ddb77779005d89d96ed3975e615c78297b298c5228",
+    "forward_forecasts.csv": "54c48abb640ae618402eaec364a306ca5be6e9c3b2856ebfb3adedbbb00d0a1c",
+    "forward_summary.csv": "243f3478c5f3ac052ab8d08d8d8b7e81eb3501616129dd7b07fc76d183b88845",
+    "input_pins.json": "2a8863a14928d4d8bac86a2847c41760291835042cbf99b84f570ccafa2ea4fd",
+    "original_builtin_check_failure.log": "d1c4703a1ed74d109ce6850eb1c4a85e31ced91eb484eb6ba24b7ea5db33a81c",
+    "parent_strategy_manifest.json": "439485e777543e0520b11dad708ff1b56c333b6b74b27fe6b54a2d9d0eb21264",
+    "protocol.json": "334a76b29acd0eb6d6871bedee2928941890269f9cd0a15dbfdffc100ff5a0ad",
+    "receipt.json": "70eb0733d45ec6b7ae8b76d9df14630be521bc395088fdfb80f7e29a44c19c0f",
+    "scale_summary.csv": "63f7e549dd20d7a0a7fd774c61156c2177d886b81846979c429af5e90c32488b",
+    "scales.csv": "3ba0eb027be41b54ca33f87015d2fffdfe588631181d9258eed5cb6f208ef5ff",
+    "shape_validation_manifest.json": "687e1493eec497520a1a158c18e3f6fe09598366a458eab3172fc21fedc535bb",
+    "slow_manifest.json": "a4d0ad2d8f1613988b73229d3780392d8b6d5de4c19d4180e9ea58c68fa26efd",
+    "slow_reference_windows.csv": "725a98e38d05c97587ee7edc0638dc1141165a63d5b7a822e9387fd4d77e9ede",
+    "slow_scales.csv": "264a86065c4864f449ed57f47beae88ff1ff2c023b766f44e04baa6e8278f987",
+    "source_daily_proxy.csv": "cc23bb530eeabbe1775d66d066bf26184f0b163e8b6c7cadb81a02484323cb62",
+    "unscaled_source_manifest.json": "444b7e0abc411b93eb596b20eee35a7cab4abad015a92fce4aec29074cbb2f77"
+  }
+}

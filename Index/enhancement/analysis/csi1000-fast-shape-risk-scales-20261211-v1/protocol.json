@@ -1,0 +1,56 @@
+{
+  "protocol": "csi1000_fast_shape_risk_v1",
+  "scope": "Prespecified daily fast risk-level feedback for two fixed alpha shapes; no new portfolio simulation",
+  "unscaled_source_manifest_sha256": "444b7e0abc411b93eb596b20eee35a7cab4abad015a92fce4aec29074cbb2f77",
+  "slow_calibration_manifest_sha256": "a4d0ad2d8f1613988b73229d3780392d8b6d5de4c19d4180e9ea58c68fa26efd",
+  "parent_scaled_strategy_manifest_sha256": "439485e777543e0520b11dad708ff1b56c333b6b74b27fe6b54a2d9d0eb21264",
+  "source_arms": [
+    "hgb_cardinal",
+    "hgb_blend_cubic"
+  ],
+  "half_lives": [
+    20,
+    60
+  ],
+  "lookback_exchange_label_days": 252,
+  "minimum_available_labels": 60,
+  "daily_book": "For label_day d use the most recent original UNSCALED December 11 source decision tau strictly BEFORE d, with fixed a_tau=target-benchmark and raw v5 Sigma_tau. Never bind d to a new same-day source anchor. No earlier book means unavailable daily label, retained.",
+  "units": "z_d=a_tau dot daily frozen reference proxy returns; Vf_d=a_tau Sigma_tau a_tau, raw DAILY variance. Neither slow-scaled nor fast-scaled covariance enters Vf.",
+  "quote_policy": "Same explicit slow proxy: only an absent source row receives zero return as unverified valuation continuation, with unknown exposure retained. Existing invalid/nonfinite/<=-1 return or missing availability is unavailable, never filled zero. Finite late source rows delay known.",
+  "label_clock": "known_d=max(next development exchange session after d, every adopted quote available_date). No next session, invalid existing row, missing availability, known beyond 2024 or no source book => unavailable/right-censored, retained.",
+  "training_clock": "At decision t take the last 252 exchange calendar label days strictly before risk_date_t: calendar[max(0,index(risk_date)-252):index(risk_date)]. Then retain available labels with known_d<t. Do not backfill unavailable days with observations before this fixed left boundary.",
+  "age": "age_d=index(risk_date)-1-index(label_day); decay follows original label trading day, not receipt rank/time. An overall common age offset cancels on normalization.",
+  "weights": "w_d proportional 2**(-age_d/half_life), normalized over available labels of the SAME source arm only.",
+  "variance": "mean_w=sum(w*z); vReal=sum(w*(z-mean_w)**2)/(1-sum(w**2)); vPred=sum(w*Vf); rho=vReal/vPred. Finite-weight correction only, not evidence of independent observations.",
+  "n_eff": "1/sum(w**2), reported only as a weight concentration diagnostic; minimum eligibility uses actual available label count n>=60, not n_eff.",
+  "effective_scale": "effective_k=max(original slow_k_t,rho) if n>=60 and positive finite vReal/vPred/rho is estimable; otherwise effective_k=slow_k_t. No upper clip, no risk reduction below slow, no parameter search.",
+  "slow_parser": "Read pinned original slow risk_scale.csv with pandas default float parser, matching parent runner. Preserve slow_k full repr in new scales.csv; downstream reads new table with round_trip. Slow coefficients are never recomputed.",
+  "variants": [
+    "hgb_cardinal_fast20",
+    "hgb_cardinal_fast60",
+    "hgb_blend_cubic_fast20",
+    "hgb_blend_cubic_fast60"
+  ],
+  "application": "effective_k is ABSOLUTE relative to raw v5 Sigma. Runner root*=sqrt(effective_k), d*=effective_k exactly once; beta/industry/alpha/quote volatility/cost forecasts remain fixed. k=1 preserves original arrays.",
+  "forward_diagnostic": "After all coefficients are serialized and hash-frozen, pair original slow NEXT20 reference-window Vf/Vr with raw, slow, fast20 and fast60 predictions at the SAME source decision. Report both books, full 2020\u20132024/common 2021\u20132024/every year, QLIKE=Vr/pred-log(Vr/pred)-1 and forecastsum/realizedsum; identical 253 available windows and four right-censored rows retained per source. No diagnostic feeds back into k or parameter choice.",
+  "reference_limitation": "Daily labels stitch previous frozen source books, not newly reoptimized accounts. These and slow NEXT20 labels share an absent-row valuation proxy. No claim of economic-risk/exit/redemption repair or dynamic-account forecast guarantee; overlapping labels/windows are not independent samples.",
+  "quote_return_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "calendar_years": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "holdout_accessed": false,
+  "reserved_partitions_opened": 0,
+  "models_retrained": 0,
+  "strategies_replayed": 0
+}

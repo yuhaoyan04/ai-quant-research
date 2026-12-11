@@ -1,0 +1,5 @@
+variant,source_arm,half_life,decisions,fast_available_decisions,fallback_decisions,floor_active_decisions,first_fast_available,minimum_effective_k,maximum_effective_k,mean_effective_k,maximum_fast_ratio,maximum_n,maximum_n_eff
+hgb_blend_cubic_fast20,hgb_blend_cubic,20,257,243,14,54,2020-04-13,1.0,15.692797574150658,2.6225773758081092,15.692797574150658,252,57.69498857208867
+hgb_blend_cubic_fast60,hgb_blend_cubic,60,257,243,14,18,2020-04-13,1.0,8.502408666505573,2.448220172395235,8.502408666505573,252,155.2581773386196
+hgb_cardinal_fast20,hgb_cardinal,20,257,243,14,63,2020-04-13,1.0,8.510770881526698,2.8892091849602526,8.510770881526698,252,57.69498857208867
+hgb_cardinal_fast60,hgb_cardinal,60,257,243,14,15,2020-04-13,1.0,5.368267306919598,2.796853718601943,5.368267306919598,252,155.2581773386196

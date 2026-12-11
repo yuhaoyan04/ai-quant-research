@@ -1,0 +1,13 @@
+{
+  "strategy": "hgb_blend_cubic_risk_scaled",
+  "completed": true,
+  "daily_rows": 1212,
+  "decision_rows": 257,
+  "private_parts_sha256": {
+    "plans/hgb_blend_cubic_risk_scaled/2020/data.parquet": "af9e8b3c8bb800421af1ef11fd60f506a6e7ffb0466421c9afa45d3f5ad17acf",
+    "plans/hgb_blend_cubic_risk_scaled/2021/data.parquet": "a0f09f76efe8d34a897b6a02a68b4c1c0cc1addec67772ccb3f63cf0e70c4fd2",
+    "plans/hgb_blend_cubic_risk_scaled/2022/data.parquet": "06c8dc871239afe64a5455da5f5d679d2f303c6ec432852c21c3b3a277cf108d",
+    "plans/hgb_blend_cubic_risk_scaled/2023/data.parquet": "a4e401a0d3afb79ed124e45039e10e0197746fb198153cd4d9b10b4697c23912",
+    "plans/hgb_blend_cubic_risk_scaled/2024/data.parquet": "c74f9ea517ccfc6aad7fa9ed3160baa7a82856ccfa166abc8087bcec6b2d3a6f"
+  }
+}

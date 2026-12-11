@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "holdout_accessed": false,
+  "files_sha256": {
+    "protocol.json": "957b3f7a881b02d0f15f42cd1961d04acb7d0ec8d0f1db26e51fa4f0225a7310",
+    "scales.json": "bf05747c279f2c6d7b9336623fd508be7f32bd332a7382964f70dd3d1227135a",
+    "accounts.json": "478f6b5c16e9677bfedfdbbf88703af465df81942c2d05e7d6cfd26fcf7cc9b4",
+    "realized.csv": "605a8a2bc4a2c84710cd645ba8e39d475457f43b39f9623b3d7424464e253d96"
+  },
+  "code_sha256": {
+    "audit_fast_risk.py": "f939902b6deff6e29ea68a0435fffa1fd5d3650d6920bacd50f5a5634825c527",
+    "audit_shape_risk_scaling.py": "ce575e235cf1452b7a865a83201b5e5f45571a8b276ed05d1d182e88979e18ff",
+    "audit_oldsignal_refinement.py": "c6581f90344eb558cd3e5835de29241675fce25cb329fb21d1d83f82f0434f0b",
+    "audit_supervised_quote_study.py": "0e6ab31fec88cc5516994f21c4c27a2694136af1109232f5afaec0882e0dcefd",
+    "audit_weekly_subsets_independent.py": "72254eb7ae41d3fa23577d42570af7330191cad2afd6f748b0686ccc1d3c4d1d",
+    "build_fast_shape_risk.py": "5ebf4173b771a6c2398b655b328b2943367d9429b7b68c9a242a0266b650e232",
+    "study_fast_risk_portfolios.py": "ecfb2889c0e91b72c01aa7176f1fdb245bffb1c9b5ef718139c2d3fb0074680d"
+  }
+}

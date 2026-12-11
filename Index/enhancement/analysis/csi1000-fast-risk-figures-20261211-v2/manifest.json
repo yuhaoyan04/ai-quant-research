@@ -1,0 +1,17 @@
+{
+  "source_manifests_sha256": {
+    "csi1000-fast-risk-portfolios-20261211-v1": "56bf53419fa0a191b19e21607296e8ff59b7ed1b4a9daa84fdf801c6fad6a98d",
+    "csi1000-fast-risk-comparisons-20261211-v1": "e7a8e0c0a2673b5637bf42b56e089053f7d5b70967a379942fc40a594251f8fe"
+  },
+  "renderer_sha256": "4a111540fcb933b745797d9e7673b456061fa73198e35b6430911a7e68026342",
+  "daily_sha256": "4687a8f9eaee06f863d2bd81181a5a5a051b0e4beda7526747215a21c8689cda",
+  "files_sha256": {
+    "fast_risk_wealth.png": "eff1e73f65aa9c2669d61070d845e48a0ecf60ac54bebb48e41080d18e675c30",
+    "fast_risk_paths.png": "c6fd13632395e816734037cec40b26c7954f56b63bcba1c74b52e502211016b3"
+  },
+  "period": [
+    "2020-01-02",
+    "2024-12-31"
+  ],
+  "ticks": "first exchange session per calendar year"
+}

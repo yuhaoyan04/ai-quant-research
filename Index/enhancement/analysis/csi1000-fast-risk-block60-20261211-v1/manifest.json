@@ -1,0 +1,17 @@
+{
+  "scope": "Predeclared60-session block sensitivity, conditional development only",
+  "holdout_accessed": false,
+  "strategy_promoted": false,
+  "block_length_selected_from_results": false,
+  "inference": "Centered circular-block bootstrap diagnostic, not exact finite-sample inference; no promotion from a favorable sensitivity alone",
+  "pins": {
+    "study_manifest_sha256": "56bf53419fa0a191b19e21607296e8ff59b7ed1b4a9daa84fdf801c6fad6a98d",
+    "primary_manifest_sha256": "e7a8e0c0a2673b5637bf42b56e089053f7d5b70967a379942fc40a594251f8fe",
+    "protocol_sha256": "be4bb8f90b321f52b719bdab6483deaf7439b63a137b6f16a8351c28ec9857a5",
+    "source_code_sha256": "92f682c4cb0c8e78756b982526d5836a1b6e4514f0860b2177a3217984c91024",
+    "primary_source_sha256": "ac90995bcb8aabed4b8cd695975c0fad516ee026e6438b517b3186b3ded3881d"
+  },
+  "files_sha256": {
+    "paired_block60.csv": "645d721ccf80a18516dbce117abc9e8af38102779073368c427faaf6e7b50d33"
+  }
+}

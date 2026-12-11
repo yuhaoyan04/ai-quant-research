@@ -127,5 +127,25 @@
     "exploratory_development_candidate": "hgb_cardinal_risk_scaled",
     "strategy_promoted": false,
     "final_test_access_authorized": false
+  },
+  "latest_fast_risk_research": {
+    "manifest_sha256": "56bf53419fa0a191b19e21607296e8ff59b7ed1b4a9daa84fdf801c6fad6a98d",
+    "scales_manifest_sha256": "57dd0f0f963fc52fdfc9cd7a4f1d34acca98b3e15ca76f75f9af0ad9664cc213",
+    "comparisons_manifest_sha256": "e7a8e0c0a2673b5637bf42b56e089053f7d5b70967a379942fc40a594251f8fe",
+    "audit_manifest_sha256": "7e9f36577ea7457b0a46b53945be21dd6acdf0ae0e05ea7f67997c3c2d8593e4",
+    "sensitivity_manifest_sha256": "6a0d46b2cd01cf22dca01123b0962f9c70bdaee8962d8e21302a504ff75e5d7c",
+    "bundle": "enhancement/analysis/csi1000-fast-risk-portfolios-20261211-v1",
+    "active_candidates_in_family": 31,
+    "primary_new_ir_contrasts": 16,
+    "cumulative_candidate_window_tests": 62,
+    "bootstrap_blocks": [
+      20,
+      60
+    ],
+    "exploratory_candidate": "hgb_cardinal_fast20",
+    "strategy_promoted": false,
+    "final_test_access_authorized": false,
+    "scope": "Conditional 2020–2024 development; highest full-window IR below2; no final-test access",
+    "figures_manifest_sha256": "9902324ee9e5b28921b9ad8c796b232756ff2e3c61067892a9db1f8b09529114"
   }
 }
