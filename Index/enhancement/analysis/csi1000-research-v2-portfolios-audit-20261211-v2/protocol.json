@@ -1,0 +1,131 @@
+{
+  "development_only": true,
+  "outcome_access_before_prepare": true,
+  "first": "2020-01-02",
+  "last": "2024-12-31",
+  "quote_years": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "accounts": [
+    "passive_weekly",
+    "hgb_mean_fast20",
+    "old_mean_horizon5",
+    "N0",
+    "N1",
+    "N2",
+    "N3",
+    "N4",
+    "N5",
+    "N6",
+    "N7",
+    "N8"
+  ],
+  "expected_days": 1212,
+  "expected_decisions": 257,
+  "registry_sha256": "aa4ace494a868844e66aeec23c29b3ccf1ae18174446c1fe433ec769a1e3b1d0",
+  "addendum_sha256": "9b3e294055a11b5e273a4e1dbec31af331d48cb91a46dafa274abd7a435e81e6",
+  "source_pins": {
+    "enhancement/scripts/audit_research_v2_portfolios.py": "7d83ffded71f86e2cfd23c65e939d993c5893a661e9f5a4c480c28295873c0e8",
+    "enhancement/scripts/audit_final_reserved.py": "e38772292ab3fbb494f34f964a4d82ef09e9daf6303524b5d37f427211dad55b",
+    "enhancement/tests/test_audit_research_v2_portfolios.py": "2e78ca1b7326b8074aac5b520d743cb5d57775f9a64f3b7f2414d40171212ed7",
+    "enhancement/scripts/audit_research_v2_portfolios_v2.py": "3881a51f97d0921d8c50f56f1443513b49a31871a5b9dd232f8645e469b934b5",
+    "enhancement/tests/test_audit_research_v2_portfolios_v2.py": "0373bb935c763442a6f209111f0a7c5e1f0811b0ab19846060341060f36a14fc"
+  },
+  "independence": "No production target/optimizer/account step/execute_funded calls. Independent dated market and full ledger reconstruction; only prior independent fee/fill/risk arithmetic reused.",
+  "tolerances": {
+    "cny": 0.0001,
+    "weight": 2e-06,
+    "equation_absolute": 1e-12,
+    "certificate_economic_gap_nav": 1e-08,
+    "certificate_direct_objective_nav": 1e-08
+  },
+  "interpretation": "Audits frozen valuation/execution proxy, not true missing-leg returns, live auction fills, industry vintage PIT or economic delisting recoveries.",
+  "technical_repair_only": true,
+  "financial_rules_changed": false,
+  "numeric_tolerances_changed": false,
+  "original_audit_failed": true,
+  "study_manifest_sha256": "aaf3c2a5520a61b1c56087720008c7b60608aa55e1a4b662acce76c819797a0a",
+  "legal_fit_after_feature_boundaries": [
+    {
+      "source": "signals",
+      "trade_date": "2020-01-02",
+      "feature_date": "2019-12-31",
+      "model_fit_date": "2020-01-01",
+      "rows": 1000
+    },
+    {
+      "source": "signals",
+      "trade_date": "2021-01-04",
+      "feature_date": "2020-12-31",
+      "model_fit_date": "2021-01-01",
+      "rows": 1000
+    },
+    {
+      "source": "signals",
+      "trade_date": "2022-01-04",
+      "feature_date": "2021-12-31",
+      "model_fit_date": "2022-01-01",
+      "rows": 1000
+    },
+    {
+      "source": "signals",
+      "trade_date": "2023-01-03",
+      "feature_date": "2022-12-30",
+      "model_fit_date": "2023-01-01",
+      "rows": 1000
+    },
+    {
+      "source": "signals",
+      "trade_date": "2024-01-02",
+      "feature_date": "2023-12-29",
+      "model_fit_date": "2024-01-01",
+      "rows": 1000
+    },
+    {
+      "source": "calibration",
+      "trade_date": "2020-01-02",
+      "feature_date": "2019-12-31",
+      "model_fit_date": "2020-01-01",
+      "rows": 1000
+    },
+    {
+      "source": "calibration",
+      "trade_date": "2021-01-04",
+      "feature_date": "2020-12-31",
+      "model_fit_date": "2021-01-01",
+      "rows": 1000
+    },
+    {
+      "source": "calibration",
+      "trade_date": "2022-01-04",
+      "feature_date": "2021-12-31",
+      "model_fit_date": "2022-01-01",
+      "rows": 1000
+    },
+    {
+      "source": "calibration",
+      "trade_date": "2023-01-03",
+      "feature_date": "2022-12-30",
+      "model_fit_date": "2023-01-01",
+      "rows": 1000
+    },
+    {
+      "source": "calibration",
+      "trade_date": "2024-01-02",
+      "feature_date": "2023-12-29",
+      "model_fit_date": "2024-01-01",
+      "rows": 1000
+    }
+  ],
+  "correction": "AnnualJan1 model_fit_date<trade_date; feature_date<trade_date independently. No requirement model_fit_date<=feature_date. Strict training_label_known<fit retained.",
+  "original_failure_sha256": {
+    "protocol.json": "9d24b02db3b8e7839379863b42c5bdaa2487b9fc52e97b2df0ce180abe80e9d8",
+    "attempt.json": "e3e7d7705218dcaf819a34ce75cc9cc104c2fd30e78a3ed69f8d145575dfd725",
+    "failure.log": "396c01b379bde17773dabc48f2f4f0916e6cd1f5b87e56f343a7e71a962b5c07"
+  }
+}

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/audit_research_v2_portfolios.py", line 483, in <module>
+    with threadpool_limits(limits=1):run()
+                                     ^^^^^
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/audit_research_v2_portfolios.py", line 361, in run
+    scores=load_scores()
+           ^^^^^^^^^^^^^
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/audit_research_v2_portfolios.py", line 219, in load_scores
+    assert scores.model_fit_date.le(scores.feature_date).all() and scores.feature_date.lt(scores.trade_date).all()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,46 @@
+{
+  "development_only": true,
+  "first": "2020-01-02",
+  "last": "2024-12-31",
+  "accounts": [
+    "passive_weekly",
+    "hgb_mean_fast20",
+    "N9",
+    "N10",
+    "N11"
+  ],
+  "expected_days": 1212,
+  "expected_decisions": 257,
+  "new_decisions": 771,
+  "quote_years": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "registry_sha256": "aa4ace494a868844e66aeec23c29b3ccf1ae18174446c1fe433ec769a1e3b1d0",
+  "addendum_sha256": "9b3e294055a11b5e273a4e1dbec31af331d48cb91a46dafa274abd7a435e81e6",
+  "prior_addendum_sha256": "81c71152e2322a26fe9b97c8cb121ae5d9ac8a5c7305bcef3959ed4c59ae9c1e",
+  "outcome_access_before_prepare": false,
+  "source_pins": {
+    "enhancement/scripts/audit_research_v2_prior_portfolios.py": "a3aabd3d2b4c80519bb6dbcd2c25861821f49e4dff643244839a6508a2b33ea4",
+    "enhancement/scripts/audit_research_v2_portfolios.py": "7d83ffded71f86e2cfd23c65e939d993c5893a661e9f5a4c480c28295873c0e8",
+    "enhancement/scripts/audit_final_reserved.py": "e38772292ab3fbb494f34f964a4d82ef09e9daf6303524b5d37f427211dad55b",
+    "enhancement/scripts/audit_research_v2_portfolios_v2.py": "3881a51f97d0921d8c50f56f1443513b49a31871a5b9dd232f8645e469b934b5",
+    "enhancement/tests/test_audit_research_v2_prior_portfolios.py": "c82528246d15fdb876d7dd3721d33984fd90d0da60edeca5a032dec7b076964e",
+    "enhancement/tests/test_audit_research_v2_portfolios.py": "2e78ca1b7326b8074aac5b520d743cb5d57775f9a64f3b7f2414d40171212ed7",
+    "enhancement/tests/test_audit_research_v2_portfolios_v2.py": "0373bb935c763442a6f209111f0a7c5e1f0811b0ab19846060341060f36a14fc"
+  },
+  "clock": "Annual Jan1 fit<trade; feature<trade; every model-specific trainingknown<fit. Inherit the documented valid Jan1 boundary repair, never fit<=feature.",
+  "independence": "Unchanged frozen independent per-stock market/fee/fill/risk/objective mathematics; no producer account/optimizer calls; five independent full-ledger reconstructions.",
+  "tolerances": {
+    "cny": 0.0001,
+    "weight": 2e-06,
+    "equation_absolute": 1e-12,
+    "certificate_economic_gap_nav": 1e-08,
+    "certificate_direct_objective_nav": 1e-08
+  },
+  "interpretation": "Validates the fixed proxy and accounting; not missing-leg economic returns, industry vintage PIT or live-trading admission."
+}
