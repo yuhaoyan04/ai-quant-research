@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "development_only": true,
+  "accounts": 16,
+  "metrics": 90,
+  "metric_combinations": 48,
+  "paired_combinations": 30,
+  "rolling_combinations": 16,
+  "preserved_legacy_selector_options": 162,
+  "viewports": [
+    1440,
+    390
+  ],
+  "javascript_errors": [],
+  "failed_requests": [],
+  "source_sha256": "c25ea75796275ba5bede26513f611462dc4d4b5140af8452bdc355ae9a6859b4",
+  "dashboard_payload_sha256": "f787cbb9f59d35801b4bb04623360bcfe8414e25462c02d51ab751b71dfce055"
+}

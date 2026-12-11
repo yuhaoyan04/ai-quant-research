@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "source_sha256": "0acd8f051cd0d4024b922f8512353f13a39343db0c8427c84d6234a8ee836107",
+  "addendum_sha256": "81c71152e2322a26fe9b97c8cb121ae5d9ac8a5c7305bcef3959ed4c59ae9c1e",
+  "parent_manifest_sha256": "08ef42e3c3d61f383c1c137c2652632a12109559d4d7d697bd17ca9a2e4e9db3",
+  "scores_sha256": "11890df58b7735a445a010aa7b9284313022d945fe3e72ae4225dde432c3e637",
+  "private_files_sha256": {
+    "coefficients.json": "cab40b05fb807ea67effcf82f0ec483b5c015a78ec066db90c1a8f3b6f0abb7b",
+    "scores.parquet": "11890df58b7735a445a010aa7b9284313022d945fe3e72ae4225dde432c3e637"
+  },
+  "files_sha256": {
+    "inputs.json": "199257f703f60448530a2015ab036dd0d6cf80bb823a1f68c512ebf39982a658",
+    "fit_clock.csv": "e260b36b2501c6e702a8396280b2c538c774c896f5d6615db6063fe5a9358665",
+    "build.log": "7fb1d8bb0b25e09a45905e07c478f6510a06dc4a2ad41a877da16899cca4b936",
+    "receipt.json": "51a6ede3e449cffa54a940705cc59181ea5249a77f6297c3e2ce2736d149a271",
+    "protocol.json": "64b60db761290e2cc689d56d01b05922c045854178afa7c362b0a39dcb89ad38"
+  }
+}

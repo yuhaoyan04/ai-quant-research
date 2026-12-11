@@ -1,0 +1,84 @@
+{
+  "passed": true,
+  "development_only": true,
+  "days": 1212,
+  "decisions_per_account": 257,
+  "arms": [
+    "passive_weekly",
+    "hgb_mean_fast20",
+    "N9",
+    "N10",
+    "N11"
+  ],
+  "optimized_decisions": 771,
+  "controls_exact_numeric_cells": 43632,
+  "private_parts_sha256": {
+    "plans/N10/2020/data.parquet": "b2b1e3d6a36e2bf8f082d2b48255b39573f099a1571cb733da3383b1f28a1abc",
+    "plans/N10/2021/data.parquet": "933aacdc25fe379bbf858cb51c417d5182894111fcb7e367ebba5128c9d89102",
+    "plans/N10/2022/data.parquet": "7d67f99a892d391300f838fb62faefcb7c2dc4351149937a6a0ccc6ca9b601e3",
+    "plans/N10/2023/data.parquet": "5f048951c3b0b724b606f5832c850ee3c2a09deea24477eef238a72a11c1d8fb",
+    "plans/N10/2024/data.parquet": "1a52ad16cc1c4c5fab2303ca14bc8879f7ce4da08fea231b8cf11177dc45a5d3",
+    "plans/N11/2020/data.parquet": "494378b24939fe67d0920c722cf6bb247b40d238a3b87b4245a0d369396a04dc",
+    "plans/N11/2021/data.parquet": "69ebabd375bbc076f4aa8076bdb4644f3201e56ed584d692cdb42d128b7046c9",
+    "plans/N11/2022/data.parquet": "7706b3727a60febb986c87905673df1baa42d3715f2fefd7816b694784c3631b",
+    "plans/N11/2023/data.parquet": "30d0251411f65631518837adddc56e56a1c29ca729d03ad0e9732837287efa8c",
+    "plans/N11/2024/data.parquet": "46e48453c72e604878340fcb1983d4bf99c15358a0e497ce18c8c4ffeab01f27",
+    "plans/N9/2020/data.parquet": "ca4f4776f4e86aacae681e96fb96930ba14018eae10be36094c4bb658cff824b",
+    "plans/N9/2021/data.parquet": "991ecd2c991da2348ee7a9919c56e9db9376ba2586f339002a42a696dc5435f7",
+    "plans/N9/2022/data.parquet": "8db1631b3b7137e175fd9201fb9782de068a82f6c86f15a376a44a8e3b3c1e42",
+    "plans/N9/2023/data.parquet": "a3d163ed639ca1ceff98b58f813d671cece6722645e92d3dcaf1e88eccd24a6c",
+    "plans/N9/2024/data.parquet": "27bd6da011cfd9058448a6e1abc3f71e1d0e5fb427efecf44173715ccb3e457c",
+    "plans/hgb_mean_fast20/2020/data.parquet": "6c58c398ca806e8ea963e12682ce0b3d062ecdf7afd6d8de56c04fb135dc744b",
+    "plans/hgb_mean_fast20/2021/data.parquet": "ba4f9785a9585acfd80eef9c6ecb6a6cc0f5545f69f67130d498cd22f6e78f84",
+    "plans/hgb_mean_fast20/2022/data.parquet": "7f51f07acf4658f72cdbd5e58c67801ae00dd485c49c6a4a631ba3455c1e0c2f",
+    "plans/hgb_mean_fast20/2023/data.parquet": "bfd3b3336e1826217f24b6126a5ea8a561e46c16a468c2c4d2c0939c4d120b35",
+    "plans/hgb_mean_fast20/2024/data.parquet": "156ef30ad43fdf6a70be1a5a2cce507694ffbf6c158616625d78ba16e971a8a9",
+    "plans/passive_weekly/2020/data.parquet": "e576bc2c984f4405edd4f35ccf8cb7689ca75472d3cede516f2f244f10823f8e",
+    "plans/passive_weekly/2021/data.parquet": "a7d187bd0c88ea86ed259034b18d51d03de604c59c13e40ddbbddb88fc317479",
+    "plans/passive_weekly/2022/data.parquet": "ddce58b79953f1bd86a4cf1a789a7415ad06e44519a388c1f0a05444948078c7",
+    "plans/passive_weekly/2023/data.parquet": "05f531c4a6f281e8a4a7b066899b4fac57e37f6eda8cadc4537b00b498238dc2",
+    "plans/passive_weekly/2024/data.parquet": "01f85c97416052058e982d7c564f1860882fb1d78777f7d72c4f64adbb1cc96b"
+  },
+  "status_counts": {
+    "N10": {
+      "AlmostSolved": 87,
+      "Solved": 169,
+      "archived_AlmostSolved": 0,
+      "archived_Solved": 0,
+      "archived_archived_archived_passive": 0,
+      "locked_name_infeasible_retain_actual": 1
+    },
+    "N11": {
+      "AlmostSolved": 91,
+      "Solved": 165,
+      "archived_AlmostSolved": 0,
+      "archived_Solved": 0,
+      "archived_archived_archived_passive": 0,
+      "locked_name_infeasible_retain_actual": 1
+    },
+    "N9": {
+      "AlmostSolved": 35,
+      "Solved": 222,
+      "archived_AlmostSolved": 0,
+      "archived_Solved": 0,
+      "archived_archived_archived_passive": 0,
+      "locked_name_infeasible_retain_actual": 0
+    },
+    "hgb_mean_fast20": {
+      "AlmostSolved": 0,
+      "Solved": 0,
+      "archived_AlmostSolved": 71,
+      "archived_Solved": 186,
+      "archived_archived_archived_passive": 0,
+      "locked_name_infeasible_retain_actual": 0
+    },
+    "passive_weekly": {
+      "AlmostSolved": 0,
+      "Solved": 0,
+      "archived_AlmostSolved": 0,
+      "archived_Solved": 0,
+      "archived_archived_archived_passive": 257,
+      "locked_name_infeasible_retain_actual": 0
+    }
+  }
+}

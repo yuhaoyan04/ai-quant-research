@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "source_sha256": "00c37d7619bec55144fd851815fc472d4fe3568f061b080f20ae6f159cd72541",
+  "evaluation_manifests_sha256": {
+    "csi1000-research-v2-evaluation-20261211-v1": "312510bafb5a01706f84a2c4a56c8b97f72f45e9b4cd1565bb4b4f7b6c89386f",
+    "csi1000-research-v2-combined-evaluation-20261211-v1": "121a6b4970bbacb5acaab4a8e83f09eb558167f291ff3e0beb6624770045d04e",
+    "csi1000-research-v2-complete-evaluation-20261211-v1": "ce9570bf03fb2ca969d380351743ad9180dec1a71d8dc0b58045bc75e0ef7b7c"
+  },
+  "financial_audit_manifests_sha256": {
+    "csi1000-research-v2-portfolios-audit-20261211-v3": "ebb32017e0f29225ff40ff0cd87ea08f745a9f5b7f828c25ef2309a889ad7f15",
+    "csi1000-research-v2-prior-portfolios-audit-20261211-v2": "71348c19fb0e45d630c6c38ff0754181c1c0e0e166d5a2f92d4a185153a970c3",
+    "csi1000-research-v2-ownrisk-portfolios-audit-20261211-v1": "d3e12d915df240fc881873610c0f75ccc498f08da826998c8418696b91b04329"
+  },
+  "source_days": 1212,
+  "accounts": 16,
+  "metric_rows_verified": 240,
+  "paired_rows_verified": 150,
+  "gates_verified": 37,
+  "paired_columns_fully_verified": true,
+  "pvalues_and_Holm_exact": true,
+  "draws": 2000,
+  "seed": 852,
+  "blocks": [
+    20,
+    60
+  ],
+  "nested_families": [
+    28,
+    26,
+    20,
+    16
+  ],
+  "matched_risk_family": 1,
+  "post2024_accessed": false,
+  "models_fitted": 0,
+  "economic_replays": 0,
+  "limitation": "Checks the frozen descriptive statistics. Paired bootstrap assumes the fixed return path; it does not resample training, reference feedback or execution, undo research selection, or create independent holdout evidence."
+}

@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "status": "WAITING_COMPLETE_RESULTS",
+  "development_only": true,
+  "scope": {
+    "inputs": "2016–2024",
+    "evaluation": "2020–2024",
+    "reserved_period": "2025–2026 previously exposed; not an independent v2 validation"
+  },
+  "partial_candidate_outcomes_loaded": false,
+  "accounts": [
+    {
+      "id": "hgb_mean_fast20",
+      "role": "archived_control",
+      "mechanism": "v1 frozen mean20"
+    },
+    {
+      "id": "passive_weekly",
+      "role": "archived_control",
+      "mechanism": "same-execution passive"
+    },
+    {
+      "id": "old_mean_horizon5",
+      "role": "new",
+      "mechanism": "C1 / five-day soft risk preference"
+    },
+    {
+      "id": "N0",
+      "role": "new",
+      "mechanism": "matched price-context mask / raw target"
+    },
+    {
+      "id": "N1",
+      "role": "new",
+      "mechanism": "native archived raw prediction"
+    },
+    {
+      "id": "N2",
+      "role": "new",
+      "mechanism": "base HGB / price-style residual"
+    },
+    {
+      "id": "N3",
+      "role": "new",
+      "mechanism": "base HGB / volatility-normalized residual"
+    },
+    {
+      "id": "N4",
+      "role": "new",
+      "mechanism": "rich HGB / price-style residual"
+    },
+    {
+      "id": "N5",
+      "role": "new",
+      "mechanism": "rich Ridge / price-style residual"
+    },
+    {
+      "id": "N6",
+      "role": "new",
+      "mechanism": "mature OOF simplex HGB + Ridge"
+    },
+    {
+      "id": "N7",
+      "role": "new",
+      "mechanism": "mature OOF HGB + Ridge + zero vertex"
+    },
+    {
+      "id": "N8",
+      "role": "new",
+      "mechanism": "mature OOF HGB-only zero-anchor shrinkage"
+    }
+  ],
+  "source_pins": {
+    "registry.json": "aa4ace494a868844e66aeec23c29b3ccf1ae18174446c1fe433ec769a1e3b1d0",
+    "design-decisions.json": "777459c9f607b1db6ed24bfbc273e521ee18a299f15cd8659b557b80e07d659d",
+    "calibration-addendum.json": "9b3e294055a11b5e273a4e1dbec31af331d48cb91a46dafa274abd7a435e81e6",
+    "feature_quality_figures_manifest_sha256": "4269dd71aa6f2f037e41f5f4c9965b5432eb5ce48b52ea88571e5d41e34bf2fa"
+  },
+  "statistics": {
+    "original_contrasts": 16,
+    "combined_contrasts": 20,
+    "blocks": [
+      20,
+      60
+    ],
+    "separate_families": [
+      "IR",
+      "geometric relative-net increment"
+    ],
+    "annual": "descriptive only"
+  },
+  "figures": {
+    "methods": "v2_methods.png",
+    "correlation": "v2_feature_correlation.png",
+    "coverage": "v2_feature_coverage.png"
+  },
+  "metrics": null,
+  "paired": null,
+  "rolling": null,
+  "costs": null,
+  "bridge": null,
+  "results_policy": "Load all twelve accounts together only after complete output and independent audit; retain every negative result."
+}

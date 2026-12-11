@@ -6,6 +6,7 @@
   <title>指数研究 · 证据看板</title>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
+  <script src="research_v2.js" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -19,17 +20,33 @@
       <p class="kicker">A 股宽基指数</p>
       <h1 id="title">指数研究证据看板</h1>
       <p class="intro">先还原指数，再比较滞后信号、组合配权与交易成本。事后研究与历史交易准入分别记录。</p>
+      <p class="note">当前 v2 仅使用2016–2024开发输入；2025–2026已曝光，不能作为v2独立验证。v1唯一冻结验证IR0.7798、未达2的结论完整保留。</p>
       <div id="headline" class="summary" aria-live="polite"></div>
     </section>
     <section class="workbench" aria-label="研究结果">
       <nav class="tabs" role="tablist" aria-label="数据视图">
-        <button id="tab-final" role="tab" aria-controls="panel-final" aria-selected="true">最终冻结验证</button>
+        <button id="tab-v2" role="tab" aria-controls="panel-v2" aria-selected="true">v2 开发研究</button>
+        <button id="tab-final" role="tab" aria-controls="panel-final" aria-selected="false" tabindex="-1">v1 最终冻结验证</button>
         <button id="tab-replication" role="tab" aria-controls="panel-replication" aria-selected="false" tabindex="-1">指数复现</button>
         <button id="tab-enhancement" role="tab" aria-controls="panel-enhancement" aria-selected="false" tabindex="-1">开发档案</button>
         <button id="tab-readiness" role="tab" aria-controls="panel-readiness" aria-selected="false" tabindex="-1">数据准入</button>
         <button id="tab-evidence" role="tab" aria-controls="panel-evidence" aria-selected="false" tabindex="-1">稳健性</button>
       </nav>
-      <div id="panel-final" role="tabpanel" aria-labelledby="tab-final">
+      <div id="panel-v2" role="tabpanel" aria-labelledby="tab-v2">
+        <div class="section-head"><div><h2>v2 · 标签、预测单位与执行机制</h2><p>首批、结构先验补充及风险反馈依次留档；只在各批完整输出与独立审计到齐后载入完整结果，不展示分期选优。</p></div></div>
+        <p id="v2-status" class="note">仅开发期研究；方法已预声明，等待所有候选完整输出与审计。2025–2026已曝光，不能称独立留出。</p>
+        <div id="v2-accounts"></div>
+        <p id="v2-accounts-caption" class="note">表M1｜当前载入的预声明批次清单（方法壳为首批十二账户）；附加批次在完整封板后合并。缺失结果保持空值，不填0、不按早期表现隐藏候选。原生预测以裁剪/截面居中或价格风格残差的open5d标签为单位；不是旧0.0025启发式分数，也不是已校准真实净收益。</p>
+        <figure class="research-figure"><a href="v2_methods.png" target="_blank" rel="noopener"><img src="v2_methods.png" alt="v2四组预声明机制对照：持有期、掩码与残差标签、富特征模型、成熟OOF零预测锚" loading="lazy"></a><figcaption>图M1｜方法图，不包含策略结果。五日软风险使用5×k×日协方差，硬年化TE预算不变；一次交易费用只计一次。C1仍使用旧启发式分数，只隔离软持有期偏好，不把旧分数解释为真实预测收益。</figcaption></figure>
+        <p class="note">新alpha标签不使用历史行业或财务暴露；旧风险和预算仍保留行业代理条件。N0/N1区分训练资格，N2/N0区分残差标签；N3用滞后波动标准化并在预测时还原。所有新账户共用冻结的common k路径，尚非各方向专属风险校准。</p>
+        <p class="note">N6只用成熟forward-OOF预测估计非负且和为1的组合；N7增加零预测顶点，N8为单HGB收缩，两者不新训练模型。原16对照家族与合并20家族均保留，20/60两块长全部报告；年度仅描述。收益展示仅在完整输出与独立审计到齐后生成，固定全期并保留全部负结果。</p>
+        <p class="note">结构先验N9/N10/N11在首批绩效揭晓前固定，包含既定P=(x04+x01−x07)/3及同样本有/无P对照；N1 ownrisk则是在首轮开发风险问题暴露后固定的一项风险假设，只改变协方差尺度。两类追加的时序不同，均属于开发研究，不称新的独立验证。原16/20、先验26及扩展28家族留档，不能按结果挑较小校正家族。</p>
+        <div id="v2-results" hidden></div>
+        <figure class="research-figure"><a href="v2_feature_correlation.png" target="_blank" rel="noopener"><img src="v2_feature_correlation.png" alt="2016至2019年73特征六个预定义家族的平均绝对Pearson相关热图" loading="lazy"></a><figcaption>图M2｜2016–2019年612,943条X合格记录，73列按六个预先固定的语义家族汇总；组内排除自身相关。相关取已排名/缺失中性填0的模型输入，既非原始因子相关、收益IC，也不能证明独立alpha。全零、常数和通过归一化残差验证的完全线性相关对均为0。</figcaption></figure>
+        <figure class="research-figure"><a href="v2_feature_coverage.png" target="_blank" rel="noopener"><img src="v2_feature_coverage.png" alt="六个特征家族在中性零编码前的原始有效覆盖率与四年覆盖点" loading="lazy"></a><figcaption>图M3｜仅据封板coverage收据统计原始有限输入数/合格特征槽位；条为2016–2019加权汇总，点保留各年。输入缺失不由标签筛选，也不以编码后的0推断。展示包绑定原纯X QA，未修改原始特征。</figcaption></figure>
+        <p class="note">事后篮子、日粒度available_date、缺来源估值延续、行业代理与日频成交成本限制继续保留。v2开发改善不改写v1最终负面验证，也不产生新的未见测试样本。</p>
+      </div>
+      <div id="panel-final" role="tabpanel" aria-labelledby="tab-final" hidden>
         <div class="section-head"><div><h2 id="final-title">最终冻结验证 · 唯一候选</h2><p>仅对hgb_mean_fast20按冻结算法做一次2025–2026YTD历史验证。开发纪录与最终验证分开；旧版部分保留期结果曾被查看，不能称全新未见样本。</p></div></div>
         <p id="final-status" class="note">研究结论已封板，目标未达：完整期主动IR0.779755低于2；净年化主动+0.624485%、实际TE0.665104%。独立审计通过，但两块长净区间均跨0；不按本期调参重试，非实盘策略验证。</p>
         <div id="final-scope"></div>

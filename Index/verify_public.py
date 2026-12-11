@@ -20,6 +20,27 @@ PHYSICAL = ROOT / "enhancement/analysis/csi1000-physical-weekly-v1/synthetic_wee
 READINESS = ROOT / "enhancement/analysis/csi1000-readiness-repair-v2/readiness_calendar.csv"
 
 
+def verify_research_v2(output, env):
+    """A separate development release; no permission to rerun any reserved account."""
+    env = {**env, 'MKL_NUM_THREADS': '1', 'BLIS_NUM_THREADS': '1'}
+    env['PYTHONPATH'] = os.pathsep.join([str(ROOT/'replication/src'), str(ROOT/'enhancement/scripts')])
+    tests = sorted(set((ROOT/'enhancement/tests').glob('test_research_v2*.py')) |
+                   set((ROOT/'enhancement/tests').glob('test_audit_research_v2*.py')))
+    tests += [ROOT/'enhancement/tests/test_development_v2_execution.py',
+              ROOT/'enhancement/tests/test_terminal_common_recovery.py']
+    run([sys.executable, '-m', 'pytest', '-q', *map(str, tests)], cwd=ROOT, check=True, env=env)
+    run([sys.executable, 'enhancement/scripts/check_research_v2.py'], cwd=ROOT, check=True, env=env)
+    release_path = ROOT/'enhancement/analysis/csi1000-research-v2-release-20261211-v1/release.json'
+    release = json.loads(release_path.read_text())
+    with release_path.open('rb') as handle:
+        release_digest = file_digest(handle, 'sha256').hexdigest()
+    names = {**release['public_files_sha256'], str(release_path.relative_to(ROOT)): release_digest}
+    result = dict(status='passed', scope='V2 public development release and synthetic tests',
+                  sha256=names, private_inputs_opened=0, economic_runs_started=0,
+                  independent_holdout_validated=False, old_v1_seal_preserved=True)
+    (output/'verification.json').write_text(json.dumps(result, indent=2)+'\n')
+
+
 def verify_final(output, env):
     """Verify the sealed final release without reopening private data or backtesting."""
     env = {**env, 'MKL_NUM_THREADS': '1', 'BLIS_NUM_THREADS': '1'}
@@ -59,12 +80,17 @@ def verify_final(output, env):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument('--final-only', action='store_true', help='Read-only final evidence plus targeted tests; no private data or backtest')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--final-only', action='store_true', help='Read-only final evidence plus targeted tests; no private data or backtest')
+    mode.add_argument('--research-v2-only', action='store_true', help='V2 public development evidence and synthetic tests; no strategy replay')
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True)
     synthetic = output / "synthetic.csv"
     env = {**os.environ, "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"}
+    if args.research_v2_only:
+        verify_research_v2(output, env)
+        return
     if args.final_only:
         verify_final(output, env)
         return

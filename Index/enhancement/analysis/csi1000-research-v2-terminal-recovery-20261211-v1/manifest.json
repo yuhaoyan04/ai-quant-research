@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "source_sha256": "15b3ba10281526f9bf47eaf182bcc81b1f157f5d85900b8bef0b93672f438d6b",
+  "study_manifest_sha256": "aaf3c2a5520a61b1c56087720008c7b60608aa55e1a4b662acce76c819797a0a",
+  "private_files_sha256": {
+    "terminal_positions.parquet": "c6803308d3fb09572f82982da9bd9795d84d2abba8feeff8722af66e988b4e12"
+  },
+  "files_sha256": {
+    "bounds.csv": "31f52b6dddced9afd43f03bd3c0fe476ce36fa03a9933a74708ae8064da1d2f8",
+    "receipt.json": "3cd84abdd984c69baee9500957ae6b60d3ef71acc6769e4e6e1d84b423e117ea",
+    "protocol.json": "f5f359cb16709db96095b2b8d21c7ccf54b730295d371060c0bdddbdb8d9cc6a",
+    "accounts.csv": "8782593046e484b649963a1dfd01ec08c0f11ee335caee3cac5c6a2e14775a53"
+  }
+}

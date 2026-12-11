@@ -1,12 +1,46 @@
 {
-  "state": "V2_DEVELOPMENT_BATCH1_REGISTERED",
+  "state": "V2_DEVELOPMENT_COMPLETED_NO_INDEPENDENT_PROMOTION",
   "registry": "enhancement/analysis/csi1000-research-v2-protocol-20261211-v1/registry.json",
   "registry_sha256": "aa4ace494a868844e66aeec23c29b3ccf1ae18174446c1fe433ec769a1e3b1d0",
+  "scope_first": "2016-01-01",
   "scope_last": "2024-12-31",
+  "evaluation_first": "2020-01-02",
+  "evaluation_last": "2024-12-31",
   "new_candidate_reserved_outcomes_accessed": false,
-  "models_started": false,
-  "economic_runs_started": 0,
+  "models_started": true,
+  "new_model_fits": {
+    "hgb": 22,
+    "ridge": 7
+  },
+  "economic_batches_completed": 3,
+  "economic_attempts_per_batch": 1,
+  "economic_accounts_across_batches": 20,
+  "unique_accounts": 16,
+  "new_candidates": 14,
+  "extended_development_numeric_pass": [
+    "old_mean_horizon5"
+  ],
+  "robust_net_increment_pass": [],
+  "gate_note": "Annual-positive condition added to complete descriptive gate after first development outcomes, before ownrisk replay; not the original registry hard gate.",
+  "future_validation_candidate": null,
   "old_v1_seal_preserved": true,
   "genuinely_new_holdout_available": false,
-  "formal_trading_admission": false
+  "formal_trading_admission": false,
+  "independent_holdout_validated": false,
+  "manifests_sha256": {
+    "csi1000-research-v2-portfolios-20261211-v1": "aaf3c2a5520a61b1c56087720008c7b60608aa55e1a4b662acce76c819797a0a",
+    "csi1000-research-v2-prior-portfolios-20261211-v1": "f0ca16b882d910fd174f6d6ef76033622bbf99a30b57609b3f3429a1faa9e958",
+    "csi1000-research-v2-ownrisk-portfolios-20261211-v1": "61bbbda2fe32a2eeca0848f9f4e8b87f446811af7b5dd145191e4d7b6fbb23fc",
+    "csi1000-research-v2-portfolios-audit-20261211-v3": "ebb32017e0f29225ff40ff0cd87ea08f745a9f5b7f828c25ef2309a889ad7f15",
+    "csi1000-research-v2-prior-portfolios-audit-20261211-v2": "71348c19fb0e45d630c6c38ff0754181c1c0e0e166d5a2f92d4a185153a970c3",
+    "csi1000-research-v2-ownrisk-portfolios-audit-20261211-v1": "d3e12d915df240fc881873610c0f75ccc498f08da826998c8418696b91b04329",
+    "csi1000-research-v2-statistics-audit-20261211-v1": "dd3614672e9150d48d133a5573ba6e1fbe5949741af6f9a1ac9ab2189a6b3d9e",
+    "csi1000-research-v2-complete-evaluation-20261211-v1": "ce9570bf03fb2ca969d380351743ad9180dec1a71d8dc0b58045bc75e0ef7b7c"
+  },
+  "sample_records_first": "2016-01-01",
+  "quote_warmup_years": [
+    2014,
+    2015
+  ],
+  "scope_note": "2016\u20132024 feature/training records; frozen earlier price history for lookback. No new-candidate post2024 strategy reads."
 }

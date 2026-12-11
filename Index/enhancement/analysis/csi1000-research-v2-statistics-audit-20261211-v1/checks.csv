@@ -1,0 +1,11 @@
+file,rows,columns,maximum_absolute_error
+csi1000-research-v2-evaluation-20261211-v1/metrics.csv,66,32,8.881784197001252e-16
+csi1000-research-v2-evaluation-20261211-v1/paired.csv,40,17,0.0
+csi1000-research-v2-evaluation-20261211-v1/realized_risk.csv,26664,4,5.637851296924623e-17
+csi1000-research-v2-combined-evaluation-20261211-v1/metrics.csv,84,32,8.881784197001252e-16
+csi1000-research-v2-combined-evaluation-20261211-v1/paired.csv,52,19,0.0
+csi1000-research-v2-combined-evaluation-20261211-v1/realized_risk.csv,33936,4,5.637851296924623e-17
+csi1000-research-v2-complete-evaluation-20261211-v1/metrics.csv,90,32,8.881784197001252e-16
+csi1000-research-v2-complete-evaluation-20261211-v1/paired.csv,56,21,0.0
+csi1000-research-v2-complete-evaluation-20261211-v1/realized_risk.csv,36360,4,5.637851296924623e-17
+csi1000-research-v2-complete-evaluation-20261211-v1/matched_risk.csv,2,15,0.0

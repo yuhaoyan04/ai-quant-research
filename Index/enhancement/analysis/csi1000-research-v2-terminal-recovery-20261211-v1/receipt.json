@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "study_manifest_sha256": "aaf3c2a5520a61b1c56087720008c7b60608aa55e1a4b662acce76c819797a0a",
+  "source_sha256": "15b3ba10281526f9bf47eaf182bcc81b1f157f5d85900b8bef0b93672f438d6b",
+  "public_private_positions_exposed": false,
+  "new_strategy": false,
+  "new_selection_or_acceptance_rule": false,
+  "official_NAV_changed": false,
+  "source_parts_sha256": {
+    "plans/passive_weekly/2024/data.parquet": "01f85c97416052058e982d7c564f1860882fb1d78777f7d72c4f64adbb1cc96b",
+    "plans/hgb_mean_fast20/2024/data.parquet": "156ef30ad43fdf6a70be1a5a2cce507694ffbf6c158616625d78ba16e971a8a9",
+    "plans/old_mean_horizon5/2024/data.parquet": "546be151c119b7ed31ff33daf47a952a364d747ead3e85e8f43ea109918b563f",
+    "plans/N0/2024/data.parquet": "b8cf1249aa57548a8728ffbd91a807f1a4818fc02ab80601b06b353c53b089bf",
+    "plans/N1/2024/data.parquet": "d7ecc29b5c78f0eda16870613cb5040f2883660ebefa428c95306765325699ff",
+    "plans/N2/2024/data.parquet": "df51dcf6ba052221c88f64ab522e83fd940a0596b109bdf69fd51f31ccd09c05",
+    "plans/N3/2024/data.parquet": "3bcd85dd3d08f1d34cf5ed2c4eb2df4312acf90fcf9be8150f375cad265e3a3c",
+    "plans/N4/2024/data.parquet": "b215723a786cf7085cbff3e8f1c69dbc50fab0abcc926b1977e195083d35e22c",
+    "plans/N5/2024/data.parquet": "2891add41d22c8239a6044500a955e78172a9583fbe6e8a058492f734a3a7a59",
+    "plans/N6/2024/data.parquet": "d43c8dd0080b68bcfe6bfffdfc8f7d10c39eb34c6ab21778b94591054f581027",
+    "plans/N7/2024/data.parquet": "900db6d75427b06ae28301c7414f51f72c856dc5349ad4e095587a8237e5e538",
+    "plans/N8/2024/data.parquet": "621974d39ddceefd649cd2c396c9d13c64be86b1bb8366307174334fd1b5d046"
+  },
+  "quote_partition_sha256": "e4ba1b9891fabcf78c679463cc26ee54613a6d191bbb9060544a891c9540540f",
+  "accounts": 12,
+  "pairwise_bounds": 22,
+  "maximum_NAV_reconstruction_error_cny": 4.76837158203125e-07,
+  "same_security_status_consistent": true,
+  "recovery_box": [
+    0.0,
+    1.0
+  ],
+  "recovery_shared_by_security": true,
+  "all_pairwise_extrema_jointly_claimed": false
+}

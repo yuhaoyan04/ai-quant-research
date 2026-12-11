@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "source_manifest_sha256": "ff88e60fad95c926d52b9af7a6de95833b4394c0313b906594c49f3320169911",
+  "audit_source_sha256": "cd90a71e3fe4f91a017a180e04387a9bf6169ba3ec67d520358fdfc311ea16e2",
+  "predecessor_source_sha256": "af468375ebaca1ef04c6066fb8321b1c3ae54bbf8fa127a988603f96e2135183",
+  "predecessor_failure_sha256": "d79aae24d73fe7aded6c98d29a274fa3d66506e7eea2c2cae079fa018635e9d6",
+  "regression_test_sha256": "b91fa86d24eedfbccb757a4bed7150fd2b82faa10f174647a67d3f9638d8aca3",
+  "technical_change": "Only Series-to-ndarray conversion before numpy.max(initial=0); all mathematical definitions and tolerances unchanged",
+  "verified_annual_fits": 15,
+  "verified_score_rows": 257000,
+  "extra_source_model_refits": 0,
+  "strict_forward_OOF": true,
+  "matched_N10_N11": true,
+  "maximum_alpha_error": 0.0,
+  "maximum_normalized_KKT_violation": 2.3228970073395115e-15,
+  "post2024_accessed": false,
+  "economic_outcomes_accessed": false,
+  "limitation": "Checks frozen inputs, clocks, nonnegative least-squares optimality and alpha arithmetic; does not establish true net-return forecast calibration."
+}

@@ -1,0 +1,7 @@
+{
+  "source_sha256": "76ee9f02f0cd3353ce429cba484b3b9808292ec13d15ab6c2bded792a400c489",
+  "new_manifest_sha256": "aaf3c2a5520a61b1c56087720008c7b60608aa55e1a4b662acce76c819797a0a",
+  "old_manifest_sha256": "d270a748f0b0f078e086b2581fb4b0b3a2032c26b6054251e063c6cc0dcfb53a",
+  "scope": "Two controls, ten full2020\u20132024 core-plan partitions, no strategy return/IR computed.",
+  "original_tolerances_changed": false
+}

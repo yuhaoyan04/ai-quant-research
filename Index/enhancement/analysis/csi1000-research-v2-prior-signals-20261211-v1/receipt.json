@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "addendum_sha256": "81c71152e2322a26fe9b97c8cb121ae5d9ac8a5c7305bcef3959ed4c59ae9c1e",
+  "parent_manifest_sha256": "08ef42e3c3d61f383c1c137c2652632a12109559d4d7d697bd17ca9a2e4e9db3",
+  "signals": [
+    "N9",
+    "N10",
+    "N11"
+  ],
+  "rows": 257000,
+  "fit_groups": 15,
+  "extra_hgb_or_ridge_fits": 0,
+  "raw_target_units": "clipped_centered_open5d_simple_return",
+  "matched_N10_N11_same_rows_targets_weights": true,
+  "economic_runs": 0,
+  "reserved_access": false
+}

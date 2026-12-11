@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/audit_research_v2_prior.py", line 126, in <module>
+    try:run()
+        ^^^^^
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/scripts/audit_research_v2_prior.py", line 103, in run
+    error=float(np.max(np.abs(expected-current['alpha_'+candidate]),initial=0));assert error<=1e-14
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py", line 3164, in max
+    return _wrapreduction(a, np.maximum, 'max', axis, None, out,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py", line 84, in _wrapreduction
+    return reduction(axis=axis, out=out, **passkwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/.venv/lib/python3.12/site-packages/pandas/core/series.py", line 6517, in max
+    return NDFrame.max(self, axis, skipna, numeric_only, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/.venv/lib/python3.12/site-packages/pandas/core/generic.py", line 12404, in max
+    return self._stat_function(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/.venv/lib/python3.12/site-packages/pandas/core/generic.py", line 12373, in _stat_function
+    nv.validate_func(name, (), kwargs)
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/.venv/lib/python3.12/site-packages/pandas/compat/numpy/function.py", line 418, in validate_func
+    return validation_func(args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/.venv/lib/python3.12/site-packages/pandas/compat/numpy/function.py", line 88, in __call__
+    validate_args_and_kwargs(
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/.venv/lib/python3.12/site-packages/pandas/util/_validators.py", line 223, in validate_args_and_kwargs
+    validate_kwargs(fname, kwargs, compat_args)
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/.venv/lib/python3.12/site-packages/pandas/util/_validators.py", line 164, in validate_kwargs
+    _check_for_invalid_keys(fname, kwargs, compat_args)
+  File "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/.venv/lib/python3.12/site-packages/pandas/util/_validators.py", line 138, in _check_for_invalid_keys
+    raise TypeError(f"{fname}() got an unexpected keyword argument '{bad_arg}'")
+TypeError: max() got an unexpected keyword argument 'initial'

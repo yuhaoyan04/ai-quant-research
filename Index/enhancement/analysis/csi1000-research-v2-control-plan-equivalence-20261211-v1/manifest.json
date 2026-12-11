@@ -1,0 +1,12 @@
+{
+  "source_sha256": "76ee9f02f0cd3353ce429cba484b3b9808292ec13d15ab6c2bded792a400c489",
+  "source_manifests": {
+    "csi1000-research-v2-portfolios-20261211-v1": "aaf3c2a5520a61b1c56087720008c7b60608aa55e1a4b662acce76c819797a0a",
+    "csi1000-consensus-portfolios-20261211-v1": "d270a748f0b0f078e086b2581fb4b0b3a2032c26b6054251e063c6cc0dcfb53a"
+  },
+  "files_sha256": {
+    "summary.json": "d0d56cfec222e0af5aed9beb580933d703c97c066d24ed78644600166bc1eacf",
+    "columns.csv": "342ad8a50e9a30bbe5372cc3b187fb92934e54f48c43aa6882f85c55e518652c",
+    "protocol.json": "22ea565a7a92d54328c197ebb18ff16a437979b4eb5c6b6c1c72ea175a51ce05"
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "development_only": true,
+  "pristine_sample_claim": false,
+  "formal_trading_admission": false,
+  "first": "2020-01-02",
+  "last": "2024-12-31",
+  "days": 1212,
+  "new_accounts": [
+    "old_mean_horizon5",
+    "N0",
+    "N1",
+    "N2",
+    "N3",
+    "N4",
+    "N5",
+    "N6",
+    "N7",
+    "N8"
+  ],
+  "reported_contrasts_per_block": 20,
+  "original_contrasts_preserved": 16,
+  "annual_metrics_descriptive_only": true,
+  "source_manifest_sha256": "aaf3c2a5520a61b1c56087720008c7b60608aa55e1a4b662acce76c819797a0a",
+  "gates": [
+    {
+      "candidate": "old_mean_horizon5",
+      "numeric_target_met": true,
+      "ir_at_least2": true,
+      "net_active_positive": true,
+      "actual_te_at_most008": true,
+      "max252_te_at_most008": true,
+      "no_postfill_outer_flags": true,
+      "max252_te": 0.006685136628173834,
+      "postfill_flag_counts": {
+        "used_risk_breach": 0,
+        "base_risk_breach": 0,
+        "whole_share_breach": 0,
+        "whole_name_breach": 0,
+        "whole_industry_breach": 0,
+        "whole_beta_breach": 0
+      },
+      "robust_net_increment_to_old_mean": false,
+      "independent_holdout_validated": false
+    },
+    {
+      "candidate": "N0",
+      "numeric_target_met": false,
+      "ir_at_least2": true,
+      "net_active_positive": true,
+      "actual_te_at_most008": false,
+      "max252_te_at_most008": false,
+      "no_postfill_outer_flags": false,
+      "max252_te": 0.00995923192449598,
+      "postfill_flag_counts": {
+        "used_risk_breach": 1,
+        "base_risk_breach": 0,
+        "whole_share_breach": 0,
+        "whole_name_breach": 0,
+        "whole_industry_breach": 0,
+        "whole_beta_breach": 1
+      },
+      "robust_net_increment_to_old_mean": false,
+      "independent_holdout_validated": false
+    },
+    {
+      "candidate": "N1",
+      "numeric_target_met": false,
+      "ir_at_least2": true,
+      "net_active_positive": true,
+      "actual_te_at_most008": false,
+      "max252_te_at_most008": false,
+      "no_postfill_outer_flags": false,
+      "max252_te": 0.009976311187817886,
+      "postfill_flag_counts": {
+        "used_risk_breach": 1,
+        "base_risk_breach": 0,
+        "whole_share_breach": 0,
+        "whole_name_breach": 0,
+        "whole_industry_breach": 0,
+        "whole_beta_breach": 0
+      },
+      "robust_net_increment_to_old_mean": false,
+      "independent_holdout_validated": false
+    },
+    {
+      "candidate": "N2",
+      "numeric_target_met": false,
+      "ir_at_least2": false,
+      "net_active_positive": true,
+      "actual_te_at_most008": false,
+      "max252_te_at_most008": false,
+      "no_postfill_outer_flags": false,
+      "max252_te": 0.010259737088069133,
+      "postfill_flag_counts": {
+        "used_risk_breach": 1,
+        "base_risk_breach": 0,
+        "whole_share_breach": 1,
+        "whole_name_breach": 0,
+        "whole_industry_breach": 0,
+        "whole_beta_breach": 1
+      },
+      "robust_net_increment_to_old_mean": false,
+      "independent_holdout_validated": false
+    },
+    {
+      "candidate": "N3",
+      "numeric_target_met": false,
+      "ir_at_least2": false,
+      "net_active_positive": true,
+      "actual_te_at_most008": false,
+      "max252_te_at_most008": false,
+      "no_postfill_outer_flags": false,
+      "max252_te": 0.01048154756184378,
+      "postfill_flag_counts": {
+        "used_risk_breach": 2,
+        "base_risk_breach": 0,
+        "whole_share_breach": 0,
+        "whole_name_breach": 0,
+        "whole_industry_breach": 0,
+        "whole_beta_breach": 1
+      },
+      "robust_net_increment_to_old_mean": false,
+      "independent_holdout_validated": false
+    },
+    {
+      "candidate": "N4",
+      "numeric_target_met": false,
+      "ir_at_least2": false,
+      "net_active_positive": true,
+      "actual_te_at_most008": false,
+      "max252_te_at_most008": false,
+      "no_postfill_outer_flags": false,
+      "max252_te": 0.010885706517034665,
+      "postfill_flag_counts": {
+        "used_risk_breach": 2,
+        "base_risk_breach": 0,
+        "whole_share_breach": 0,
+        "whole_name_breach": 0,
+        "whole_industry_breach": 0,
+        "whole_beta_breach": 1
+      },
+      "robust_net_increment_to_old_mean": false,
+      "independent_holdout_validated": false
+    },
+    {
+      "candidate": "N5",
+      "numeric_target_met": false,
+      "ir_at_least2": false,
+      "net_active_positive": true,
+      "actual_te_at_most008": false,
+      "max252_te_at_most008": false,
+      "no_postfill_outer_flags": false,
+      "max252_te": 0.009967166980625027,
+      "postfill_flag_counts": {
+        "used_risk_breach": 1,
+        "base_risk_breach": 0,
+        "whole_share_breach": 1,
+        "whole_name_breach": 0,
+        "whole_industry_breach": 0,
+        "whole_beta_breach": 1
+      },
+      "robust_net_increment_to_old_mean": false,
+      "independent_holdout_validated": false
+    },
+    {
+      "candidate": "N6",
+      "numeric_target_met": false,
+      "ir_at_least2": false,
+      "net_active_positive": true,
+      "actual_te_at_most008": false,
+      "max252_te_at_most008": false,
+      "no_postfill_outer_flags": false,
+      "max252_te": 0.010889901523710487,
+      "postfill_flag_counts": {
+        "used_risk_breach": 2,
+        "base_risk_breach": 0,
+        "whole_share_breach": 0,
+        "whole_name_breach": 0,
+        "whole_industry_breach": 0,
+        "whole_beta_breach": 1
+      },
+      "robust_net_increment_to_old_mean": false,
+      "independent_holdout_validated": false
+    },
+    {
+      "candidate": "N7",
+      "numeric_target_met": false,
+      "ir_at_least2": false,
+      "net_active_positive": true,
+      "actual_te_at_most008": false,
+      "max252_te_at_most008": false,
+      "no_postfill_outer_flags": false,
+      "max252_te": 0.010889901724231073,
+      "postfill_flag_counts": {
+        "used_risk_breach": 3,
+        "base_risk_breach": 0,
+        "whole_share_breach": 0,
+        "whole_name_breach": 0,
+        "whole_industry_breach": 0,
+        "whole_beta_breach": 1
+      },
+      "robust_net_increment_to_old_mean": false,
+      "independent_holdout_validated": false
+    },
+    {
+      "candidate": "N8",
+      "numeric_target_met": false,
+      "ir_at_least2": false,
+      "net_active_positive": true,
+      "actual_te_at_most008": false,
+      "max252_te_at_most008": false,
+      "no_postfill_outer_flags": false,
+      "max252_te": 0.010885706517034665,
+      "postfill_flag_counts": {
+        "used_risk_breach": 3,
+        "base_risk_breach": 0,
+        "whole_share_breach": 0,
+        "whole_name_breach": 0,
+        "whole_industry_breach": 0,
+        "whole_beta_breach": 1
+      },
+      "robust_net_increment_to_old_mean": false,
+      "independent_holdout_validated": false
+    }
+  ],
+  "independent_new_holdout_available": false,
+  "conclusion": "Development comparisons only. Old2025\u20132026 results remain exposed and archived; no strategy is promoted as independently validated from this study."
+}

@@ -1,0 +1,16 @@
+{
+  "no_performance_metrics_computed": true,
+  "parts": 10,
+  "differing_fields": [
+    "benchmark_open_weight"
+  ],
+  "field_maxima": {
+    "benchmark_open_weight": 3.469446951953614e-18
+  },
+  "all_within_predeclared_equation_tolerance": true,
+  "exact_target_weights": true,
+  "rows_by_control": {
+    "hgb_mean_fast20": 282175,
+    "passive_weekly": 258260
+  }
+}

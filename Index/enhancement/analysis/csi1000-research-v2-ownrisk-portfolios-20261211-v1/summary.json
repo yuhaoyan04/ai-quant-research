@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "development_only": true,
+  "days": 1212,
+  "decisions_per_account": 257,
+  "arms": [
+    "passive_weekly",
+    "hgb_mean_fast20",
+    "N1_ownrisk20"
+  ],
+  "optimized_decisions": 257,
+  "controls_exact_numeric_cells": 43632,
+  "private_parts_sha256": {
+    "plans/N1_ownrisk20/2020/data.parquet": "d684370eb4d58fdddbb62344a3d88f73ca1917ea4c133b593868227863f709ab",
+    "plans/N1_ownrisk20/2021/data.parquet": "87a5dce3bf1aae7bc3e38dcfee00e214c83238d599296f64a728bcc28adb68ef",
+    "plans/N1_ownrisk20/2022/data.parquet": "ff6ec47d0939e61bd59c61ec30d92e41e470702cd872c477e8cf182353664f1f",
+    "plans/N1_ownrisk20/2023/data.parquet": "5fec25345e9deffb60863e2f320afe52f8524b3dad4782d8a66d0100eef0dc41",
+    "plans/N1_ownrisk20/2024/data.parquet": "c05c1912f6385c425bcbb032ea333dea31d80bc1fab76a4b6d1bbd598a0e8f7f",
+    "plans/hgb_mean_fast20/2020/data.parquet": "6c58c398ca806e8ea963e12682ce0b3d062ecdf7afd6d8de56c04fb135dc744b",
+    "plans/hgb_mean_fast20/2021/data.parquet": "ba4f9785a9585acfd80eef9c6ecb6a6cc0f5545f69f67130d498cd22f6e78f84",
+    "plans/hgb_mean_fast20/2022/data.parquet": "7f51f07acf4658f72cdbd5e58c67801ae00dd485c49c6a4a631ba3455c1e0c2f",
+    "plans/hgb_mean_fast20/2023/data.parquet": "bfd3b3336e1826217f24b6126a5ea8a561e46c16a468c2c4d2c0939c4d120b35",
+    "plans/hgb_mean_fast20/2024/data.parquet": "156ef30ad43fdf6a70be1a5a2cce507694ffbf6c158616625d78ba16e971a8a9",
+    "plans/passive_weekly/2020/data.parquet": "e576bc2c984f4405edd4f35ccf8cb7689ca75472d3cede516f2f244f10823f8e",
+    "plans/passive_weekly/2021/data.parquet": "a7d187bd0c88ea86ed259034b18d51d03de604c59c13e40ddbbddb88fc317479",
+    "plans/passive_weekly/2022/data.parquet": "ddce58b79953f1bd86a4cf1a789a7415ad06e44519a388c1f0a05444948078c7",
+    "plans/passive_weekly/2023/data.parquet": "05f531c4a6f281e8a4a7b066899b4fac57e37f6eda8cadc4537b00b498238dc2",
+    "plans/passive_weekly/2024/data.parquet": "01f85c97416052058e982d7c564f1860882fb1d78777f7d72c4f64adbb1cc96b"
+  },
+  "status_counts": {
+    "N1_ownrisk20": {
+      "AlmostSolved": 130,
+      "Solved": 127,
+      "archived_AlmostSolved": 0,
+      "archived_Solved": 0,
+      "archived_archived_archived_passive": 0
+    },
+    "hgb_mean_fast20": {
+      "AlmostSolved": 0,
+      "Solved": 0,
+      "archived_AlmostSolved": 71,
+      "archived_Solved": 186,
+      "archived_archived_archived_passive": 0
+    },
+    "passive_weekly": {
+      "AlmostSolved": 0,
+      "Solved": 0,
+      "archived_AlmostSolved": 0,
+      "archived_Solved": 0,
+      "archived_archived_archived_passive": 257
+    }
+  }
+}

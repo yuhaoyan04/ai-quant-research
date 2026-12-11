@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "actual_chromium": true,
+  "development_only": true,
+  "result_figures_manifest_sha256": "3126f29d6e68d4196edc1dd96d82ad8c5fa73f29bcf91afb6413d3d189136610",
+  "statistics_audit_manifest_sha256": "dd3614672e9150d48d133a5573ba6e1fbe5949741af6f9a1ac9ab2189a6b3d9e",
+  "source_files_sha256": {
+    "dashboard/index.html": "f867d0766c4d14edfdccf0ad909416b263fc57777878749a55469d5db03607c5",
+    "dashboard/research_v2.js": "ad5457e1454383b986d00734a583d5ab444cb6c823357ca62381d7559ffff86d",
+    "dashboard/check_research_v2_results_browser.py": "c25ea75796275ba5bede26513f611462dc4d4b5140af8452bdc355ae9a6859b4",
+    "dashboard/app.js": "4dc64e125ecb8e39ce8062f7863ebe391c5dfd7fdc1b1df07fc70a11bb639fd3",
+    "dashboard/style.css": "c5b81aa03a2620bb052c2d00329ddece002ac01ce085057bb71f68de9acc46d3",
+    "dashboard/research_v2.json": "f787cbb9f59d35801b4bb04623360bcfe8414e25462c02d51ab751b71dfce055"
+  },
+  "files_sha256": {
+    "desktop.png": "9921b7178c5ea2e53dfcd685384074d67b22c32ef2e2c6f708e7866a9761dd77",
+    "mobile.png": "17a1ffb6fb44ee8fac1776479f2d7bd5d7b3c47c30fa4461040121d482aef5a2",
+    "readonly_check_publish.log": "569117a891016a47823e3fe83800aab6d8029a4a5cb7bd7db792fe943f0485d0",
+    "receipt.json": "30dfcebaf52dd7beca11fefd3daddc95eb8eb09feb7820c9d686251157af7d80"
+  },
+  "foreground_renderer_session_exit_code": 143,
+  "renderer_payload_complete_before_readonly_recovery": true,
+  "readonly_check_and_publish_passed_without_rerender": true
+}

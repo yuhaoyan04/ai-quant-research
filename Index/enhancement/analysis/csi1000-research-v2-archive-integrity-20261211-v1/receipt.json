@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "v1_freeze": {
+    "workspace": {
+      "pretest_packet_files": 84,
+      "public_input_files": 65,
+      "final_candidate_attempts": 1,
+      "agents_sha256": "1f215a1effa86b6744106708c88240d37b8370cfc9c228186769d36adb22df6a",
+      "active_pointer_sha256": "ca66adc2d675d82c93410c68bf1fd3d71eb6242da783ff56d00fe559453c0673",
+      "final_stage_sha256": "16081cc6a02a3730e94d4701dc5f5ad77b2faba636d5f75afc2c2bfdbe8a2803"
+    },
+    "publication": {
+      "pretest_packet_files": 84,
+      "public_input_files": 65,
+      "final_candidate_attempts": 1,
+      "agents_sha256": "1f215a1effa86b6744106708c88240d37b8370cfc9c228186769d36adb22df6a",
+      "active_pointer_sha256": "ca66adc2d675d82c93410c68bf1fd3d71eb6242da783ff56d00fe559453c0673",
+      "final_stage_sha256": "16081cc6a02a3730e94d4701dc5f5ad77b2faba636d5f75afc2c2bfdbe8a2803"
+    }
+  },
+  "v2_economic_inputs": {
+    "portfolios": {
+      "direct_bindings": 46,
+      "inherited_bindings": 0,
+      "inputs_sha256": "7b486fa0d6f7b29deb5b95ef43b5660efa53699a0b0c10d193893d3862e6fadc",
+      "manifest_sha256": "aaf3c2a5520a61b1c56087720008c7b60608aa55e1a4b662acce76c819797a0a",
+      "economic_attempts": 1,
+      "financial_failure_logs": 0,
+      "public_result_files": 7
+    },
+    "prior-portfolios": {
+      "direct_bindings": 8,
+      "inherited_bindings": 46,
+      "inputs_sha256": "6f215d9d89f88a7107b5a0342aadff4366361c96ba017d33d7edc34ecfb92bd3",
+      "manifest_sha256": "f0ca16b882d910fd174f6d6ef76033622bbf99a30b57609b3f3429a1faa9e958",
+      "economic_attempts": 1,
+      "financial_failure_logs": 0,
+      "public_result_files": 7
+    },
+    "ownrisk-portfolios": {
+      "direct_bindings": 9,
+      "inherited_bindings": 46,
+      "inputs_sha256": "2e58fe4326af3f342279870cb0badef6b2434642a04647199d1ff73586856d4f",
+      "manifest_sha256": "61bbbda2fe32a2eeca0848f9f4e8b87f446811af7b5dd145191e4d7b6fbb23fc",
+      "economic_attempts": 1,
+      "financial_failure_logs": 0,
+      "public_result_files": 8
+    }
+  },
+  "financial_failures": 0,
+  "original_registry_sha256": "aa4ace494a868844e66aeec23c29b3ccf1ae18174446c1fe433ec769a1e3b1d0",
+  "registry_source_bindings_per_tree": 5,
+  "restored_original_statistics_test_sha256": "f07aef3891684d847c438b48d6d151d5e8ece44effa01ee9242707f393de1fa5",
+  "publication_protected_historical_documents": 5,
+  "workspace_preexisting_document_differences": 5,
+  "historical_public_receipt_file_count": 1718,
+  "historical_receipt_sha256": "766f6b20825513c61188e4cf3289c73f6a0b8434381361048e98ce3eda3d27bf",
+  "historical_receipt_scope": "The earlier 1718-entry public release receipt is provenance. This check verifies the named financial bindings, stage, source registry, and five protected publication documents.",
+  "financial_data_scope": "Development inputs hashed as bytes. No new post-2024 signals, quotes, holdings or returns opened.",
+  "publication_docs_copied": 0
+}

@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "development_only": true,
+  "inputs_sha256": "2e58fe4326af3f342279870cb0badef6b2434642a04647199d1ff73586856d4f",
+  "files_sha256": {
+    "attempt.json": "3d569348e1e7e55f353210bf74dc8bf473d1a06d1154c2bbea5986fac0d1c7be",
+    "daily.csv": "73cdf35c777e0b87b47c8d723df738543c4f0b0b22e4c9fe3d97a14c0e258774",
+    "decisions.csv": "4c4a873a3faadc4a1e2be13902e55b705d1ee9ecbfcef1ccc4f3e89315cc2a35",
+    "inputs.json": "2e58fe4326af3f342279870cb0badef6b2434642a04647199d1ff73586856d4f",
+    "protocol.json": "79eb747c3b179f8433a76edf97e139243bb029f1aa308a16d89adb56849f0ee6",
+    "realized_rolling_risk.csv": "11dcae5c6a26dca9b70bec481638be83e76a288acf498ae7c1858d72d8a47e2b",
+    "risk_scales.csv": "6919a4813dda76e046fc86a986644f3de58b56f0ec23c681cb63a6589f451699",
+    "summary.json": "4d1d20666c40969a830228f069eb6778b1e1078f99f231634375d7d3e54ea748"
+  }
+}

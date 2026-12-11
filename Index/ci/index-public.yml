@@ -28,6 +28,9 @@ jobs:
       - name: Verify public evidence and sealed-test state
         working-directory: Index
         run: python verify_public.py --output "$RUNNER_TEMP/index-public-verification"
+      - name: Verify v2 development evidence without private data
+        working-directory: Index
+        run: python verify_public.py --research-v2-only --output "$RUNNER_TEMP/index-v2-verification"
       - uses: actions/upload-artifact@v4
         with:
           name: index-public-verification

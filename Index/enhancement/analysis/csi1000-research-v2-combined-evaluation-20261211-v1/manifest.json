@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "source_sha256": "84256c6db313dab1ac514bd7638e3d8212abd63fd19516dfa54071747c33f48c",
+  "statistics_core_sha256": "a2ecc1fee3a189c9a1d876f45ce21a580875b54cff8a35882f58384e02cc75a7",
+  "files_sha256": {
+    "summary.json": "aed0621491a13480b1d6e62dfb30e90541d9dabf501c92ebb69d61c9cef956b9",
+    "metrics.csv": "ea3d74e4a8de7480a35943052869737142315e527197d4d2c8dcfb236af95aa7",
+    "paired.csv": "60f055381202b8ebd03d30a54ba9b98142f0a2a7a1f8fc8ec6453232aa2d37a1",
+    "realized_risk.csv": "2adab7d7d1a9b544279478995f84da5fa0ad698dba3ae380dde3d208001ee1f6",
+    "daily.csv": "45a78188055d949061d6b31a1c34e2358fef87bce7ffc67701bb839ae1585b0f"
+  }
+}

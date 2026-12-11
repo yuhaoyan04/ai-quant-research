@@ -1,0 +1,26 @@
+{
+  "source_pins": {
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/analysis/csi1000-research-v2-signals-20261211-v1/manifest.json": "08ef42e3c3d61f383c1c137c2652632a12109559d4d7d697bd17ca9a2e4e9db3",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/csi1000-adjusted-baseline-20261210-v7/weekly_benchmark.parquet": "76f19ec7d0cc099e0ac05b50afa923913e328c0dfdaeaa30e24a5d8260de4f6a",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/final-quote-supervised-features-20261210-v1/year=2016/part.parquet": "d00f5bcf1f1a885f21feb87381031526394630b2c4e0b2f891d87457340d07db",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/csi1000-research-v2-signals-20261211-v1/contexts/2016.parquet": "acfbe7db992106e800cd78c7b12c079ae621963163ba3e65ca9fa40c89c10538",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/final-quote-supervised-features-20261210-v1/year=2017/part.parquet": "e01d8fd33582836a893d352fdbe413aeff4b1181c3ce05c2957205cf21934141",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/csi1000-research-v2-signals-20261211-v1/contexts/2017.parquet": "cac8a9200266cb1f09e9074417901545b313077c7821aa8182a304ef5163032a",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/final-quote-supervised-features-20261210-v1/year=2018/part.parquet": "709267b0268288204321e9eceaff3d62d5f661a19fc1e803756fe5e51ffbfda7",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/csi1000-research-v2-signals-20261211-v1/contexts/2018.parquet": "358a787fa8a615c310a0ee23d77cdccfb86d10659254baabbcf6e90c7740350b",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/final-quote-supervised-features-20261210-v1/year=2019/part.parquet": "6a88c175340f86521488b83b5f5308a1ea8bdbfdd6905a77cd7c04e66740b83f",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/csi1000-research-v2-signals-20261211-v1/contexts/2019.parquet": "900bcc09c2845c7f194e1d38c9fc03a40d1c0a4e6db63e19bf3e19f3524ecb70",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/final-quote-supervised-features-20261210-v1/year=2020/part.parquet": "4d594d4efb20fbc256f73a9e2ef53dc64f44e4de195723dbaf193be962970bef",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/csi1000-research-v2-signals-20261211-v1/contexts/2020.parquet": "1c1ea7d605dde793b396d02ca6718f1d0a6cf181da62fe76ee0a8f3f329048c0",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/final-quote-supervised-features-20261210-v1/year=2021/part.parquet": "74c1f73400a9660d1345fed253f13666b8b138e02897a36b47c96a0285a922b1",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/csi1000-research-v2-signals-20261211-v1/contexts/2021.parquet": "0992e2e1140c92eb76a0e543076c41af0fcd2c642ac83f3cf3d6c22b77644e51",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/final-quote-supervised-features-20261210-v1/year=2022/part.parquet": "b2d2a84e59ef82ed0364fbaa60bc9c52483f766427e16bb75473725686aaaff7",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/csi1000-research-v2-signals-20261211-v1/contexts/2022.parquet": "13a787f053b35966061a06f4615539fc18d71c27a685849bf33c19e96c4b3f6c",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/final-quote-supervised-features-20261210-v1/year=2023/part.parquet": "af9b45cd862fac6e705cb1ccae0205b58e050de745d36e3cf99f3fad0fba29ba",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/csi1000-research-v2-signals-20261211-v1/contexts/2023.parquet": "d3087ecbb57560d70590b52b0f52f23c27d2b2cd2d250eb3431f2bda5bcb1e8e",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/final-quote-supervised-features-20261210-v1/year=2024/part.parquet": "27a71c3d64ca5f867db12b5b2ec90f624882255baa3b820b282dd2b61ba95809",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/csi1000-research-v2-signals-20261211-v1/contexts/2024.parquet": "bdc2a0561fd74ac7945d0f0c9129b8abdb13be51ae50a7bb672855fed75df5d1",
+    "/opt/huawei/explorer-env/dataset/yyh_arcagi/ai-quant-research/Index/enhancement/data/csi1000-research-v2-signals-20261211-v1/rich_forward_oof.parquet": "e6a252a04256a1a508aa000e8da1cac74e4512674b995007fc12e3a7d6783522"
+  },
+  "addendum_sha256": "81c71152e2322a26fe9b97c8cb121ae5d9ac8a5c7305bcef3959ed4c59ae9c1e"
+}

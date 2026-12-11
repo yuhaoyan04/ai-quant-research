@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "development_only": true,
+  "inputs_sha256": "7b486fa0d6f7b29deb5b95ef43b5660efa53699a0b0c10d193893d3862e6fadc",
+  "files_sha256": {
+    "attempt.json": "202bffb7f94123c9f37b20d50f70948e2de234ba9916f698926722da4f538649",
+    "daily.csv": "87fdb016264ecbac160901fd6f3b09a6e773d06a9ae11397b62e2084e457da61",
+    "decisions.csv": "750c2b8507859f0f658273bf750d4a15b89374b9949c3c4179114685b6b8b2d3",
+    "inputs.json": "7b486fa0d6f7b29deb5b95ef43b5660efa53699a0b0c10d193893d3862e6fadc",
+    "protocol.json": "7ef00ff67fa162ae427dba0e31dca09e1ec44f094b54ea0c083c1c0d5d922386",
+    "realized_rolling_risk.csv": "63b3aff7844020bcb3dbb1718ef83628a13d24a616c10586d43420f080a63cce",
+    "summary.json": "27a739dfbe02128cf229783ba784b1f02c15a895164b7ec2d9b3dfea236534b8"
+  }
+}

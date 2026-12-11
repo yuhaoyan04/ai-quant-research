@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "development_only": true,
+  "study_manifest_sha256": "61bbbda2fe32a2eeca0848f9f4e8b87f446811af7b5dd145191e4d7b6fbb23fc",
+  "source_pins": {
+    "enhancement/scripts/audit_research_v2_ownrisk_portfolios.py": "edc3e362c9522c8a597d6b4dabce3fbd269704aa78a58eaa3027d6a43528ba58",
+    "enhancement/scripts/audit_research_v2_portfolios.py": "7d83ffded71f86e2cfd23c65e939d993c5893a661e9f5a4c480c28295873c0e8",
+    "enhancement/scripts/audit_research_v2_portfolios_v2.py": "3881a51f97d0921d8c50f56f1443513b49a31871a5b9dd232f8645e469b934b5",
+    "enhancement/scripts/audit_research_v2_portfolios_v3.py": "4cba56ad01e7a829b5ad364a00294ffec65403c476711ccc8d1846932b6abbed",
+    "enhancement/scripts/audit_final_reserved.py": "e38772292ab3fbb494f34f964a4d82ef09e9daf6303524b5d37f427211dad55b",
+    "enhancement/tests/test_audit_research_v2_ownrisk_portfolios.py": "9e7f6b8cd9f44bf745f5025a3739d9570fadb1fb900865b3029b2b20b9618020",
+    "enhancement/tests/test_audit_research_v2_portfolios.py": "2e78ca1b7326b8074aac5b520d743cb5d57775f9a64f3b7f2414d40171212ed7",
+    "enhancement/tests/test_audit_research_v2_portfolios_v2.py": "0373bb935c763442a6f209111f0a7c5e1f0811b0ab19846060341060f36a14fc",
+    "enhancement/tests/test_audit_research_v2_portfolios_v3.py": "b4bf9ae0c276010d755a9c1768b5df3ee10cc6bde2cefe064a55e04bfde05cbf"
+  },
+  "files_sha256": {
+    "quality.csv": "00a7639792474476bd6587fff89ac9044b4edddd29a5217110b3c006422ab50d",
+    "attempt.json": "fceb5c47a654f7eea497e7ad22473ab8fe88cd4a670329cc9dae7697eb6e070d",
+    "receipt.json": "60738fb15d0da7c9c40689f6535e5e0814e0a3ad211c865f316802756015cdc5",
+    "protocol.json": "6a6e8190ad2d4200e1f4611a7957d3a2254bd4baf43db2bcb6c62462a058b44c",
+    "decisions.csv": "403b1f9bd37f0f7bfd826a05e102891748b574340c876ba2ce012c46a3c3b5da"
+  }
+}

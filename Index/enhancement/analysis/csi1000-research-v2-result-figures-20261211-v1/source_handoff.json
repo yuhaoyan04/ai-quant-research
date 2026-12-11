@@ -1,0 +1,88 @@
+{
+  "all_results_ready": true,
+  "development_only": true,
+  "first": "2020-01-02",
+  "last": "2024-12-31",
+  "accounts": [
+    "passive_weekly",
+    "hgb_mean_fast20",
+    "old_mean_horizon5",
+    "N0",
+    "N1",
+    "N2",
+    "N3",
+    "N4",
+    "N5",
+    "N6",
+    "N7",
+    "N8",
+    "N9",
+    "N10",
+    "N11",
+    "N1_ownrisk20"
+  ],
+  "studies": [
+    {
+      "path": "enhancement/analysis/csi1000-research-v2-portfolios-20261211-v1",
+      "manifest_sha256": "aaf3c2a5520a61b1c56087720008c7b60608aa55e1a4b662acce76c819797a0a"
+    },
+    {
+      "path": "enhancement/analysis/csi1000-research-v2-prior-portfolios-20261211-v1",
+      "manifest_sha256": "f0ca16b882d910fd174f6d6ef76033622bbf99a30b57609b3f3429a1faa9e958"
+    },
+    {
+      "path": "enhancement/analysis/csi1000-research-v2-ownrisk-portfolios-20261211-v1",
+      "manifest_sha256": "61bbbda2fe32a2eeca0848f9f4e8b87f446811af7b5dd145191e4d7b6fbb23fc"
+    }
+  ],
+  "audits": [
+    {
+      "path": "enhancement/analysis/csi1000-research-v2-portfolios-audit-20261211-v3",
+      "manifest_sha256": "ebb32017e0f29225ff40ff0cd87ea08f745a9f5b7f828c25ef2309a889ad7f15",
+      "kind": "financial_primary"
+    },
+    {
+      "path": "enhancement/analysis/csi1000-research-v2-prior-portfolios-audit-20261211-v2",
+      "manifest_sha256": "71348c19fb0e45d630c6c38ff0754181c1c0e0e166d5a2f92d4a185153a970c3",
+      "kind": "financial_prior"
+    },
+    {
+      "path": "enhancement/analysis/csi1000-research-v2-ownrisk-portfolios-audit-20261211-v1",
+      "manifest_sha256": "d3e12d915df240fc881873610c0f75ccc498f08da826998c8418696b91b04329",
+      "kind": "financial_ownrisk"
+    },
+    {
+      "path": "enhancement/analysis/csi1000-research-v2-statistics-audit-20261211-v1",
+      "manifest_sha256": "dd3614672e9150d48d133a5573ba6e1fbe5949741af6f9a1ac9ab2189a6b3d9e",
+      "kind": "statistics"
+    }
+  ],
+  "evaluation": {
+    "path": "enhancement/analysis/csi1000-research-v2-complete-evaluation-20261211-v1",
+    "manifest_sha256": "ce9570bf03fb2ca969d380351743ad9180dec1a71d8dc0b58045bc75e0ef7b7c"
+  },
+  "aggregates": {
+    "metrics": [
+      {
+        "path": "enhancement/analysis/csi1000-research-v2-complete-evaluation-20261211-v1/metrics.csv",
+        "sha256": "672845106d6ca8d7160030702dcf8d035f8d493d1fd02ffe0da1cdda95efb5c6"
+      }
+    ],
+    "paired": [
+      {
+        "path": "enhancement/analysis/csi1000-research-v2-complete-evaluation-20261211-v1/paired.csv",
+        "sha256": "b8929038537169dd74bcca628a61e860eeed783e752c300198ce9e60ddc7f817"
+      },
+      {
+        "path": "enhancement/analysis/csi1000-research-v2-complete-evaluation-20261211-v1/matched_risk.csv",
+        "sha256": "cc40c27e65b3d7db9026f7c1c50456465565e252cb2849ec00b7140c0783e0f1"
+      }
+    ],
+    "gates": {
+      "path": "enhancement/analysis/csi1000-research-v2-complete-evaluation-20261211-v1/summary.json",
+      "sha256": "3a082caa70e6191cb106e2a827a5b471560d150f29d383eeaaba4137283eab88",
+      "field": "gates"
+    }
+  },
+  "note": "Root creates this handoff ONLY after all source studies, financial audits and independent statistical audit are complete. No partial or chosen-year rendering."
+}

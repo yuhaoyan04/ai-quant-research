@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "development_only": true,
+  "study_manifest_sha256": "f0ca16b882d910fd174f6d6ef76033622bbf99a30b57609b3f3429a1faa9e958",
+  "source_pins": {
+    "enhancement/scripts/audit_research_v2_prior_portfolios.py": "a3aabd3d2b4c80519bb6dbcd2c25861821f49e4dff643244839a6508a2b33ea4",
+    "enhancement/scripts/audit_research_v2_portfolios.py": "7d83ffded71f86e2cfd23c65e939d993c5893a661e9f5a4c480c28295873c0e8",
+    "enhancement/scripts/audit_final_reserved.py": "e38772292ab3fbb494f34f964a4d82ef09e9daf6303524b5d37f427211dad55b",
+    "enhancement/scripts/audit_research_v2_portfolios_v2.py": "3881a51f97d0921d8c50f56f1443513b49a31871a5b9dd232f8645e469b934b5",
+    "enhancement/tests/test_audit_research_v2_prior_portfolios.py": "c82528246d15fdb876d7dd3721d33984fd90d0da60edeca5a032dec7b076964e",
+    "enhancement/tests/test_audit_research_v2_portfolios.py": "2e78ca1b7326b8074aac5b520d743cb5d57775f9a64f3b7f2414d40171212ed7",
+    "enhancement/tests/test_audit_research_v2_portfolios_v2.py": "0373bb935c763442a6f209111f0a7c5e1f0811b0ab19846060341060f36a14fc",
+    "enhancement/scripts/audit_research_v2_portfolios_v3.py": "4cba56ad01e7a829b5ad364a00294ffec65403c476711ccc8d1846932b6abbed",
+    "enhancement/tests/test_audit_research_v2_portfolios_v3.py": "b4bf9ae0c276010d755a9c1768b5df3ee10cc6bde2cefe064a55e04bfde05cbf",
+    "enhancement/scripts/audit_research_v2_control_plan_equivalence.py": "76ee9f02f0cd3353ce429cba484b3b9808292ec13d15ab6c2bded792a400c489",
+    "enhancement/scripts/audit_research_v2_prior_portfolios_v2.py": "1357870fec6f3e1d70b8bd63bf5721ec12d64874ed776da73b00243ff53c5586",
+    "enhancement/tests/test_audit_research_v2_prior_portfolios_v2.py": "c366191c2803ac911a34c88bb5337b68ece64c9812a93d0e3cfd04c436ba326e"
+  },
+  "files_sha256": {
+    "quality.csv": "b284b17181168e161d7cfcf8fc89a066d8d33ec3950c5022476f7bfa9297bb7b",
+    "attempt.json": "7db2612b2108b352b8186d496816930161c0571a773bc12c3cd91bc4c0a38cfe",
+    "receipt.json": "5e4858419f69f70135aa9970117acacf93ad788e4389591c276fc5833d469920",
+    "protocol.json": "25981589e8657f0bce04364433194ce2c9f389182c262f009a9c221e19f2b153",
+    "decisions.csv": "619c7f827d3de84b7ae9f1f8e0cd95c613b2e78bc316300a87eaa9753d157e71"
+  }
+}
