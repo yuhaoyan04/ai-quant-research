@@ -31,13 +31,25 @@ def public_path(relative):
     return target
 
 
+def current_release():
+    """Follow a hash-bound publication pointer; historical contracts stay intact."""
+    pointer = INDEX / 'enhancement/config/publication.json'
+    if not pointer.exists():
+        return RELEASE
+    binding = json.loads(pointer.read_text())
+    target = public_path(binding['release'])
+    if target.suffix != '.json' or sha(target) != binding['sha256']:
+        raise ValueError('Publication pointer does not match its release')
+    return target
+
+
 def close(x, y, label):
     if not np.allclose(x, y, rtol=1e-10, atol=1e-12, equal_nan=True):
         raise ValueError('Aggregate mismatch: ' + label)
 
 
 def main():
-    release = json.loads(RELEASE.read_text())
+    release = json.loads(current_release().read_text())
     assert release['development_only'] and release['post2024_new_candidates_accessed'] is False
     assert release['independent_holdout_validated'] is False and release['formal_trading_admission'] is False
     for name, pin in release['public_files_sha256'].items():

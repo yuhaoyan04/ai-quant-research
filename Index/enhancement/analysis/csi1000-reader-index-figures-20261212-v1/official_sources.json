@@ -1,0 +1,34 @@
+{
+  "verified_on": "2026-12-12",
+  "publisher": "中证指数有限公司",
+  "retrieved_versions": [
+    {
+      "id": "methodology_000852",
+      "version": "2023-12 V1.1",
+      "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/20231208175402-000852_Index_Methodology_cn.pdf",
+      "bytes": 377402,
+      "sha256": "8ab5ab8073e329a0a6146ffb31b4f73c177ac59cd53ae4df6c9e916739a17758",
+      "retrieved": "2026-12-12",
+      "redistributed": false
+    },
+    {
+      "id": "universe_000985",
+      "version": "2023-12 V1.2",
+      "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/20231208175438-000985_Index_Methodology_cn.pdf",
+      "bytes": 381656,
+      "sha256": "d6a4d24334f600fe2c80e4f3cbc01cffed931776ec61f7081dffcd72847969d1",
+      "retrieved": "2026-12-12",
+      "redistributed": false
+    },
+    {
+      "id": "free_float",
+      "version": "2024-11 V1.1",
+      "url": "https://oss-ch.csindex.com.cn/contract/cms_add/20241122145338-《中证指数有限公司股票指数自由流通量规则》.pdf",
+      "bytes": 213433,
+      "sha256": "a2922f0e99d18e4d0142c1a4d291e11ace85e56391462782cf5417bb3b87ff78",
+      "retrieved": "2026-12-12",
+      "redistributed": false
+    }
+  ],
+  "version_date_is_not_full_historical_effectiveness_proof": true
+}

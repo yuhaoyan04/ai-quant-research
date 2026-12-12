@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "source_sha256": "f62ff3577599046aafb96c87f7be8f91ef79e3599643fee2485ae4cfe503b8f6",
+  "files_sha256": {
+    "metrics.csv": "5de06465e4fd2cc10238bf173248bdf738616ee6d71b0c4e909b9a72d8484036",
+    "receipt.json": "daacb7ddd3c24ef7977fccf1be8dd82a353cee8bba1b45e7f63d3a289207832d",
+    "METHOD.md": "109fb4b58ec7ff400e7c18193ae33300f485815f44f68b96067c367a06ee4e59"
+  }
+}
