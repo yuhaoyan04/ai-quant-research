@@ -1,0 +1,20 @@
+{
+  "presentation_only": true,
+  "source_sha256": "8bd3f788936a198687a1bb00d9dd34c5e93aea8e05a9a195c7ce7c6dcdc33701",
+  "source_files_sha256": {
+    "enhancement/analysis/csi1000-reader-index-figures-20261212-v1/manifest.json": "d3e1a57ea91754824344268abb1bd0fb5d4d6bfebdaa0bed3ef9cb6e0d5edec6",
+    "enhancement/analysis/csi1000-reader-index-figures-20261212-v1/plotted_data.csv": "50a5410d0dde876bef5162a41e0c1d201f6e7da9bcda0312030081c5f0f98590",
+    "enhancement/analysis/csi1000-reader-strategy-figures-20261212-v1/manifest.json": "853b0c906a5c2ddbfa197ec8ab2c77963989b50e7b8b9e3320a3967e3275fce1",
+    "enhancement/analysis/csi1000-reader-strategy-figures-20261212-v1/main_strategy_nav.csv": "db3b8f2d74511ff6834dce9973299e98bc0b61d304ae390e5573baa5f6ef55e1",
+    "enhancement/analysis/csi1000-final-gross-reference-diagnostic-20261211-v1/daily.csv": "b90be6793480cee0555633f7c7ddac0be28a8b445948f723b76538aabc15d387",
+    "enhancement/analysis/csi1000-consensus-portfolios-20261211-v1/daily.csv": "a91fd2d2c66f5217f9d69b432174d27c2bb7a4253600b3f59088bdfa5499e8da",
+    "enhancement/analysis/csi1000-final-reserved-20261211-v1/daily.csv": "43d4a70a5872d2423f3bcb69bc96ff40c285cc49ba1623ce28ceeb0ab9418105"
+  },
+  "helper_source_sha256": "b0072f653f31d47bb525dedac22447fb3ec6ff0b7d9b43545c973ac4c0d92b1d",
+  "font_path": "/root/.local/share/fonts/index-review/NotoSansCJKsc-Regular.otf",
+  "font_sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+  "strategy_replayed": false,
+  "financial_values_changed": false,
+  "label_changes_only": true,
+  "original_periods_and_funding_preserved": true
+}

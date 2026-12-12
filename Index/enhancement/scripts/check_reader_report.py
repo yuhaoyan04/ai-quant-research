@@ -9,7 +9,8 @@ import pandas as pd
 from check_research_v2 import INDEX, current_release, public_path, sha
 
 ALLOWED_SUPERSEDED = {'PROJECT.md', 'README.md', 'verify_public.py',
-                      'enhancement/scripts/check_research_v2.py'}
+                      'enhancement/scripts/check_research_v2.py',
+                      'enhancement/scripts/check_reader_report.py'}
 
 
 def verify_parent(index, release):
@@ -24,7 +25,8 @@ def verify_parent(index, release):
         raise ValueError('Reader revision changes a financial/scientific artifact')
     for name, archived in snapshots.items():
         p = Path(archived)
-        if p.is_absolute() or '..' in p.parts or not archived.startswith('enhancement/analysis/csi1000-reader-report-20261212-v1/previous/'):
+        prefix = release.get('snapshot_root', 'enhancement/analysis/csi1000-reader-report-20261212-v1/previous/')
+        if p.is_absolute() or '..' in p.parts or not archived.startswith(prefix):
             raise ValueError('Unexpected historical snapshot path')
         if sha(index/p) != parent[name]:
             raise ValueError('Historical snapshot does not match original contract')
@@ -41,13 +43,21 @@ def main():
     assert '冻结v1未通过' not in report and '研究如何递进' not in report
     assert '<!-- READER_MAIN_METRICS -->' not in report
     images = re.findall(r'!\[[^\]]*\]\(([^)]+)\)', report)
-    assert len(images) == 5 and all((INDEX/p).is_file() for p in images)
+    assert len(images) == release['figures'] and all((INDEX/p).is_file() for p in images)
     for number in range(1, 6):
         assert f'*图{number}｜' in report
     for link in re.findall(r'\]\(([^)]+)\)', report):
         if '://' in link or link.startswith('#'):
             continue
         assert (INDEX/link.split('#')[0]).exists(), link
+    if release.get('editable_workflow'):
+        from build_editable_research_workflows import check as check_diagrams
+        from check_reader_math import inspect_document, check_output
+        diagrams = check_diagrams()
+        assert len(diagrams) == 4 and all(x['editable_nodes'] >= 10 for x in diagrams)
+        _, formulas, inspection = inspect_document(INDEX/'PROJECT.md')
+        assert not inspection['policy_errors'] and len(formulas) == release['latex_formulas']
+        check_output(INDEX/'PROJECT.md', public_path(release['math_validation_package']))
     evidence = INDEX/'enhancement/analysis/csi1000-reader-strategy-evidence-20261212-v1'
     metrics = pd.read_csv(evidence/'metrics.csv', float_precision='round_trip')
     assert len(metrics) == 9 and metrics.strategy.eq('hgb_mean_fast20').all()
@@ -64,8 +74,8 @@ def main():
     parts = fees[['commission_bp','regulatory_bp','handling_bp','transfer_bp','half_spread_bp']].sum(axis=1)
     np.testing.assert_allclose(fees.buy_bp, parts, atol=1e-14)
     np.testing.assert_allclose(fees.sell_bp, parts+fees.sell_stamp_bp, atol=1e-14)
-    print(json.dumps(dict(passed=True, presentation_figures=5,
-                         unchanged_parent_files=unchanged, historical_snapshots=4,
+    print(json.dumps(dict(passed=True, presentation_figures=len(images),
+                         unchanged_parent_files=unchanged, historical_snapshots=len(release['superseded_files']),
                          strategy_replayed=False, private_files_opened=0)))
 
 

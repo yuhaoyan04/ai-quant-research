@@ -1,0 +1,773 @@
+{
+  "source_bar": {
+    "path": "A-Share/data/a_share_full/daily/year=2019/data.parquet",
+    "sha256": "86d363ec80d30695ad5c3d0600d6b0eb06c25fa6cf41d0bab3dd3f323e8b349e",
+    "fields": [
+      {
+        "name": "instrument_id",
+        "arrow_dtype": "string",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "交易所前缀及当时挂牌代码",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "security_id",
+        "arrow_dtype": "string",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "本地跨期证券身份键",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "trade_date",
+        "arrow_dtype": "string",
+        "unit": "日期",
+        "meaning": "行情交易日或篮子执行日，依所在表",
+        "provenance": "BaoStock 日线值经本地标准化入库"
+      },
+      {
+        "name": "available_date",
+        "arrow_dtype": "string",
+        "unit": "日期",
+        "meaning": "本地按交易日历设置的下一交易日使用门槛；历史实际接收时间未知",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "ticker_at_trade_date",
+        "arrow_dtype": "string",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "交易日显示代码",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "source",
+        "arrow_dtype": "string",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "来源标签，按所在表指行情通道或权重提供者",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "open",
+        "arrow_dtype": "double",
+        "unit": "元/股",
+        "meaning": "未复权行情原值，封板层保留核验或修正后的数值",
+        "provenance": "BaoStock 日线值经本地标准化入库"
+      },
+      {
+        "name": "high",
+        "arrow_dtype": "double",
+        "unit": "元/股",
+        "meaning": "未复权行情原值，封板层保留核验或修正后的数值",
+        "provenance": "BaoStock 日线值经本地标准化入库"
+      },
+      {
+        "name": "low",
+        "arrow_dtype": "double",
+        "unit": "元/股",
+        "meaning": "未复权行情原值，封板层保留核验或修正后的数值",
+        "provenance": "BaoStock 日线值经本地标准化入库"
+      },
+      {
+        "name": "close",
+        "arrow_dtype": "double",
+        "unit": "元/股",
+        "meaning": "未复权行情原值，封板层保留核验或修正后的数值",
+        "provenance": "BaoStock 日线值经本地标准化入库"
+      },
+      {
+        "name": "pre_close",
+        "arrow_dtype": "double",
+        "unit": "元/股",
+        "meaning": "当日行情计算涨跌幅使用的参考前收；除权息日可不同于上一交易日实际收盘",
+        "provenance": "BaoStock 日线值经本地标准化入库"
+      },
+      {
+        "name": "amount",
+        "arrow_dtype": "double",
+        "unit": "元",
+        "meaning": "未复权行情原值，封板层保留核验或修正后的数值",
+        "provenance": "BaoStock 日线值经本地标准化入库"
+      },
+      {
+        "name": "turn",
+        "arrow_dtype": "double",
+        "unit": "百分数，1 表示 1%",
+        "meaning": "供应商报告的涨跌幅、换手率，按各自列名",
+        "provenance": "BaoStock 日线值经本地标准化入库"
+      },
+      {
+        "name": "pct_chg",
+        "arrow_dtype": "double",
+        "unit": "百分数，1 表示 1%",
+        "meaning": "供应商报告的涨跌幅、换手率，按各自列名",
+        "provenance": "BaoStock 日线值经本地标准化入库"
+      },
+      {
+        "name": "pe_ttm",
+        "arrow_dtype": "double",
+        "unit": "倍",
+        "meaning": "供应商估值倍数，分别为滚动市盈率、最近季度市净率、滚动市销率、滚动净现金流市现率",
+        "provenance": "BaoStock 日线值经本地标准化入库"
+      },
+      {
+        "name": "pb_mrq",
+        "arrow_dtype": "double",
+        "unit": "倍",
+        "meaning": "供应商估值倍数，分别为滚动市盈率、最近季度市净率、滚动市销率、滚动净现金流市现率",
+        "provenance": "BaoStock 日线值经本地标准化入库"
+      },
+      {
+        "name": "ps_ttm",
+        "arrow_dtype": "double",
+        "unit": "倍",
+        "meaning": "供应商估值倍数，分别为滚动市盈率、最近季度市净率、滚动市销率、滚动净现金流市现率",
+        "provenance": "BaoStock 日线值经本地标准化入库"
+      },
+      {
+        "name": "pcf_ncf_ttm",
+        "arrow_dtype": "double",
+        "unit": "倍",
+        "meaning": "供应商估值倍数，分别为滚动市盈率、最近季度市净率、滚动市销率、滚动净现金流市现率",
+        "provenance": "BaoStock 日线值经本地标准化入库"
+      },
+      {
+        "name": "vwap_est",
+        "arrow_dtype": "double",
+        "unit": "元/股",
+        "meaning": "成交额/成交股数",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "float_shares_est",
+        "arrow_dtype": "double",
+        "unit": "股",
+        "meaning": "成交股数×100/换手率估算流通股数",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "volume",
+        "arrow_dtype": "int64",
+        "unit": "股",
+        "meaning": "未复权行情原值，封板层保留核验或修正后的数值",
+        "provenance": "BaoStock 日线值经本地标准化入库"
+      },
+      {
+        "name": "adjustflag",
+        "arrow_dtype": "string",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "供应商复权模式，3 为不复权",
+        "provenance": "BaoStock 日线值经本地标准化入库"
+      },
+      {
+        "name": "trade_status",
+        "arrow_dtype": "int8",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "当日交易状态，1 为正常，0 为停牌",
+        "provenance": "BaoStock 日线值经本地标准化入库"
+      },
+      {
+        "name": "is_st",
+        "arrow_dtype": "int8",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "当日特殊处理状态，1 是，0 否，缺失为未知",
+        "provenance": "BaoStock 日线值经本地标准化入库"
+      },
+      {
+        "name": "quality_status",
+        "arrow_dtype": "string",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "本地日线质检结果及标记",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "quality_flags",
+        "arrow_dtype": "string",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "本地日线质检结果及标记",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      }
+    ]
+  },
+  "reviewed_bar": {
+    "path": "Index/enhancement/data/retrospective-price-panel-20261209-v1/year=2019/data.parquet",
+    "sha256": "cfcc25e00b10306e1b5abb28505fadb72cf2686eeccc6a45844ce04ed679142a",
+    "fields": [
+      {
+        "name": "security_id",
+        "arrow_dtype": "string",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "本地跨期证券身份键",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "instrument_id",
+        "arrow_dtype": "string",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "交易所前缀及当时挂牌代码",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "trade_date",
+        "arrow_dtype": "timestamp[us]",
+        "unit": "日期",
+        "meaning": "行情交易日或篮子执行日，依所在表",
+        "provenance": "封板未复权行情，含来源核验与逐行修正"
+      },
+      {
+        "name": "available_date",
+        "arrow_dtype": "timestamp[us]",
+        "unit": "日期",
+        "meaning": "本地按交易日历设置的下一交易日使用门槛；历史实际接收时间未知",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "observed_trade",
+        "arrow_dtype": "bool",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "本行有观测成交",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "trade_status",
+        "arrow_dtype": "int8",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "当日交易状态，1 为正常，0 为停牌",
+        "provenance": "封板未复权行情，含来源核验与逐行修正"
+      },
+      {
+        "name": "is_st",
+        "arrow_dtype": "double",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "当日特殊处理状态，1 是，0 否，缺失为未知",
+        "provenance": "封板未复权行情，含来源核验与逐行修正"
+      },
+      {
+        "name": "open",
+        "arrow_dtype": "double",
+        "unit": "元/股",
+        "meaning": "未复权行情原值，封板层保留核验或修正后的数值",
+        "provenance": "封板未复权行情，含来源核验与逐行修正"
+      },
+      {
+        "name": "high",
+        "arrow_dtype": "double",
+        "unit": "元/股",
+        "meaning": "未复权行情原值，封板层保留核验或修正后的数值",
+        "provenance": "封板未复权行情，含来源核验与逐行修正"
+      },
+      {
+        "name": "low",
+        "arrow_dtype": "double",
+        "unit": "元/股",
+        "meaning": "未复权行情原值，封板层保留核验或修正后的数值",
+        "provenance": "封板未复权行情，含来源核验与逐行修正"
+      },
+      {
+        "name": "close",
+        "arrow_dtype": "double",
+        "unit": "元/股",
+        "meaning": "未复权行情原值，封板层保留核验或修正后的数值",
+        "provenance": "封板未复权行情，含来源核验与逐行修正"
+      },
+      {
+        "name": "pre_close",
+        "arrow_dtype": "double",
+        "unit": "元/股",
+        "meaning": "当日行情计算涨跌幅使用的参考前收；除权息日可不同于上一交易日实际收盘",
+        "provenance": "封板未复权行情，含来源核验与逐行修正"
+      },
+      {
+        "name": "volume",
+        "arrow_dtype": "double",
+        "unit": "股",
+        "meaning": "未复权行情原值，封板层保留核验或修正后的数值",
+        "provenance": "封板未复权行情，含来源核验与逐行修正"
+      },
+      {
+        "name": "amount",
+        "arrow_dtype": "double",
+        "unit": "元",
+        "meaning": "未复权行情原值，封板层保留核验或修正后的数值",
+        "provenance": "封板未复权行情，含来源核验与逐行修正"
+      },
+      {
+        "name": "execution_eligible",
+        "arrow_dtype": "bool",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "本地行情层可建模的交易资格，实际还需方向、资金、容量等检查",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "modeled_volume_capacity",
+        "arrow_dtype": "double",
+        "unit": "股",
+        "meaning": "可交易行取成交股数，其他行情行置零；成交执行另施参与率",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "mark_close",
+        "arrow_dtype": "double",
+        "unit": "元/股",
+        "meaning": "估值收盘价，可按明确规则延续",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "price_treatment",
+        "arrow_dtype": "string",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "估值与成交处理类别",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      }
+    ]
+  },
+  "adjusted_bar": {
+    "path": "Index/enhancement/data/causal-adjusted-quotes-20261210-v1/year=2019/data.parquet",
+    "sha256": "3096453c1ee354c3bbfc6338ce3a14ecce043d612ebc9a7f82278b6495116f43",
+    "fields": [
+      {
+        "name": "security_id",
+        "arrow_dtype": "string",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "本地跨期证券身份键",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "instrument_id",
+        "arrow_dtype": "string",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "交易所前缀及当时挂牌代码",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "trade_date",
+        "arrow_dtype": "timestamp[us]",
+        "unit": "日期",
+        "meaning": "行情交易日或篮子执行日，依所在表",
+        "provenance": "承接封板未复权行情"
+      },
+      {
+        "name": "available_date",
+        "arrow_dtype": "timestamp[us]",
+        "unit": "日期",
+        "meaning": "本地按交易日历设置的下一交易日使用门槛；历史实际接收时间未知",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "observed_trade",
+        "arrow_dtype": "bool",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "本行有观测成交",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "trade_status",
+        "arrow_dtype": "int8",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "当日交易状态，1 为正常，0 为停牌",
+        "provenance": "承接封板未复权行情"
+      },
+      {
+        "name": "is_st",
+        "arrow_dtype": "double",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "当日特殊处理状态，1 是，0 否，缺失为未知",
+        "provenance": "承接封板未复权行情"
+      },
+      {
+        "name": "open",
+        "arrow_dtype": "double",
+        "unit": "元/股",
+        "meaning": "未复权行情原值，封板层保留核验或修正后的数值",
+        "provenance": "承接封板未复权行情"
+      },
+      {
+        "name": "high",
+        "arrow_dtype": "double",
+        "unit": "元/股",
+        "meaning": "未复权行情原值，封板层保留核验或修正后的数值",
+        "provenance": "承接封板未复权行情"
+      },
+      {
+        "name": "low",
+        "arrow_dtype": "double",
+        "unit": "元/股",
+        "meaning": "未复权行情原值，封板层保留核验或修正后的数值",
+        "provenance": "承接封板未复权行情"
+      },
+      {
+        "name": "close",
+        "arrow_dtype": "double",
+        "unit": "元/股",
+        "meaning": "未复权行情原值，封板层保留核验或修正后的数值",
+        "provenance": "承接封板未复权行情"
+      },
+      {
+        "name": "pre_close",
+        "arrow_dtype": "double",
+        "unit": "元/股",
+        "meaning": "当日行情计算涨跌幅使用的参考前收；除权息日可不同于上一交易日实际收盘",
+        "provenance": "承接封板未复权行情"
+      },
+      {
+        "name": "volume",
+        "arrow_dtype": "double",
+        "unit": "股",
+        "meaning": "未复权行情原值，封板层保留核验或修正后的数值",
+        "provenance": "承接封板未复权行情"
+      },
+      {
+        "name": "amount",
+        "arrow_dtype": "double",
+        "unit": "元",
+        "meaning": "未复权行情原值，封板层保留核验或修正后的数值",
+        "provenance": "承接封板未复权行情"
+      },
+      {
+        "name": "execution_eligible",
+        "arrow_dtype": "bool",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "本地行情层可建模的交易资格，实际还需方向、资金、容量等检查",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "modeled_volume_capacity",
+        "arrow_dtype": "double",
+        "unit": "股",
+        "meaning": "可交易行取成交股数，其他行情行置零；成交执行另施参与率",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "mark_close",
+        "arrow_dtype": "double",
+        "unit": "元/股",
+        "meaning": "估值收盘价，可按明确规则延续",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "price_treatment",
+        "arrow_dtype": "string",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "估值与成交处理类别",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "adjustment_segment",
+        "arrow_dtype": "int32",
+        "unit": "整数编号",
+        "meaning": "该证券内部连续复权段编号",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "adjustment_scale",
+        "arrow_dtype": "double",
+        "unit": "倍",
+        "meaning": "从原始价格到同段后复权价格的乘数",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "reference_proxy_return",
+        "arrow_dtype": "double",
+        "unit": "小数，0.01 表示 1%",
+        "meaning": "观察成交日 close/pre_close−1，按封板延续和断段规则处理其他行",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "adjustment_linked",
+        "arrow_dtype": "bool",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "同段定价链接标志及状态说明",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "adjustment_status",
+        "arrow_dtype": "string",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "同段定价链接标志及状态说明",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "adjusted_open",
+        "arrow_dtype": "double",
+        "unit": "复权标度元/股",
+        "meaning": "各对应原价乘当期复权尺度，其中 adjusted_mark_close 使用 mark_close",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "adjusted_high",
+        "arrow_dtype": "double",
+        "unit": "复权标度元/股",
+        "meaning": "各对应原价乘当期复权尺度，其中 adjusted_mark_close 使用 mark_close",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "adjusted_low",
+        "arrow_dtype": "double",
+        "unit": "复权标度元/股",
+        "meaning": "各对应原价乘当期复权尺度，其中 adjusted_mark_close 使用 mark_close",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "adjusted_close",
+        "arrow_dtype": "double",
+        "unit": "复权标度元/股",
+        "meaning": "各对应原价乘当期复权尺度，其中 adjusted_mark_close 使用 mark_close",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      },
+      {
+        "name": "adjusted_mark_close",
+        "arrow_dtype": "double",
+        "unit": "复权标度元/股",
+        "meaning": "各对应原价乘当期复权尺度，其中 adjusted_mark_close 使用 mark_close",
+        "provenance": "本地标准化、核验或计算字段，计算口径见 meaning"
+      }
+    ]
+  },
+  "github_snapshot": {
+    "path": "Index/enhancement/data/inception/20261125/source/juyuan_public_history/zz1000-weight-snapshots.parquet",
+    "sha256": "8f3f2fbdec6a0236923963c8645225d7ae70087a5f9f5c19c4831f97b5dca021",
+    "fields": [
+      {
+        "name": "EndDate",
+        "arrow_dtype": "date32[day]",
+        "unit": "日期",
+        "meaning": "成分权重参考日期",
+        "provenance": "GitHub 归档的聚源导出及其清洗字段"
+      },
+      {
+        "name": "InnerCode",
+        "arrow_dtype": "int64",
+        "unit": "整数编号",
+        "meaning": "聚源内部证券编号",
+        "provenance": "GitHub 归档的聚源导出及其清洗字段"
+      },
+      {
+        "name": "SecuCode",
+        "arrow_dtype": "string",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "归档导出代码或证券简称；简称不能作为稳定身份",
+        "provenance": "GitHub 归档的聚源导出及其清洗字段"
+      },
+      {
+        "name": "SecuAbbr",
+        "arrow_dtype": "string",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "归档导出代码或证券简称；简称不能作为稳定身份",
+        "provenance": "GitHub 归档的聚源导出及其清洗字段"
+      },
+      {
+        "name": "weight_raw",
+        "arrow_dtype": "double",
+        "unit": "小数，0.01 表示 1%",
+        "meaning": "上游导出中的权重小数，归一化前",
+        "provenance": "GitHub 归档的聚源导出及其清洗字段"
+      },
+      {
+        "name": "weight_norm",
+        "arrow_dtype": "double",
+        "unit": "小数，0.01 表示 1%",
+        "meaning": "上游按该期合计归一化后的权重小数",
+        "provenance": "GitHub 归档的聚源导出及其清洗字段"
+      },
+      {
+        "name": "is_stib",
+        "arrow_dtype": "bool",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "上游市场分类标志，科创板或北交所",
+        "provenance": "GitHub 归档的聚源导出及其清洗字段"
+      },
+      {
+        "name": "is_bse",
+        "arrow_dtype": "bool",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "上游市场分类标志，科创板或北交所",
+        "provenance": "GitHub 归档的聚源导出及其清洗字段"
+      }
+    ]
+  },
+  "selected_snapshot": {
+    "path": "Index/enhancement/data/inception/20261125/complete_weight_snapshots.parquet",
+    "sha256": "32c053004bdc64112d9a6f5e2ea36814ccf3fd7eda8746a0e766b43637ad14b6",
+    "fields": [
+      {
+        "name": "index_code",
+        "arrow_dtype": "string",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "指数代码、来源指数标识或来源股票代码",
+        "provenance": "来源选择、历史代码映射与完整性检查后的月末快照"
+      },
+      {
+        "name": "weight_as_of",
+        "arrow_dtype": "string",
+        "unit": "日期",
+        "meaning": "成分权重参考日期",
+        "provenance": "来源选择、历史代码映射与完整性检查后的月末快照"
+      },
+      {
+        "name": "source",
+        "arrow_dtype": "string",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "来源标签，按所在表指行情通道或权重提供者",
+        "provenance": "来源选择、历史代码映射与完整性检查后的月末快照"
+      },
+      {
+        "name": "source_symbol",
+        "arrow_dtype": "string",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "指数代码、来源指数标识或来源股票代码",
+        "provenance": "来源选择、历史代码映射与完整性检查后的月末快照"
+      },
+      {
+        "name": "stock_code",
+        "arrow_dtype": "string",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "指数代码、来源指数标识或来源股票代码",
+        "provenance": "来源选择、历史代码映射与完整性检查后的月末快照"
+      },
+      {
+        "name": "weight_pct",
+        "arrow_dtype": "double",
+        "unit": "百分数，1 表示 1%",
+        "meaning": "来源权重百分数",
+        "provenance": "来源选择、历史代码映射与完整性检查后的月末快照"
+      },
+      {
+        "name": "source_path",
+        "arrow_dtype": "string",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "本地保留的来源文件相对路径",
+        "provenance": "来源选择、历史代码映射与完整性检查后的月末快照"
+      },
+      {
+        "name": "snapshot_weight_sum_pct",
+        "arrow_dtype": "double",
+        "unit": "百分数，1 表示 1%",
+        "meaning": "该期归一化前全部来源权重合计",
+        "provenance": "来源选择、历史代码映射与完整性检查后的月末快照"
+      },
+      {
+        "name": "snapshot_complete",
+        "arrow_dtype": "bool",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "成员数量和权重质检通过",
+        "provenance": "来源选择、历史代码映射与完整性检查后的月末快照"
+      },
+      {
+        "name": "instrument_id",
+        "arrow_dtype": "string",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "交易所前缀及当时挂牌代码",
+        "provenance": "来源选择、历史代码映射与完整性检查后的月末快照"
+      },
+      {
+        "name": "normalized_benchmark_weight",
+        "arrow_dtype": "double",
+        "unit": "小数，0.01 表示 1%",
+        "meaning": "weight_pct / snapshot_weight_sum_pct",
+        "provenance": "来源选择、历史代码映射与完整性检查后的月末快照"
+      }
+    ]
+  },
+  "weekly_basket": {
+    "path": "Index/enhancement/data/csi1000-adjusted-baseline-20261210-v7/weekly_benchmark.parquet",
+    "sha256": "76f19ec7d0cc099e0ac05b50afa923913e328c0dfdaeaa30e24a5d8260de4f6a",
+    "fields": [
+      {
+        "name": "instrument_id",
+        "arrow_dtype": "string",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "交易所前缀及当时挂牌代码",
+        "provenance": "按周及已归档事件重建的基准篮子"
+      },
+      {
+        "name": "benchmark_weight",
+        "arrow_dtype": "double",
+        "unit": "小数，0.01 表示 1%",
+        "meaning": "决策所用参考篮子权重，小数",
+        "provenance": "按周及已归档事件重建的基准篮子"
+      },
+      {
+        "name": "security_id",
+        "arrow_dtype": "string",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "本地跨期证券身份键",
+        "provenance": "按周及已归档事件重建的基准篮子"
+      },
+      {
+        "name": "trade_date",
+        "arrow_dtype": "string",
+        "unit": "日期",
+        "meaning": "行情交易日或篮子执行日，依所在表",
+        "provenance": "按周及已归档事件重建的基准篮子"
+      },
+      {
+        "name": "weight_phase",
+        "arrow_dtype": "string",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "权重所处时点，此行为参考收盘",
+        "provenance": "按周及已归档事件重建的基准篮子"
+      },
+      {
+        "name": "source_status",
+        "arrow_dtype": "string",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "历史重建/来源状态",
+        "provenance": "按周及已归档事件重建的基准篮子"
+      },
+      {
+        "name": "publication_before_execution_verified",
+        "arrow_dtype": "bool",
+        "unit": "代码、状态、标签或布尔值",
+        "meaning": "是否有执行日前可获取的发布证据",
+        "provenance": "按周及已归档事件重建的基准篮子"
+      }
+    ]
+  },
+  "corporate_action_projection": {
+    "path": "Index/enhancement/analysis/csi1000-reader-data-cost-figures-20261212-v1/action_cases.csv",
+    "sha256": "c4c5c2fb6ed2e4f6872306248498bb287d675e63bcd4e5f1933f154fb3db459d",
+    "format": "展示 CSV 投影，不是公告原始 schema",
+    "fields": [
+      {
+        "name": "instrument_id",
+        "csv_read_dtype": "object",
+        "meaning": "证券代码",
+        "provenance": "公告与行情核验后的展示投影"
+      },
+      {
+        "name": "ex_date",
+        "csv_read_dtype": "object",
+        "meaning": "除权息日期",
+        "provenance": "公告与行情核验后的展示投影"
+      },
+      {
+        "name": "registration_date",
+        "csv_read_dtype": "object",
+        "meaning": "股权登记日",
+        "provenance": "公告与行情核验后的展示投影"
+      },
+      {
+        "name": "cash_per_eligible_share",
+        "csv_read_dtype": "float64",
+        "meaning": "每登记股税前红利，元",
+        "provenance": "公告与行情核验后的展示投影"
+      },
+      {
+        "name": "transfer_per_eligible_share",
+        "csv_read_dtype": "float64",
+        "meaning": "每登记股资本公积转增，股",
+        "provenance": "公告与行情核验后的展示投影"
+      },
+      {
+        "name": "reference_transfer_ratio",
+        "csv_read_dtype": "float64",
+        "meaning": "计算除权参考价的折算比例",
+        "provenance": "公告与行情核验后的展示投影"
+      },
+      {
+        "name": "source_url",
+        "csv_read_dtype": "object",
+        "meaning": "来源链接",
+        "provenance": "公告与行情核验后的展示投影"
+      }
+    ]
+  }
+}

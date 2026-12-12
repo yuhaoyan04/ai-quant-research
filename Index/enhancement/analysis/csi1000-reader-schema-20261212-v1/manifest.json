@@ -1,0 +1,10 @@
+{
+  "files_sha256": {
+    "SOURCE_NOTES.md": "6469802aaa9d224fb6b56b091a1f840f4dadff0810c6b0b9a87c8bcc49770636",
+    "examples.json": "466a755f28c5dc6a9c52d049fde4c0cc18689766204877d2b11f2d8ba3b75313",
+    "schema.json": "e01c99481bb00bad9238ac5b4c72735914c1fbb79f631a89004e1d93e344a0b1"
+  },
+  "data_examples": "one source stock-day in three layers; two reviewed events; one member in two snapshot sources and next weekly decision",
+  "model_fits": 0,
+  "strategy_replays": 0
+}

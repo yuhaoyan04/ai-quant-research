@@ -1,0 +1,13 @@
+{
+  "passed": false,
+  "document_sha256": "0f30711bb877e4884b19ecd24dd7c2753b448ce040607234f1c9affeba467ffc",
+  "source_sha256": "a334d015cf98ac5a7f1b41a9a70b23eb663f9de93908e55e1159da74c989de42",
+  "reason": "Formula57 at source line468 contains ASCII BEL U+0007 before pprox; KaTeX strict parser rejects it",
+  "rendered_formula_count": 58,
+  "passed_formula_count": 57,
+  "failed_formula_ordinals": [
+    57
+  ],
+  "manifest_created": false,
+  "financial_source_or_results_changed": false
+}

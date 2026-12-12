@@ -28,7 +28,9 @@ def verify_research_v2(output, env):
                    set((ROOT/'enhancement/tests').glob('test_audit_research_v2*.py')))
     tests += [ROOT/'enhancement/tests/test_development_v2_execution.py',
               ROOT/'enhancement/tests/test_terminal_common_recovery.py',
-              ROOT/'enhancement/tests/test_reader_publication.py']
+              ROOT/'enhancement/tests/test_reader_publication.py',
+              ROOT/'enhancement/tests/test_reader_workflows.py',
+              ROOT/'enhancement/tests/test_check_reader_math.py']
     run([sys.executable, '-m', 'pytest', '-q', *map(str, tests)], cwd=ROOT, check=True, env=env)
     run([sys.executable, 'enhancement/scripts/check_research_v2.py'], cwd=ROOT, check=True, env=env)
     # Presentation revisions use a new release; historical financial evidence
