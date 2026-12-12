@@ -1,0 +1,52 @@
+protocol: observed_period_portfolio_development_v89
+authorization:
+  state: AUTHORIZED_DEVELOPMENT
+  authorized_on: '2026-12-11'
+  instruction: 持续迭代直到策略在测试期的表现合理符合预期（起码sharpe超过1.5）
+  model_selection_enabled: true
+  independent_holdout: false
+  heldout_label_fitting_enabled: false
+start_inclusive: '2025-01-01'
+end_exclusive: '2026-11-26'
+original_fixed_result:
+  release: data/processed/a_share_final_evaluation_v88/delivery_release.json
+  sha256: 66b3b0f0823062250bc7dcc03c667dd15d306a2d4982b2733d7470c576156e39
+  close5d_sharpe: 0.8592684196718697
+target_sharpe: 1.5
+target_is_a_research_goal_not_a_guarantee: true
+labels: [close5d, open5d]
+calibration:
+  forecasts: annual_nonoverlapping_pre2025_out_of_fold
+  years: [2020, 2021, 2022, 2023, 2024]
+  maturity: label_known_date_strictly_before_calibration_cutoff
+  sample_weight: equal_date
+  target: five_day_return_minus_daily_median
+  ridge_penalty: 0.01
+  post2025_returns_used_for_calibration: false
+covariance:
+  trailing_sessions: 120
+  min_observations: 20
+  correlation_shrinkage_to_identity: 0.5
+  horizon_sessions: 5
+  estimation_cutoff: signal_date_close_inclusive
+unchanged:
+  capital_cny: 100000000
+  long_only: true
+  five_sleeves: true
+  target_gross: 0.99
+  minimum_average_realized_gross: 0.90
+  stock_cap: 0.03
+  beta_cap: 0.65
+  participation_cap: 0.05
+  impact_coefficient: 0.5
+  official_open_capacity: first_5min_volume_proxy_assumption
+  fees: config/final_evaluation_fees_v88.yaml
+  corporate_actions: raw_shares_and_cash_credited_once
+  limitations: Missing financial announcement vintages and auction-book capacity remain assumptions.
+promotion:
+  metric: net_zero_rf_daily_sharpe_annualized_sqrt252
+  no_cash_substitution: true
+  compare_both_labels_and_calendar_years: true
+  keep_all_trials: true
+  report_selection_bias: true
+  independent_confirmation_requires_future_unseen_data: true

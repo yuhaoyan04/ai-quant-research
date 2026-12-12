@@ -1,0 +1,79 @@
+parent: sealed_v82_full_catboost
+source: config/research_v82.yaml
+research_end_exclusive: '2025-01-01'
+new_model_fits: 0
+labels:
+- close5d
+- open5d
+folds:
+- 2020
+- 2021
+- 2022
+- 2023
+- 2024
+variants:
+- model_mix: &id001
+    cat: 1.0
+  model_weight: 0.2
+  output_transform: rank
+  name: control
+- model_mix: *id001
+  model_weight: 0.4
+  output_transform: rank
+  name: model_weight40
+- model_mix: *id001
+  model_weight: 1.0
+  output_transform: rank
+  name: model_only
+- model_mix: *id001
+  model_weight: 0.2
+  output_transform: robust_z
+  name: model_robust_z
+- model_mix:
+    cat: 0.7
+    rf: 0.15
+    et: 0.15
+  model_weight: 0.2
+  output_transform: rank
+  name: ensemble_cat_forest
+- model_mix:
+    cat: 0.7
+    ridge: 0.3
+  model_weight: 0.2
+  output_transform: rank
+  name: ensemble_cat_ridge
+- model_mix:
+    cat: 0.5
+    rf: 0.125
+    et: 0.125
+    ridge: 0.25
+  model_weight: 0.2
+  output_transform: rank
+  name: ensemble_diverse
+- model_mix: *id001
+  model_weight: 0.2
+  output_transform: rank
+  name: actual_sleeve
+  cost_reference: actual_sleeve
+- model_mix: *id001
+  model_weight: 0.2
+  output_transform: rank
+  name: turnover_double
+  turnover_cost: 0.003
+- model_mix: *id001
+  model_weight: 0.2
+  output_transform: rank
+  name: buffer20
+  resize_band: 0.2
+- model_mix: *id001
+  model_weight: 0.2
+  output_transform: rank
+  name: candidate100
+  names_total: 100
+- model_mix: *id001
+  model_weight: 0.2
+  output_transform: rank
+  name: beta080
+  beta_cap: 0.8
+promotion_gate: data/processed/a_share_research_v83/plan.json
+production_approved: false

@@ -1,0 +1,54 @@
+version: modular_research_v82
+research_start: '2010-01-01'
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+previous_holdout_exposure: true
+parent_release_sha256: da08d16d59c6b61959320787a56c50b336d7b34ac3707f845890b37d6a123ade
+labels: [close5d, open5d]
+folds: [2020, 2021, 2022, 2023, 2024]
+capital_cny: 100000000
+factor_protocol:
+  rebuild_on: a_share_research_v81
+  warmup_start: '2006-01-01'
+  minimum_training_coverage: 0.8
+  diagnostic_training_end_exclusive: '2020-01-01'
+  sample_stocks_per_day: 128
+  selection_uses_y: false
+  correlation_thresholds: [0.90, 0.98]
+  candidate_sources: [current61, causal_library_v29, expansion_v28, qlib_inspired_v82]
+  new_financial_vintages: No audited statement vintages available; valuation proxies remain vendor-PIT assumption.
+stages:
+  - factor_rebuild_independent_formula_and_prefix_checks
+  - train_only_redundancy_screen
+  - linear_and_nonparametric_complete_paired_factor_panel
+  - rich_pool_forests_and_boosting
+  - causal_preprocessing_and_training_schedule_panels
+  - physical_account_weight_comparisons
+transforms: {x: [raw, rank, z], y: [raw, median, z, rank]}
+training_schedules:
+  modes: [static, expanding, rolling5, rolling8]
+  test_months: [1, 3, 6]
+  purge: known5 < model_cutoff; all training labels finite; never select prediction rows by future target availability.
+execution:
+  parent: v81_actual_equity_ledger
+  unchanged: [dated_fees, stamp_duty, raw_cash_and_shares, rights_subscription, limits, T_plus_1, partial_fills]
+  participation: 0.05
+  impact_coefficient: 0.5
+  opening: Official opening price; first-five-minute volume is an explicit auction-capacity proxy.
+portfolio:
+  long_only: true
+  sleeves: 5
+  stock_budget: 0.99
+  candidates: 200
+  retention_rank: 400
+  resize_band: 0.10
+  adv20_floor: 50000000
+  compare: [minvar_turnover, equal, rank, sqrt_float_cap]
+  industry_constraint: Blocked unless dated historical industry assignments are independently available.
+selection:
+  frozen_control: v81_depth12
+  exploratory_pre2025_only: true
+  gate: Candidate must improve paired median net Sharpe for both labels, win at least 4 of 5 cuts per label, and not worsen worst drawdown.
+  multiplicity: All attempted cases retained; reused overlapping folds are not independent validation; also disclose nonoverlapping annual diagnostics.
+  no_automatic_promotion_of_best_ic: true
+compute: {factor_workers: 16, fit_workers: 24, threads_per_fit: 4, seed: 42}

@@ -20,6 +20,8 @@ dependencies = [
   "tzdata>=2024.1",
   "scipy>=1.13",
   "osqp==1.0.5",
+  "clarabel==0.11.1",
+  "catboost==1.2.8",
   "tabulate>=0.9",
   "reportlab>=4.2",
   "requests>=2.32",
@@ -38,5 +40,6 @@ where = ["A-Share/src"]
 
 [tool.pytest.ini_options]
 testpaths = ["A-Share/tests"]
+pythonpath = ["A-Share/src", "A-Share/scripts"]
 norecursedirs = ["data", "reports", ".git", ".venv", ".pytest_cache"]
 addopts = "-p no:cacheprovider"

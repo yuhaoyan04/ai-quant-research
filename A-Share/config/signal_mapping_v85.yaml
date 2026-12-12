@@ -1,0 +1,72 @@
+parent: sealed_v84
+research_end_exclusive: '2025-01-01'
+labels:
+- close5d
+- open5d
+folds:
+- 2020
+- 2021
+- 2022
+- 2023
+- 2024
+new_fits: 0
+primary_accounts: 110
+capital_cny: 100000000
+reference:
+  close5d: V84 liquid_rmse
+  open5d: V82 full_catboost
+variants:
+- name: control
+  forecast: control
+  mapping: full
+- name: reference_full
+  forecast: reference
+  mapping: full
+- name: reference_native_gate
+  forecast: reference
+  mapping: native_gate
+- name: reference_model_rank
+  forecast: reference
+  mapping: model_rank
+- name: reference_all_rank
+  forecast: reference
+  mapping: all_rank
+- name: reference_residual
+  forecast: reference
+  mapping: residual
+- name: huber_full
+  forecast: huber
+  mapping: full
+- name: huber_native_gate
+  forecast: huber
+  mapping: native_gate
+- name: huber_model_rank
+  forecast: huber
+  mapping: model_rank
+- name: huber_all_rank
+  forecast: huber
+  mapping: all_rank
+- name: huber_residual
+  forecast: huber
+  mapping: residual
+style_columns:
+- earnings_yield_ttm
+- book_to_price_mrq
+- sales_yield_ttm
+- roe_proxy
+- net_cashflow_to_earnings_proxy
+- volatility_60d
+- downside_volatility_60d
+- market_residual_vol_60d
+- market_beta_60d
+pool: Unimputed signal-day ADV20>=50M and finite sigma20>0, inherited sealed V84;
+  execution still checks known t+1 status.
+residual: Same-day model rank projected onto nine observed styles and intercept, SVD
+  rcond1e-10, then residual rounded1e-12 and ranked. Exact linear neutrality holds
+  only before the final rank.
+candidate_trace: Pre-fill optimizer candidates/weights/known quote; diagnostics never
+  determine orders.
+selection: Default must beat V82 and clock reference for both labels. Per-clock challengers
+  reported separately, no automatic promotion based on a single label.
+holdout_evaluated: false
+production_approved: false

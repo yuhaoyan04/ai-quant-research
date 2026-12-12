@@ -33,6 +33,49 @@ def main():
     a = p.parse_args()
     current = yaml.safe_load((ROOT / "config/current_research.yaml").read_text())
     active=current.get('active_research_entry')
+    if active in {'scripts/verify_final_evaluation_v88.py','scripts/verify_strategy_development_v101.py','scripts/verify_publication_v104.py'}:
+        if a.phase not in {'audit','all'}:
+            p.error('Final project is read-only; additional testing requires a new explicit protocol')
+        subprocess.run([sys.executable,str(ROOT/active)],cwd=ROOT,check=True)
+        return
+    if active == 'scripts/run_style_retention_v87.py':
+        if a.phase not in {'execution','analysis','audit','all'}:
+            p.error('Fixed style-retention research does not enable fitting or reserved evaluation')
+        subprocess.run([sys.executable,str(ROOT/active),'--phase',a.phase],cwd=ROOT,check=True)
+        return
+    if active == 'scripts/run_residual_amplitude_v86.py':
+        if a.phase not in {'execution','analysis','audit','all'}:
+            p.error('Residual-amplitude research does not enable fitting or reserved evaluation')
+        subprocess.run([sys.executable,str(ROOT/active),'--phase',a.phase],cwd=ROOT,check=True)
+        return
+    if active == 'scripts/run_signal_mapping_v85.py':
+        if a.phase not in {'execution','analysis','audit','all'}:
+            p.error('Fixed-forecast signal mapping does not permit fitting or reserved evaluation')
+        subprocess.run([sys.executable,str(ROOT/active),'--phase',a.phase],cwd=ROOT,check=True)
+        return
+    if active == 'scripts/run_training_alignment_v84.py':
+        if a.phase not in {'fit','execution','analysis','audit','all'}:
+            p.error('Training-alignment study supports fit/execution/analysis/audit/all; reserved evaluation is unavailable')
+        subprocess.run([sys.executable,str(ROOT/active),'--phase',a.phase],cwd=ROOT,check=True)
+        return
+    if active == 'scripts/run_iteration_v83.py':
+        if a.phase not in {'audit','analysis','all'}:
+            p.error('This fixed-score iteration supports audit/analysis/all; no new fitting or holdout evaluation')
+        subprocess.run([sys.executable,str(ROOT/active),'--phase',a.phase],cwd=ROOT,check=True)
+        return
+    if active == 'scripts/run_modular_v82.py':
+        if a.phase not in {'data','fit','execution','analysis','audit','all'}:
+            p.error('Unsupported modular research phase')
+        subprocess.run([sys.executable,str(ROOT/active),'--phase',a.phase],cwd=ROOT,check=True)
+        return
+    if active == 'scripts/run_research_v81.py':
+        phases = {'data': 'data', 'fit': 'train', 'execution': 'replay',
+                  'analysis': 'report', 'audit': 'audit', 'all': 'all'}
+        if a.phase not in phases:
+            p.error('Unsupported research revision phase')
+        subprocess.run([sys.executable, str(ROOT / active), '--phase', phases[a.phase]],
+                       cwd=ROOT, check=True)
+        return
     if active=='scripts/run_final_replay_v78.py':
         if a.phase not in {'audit','analysis','execution','all'}:
             p.error('Final fixed-strategy replay does not permit fitting or strategy search')

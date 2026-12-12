@@ -34,7 +34,7 @@ def inside(root,name):
 
 def source_migrations(root):
     # Explicit additive registries: never rewrite the older frozen registry.
-    paths=[Path(root)/f'config/source_migrations_v{version}.yaml' for version in (75,76,77,78)]
+    paths=[Path(root)/f'config/source_migrations_v{version}.yaml' for version in (75,76,77,78,81,82,83,84,85,86,87,88,101,104)]
     rows=[];out={}
     for path in paths:
         if path.exists():rows.extend(yaml.safe_load(path.read_text())['migrations'])
@@ -72,7 +72,19 @@ def verify_release(root,path,*,check_live=False):
     root=Path(root).resolve();path=Path(path).resolve()
     require(path.is_relative_to(root),'Release outside workspace')
     record=json.loads(path.read_text())
-    result=verify_files(root,record['files'],migrations=source_migrations(root))
+    files=dict(record['files'])
+    # A few older releases duplicated their live publication in files despite
+    # also sealing its exact archive. Historical verification must check that
+    # archive; active publication equality remains an explicit separate check.
+    allowed={'PROJECT.md','README.md','config/current_research.yaml','docs/PROJECT.html'}
+    archived_publications=0
+    for live,archive in record.get('publication',{}).items():
+        require(live in allowed,'Unsupported publication alias: '+live)
+        if live in files:
+            require(archive in files and files[archive]==files[live], 'Publication archive digest differs: '+live)
+            files.pop(live);archived_publications+=1
+    result=verify_files(root,files,migrations=source_migrations(root))
+    result['historical_publications_verified_in_archive']=archived_publications
     if check_live:
         for live,archive in record.get('publication',{}).items():
             a,b=inside(root,live),inside(root,archive)

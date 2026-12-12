@@ -1,0 +1,90 @@
+protocol: fixed_primary_catboost_out_of_time_v88
+authorization:
+  state: AUTHORIZED_EVALUATION
+  user_instruction: 那么尝试封板主策略并在严格留出的测试集测试，最后评估模型表现，如果尚可，符合预期那么可以封板策略并整理报告，把这个研究项目打磨成完整的可用于求职级别的个人量化研究项目
+  authorized_on: '2026-12-11'
+  model_selection_enabled: false
+  holdout_label_fitting_enabled: false
+training_start_inclusive: '2010-01-01'
+training_cutoff_exclusive: '2025-01-01'
+evaluation_start_inclusive: '2025-01-01'
+evaluation_end_exclusive: '2026-11-26'
+final_first: '2025-01-02'
+final_last: '2026-11-25'
+end_policy: Use already frozen common data extent; no performance-based extension
+  or truncation.
+primary_label: close5d
+secondary_label: open5d
+direction: long
+capital_cny: 100000000
+factor_count: 279
+x: rank
+target: median
+model: catboost
+model_parameters:
+  iterations: 240
+  learning_rate: 0.04
+  depth: 6
+  l2_leaf_reg: 100
+  loss_function: RMSE
+  thread_count: 4
+  random_seed: 42
+  verbose: false
+  allow_writing_files: false
+  bootstrap_type: Bernoulli
+  subsample: 0.75
+training: Single static fit per label using only training rows with known_date<2025-01-01;
+  equal date weights, no holdout early stopping, no refit.
+signal: Full signal-day model rank, .2m+.25quality-.25risk-.30beta; no style residualization.
+portfolio:
+  allocation: minvar_turnover
+  five_sleeves: true
+  names_total: 200
+  retain_multiple: 2
+  resize_band: 0.1
+  resize_basis: old_target
+  cost_reference: old_target
+  turnover_cost: 0.0015
+  beta_cap: 0.65
+  stock_cap: 0.03
+  gross_target: 0.99
+  adv_floor_cny: 50000000
+execution:
+  participation: 0.05
+  impact_coefficient: 0.5
+  opening_basis: official
+  fees: Same historical-date schedule and contract assumptions; explicit bounded extension
+    to evaluation endpoint.
+  inventory: Raw shares, raw marks, cash, dated entitlements exactly once; T+1, price
+    limits, suspension, partial fills.
+  opening_volume: First five-minute volume as approved auction-capacity proxy, not
+    observed auction book.
+initialization: Start entirely in cash, first signal after first evaluation close,
+  next-session execution, no annual reset; final holdings marked, not forced liquidation.
+economic_acceptance:
+  primary_only: true
+  net_sharpe_min: 1.0
+  net_cagr_positive: true
+  max_drawdown_max: 0.2
+  csi300_total_return_capm_alpha_annual_positive: true
+  mean_gross_min: 0.9
+  independent_accounting_required: true
+  secondary_cannot_rescue_failed_primary: true
+statistics:
+  sharpe_zero_rf_252: true
+  cagr_actual_calendar_span: true
+  calmar: true
+  nonoverlapping_calendar_years: true
+  benchmark: Official CSI300 total-return H00300
+  hac_lags: 20
+  bootstrap_block_sessions: 20
+  bootstrap_draws: 2000
+  bootstrap_seed: 88
+historical_disclosure: Legacy project inspected 2021-01-01 through 2026-09-30 and
+  evaluated older reserved-period strategies. This is authorized fixed-strategy historical
+  out-of-time verification, not pristine independent validation.
+production_approved: false
+parent_delivery: data/processed/a_share_research_v87/delivery_release.json
+parent_sha256: f1b7e52097ed75f8756f5db5e727a4181028d373ea9cdebcb748b8ed9937bbcd
+strategy_recipe_sha256: ed46226340db2dd007968b7200293d92ff1633d8ff9879fe52702cf97036eedd
+factor_definition_sha256: a7b1a0b4b88557f41ebeba45ec6ef33fe920ae2683724ec353708fd79f033753

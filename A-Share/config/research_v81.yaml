@@ -1,0 +1,33 @@
+version: research_reproduction_v81
+research_start: '2010-01-01'
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+folds:
+- 2020
+- 2021
+- 2022
+- 2023
+- 2024
+labels:
+- close5d
+- open5d
+models:
+- rf
+- extratrees
+depths:
+- 12
+- 16
+trees: 128
+min_samples_leaf: 256
+max_samples: 0.1
+max_features: 0.5
+seed: 42
+workers: 40
+threads_per_fit: 4
+primary_depth: 12
+selection: Keep primary unless both labels improve five-fold median net Sharpe and
+  at least four paired folds, without worse maximum drawdown.
+portfolio: Five sleeves, 99percent budget, CNY100M, 200 candidates, retain400, resize10percent,
+  minvar and old-target turnover penalty.
+tests_are_reused_research: true
+publication: Research results only, historical reserved period previously viewed.

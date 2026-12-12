@@ -1,0 +1,57 @@
+account_beta_cap: false
+account_risk: false
+adv_floor_cny: 50000000
+allocation: minvar_turnover
+beta_cap: 0.65
+borrow_rate: 0.08
+cost_reference: old_target
+cut: '2020-01-01'
+depth: 12
+direction: long
+execution_scenario: reference
+factor_pool: full
+family: catboost
+id: alignment84__close5d__2020__control
+kind: fold_safe_blend
+label: close5d
+model: defensive_lowbeta
+model_mix:
+  cat: 1.0
+model_weight: 0.2
+names_total: 200
+output_transform: rank
+resize_band: 0.1
+resize_basis: old_target
+retain_multiple: 2
+short_pool: liquid
+signal: defensive_lowbeta
+signal_source: new
+start: '2020-01-01'
+stock_cap: 0.03
+turnover_cost: 0.0015
+variant: control
+variant82: full_catboost
+variant83: alignment84_control
+variant84: control
+weights: minvar_turnover
+x: rank
+y: median
+name: full_catboost
+input: rank
+training_policy: static
+factor_count: 279
+training_population: full_market
+training_parameters:
+  iterations: 240
+  depth: 6
+  learning_rate: 0.04
+  l2_leaf_reg: 100
+  loss_function: RMSE
+  bootstrap_type: Bernoulli
+  subsample: 0.75
+  random_seed: 42
+  thread_count: 4
+  verbose: false
+  allow_writing_files: false
+training_target: median
+production_approved: false

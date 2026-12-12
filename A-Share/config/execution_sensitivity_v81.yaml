@@ -1,0 +1,10 @@
+version: fixed_execution_sensitivity_v81
+research_end_exclusive: '2025-01-01'
+holdout_accessed: false
+reference_depth: 12
+scenarios:
+  impact_double:
+    impact_coefficient: 1.0
+  capacity_one_percent:
+    participation: 0.01
+purpose: Fixed sensitivity cases for the baseline, never a selection criterion for optimistic execution.

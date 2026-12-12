@@ -1,0 +1,23 @@
+original_source: scripts/replay_strategy_engine_v69.py
+original_sha256: 86f406a67cca32d4aa7193d4e64763749bb34dd28f4bfad1fff4701df66b572a
+current_research_runtime_account_class: contract_short_account_v63.ContractShortAccount
+adapted_source_sha256: 00eeb930a93f00270d3f4eab1076fb9d953d1f6f0b52b58e68fff8c17a9ec510
+changes:
+- Bind the same current research runtime ContractShortAccount directly.
+- Extend only the dated fee scope; rate assumptions unchanged.
+- Mark explicit authorization/holdout metadata true.
+- Use the already audited V66 separation of raw-holder allocation proof and reference-price
+  proof. An unconfirmed price link remains a factor/label break; raw accounting requires
+  separately complete dated holder terms, or reviewed zero allocation; missing record
+  calendars still block.
+original_held_action_guard: "                if getattr(r, \"qfq_status\", \"\") ==\
+  \ \"unconfirmed_action_break\":\n                    covered = (day, sid) in CTX[\"\
+  physical_zero\"]\n                else:\n                    required = CTX[\"physical_expected_dates\"\
+  ].get(\n                        (day, r.instrument_id), set()\n                \
+  \    )\n                    covered = bool(required) and all(\n                \
+  \        (ex, sid) in CTX[\"physical_proved_dates\"] for ex in required\n      \
+  \              )\n"
+declared_before_account_outcomes: true
+matching_order_sizing_cost_or_capacity_algorithm_changes: false
+source_of_allocation_rule: scripts/replay_final_holdout_engine_v66.py
+protocol_sha256: adaa42058e39756eafc9d95a4a8d42aeacb983e07f4ec4c59eb8024d30c6d74b

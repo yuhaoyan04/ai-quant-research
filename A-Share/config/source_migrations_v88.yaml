@@ -1,0 +1,7 @@
+migrations:
+- path: scripts/run_current_research.py
+  archive: scripts/legacy/v87/run_current_research.py
+  legacy_sha256: 7edd4a734b8e216141d2f4152a84a95496ca551c5ea8df7f1effaede6bcb540c
+- path: src/quant_research/strict_integrity.py
+  archive: scripts/legacy/v87/strict_integrity.py
+  legacy_sha256: ba8ceabad11b5992e8691e30a7a871d04cac9213b047f202c18f3a33b2e15c2a

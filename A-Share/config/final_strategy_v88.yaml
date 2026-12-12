@@ -1,0 +1,48 @@
+name: full_catboost
+model: CatBoostRegressor
+parameters:
+  iterations: 240
+  learning_rate: 0.04
+  depth: 6
+  l2_leaf_reg: 100
+  loss_function: RMSE
+  thread_count: 4
+  random_seed: 42
+  verbose: false
+  allow_writing_files: false
+  bootstrap_type: Bernoulli
+  subsample: 0.75
+factor_count: 279
+x: rank
+target: median
+training_start: '2010-01-01'
+training_cutoff_exclusive: '2025-01-01'
+training_policy: static
+primary_label: close5d
+secondary_label: open5d
+signal: Full signal-day model rank, .2m+.25quality-.25risk-.30beta; no style residualization.
+portfolio:
+  allocation: minvar_turnover
+  five_sleeves: true
+  names_total: 200
+  retain_multiple: 2
+  resize_band: 0.1
+  resize_basis: old_target
+  cost_reference: old_target
+  turnover_cost: 0.0015
+  beta_cap: 0.65
+  stock_cap: 0.03
+  gross_target: 0.99
+  adv_floor_cny: 50000000
+execution:
+  participation: 0.05
+  impact_coefficient: 0.5
+  opening_basis: official
+  fees: Same historical-date schedule and contract assumptions; explicit bounded extension
+    to evaluation endpoint.
+  inventory: Raw shares, raw marks, cash, dated entitlements exactly once; T+1, price
+    limits, suspension, partial fills.
+  opening_volume: First five-minute volume as approved auction-capacity proxy, not
+    observed auction book.
+economic_gate_passed: false
+production_approved: false

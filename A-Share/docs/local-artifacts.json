@@ -2,6 +2,21 @@
   "scope": "Path index only; no dataset records or model payloads are included.",
   "artifacts": [
     {
+      "document": "PROJECT.md",
+      "label": "全量试验",
+      "path": "data/processed/a_share_strategy_development_v101/all_trial_metrics.csv"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "五切分配对",
+      "path": "data/processed/a_share_strategy_development_v101/paired_fold_effects.csv"
+    },
+    {
+      "document": "PROJECT.md",
+      "label": "完整判定",
+      "path": "data/processed/a_share_strategy_development_v101/decision.json"
+    },
+    {
       "document": "docs/archive/research/alpha_evidence_matrix.md",
       "label": "Phase 9 运行报告",
       "path": "reports/alpha_evidence_matrix.md"

@@ -1,217 +1,112 @@
-version: audited_final_strategy_delivery_v78
-status: FINAL_HISTORICAL_REPLAY_SEALED_WITH_ASSUMPTIONS
-access_policy: config/research_access_policy.yaml
-active_research_entry: scripts/run_final_replay_v78.py
-active_execution_entry: scripts/run_final_replay_v78.py
-active_research_protocol: config/final_replay_v78.yaml
-active_research_evidence: data/processed/a_share_final_replay_v78
-daily: data/processed/a_share_audited_research_v60/daily
+version: publication_correction_v104
+status: RESEARCH_GOAL_NOT_YET_VALIDATED
+active_research_entry: scripts/verify_publication_v104.py
+active_execution_entry: null
+active_research_protocol: config/development_v89.yaml
+daily: data/processed/a_share_research_v82/daily
+prepared: data/processed/a_share_research_v82/inputs
 five_minute_view: quant_research.strict_minute_view.StrictMinuteView
-prepared: data/processed/a_share_end_to_end_v60/prepared_daily
-factor_columns: config/final_factor_columns_v32.yaml
-factor_count: 61
+five_minute_data_root: data/processed/a_share_research_v81
+factor_columns: config/final_factor_columns_v82.yaml
+factor_count: 279
 models:
-- rf
-- extratrees
-new_fitting_enabled: false
-parameter_search_enabled: false
-market_head_controls_gross_exposure: false
+- catboost
+labels:
+- close5d
+- open5d
 capital_cny: 100000000
 gross_target: 0.99
 horizon: 5
 entry: signal_plus_1
 label_exit: signal_plus_6
 label_known: signal_plus_7
-labels:
-- close5d
-- open5d
-production_approved: false
-report: PROJECT.md
-report_publisher: scripts/publish_final_replay_v78.py
-report_reading_copy: docs/PROJECT.html
-report_evidence: data/processed/a_share_final_replay_v78
-release: data/processed/a_share_audited_research_v60/release.json
-logical_data_release: data/processed/a_share_end_to_end_v60/data_release.json
-delivery_release: data/processed/a_share_final_replay_v78/delivery_release.json
-minute_quality_release: data/processed/a_share_full_rebuild_v60/minute_quality_release.json
-pending_data_revision:
-  required: false
-  merged_daily_rows: 2616
-  all61_factors_recomputed: true
-  six_labels_recomputed: true
-  full_cross_section_transforms_rebuilt: true
-  old_models_or_forecasts_reused: false
-  holdout_outcomes_accessed: false
+selected_strategy:
+  name: full_catboost
+  model: CatBoostRegressor
+  parameters:
+    iterations: 240
+    learning_rate: 0.04
+    depth: 6
+    l2_leaf_reg: 100
+    loss_function: RMSE
+    thread_count: 4
+    random_seed: 42
+    verbose: false
+    allow_writing_files: false
+    bootstrap_type: Bernoulli
+    subsample: 0.75
+  factor_count: 279
+  x: rank
+  target: median
+  training_start: '2010-01-01'
+  training_cutoff_exclusive: '2025-01-01'
+  training_policy: static
+  primary_label: close5d
+  secondary_label: open5d
+  signal: Full signal-day model rank, .2m+.25quality-.25risk-.30beta; no style residualization.
+  portfolio:
+    allocation: minvar_turnover
+    five_sleeves: true
+    names_total: 200
+    retain_multiple: 2
+    resize_band: 0.1
+    resize_basis: old_target
+    cost_reference: old_target
+    turnover_cost: 0.0015
+    beta_cap: 0.65
+    stock_cap: 0.03
+    gross_target: 0.99
+    adv_floor_cny: 50000000
+  execution:
+    participation: 0.05
+    impact_coefficient: 0.5
+    opening_basis: official
+    fees: Same historical-date schedule and contract assumptions; explicit bounded
+      extension to evaluation endpoint.
+    inventory: Raw shares, raw marks, cash, dated entitlements exactly once; T+1,
+      price limits, suspension, partial fills.
+    opening_volume: First five-minute volume as approved auction-capacity proxy, not
+      observed auction book.
+  economic_gate_passed: false
+  production_approved: false
+source_data_release: data/processed/a_share_research_v81/data_acceptance.json
+release: data/processed/a_share_research_v82/factor_acceptance.json
+logical_data_release: data/processed/a_share_research_v82/daily_acceptance.json
+delivery_release: data/processed/a_share_publication_v104/delivery_release.json
+benchmark_research: data/processed/a_share_benchmark_repair_v80/benchmark_indices.parquet
 holdout:
   start_inclusive: '2025-01-01'
   current_matrix_accessed: true
-  outcome_evaluation_enabled: false
+  outcome_evaluation_enabled: true
   model_fitting_enabled: false
-  model_selection_enabled: false
+  model_selection_enabled: true
   previously_observed: true
   pristine_independent_validation: false
   evaluation_completed: true
   final_first: '2025-01-02'
   final_last: '2026-11-25'
   new_evaluation_requires_new_protocol: true
-legacy_reference:
-  frozen_signal_protocol: config/final_multifold_v32.yaml
-  long_only_implementation: config/persistent_targets_v41.yaml
-  previous_direction_study: config/long_short_v43.yaml
-  reserved_period_evaluation: config/holdout_evaluation_v38.yaml
-  automatically_promote_best_historical_strategy: false
-holding_reference: 'Long-only: five shared-cash target sleeves, 99percent budget,
-  individual-sleeve risk and old-target L1 turnover; actual fills and dated shareholder
-  entitlements determine NAV.'
-corporate_action_basis: Raw-price physical shareholder ledger for primary backtests;
-  reference-adjusted prices retained for factors and labels only
-execution_rebuild:
-  required: false
-  protocol: config/physical_entitlements_v56.yaml
-  evidence: data/processed/a_share_entitlements_v60
-  current_snapshot: data/processed/a_share_physical_replays_v61/snapshot_6bcff3a9846922d7
-  fits_retrained: 958
-  full_long_only_comparison_accounts: 638
-  current_full_matrix_arithmetic_passed: 600
-  current_full_ledger_hashes_verified: 8930
-  current_full_stale_inventory_candidates: 0
-  all_old_account_results_superseded: true
-  auction_capacity_observed: false
-  investor_specific_dividend_tax_included: false
-  special_reorganization_and_borrow_contracts_certified: false
-  primary_performance_accepted: false
-  share_exchange_registry: data/processed/a_share_strategy_v63/share_exchanges.json
-  merger_contract: config/share_exchanges_v61.yaml
-  model_inputs_unchanged_by_ledger_revision: true
-  current_signed_snapshot: data/processed/a_share_strategy_v63/snapshot_345645dd056bdd55
-  current_borrow_scale_snapshot: data/processed/a_share_strategy_v64/snapshot_9967d4f0f352dbae
-  parent_physical_accounts: 638
-active_borrow_capacity_entry: scripts/run_strategy_study_v64.py
-report_renderer: scripts/render_final_replay_v78.js
-strategy_optimization:
-  protocol: config/strategy_optimization_v63.yaml
-  source_data_and_fit_version: Data60
-  reused_accepted_fits: true
-  accounts: 500
-  account_ledger_hashes: 7500
-  long:
-    signal: defensive_lowbeta
-    weights: minvar_turnover
-    target_equity: 0.99
-    names_per_sleeve: 200
-    retain: 400
-    resize_band: 0.1
-  conditional_long_short:
-    signal: forest_rank
-    weights: proximal
-    names_total: 100
-    retain_multiple: 3
-    resize_band: 0.2
-    assumed_borrow_rate: 0.08
-    short_dividend_compensation: gross_on_EX_from_record_ownership
-    broker_inventory_observed: false
-  market_scale_sensitivity:
-    protocol: config/strategy_capacity_v64.yaml
-    accounts: 70
-    ledger_hashes: 980
-    data: data/processed/a_share_borrow_market_v63/release.json
-    market_stock_days: 3114177
-    primary_prior_session_fraction: 0.05
-    quantity_is: outstanding_not_available_inventory
-    first_auction_publication_timestamp_unobserved: true
-    guaranteed_borrowability: false
-  long_leg_risk:
-    protocol: config/strategy_long_leg_v65.yaml
-    accounts: 30
-    ledger_hashes: 450
-    entry: scripts/run_strategy_study_v65.py
-  holdout_accessed: false
-  production_approved: false
-  primary_long_short_scenario:
-    protocol: config/strategy_long_leg_v65.yaml
-    variant: lowbeta_minvar
-    long_signal: defensive_lowbeta
-    long_weights: minvar_turnover
-    short_signal: forest_rank
-    short_weights: proximal
-    borrow_rate: 0.08
-    prior_market_loan_fraction: 0.05
-    borrow_lag_sessions: 1
-    broker_inventory_verified: false
-active_evaluation_entry: scripts/run_final_replay_v78.py
-active_evaluation_protocol: config/final_replay_v78.yaml
-evaluation_daily: data/processed/a_share_final_holdout_v66/daily_final
-evaluation_inputs: data/processed/a_share_final_holdout_v66/final_evaluation
-posthoc_protocol: config/posthoc_attribution_v67.yaml
-posthoc_strategy_changes: false
-deployment_preference: long_only
-short_research_only: true
-selected_strategy:
-  status: unchanged_frozen_long_recipe
-  protocol: config/final_holdout_v66.yaml
-  signal: defensive_lowbeta
-  models:
-  - rf
-  - extratrees
-  x: rank
-  y: median
-  risk_reference: individual_refreshing_sleeve
-  cost_reference: old_target
-  new_research_variants_adopted: false
-  long_recipe:
-    signal: defensive_lowbeta
-    weights: minvar_turnover
-    names_total: 200
-    retain_multiple: 2
-    resize_band: 0.1
-    adv_floor_cny: 50000000
-report_policy:
-  scope: current_accepted_strategy_only
-  max_lines: 240
-  max_characters: 15000
-  append_experiment_sections: false
-  experiment_evidence: local_immutable_snapshots
-  promotion_requires: both_labels_five_paired_folds_and_unchanged_original_guard
-  promote_from_holdout: false
-current_research_experiment:
-  protocol: config/final_replay_v78.yaml
-  kind: authorized_fixed_historical_replay
-  new_fits: 0
-  final_accounts: 4
-  initial_rule_reproduction_accounts: 4
-  dated_rule_correction: config/execution_rules_v78.yaml
-  model_selection_enabled: false
-  hyperparameter_search: false
-  independent_validation: false
-data_foundation_audit:
-  protocol: config/data_integrity_v75.yaml
-  daily_rows: 12448093
-  model_rows: 11448840
-  raw_minute_rows: 644029909
-  no_new_fits_or_backtests: true
-  financial_pit: ASSUMPTION
-  unknown_actions: EXPLICIT_SEGMENT_BREAKS
-model_training_audit:
-  protocol: config/model_integrity_v76.yaml
-  saved_fits: 958
-  independent_daily_statistics: 6
-  forest_date_weight_semantics: equal_in_expectation
-  full_retraining_performed: false
-  incremental_alpha_proved: false
-remaining_audit:
-  prediction_vectors: 958
-  full_prediction_rows: 960364638
-  research_accounts: 1110
-  detailed_accounts: 25
-  execution_fills: 1846777
-  optimizer_guard_fixed: true
-  external_assumptions_certified: false
-  pending_executable_audit_tasks: 0
-final_strategy: config/final_strategy_v78.yaml
-final_delivery:
-  primary: long_close5d
-  fixed_control: long_open5d
-  conditional_short_controls: 2
-  repeat_is_not_independent: true
-  prior_results_preserved: true
-  production_approved: false
+  historical_evaluation_previously_completed: true
+  authorized_on: '2026-12-11'
+  classification: observed_development
+  authorization: config/development_v89.yaml
+active_evaluation_entry: scripts/verify_publication_v104.py
+active_evaluation_protocol: config/development_v89.yaml
+report: PROJECT.md
+report_evidence: data/processed/a_share_publication_v104
+report_publisher: scripts/publish_publication_v104.py
+report_renderer: scripts/render_publication_v104.js
+report_reading_copy: docs/PROJECT.html
+production_approved: false
+protocol_resolution: config/development_v89.yaml
+candidate_factor_count: 279
+benchmark_total_return: data/processed/a_share_research_v82/benchmark_total_return/csi300_total_return.parquet
+clock_research_candidates:
+  close5d: reference_full
+  open5d: reference_full
+final_evaluation_daily: data/processed/a_share_final_evaluation_v88/daily
+final_evaluation_inputs: data/processed/a_share_final_evaluation_v88/inputs
+best_observed_candidate_group: dated_costs_v100::price_volume_rule::actualnet_power_plus5bp
+observed_candidate_recipe: data/processed/a_share_strategy_development_v101/candidate_recipe.json
+reference_strategy_preserved: true
+strategy_promoted: false

@@ -1,0 +1,29 @@
+version: modular_v82_receipt_schema
+canonical_configuration: config/current_research.yaml
+factor_definitions: config/factor_catalog_v82.json
+prediction_task:
+  task_model: supervised family or signed-factor aggregator
+  task_x: raw/rank/z for supervised models; IC is calculated with rank for all nonparametric aggregators
+  nonparametric_input: model name z_* aggregates the z matrix; rank_* aggregates the rank matrix
+  task_y: raw/median/z/rank; nonparametric IC directions always use mature raw-return ranks
+account_spec:
+  variant82: authoritative experiment identity
+  signal_source: control / new / prior_only
+  family_or_families: actual model architecture(s) used for prediction
+  input_and_target: actual supervised X/Y; absent means rank/median
+  training_policy: absent means static; otherwise expanding/rolling5/rolling8
+  test_months: model update block length
+  allocation: authoritative optimizer/weight rule
+  legacy_parent_fields: x/y/model/weights in the inherited execution template are retained for forensic compatibility; actual overrides are resolved in audit outputs
+audit_output:
+  resolved_protocol: readable architecture, transforms, policy and allocation for each account
+  originals_unchanged: true
+model_artifact:
+  nonparametric_equal_training_ic: raw mature-training daily mean IC
+  nonparametric_ic_training_ic: Legacy trainer normalized an aliased array in place; this field contains L1-normalized IC, identical to weights.
+  raw_training_ic: Independently reconstructed and explicitly published in each nonparametric fit_audit certificate; never infer raw IC magnitude from the normalized legacy model field.
+  prediction_effect: None; actual weights independently matched to the registered formula.
+boundaries:
+  research_end_exclusive: '2025-01-01'
+  historical_holdout_previously_viewed: true
+  new_holdout_outcomes_accessed: false

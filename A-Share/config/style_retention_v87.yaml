@@ -1,0 +1,84 @@
+parent: sealed_v86
+research_end_exclusive: '2025-01-01'
+labels:
+- close5d
+- open5d
+folds:
+- 2020
+- 2021
+- 2022
+- 2023
+- 2024
+new_fits: 0
+primary_accounts: 130
+capital_cny: 100000000
+reference:
+  close5d: V84 liquid_rmse
+  open5d: V82 full_catboost
+variants:
+- name: control
+  forecast: control
+  mapping: full
+- name: reference_full
+  forecast: reference
+  mapping: full
+- name: reference_pool_rank
+  forecast: reference
+  mapping: pool_rank
+- name: reference_amplitude
+  forecast: reference
+  mapping: amplitude
+- name: reference_retain25
+  forecast: reference
+  mapping: retain25
+- name: reference_retain50
+  forecast: reference
+  mapping: retain50
+- name: reference_retain75
+  forecast: reference
+  mapping: retain75
+- name: huber_full
+  forecast: huber
+  mapping: full
+- name: huber_pool_rank
+  forecast: huber
+  mapping: pool_rank
+- name: huber_amplitude
+  forecast: huber
+  mapping: amplitude
+- name: huber_retain25
+  forecast: huber
+  mapping: retain25
+- name: huber_retain50
+  forecast: huber
+  mapping: retain50
+- name: huber_retain75
+  forecast: huber
+  mapping: retain75
+style_columns:
+- earnings_yield_ttm
+- book_to_price_mrq
+- sales_yield_ttm
+- roe_proxy
+- net_cashflow_to_earnings_proxy
+- volatility_60d
+- downside_volatility_60d
+- market_residual_vol_60d
+- market_beta_60d
+pool: Unimputed signal-day ADV20>=50M and finite sigma20>0, inherited sealed V84;
+  execution still checks known t+1 status.
+residual: Native-pool model rank m; e=m-ZZ^+m, SVD rcond1e-10, e rounded1e-12. u=clip((1-rho)*e+rho*m,-1,1),
+  fixed style retention rho=.25/.50/.75; no reranking. Full, pool_rank and amplitude
+  are exact legacy shadows.
+candidate_trace: Pre-fill optimizer candidates/weights/known quote; diagnostics never
+  determine orders.
+selection: Same predeclared V83/V86 gate vs both V82 and clock reference; default
+  must pass both labels. Median Sharpe gain>=0.02, paired median>0, wins>=4/5, no
+  worse worst DD or median CAGR, all gross>=0.90, median gross decline<=0.01. Per-clock
+  candidates separate.
+holdout_evaluated: false
+production_approved: false
+exact_shadows: 70
+new_policy_accounts: 60
+multiplicity: All24 noncontrol candidate-labels vs reference_full; common20-session
+  circular blocks,2000draws,seed87. Repeated research, not independent validation.
