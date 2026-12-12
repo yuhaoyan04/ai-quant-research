@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.7.17">
+  <diagram id="timing" name="timing">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" page="1" pageWidth="1200" pageHeight="900">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="X" value="t日收盘后：因子 → 评分与目标权重" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FA;strokeColor=#9BAFC1;fontColor=#263745;fontSize=15;fontFamily=Microsoft YaHei;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="350" y="20" width="430" height="70" />
+        </mxCell>
+        <mxCell id="C1" value="close：t+1日14:50–14:55建仓" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FA;strokeColor=#9BAFC1;fontColor=#263745;fontSize=15;fontFamily=Microsoft YaHei;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="145" width="330" height="80" />
+        </mxCell>
+        <mxCell id="C2" value="持有五个交易区间" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FA;strokeColor=#9BAFC1;fontColor=#263745;fontSize=15;fontFamily=Microsoft YaHei;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="405" y="145" width="330" height="80" />
+        </mxCell>
+        <mxCell id="C6" value="t+6日同一尾盘窗口退出或续持" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FA;strokeColor=#9BAFC1;fontColor=#263745;fontSize=15;fontFamily=Microsoft YaHei;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="775" y="145" width="330" height="80" />
+        </mxCell>
+        <mxCell id="O1" value="open：t+1日按官方开盘价基准建仓" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FA;strokeColor=#9BAFC1;fontColor=#263745;fontSize=15;fontFamily=Microsoft YaHei;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="305" width="330" height="80" />
+        </mxCell>
+        <mxCell id="O2" value="持有五个交易区间" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FA;strokeColor=#9BAFC1;fontColor=#263745;fontSize=15;fontFamily=Microsoft YaHei;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="405" y="305" width="330" height="80" />
+        </mxCell>
+        <mxCell id="O6" value="t+6日开盘退出或续持" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FA;strokeColor=#9BAFC1;fontColor=#263745;fontSize=15;fontFamily=Microsoft YaHei;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="775" y="305" width="330" height="80" />
+        </mxCell>
+        <mxCell id="Y" value="t+7日：标签保守成熟" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FA;strokeColor=#9BAFC1;fontColor=#263745;fontSize=15;fontFamily=Microsoft YaHei;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="350" y="465" width="430" height="70" />
+        </mxCell>
+        <mxCell id="TRAIN" value="成熟日期早于切分日，才能进入训练" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FA;strokeColor=#9BAFC1;fontColor=#263745;fontSize=15;fontFamily=Microsoft YaHei;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="350" y="585" width="430" height="70" />
+        </mxCell>
+        <mxCell id="e0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#71889C;" edge="1" parent="1" source="X" target="C1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#71889C;" edge="1" parent="1" source="X" target="O1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#71889C;" edge="1" parent="1" source="C1" target="C2">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#71889C;" edge="1" parent="1" source="C2" target="C6">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#71889C;" edge="1" parent="1" source="O1" target="O2">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#71889C;" edge="1" parent="1" source="O2" target="O6">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#71889C;" edge="1" parent="1" source="C6" target="Y">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#71889C;" edge="1" parent="1" source="O6" target="Y">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#71889C;" edge="1" parent="1" source="Y" target="TRAIN">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

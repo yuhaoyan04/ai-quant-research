@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.7.17">
+  <diagram id="workflow" name="workflow">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" page="1" pageWidth="1200" pageHeight="900">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="RAW" value="日线 · 分钟 · 公司公告" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FA;strokeColor=#9BAFC1;fontColor=#263745;fontSize=15;fontFamily=Microsoft YaHei;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="40" width="335" height="90" />
+        </mxCell>
+        <mxCell id="CLEAN" value="统一证券标识、单位与交易日历" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FA;strokeColor=#9BAFC1;fontColor=#263745;fontSize=15;fontFamily=Microsoft YaHei;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="415" y="40" width="335" height="90" />
+        </mxCell>
+        <mxCell id="ACTION" value="核验公司行动，构造因果复权价" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FA;strokeColor=#9BAFC1;fontColor=#263745;fontSize=15;fontFamily=Microsoft YaHei;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="790" y="40" width="335" height="90" />
+        </mxCell>
+        <mxCell id="FACTOR" value="日线计算279列候选因子" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FA;strokeColor=#9BAFC1;fontColor=#263745;fontSize=15;fontFamily=Microsoft YaHei;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="200" width="335" height="90" />
+        </mxCell>
+        <mxCell id="FOUR" value="本方案取四个价格风险因子" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FA;strokeColor=#9BAFC1;fontColor=#263745;fontSize=15;fontFamily=Microsoft YaHei;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="415" y="200" width="335" height="90" />
+        </mxCell>
+        <mxCell id="RANK" value="当日RankX：偏好低风险、低β" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FA;strokeColor=#9BAFC1;fontColor=#263745;fontSize=15;fontFamily=Microsoft YaHei;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="790" y="200" width="335" height="90" />
+        </mxCell>
+        <mxCell id="WEIGHT" value="五袖滚动 · 风险与成本优化" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FA;strokeColor=#9BAFC1;fontColor=#263745;fontSize=15;fontFamily=Microsoft YaHei;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="360" width="335" height="90" />
+        </mxCell>
+        <mxCell id="EXEC" value="下一交易日执行：容量、税费与冲击" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FA;strokeColor=#9BAFC1;fontColor=#263745;fontSize=15;fontFamily=Microsoft YaHei;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="415" y="360" width="335" height="90" />
+        </mxCell>
+        <mxCell id="NAV" value="原价权益账本 → 收盘净值与回撤" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FA;strokeColor=#9BAFC1;fontColor=#263745;fontSize=15;fontFamily=Microsoft YaHei;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="790" y="360" width="335" height="90" />
+        </mxCell>
+        <mxCell id="e0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#71889C;" edge="1" parent="1" source="RAW" target="CLEAN">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#71889C;" edge="1" parent="1" source="CLEAN" target="ACTION">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#71889C;" edge="1" parent="1" source="ACTION" target="FACTOR">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#71889C;" edge="1" parent="1" source="FACTOR" target="FOUR">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#71889C;" edge="1" parent="1" source="FOUR" target="RANK">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#71889C;" edge="1" parent="1" source="RANK" target="WEIGHT">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#71889C;" edge="1" parent="1" source="WEIGHT" target="EXEC">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#71889C;" edge="1" parent="1" source="EXEC" target="NAV">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

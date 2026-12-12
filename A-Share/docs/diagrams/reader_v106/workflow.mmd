@@ -1,0 +1,18 @@
+flowchart TB
+  subgraph DATA["01　数据准备"]
+    direction LR
+    RAW["日线 · 分钟<br/>公司公告"] --> CLEAN["统一证券标识<br/>单位与交易日历"] --> ACTION["核验公司行动<br/>构造因果复权价"]
+  end
+  subgraph SIGNAL["02　横截面评分"]
+    direction LR
+    FACTOR["日线计算<br/>279列候选因子"] --> FOUR["四个价格风险因子<br/>波动率与市场β"] --> RANK["当日RankX<br/>低风险、低β优先"]
+  end
+  subgraph ACCOUNT["03　组合与实际账户"]
+    direction LR
+    WEIGHT["五袖滚动<br/>风险与成本优化"] --> EXEC["下一交易日执行<br/>容量、税费与冲击"] --> NAV["原价权益账本<br/>收盘净值与回撤"]
+  end
+  DATA --> SIGNAL --> ACCOUNT
+  class RAW,CLEAN,FACTOR,FOUR,EXEC step;
+  class ACTION,RANK,WEIGHT,NAV main;
+classDef step fill:#F4F7FA,stroke:#9BAFC1,color:#263745,stroke-width:1px;
+classDef main fill:#E7EFF7,stroke:#245C89,color:#183E5E,stroke-width:1.2px;

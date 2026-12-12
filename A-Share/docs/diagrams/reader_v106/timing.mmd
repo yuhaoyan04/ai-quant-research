@@ -1,0 +1,19 @@
+flowchart TB
+  X["t日收盘后<br/>产生信号与目标"]
+  subgraph CLOSE["close5d：尾盘执行"]
+    direction LR
+    C1["t+1日 14:50–14:55建仓"] --> C2["持有五个<br/>交易区间"] --> C6["t+6日同一尾盘窗口退出或续持"]
+  end
+  subgraph OPEN["open5d：开盘执行"]
+    direction LR
+    O1["t+1日按官方开盘价基准建仓"] --> O2["持有五个<br/>交易区间"] --> O6["t+6日开盘退出或续持"]
+  end
+  X --> CLOSE
+  X --> OPEN
+  CLOSE --> Y["t+7日：标签保守成熟"]
+  OPEN --> Y
+  Y --> TRAIN["成熟日早于切分日<br/>才可加入训练"]
+  class X,Y,TRAIN main;
+  class C1,C2,C6,O1,O2,O6 step;
+classDef step fill:#F4F7FA,stroke:#9BAFC1,color:#263745,stroke-width:1px;
+classDef main fill:#E7EFF7,stroke:#245C89,color:#183E5E,stroke-width:1.2px;
