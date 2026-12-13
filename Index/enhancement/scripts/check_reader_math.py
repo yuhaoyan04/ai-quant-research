@@ -150,6 +150,36 @@ for(const f of input.formulas){const element=document.getElementById('formula-'+
 window.mathFinished=true;</script></body></html>'''
 
 
+def validate_markdown_roundtrip(formulas,visible_source):
+    actual=extract_formulas(visible_source)
+    expected=[(f.display,f.latex) for f in formulas]
+    found=[(f.display,f.latex) for f in actual]
+    if expected!=found:
+        raise ValueError('Markdown changed math boundaries or LaTeX tokens')
+    return dict(passed=True,formula_count=len(actual),changed_formulas=0)
+
+
+def markdown_first_fixture(markdown,formulas):
+    page=html_fixture('',[])
+    start=page.index('<script id="source" type="application/json">')+len('<script id="source" type="application/json">')
+    end=page.index('</script>',start)
+    data=json.dumps(dict(markdown=markdown,formulas=[asdict(f) for f in formulas]),ensure_ascii=False).replace('<','\\u003c').replace('>','\\u003e')
+    page=page[:start]+data+page[end:]
+    page=page.replace('<script id="source"','<script src="vendor/auto-render.min.js"></script><script id="source"',1)
+    start=page.index('const input=');end=page.index('window.mathFinished=true;',start)+len('window.mathFinished=true;')
+    script=r"""const input=JSON.parse(document.getElementById('source').textContent),md=window.markdownit({html:false,linkify:false,typographer:false});
+md.renderer.rules.image=(tokens,index)=>'<span class="figure-placeholder">原图占位：'+md.utils.escapeHtml(tokens[index].content)+'</span>';
+const report=document.getElementById('report');report.innerHTML=md.render(input.markdown);
+const walker=document.createTreeWalker(report,NodeFilter.SHOW_TEXT),parts=[];
+while(walker.nextNode()){if(!walker.currentNode.parentElement.closest('pre,code,script,style'))parts.push(walker.currentNode.textContent);}
+window.markdownVisibleSource=parts.join('');window.autoRenderErrors=[];
+renderMathInElement(report,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:true,strict:'error',trust:false,maxExpand:1000,maxSize:100,output:'htmlAndMathml',errorCallback:(message,error)=>window.autoRenderErrors.push(String(error||message))});
+for(const node of report.querySelectorAll('.katex-display')){const box=document.createElement('div');box.className='math-block';node.replaceWith(box);box.appendChild(node);}
+for(const node of report.querySelectorAll('.katex:not(.katex-display .katex)')){const box=document.createElement('span');box.className='math-inline';node.replaceWith(box);box.appendChild(node);}
+window.mathResults=input.formulas.map(f=>({ordinal:f.ordinal,line:f.line,display:f.display,passed:window.autoRenderErrors.length===0}));window.mathFinished=true;"""
+    return page[:start]+script+page[end:]
+
+
 def render_document(document,expected_sha,output,katex_dir,markdown_dir,chromium=None):
     document=Path(document);output=Path(output);katex_dir=Path(katex_dir);markdown_dir=Path(markdown_dir)
     if not expected_sha or digest(document)!=expected_sha:raise ValueError('Final document byte SHA is required')
@@ -159,9 +189,11 @@ def render_document(document,expected_sha,output,katex_dir,markdown_dir,chromium
     if output.exists():raise FileExistsError('Fresh validation directory required')
     output.mkdir(parents=True);vendor=output/'vendor';vendor.mkdir()
     for src,target in [(katex_dir/'dist/katex.min.js','katex.min.js'),(katex_dir/'dist/katex.min.css','katex.min.css'),
-      (markdown_dir/'dist/markdown-it.min.js','markdown-it.min.js'),(katex_dir/'LICENSE','KATEX-LICENSE.txt'),(markdown_dir/'LICENSE','MARKDOWN-IT-LICENSE.txt')]:shutil.copyfile(src,vendor/target)
+      (markdown_dir/'dist/markdown-it.min.js','markdown-it.min.js'),(katex_dir/'dist/contrib/auto-render.min.js','auto-render.min.js'),(katex_dir/'LICENSE','KATEX-LICENSE.txt'),(markdown_dir/'LICENSE','MARKDOWN-IT-LICENSE.txt')]:shutil.copyfile(src,vendor/target)
     shutil.copytree(katex_dir/'dist/fonts',vendor/'fonts')
-    (output/'rendered.html').write_text(html_fixture(text,formulas));write(output/'formulas.json',[asdict(f) for f in formulas])
+    (output/'rendered.html').write_text(html_fixture(text,formulas))
+    (output/'markdown-first.html').write_text(markdown_first_fixture(text,formulas))
+    write(output/'formulas.json',[asdict(f) for f in formulas])
     from playwright.sync_api import sync_playwright
     errors=[];network=[];results={}
     with sync_playwright() as p:
@@ -174,21 +206,27 @@ def render_document(document,expected_sha,output,katex_dir,markdown_dir,chromium
         browser=p.chromium.launch(executable_path=str(chromium),headless=True,args=['--no-sandbox'],env=env)
         context=browser.new_context();context.route('http://**/*',lambda route:(network.append(route.request.url),route.abort()))
         context.route('https://**/*',lambda route:(network.append(route.request.url),route.abort()))
-        page=context.new_page();page.on('pageerror',lambda error:errors.append(str(error)))
-        page.on('console',lambda message:errors.append(message.text) if message.type=='error' else None)
-        page.goto((output/'rendered.html').resolve().as_uri(),wait_until='load');page.wait_for_function('window.mathFinished===true')
-        page.evaluate('document.fonts.ready');all_results=page.evaluate('window.mathResults')
-        assert len(all_results)==len(formulas) and all(r['passed'] for r in all_results),all_results
-        assert page.locator('.katex').count()==len(formulas)
-        assert page.locator('.katex-error,.math-error').count()==0
-        assert not page.evaluate('[...document.fonts].some(f=>f.status==="error")')
-        assert page.evaluate('document.fonts.check("16px KaTeX_Main")')
-        font_status=page.evaluate('({loaded:[...document.fonts].filter(f=>f.status==="loaded").length,unloaded:[...document.fonts].filter(f=>f.status==="unloaded").length,errors:[...document.fonts].filter(f=>f.status==="error").length})')
-        for label,width,height in [('desktop',1440,1000),('mobile',390,844)]:
-            page.set_viewport_size(dict(width=width,height=height));page.screenshot(path=str(output/(label+'.png')),full_page=True)
-            geometry=page.evaluate('({viewport:innerWidth,scroll:document.documentElement.scrollWidth,scrollableFormulaBoxes:[...document.querySelectorAll(".math-inline,.math-block")].filter(x=>x.scrollWidth>x.clientWidth+1).length})')
-            assert geometry['scroll']<=geometry['viewport'],(label,geometry)
-            results[label]=geometry
+        roundtrip=None
+        for pipeline,filename,prefix in [('math_first','rendered.html',''),('markdown_first','markdown-first.html','markdown-first-')]:
+            results[pipeline]={}
+            page=context.new_page();page.on('pageerror',lambda error:errors.append(str(error)))
+            page.on('console',lambda message:errors.append(message.text) if message.type=='error' else None)
+            page.goto((output/filename).resolve().as_uri(),wait_until='load');page.wait_for_function('window.mathFinished===true')
+            page.evaluate('document.fonts.ready');all_results=page.evaluate('window.mathResults')
+            if pipeline=='markdown_first':
+                roundtrip=validate_markdown_roundtrip(formulas,page.evaluate('window.markdownVisibleSource'))
+                assert not page.evaluate('window.autoRenderErrors')
+            assert len(all_results)==len(formulas) and all(r['passed'] for r in all_results),all_results
+            assert page.locator('.katex').count()==len(formulas)
+            assert page.locator('.katex-error,.math-error').count()==0
+            assert not page.evaluate('[...document.fonts].some(f=>f.status==="error")')
+            assert page.evaluate('document.fonts.check("16px KaTeX_Main")')
+            font_status=page.evaluate('({loaded:[...document.fonts].filter(f=>f.status==="loaded").length,unloaded:[...document.fonts].filter(f=>f.status==="unloaded").length,errors:[...document.fonts].filter(f=>f.status==="error").length})')
+            for label,width,height in [('desktop',1440,1000),('mobile',390,844)]:
+                page.set_viewport_size(dict(width=width,height=height));page.screenshot(path=str(output/(prefix+label+'.png')),full_page=True)
+                geometry=page.evaluate('({viewport:innerWidth,scroll:document.documentElement.scrollWidth,scrollableFormulaBoxes:[...document.querySelectorAll(".math-inline,.math-block")].filter(x=>x.scrollWidth>x.clientWidth+1).length})')
+                assert geometry['scroll']<=geometry['viewport'],(label,geometry)
+                results[pipeline][label]=geometry
         engines=dict(katex=page.evaluate('katex.version'),markdown_it=read(markdown_dir/'package.json')['version'],chromium=browser.version)
         browser.close()
     assert not errors,errors;assert not network,network
@@ -198,6 +236,7 @@ def render_document(document,expected_sha,output,katex_dir,markdown_dir,chromium
       engines=engines,render_options=dict(trust=False,strict='error',throwOnError=True,maxExpand=1000,maxSize=100),
       error_nodes=0,browser_errors=errors,network_requests=network,viewports=results,used_math_fonts_ready_without_error=True,font_status=font_status,
       images_replaced_with_labeled_placeholders=True,formulas_unchanged=True,financial_sources_or_results_changed=False,
+      pipelines=['math_first','markdown_first'],markdown_roundtrip=roundtrip,
       limitation='Offline KaTeX and this restricted macro policy pass; this is not a guarantee of identical rendering in every Markdown host or ChatGPT client.')
     write(output/'receipt.json',receipt)
     write(output/'manifest.json',dict(passed=True,document_sha256=expected_sha,source_sha256=digest(Path(__file__)),

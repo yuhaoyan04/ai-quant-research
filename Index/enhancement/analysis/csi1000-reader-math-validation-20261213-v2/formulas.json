@@ -1,0 +1,594 @@
+[
+  {
+    "ordinal": 0,
+    "start": 4243,
+    "end": 4254,
+    "line": 115,
+    "display": false,
+    "latex": "P_t^{ref}"
+  },
+  {
+    "ordinal": 1,
+    "start": 4276,
+    "end": 4324,
+    "line": 117,
+    "display": true,
+    "latex": "P_t^{ref}\\approx\\frac{C_{t-1}-D_t}{1+s_t},"
+  },
+  {
+    "ordinal": 2,
+    "start": 4329,
+    "end": 4334,
+    "line": 121,
+    "display": false,
+    "latex": "D_t"
+  },
+  {
+    "ordinal": 3,
+    "start": 4342,
+    "end": 4347,
+    "line": 121,
+    "display": false,
+    "latex": "s_t"
+  },
+  {
+    "ordinal": 4,
+    "start": 4467,
+    "end": 4500,
+    "line": 127,
+    "display": true,
+    "latex": "r_t=\\frac{C_t}{P_t^{ref}}-1"
+  },
+  {
+    "ordinal": 5,
+    "start": 4502,
+    "end": 4544,
+    "line": 131,
+    "display": true,
+    "latex": "A_t=A_{t-1}\\frac{C_{t-1}}{P_t^{ref}}"
+  },
+  {
+    "ordinal": 6,
+    "start": 4546,
+    "end": 4635,
+    "line": 135,
+    "display": true,
+    "latex": "(\\widetilde O_t,\\widetilde H_t,\\widetilde L_t,\\widetilde C_t)=A_t(O_t,H_t,L_t,C_t)."
+  },
+  {
+    "ordinal": 7,
+    "start": 4658,
+    "end": 4675,
+    "line": 139,
+    "display": false,
+    "latex": "O_t/P_t^{ref}-1"
+  },
+  {
+    "ordinal": 8,
+    "start": 6214,
+    "end": 6219,
+    "line": 172,
+    "display": false,
+    "latex": "Q_i"
+  },
+  {
+    "ordinal": 9,
+    "start": 6232,
+    "end": 6270,
+    "line": 174,
+    "display": true,
+    "latex": "b_i=\\frac{P_iQ_i}{\\sum_jP_jQ_j}."
+  },
+  {
+    "ordinal": 10,
+    "start": 6662,
+    "end": 6750,
+    "line": 190,
+    "display": true,
+    "latex": "R_t^b=\\sum_i b_{i,t-1}r_{i,t},\\qquad\nb_{i,t}=\\frac{b_{i,t-1}(1+r_{i,t})}{1+R_t^b}."
+  },
+  {
+    "ordinal": 11,
+    "start": 6904,
+    "end": 6916,
+    "line": 199,
+    "display": false,
+    "latex": "\\sqrt{252}"
+  },
+  {
+    "ordinal": 12,
+    "start": 8195,
+    "end": 8203,
+    "line": 226,
+    "display": false,
+    "latex": "[-1,1]"
+  },
+  {
+    "ordinal": 13,
+    "start": 8554,
+    "end": 8557,
+    "line": 238,
+    "display": false,
+    "latex": "t"
+  },
+  {
+    "ordinal": 14,
+    "start": 8577,
+    "end": 8646,
+    "line": 240,
+    "display": true,
+    "latex": "y_{i,t}^{raw}=\\frac{\\widetilde O_{i,t+5}}{\\widetilde O_{i,t}}-1"
+  },
+  {
+    "ordinal": 15,
+    "start": 8648,
+    "end": 8735,
+    "line": 244,
+    "display": true,
+    "latex": "y_{i,t}=\\mathrm{clip}(y_{i,t}^{raw})-\\overline{\\mathrm{clip}(y_{\\cdot,t}^{raw})}."
+  },
+  {
+    "ordinal": 16,
+    "start": 8923,
+    "end": 8970,
+    "line": 254,
+    "display": true,
+    "latex": "\\widehat y_i=\\sum_{m=1}^{M}\\eta T_m(X_i)."
+  },
+  {
+    "ordinal": 17,
+    "start": 9205,
+    "end": 9208,
+    "line": 264,
+    "display": false,
+    "latex": "g"
+  },
+  {
+    "ordinal": 18,
+    "start": 9246,
+    "end": 9249,
+    "line": 264,
+    "display": false,
+    "latex": "s"
+  },
+  {
+    "ordinal": 19,
+    "start": 9259,
+    "end": 9293,
+    "line": 266,
+    "display": true,
+    "latex": "m_i=C_{i,s-20}/C_{i,s-120}-1"
+  },
+  {
+    "ordinal": 20,
+    "start": 9295,
+    "end": 9325,
+    "line": 270,
+    "display": true,
+    "latex": "v_i=-\\mathrm{sd}(r_i;60)"
+  },
+  {
+    "ordinal": 21,
+    "start": 9327,
+    "end": 9359,
+    "line": 274,
+    "display": true,
+    "latex": "u_i=-(C_{i,s}/C_{i,s-5}-1)"
+  },
+  {
+    "ordinal": 22,
+    "start": 9361,
+    "end": 9410,
+    "line": 278,
+    "display": true,
+    "latex": "g_i=\\frac13[\\rho(m_i)+\\rho(v_i)+\\rho(u_i)]."
+  },
+  {
+    "ordinal": 23,
+    "start": 9415,
+    "end": 9472,
+    "line": 282,
+    "display": false,
+    "latex": "\\rho(x)=2[\\mathrm{rank}(x)-\\overline{\\mathrm{rank}(x)}]"
+  },
+  {
+    "ordinal": 24,
+    "start": 9665,
+    "end": 9720,
+    "line": 289,
+    "display": false,
+    "latex": "\\mathcal N(x)=\\mathrm{sd}(g)(x-\\bar x)/\\mathrm{sd}(x)"
+  },
+  {
+    "ordinal": 25,
+    "start": 9734,
+    "end": 9737,
+    "line": 289,
+    "display": false,
+    "latex": "c"
+  },
+  {
+    "ordinal": 26,
+    "start": 9744,
+    "end": 9747,
+    "line": 289,
+    "display": false,
+    "latex": "q"
+  },
+  {
+    "ordinal": 27,
+    "start": 9753,
+    "end": 9788,
+    "line": 291,
+    "display": true,
+    "latex": "\\alpha^A=0.0025 \\mathcal N(c)"
+  },
+  {
+    "ordinal": 28,
+    "start": 9790,
+    "end": 9851,
+    "line": 295,
+    "display": true,
+    "latex": "h=\\mathcal N \\left(\\frac12\\mathcal N(q)+\\frac12g\\right)"
+  },
+  {
+    "ordinal": 29,
+    "start": 9853,
+    "end": 9890,
+    "line": 299,
+    "display": true,
+    "latex": "\\alpha^B=0.0025 \\mathcal N(h^3)"
+  },
+  {
+    "ordinal": 30,
+    "start": 9892,
+    "end": 9932,
+    "line": 303,
+    "display": true,
+    "latex": "\\alpha=\\frac12(\\alpha^A+\\alpha^B)."
+  },
+  {
+    "ordinal": 31,
+    "start": 9965,
+    "end": 9968,
+    "line": 307,
+    "display": false,
+    "latex": "g"
+  },
+  {
+    "ordinal": 32,
+    "start": 10108,
+    "end": 10161,
+    "line": 313,
+    "display": true,
+    "latex": "r=Bf+\\epsilon,\\qquad \\Sigma_{daily}=BFB^\\top+D."
+  },
+  {
+    "ordinal": 33,
+    "start": 10208,
+    "end": 10211,
+    "line": 317,
+    "display": false,
+    "latex": "f"
+  },
+  {
+    "ordinal": 34,
+    "start": 10216,
+    "end": 10226,
+    "line": 317,
+    "display": false,
+    "latex": "\\epsilon"
+  },
+  {
+    "ordinal": 35,
+    "start": 10554,
+    "end": 10564,
+    "line": 324,
+    "display": false,
+    "latex": "n/(n+60)"
+  },
+  {
+    "ordinal": 36,
+    "start": 10659,
+    "end": 10710,
+    "line": 327,
+    "display": true,
+    "latex": "a^\\top\\Sigma a=(La)^\\top(La)+\\sum_iD_i a_i^2."
+  },
+  {
+    "ordinal": 37,
+    "start": 10802,
+    "end": 10869,
+    "line": 333,
+    "display": true,
+    "latex": "\\kappa^{slow}=\\frac{26+n(\\sum V^{real}/\\sum V^{pred})}{26+n}."
+  },
+  {
+    "ordinal": 38,
+    "start": 10900,
+    "end": 10905,
+    "line": 337,
+    "display": false,
+    "latex": "z_d"
+  },
+  {
+    "ordinal": 39,
+    "start": 10918,
+    "end": 10923,
+    "line": 337,
+    "display": false,
+    "latex": "v_d"
+  },
+  {
+    "ordinal": 40,
+    "start": 10938,
+    "end": 10968,
+    "line": 337,
+    "display": false,
+    "latex": "\\omega_d\\propto2^{-age_d/20}"
+  },
+  {
+    "ordinal": 41,
+    "start": 10976,
+    "end": 11079,
+    "line": 339,
+    "display": true,
+    "latex": "\\kappa^{fast}=\\frac{\\sum_d\\omega_d(z_d-\\bar z_\\omega)^2/(1-\\sum_d\\omega_d^2)}{\\sum_d\\omega_dv_d}."
+  },
+  {
+    "ordinal": 42,
+    "start": 11151,
+    "end": 11215,
+    "line": 345,
+    "display": true,
+    "latex": "\\kappa_j=\\max(\\kappa_j^{slow},\\kappa_j^{fast}),\\quad j=A,B"
+  },
+  {
+    "ordinal": 43,
+    "start": 11217,
+    "end": 11253,
+    "line": 349,
+    "display": true,
+    "latex": "\\kappa=\\max(\\kappa_A,\\kappa_B)"
+  },
+  {
+    "ordinal": 44,
+    "start": 11255,
+    "end": 11296,
+    "line": 353,
+    "display": true,
+    "latex": "\\Sigma^{used}=\\kappa\\Sigma_{daily}."
+  },
+  {
+    "ordinal": 45,
+    "start": 11416,
+    "end": 11419,
+    "line": 361,
+    "display": false,
+    "latex": "b"
+  },
+  {
+    "ordinal": 46,
+    "start": 11427,
+    "end": 11430,
+    "line": 361,
+    "display": false,
+    "latex": "w"
+  },
+  {
+    "ordinal": 47,
+    "start": 11438,
+    "end": 11445,
+    "line": 361,
+    "display": false,
+    "latex": "a=w-b"
+  },
+  {
+    "ordinal": 48,
+    "start": 11456,
+    "end": 11520,
+    "line": 363,
+    "display": true,
+    "latex": "\\min_w 25a^\\top\\Sigma^{used}a-\\alpha^\\top a+C(w-w_{prev})."
+  },
+  {
+    "ordinal": 49,
+    "start": 11950,
+    "end": 11953,
+    "line": 381,
+    "display": false,
+    "latex": "c"
+  },
+  {
+    "ordinal": 50,
+    "start": 11970,
+    "end": 12023,
+    "line": 383,
+    "display": true,
+    "latex": "\\frac{\\sum_i\\mathrm{abs}(w_i-b_i)+c}{2}\\le0.04."
+  },
+  {
+    "ordinal": 51,
+    "start": 12031,
+    "end": 12049,
+    "line": 387,
+    "display": false,
+    "latex": "|\\Delta w|^{3/2}"
+  },
+  {
+    "ordinal": 52,
+    "start": 12419,
+    "end": 12429,
+    "line": 399,
+    "display": false,
+    "latex": "G_t^{ON}"
+  },
+  {
+    "ordinal": 53,
+    "start": 12432,
+    "end": 12442,
+    "line": 399,
+    "display": false,
+    "latex": "G_t^{ID}"
+  },
+  {
+    "ordinal": 54,
+    "start": 12445,
+    "end": 12450,
+    "line": 399,
+    "display": false,
+    "latex": "K_t"
+  },
+  {
+    "ordinal": 55,
+    "start": 12468,
+    "end": 12479,
+    "line": 399,
+    "display": false,
+    "latex": "H_{i,t-1}"
+  },
+  {
+    "ordinal": 56,
+    "start": 12489,
+    "end": 12507,
+    "line": 399,
+    "display": false,
+    "latex": "H_{i,t,O}^{post}"
+  },
+  {
+    "ordinal": 57,
+    "start": 12525,
+    "end": 12618,
+    "line": 401,
+    "display": true,
+    "latex": "G_t^{ON}=\\sum_iH_{i,t-1}\\left(\\frac{\\widetilde O_{i,t}}{\\widetilde C_{i,t-1}}-1\\right),"
+  },
+  {
+    "ordinal": 58,
+    "start": 12620,
+    "end": 12717,
+    "line": 405,
+    "display": true,
+    "latex": "G_t^{ID}=\\sum_iH_{i,t,O}^{post}\\left(\\frac{\\widetilde C_{i,t}}{\\widetilde O_{i,t}}-1\\right)"
+  },
+  {
+    "ordinal": 59,
+    "start": 12719,
+    "end": 12767,
+    "line": 409,
+    "display": true,
+    "latex": "R_t=\\frac{G_t^{ON}+G_t^{ID}-K_t}{V_{t-1}}."
+  },
+  {
+    "ordinal": 60,
+    "start": 12882,
+    "end": 12885,
+    "line": 417,
+    "display": false,
+    "latex": "Q"
+  },
+  {
+    "ordinal": 61,
+    "start": 12893,
+    "end": 12914,
+    "line": 417,
+    "display": false,
+    "latex": "|Q| f_{side,t}/10^4"
+  },
+  {
+    "ordinal": 62,
+    "start": 13981,
+    "end": 14053,
+    "line": 437,
+    "display": true,
+    "latex": "C_{impact,i}=|Q_i| \\eta\\sigma_i\\sqrt{|Q_i|/ADV_i},\\qquad \\eta=0.5."
+  },
+  {
+    "ordinal": 63,
+    "start": 14055,
+    "end": 14062,
+    "line": 441,
+    "display": false,
+    "latex": "ADV_i"
+  },
+  {
+    "ordinal": 64,
+    "start": 14075,
+    "end": 14085,
+    "line": 441,
+    "display": false,
+    "latex": "\\sigma_i"
+  },
+  {
+    "ordinal": 65,
+    "start": 14388,
+    "end": 14445,
+    "line": 449,
+    "display": true,
+    "latex": "|Q_i|\\le\\min(0.05 ADV_i, 0.05 V^{shares}_{i,t}O_i)."
+  },
+  {
+    "ordinal": 66,
+    "start": 14450,
+    "end": 14468,
+    "line": 453,
+    "display": false,
+    "latex": "V^{shares}_{i,t}"
+  },
+  {
+    "ordinal": 67,
+    "start": 14478,
+    "end": 14483,
+    "line": 453,
+    "display": false,
+    "latex": "O_i"
+  },
+  {
+    "ordinal": 68,
+    "start": 14918,
+    "end": 14923,
+    "line": 466,
+    "display": false,
+    "latex": "R^s"
+  },
+  {
+    "ordinal": 69,
+    "start": 14940,
+    "end": 14945,
+    "line": 466,
+    "display": false,
+    "latex": "R^b"
+  },
+  {
+    "ordinal": 70,
+    "start": 14988,
+    "end": 15028,
+    "line": 468,
+    "display": true,
+    "latex": "TE=\\sqrt{252} \\mathrm{sd}(R^s-R^b)"
+  },
+  {
+    "ordinal": 71,
+    "start": 15030,
+    "end": 15097,
+    "line": 472,
+    "display": true,
+    "latex": "IR=\\sqrt{252}\\frac{\\overline{R^s-R^b}}{\\mathrm{sd}(R^s-R^b)}."
+  },
+  {
+    "ordinal": 72,
+    "start": 15099,
+    "end": 15172,
+    "line": 476,
+    "display": true,
+    "latex": "g_{rel}=\\exp \\left(252 \\overline{\\log(1+R^s)-\\log(1+R^b)}\\right)-1."
+  },
+  {
+    "ordinal": 73,
+    "start": 16390,
+    "end": 16416,
+    "line": 505,
+    "display": false,
+    "latex": "1.12/1.10-1\\approx0.0182"
+  }
+]

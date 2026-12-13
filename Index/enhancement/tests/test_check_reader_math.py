@@ -1,5 +1,5 @@
 import unittest
-from check_reader_math import extract_formulas,policy_errors,html_fixture
+from check_reader_math import extract_formulas,policy_errors,html_fixture,validate_markdown_roundtrip
 
 
 class ReaderMath(unittest.TestCase):
@@ -39,6 +39,17 @@ class ReaderMath(unittest.TestCase):
     def test_unknown_macro_braces_and_raw_CJK_rejected(self):
         for source,reason in [('$\\unknown{x}$','non-basic'),('$x_{1$','unbalanced'),('$现金/2$','CJK')]:
             self.assertIn(reason,';'.join(policy_errors(source,extract_formulas(source))))
+
+    def test_markdown_roundtrip_rejects_percent_and_underscore_damage(self):
+        source=r'$\mathrm{clip}_{1\%,99\%}(y_{i,t})$'
+        expected=extract_formulas(source)
+        for rendered in [source.replace(r'\%','%'),source.replace('}_{','}{')]:
+            with self.assertRaises(ValueError):validate_markdown_roundtrip(expected,rendered)
+        self.assertEqual(validate_markdown_roundtrip(expected,source)['changed_formulas'],0)
+
+    def test_markdown_roundtrip_rejects_table_truncation(self):
+        source=r'$(\sum_i|w_i-b_i|+c)/2\le0.04$'
+        with self.assertRaises(ValueError):validate_markdown_roundtrip(extract_formulas(source),r'$(\sum_i')
 
     def test_json_script_payload_is_escaped(self):
         source='文字<script>alert(1)</script>，$x$。\n$$\ny=z\n$$\n'
