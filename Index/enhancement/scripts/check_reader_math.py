@@ -98,6 +98,21 @@ def policy_errors(text,formulas):
         for environment in re.findall(r'\\(?:begin|end)\{([^}]+)\}',f.latex):
             if environment!='aligned':errors.append(tag+': only aligned environment is permitted')
         if re.search(r'[\u3400-\u9fff]',f.latex):errors.append(tag+': keep CJK prose outside math; use a basic roman variable and define it in prose')
+        stack=[]
+        for match in re.finditer(r'\\(?:begin|end)\{([^}]+)\}|(?<!\\)&|\\\\', f.latex):
+            token=match.group(0)
+            if token.startswith(r'\begin'):
+                stack.append(match.group(1))
+            elif token.startswith(r'\end'):
+                name=match.group(1)
+                if not stack or stack[-1]!=name:
+                    errors.append(tag+': unmatched environment end '+name)
+                else:
+                    stack.pop()
+            elif not stack:
+                errors.append(tag+': alignment token outside an environment')
+        if stack:
+            errors.append(tag+': unclosed environment '+','.join(stack))
         level=0
         for i,c in enumerate(f.latex):
             if escaped(f.latex,i):continue

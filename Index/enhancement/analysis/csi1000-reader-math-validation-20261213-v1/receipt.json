@@ -1,0 +1,80 @@
+{
+  "passed": true,
+  "document_sha256": "f01951bc010ffbce16cd51c1d3d9bb6bd4d1eda73569ae3873d251011dbe1d32",
+  "document": "PROJECT.md",
+  "source_sha256": "68cd69efe69a980202033eafc6ed20d0144dbdeea7f62fd709a40e626aeb2b42",
+  "formula_count": 71,
+  "inline_count": 39,
+  "display_count": 32,
+  "commands": [
+    "Delta",
+    "Sigma",
+    "alpha",
+    "approx",
+    "bar",
+    "cdot",
+    "epsilon",
+    "eta",
+    "exp",
+    "frac",
+    "in",
+    "kappa",
+    "le",
+    "left",
+    "log",
+    "mathcal",
+    "mathrm",
+    "max",
+    "min",
+    "omega",
+    "overline",
+    "propto",
+    "qquad",
+    "quad",
+    "rho",
+    "right",
+    "sigma",
+    "sqrt",
+    "sum",
+    "top",
+    "widehat",
+    "widetilde"
+  ],
+  "engines": {
+    "katex": "0.16.22",
+    "markdown_it": "14.1.0",
+    "chromium": "159.0.8154.6"
+  },
+  "render_options": {
+    "trust": false,
+    "strict": "error",
+    "throwOnError": true,
+    "maxExpand": 1000,
+    "maxSize": 100
+  },
+  "error_nodes": 0,
+  "browser_errors": [],
+  "network_requests": [],
+  "viewports": {
+    "desktop": {
+      "viewport": 1440,
+      "scroll": 1440,
+      "scrollableFormulaBoxes": 14
+    },
+    "mobile": {
+      "viewport": 390,
+      "scroll": 390,
+      "scrollableFormulaBoxes": 16
+    }
+  },
+  "used_math_fonts_ready_without_error": true,
+  "font_status": {
+    "loaded": 7,
+    "unloaded": 13,
+    "errors": 0
+  },
+  "images_replaced_with_labeled_placeholders": true,
+  "formulas_unchanged": true,
+  "financial_sources_or_results_changed": false,
+  "limitation": "Offline KaTeX and this restricted macro policy pass; this is not a guarantee of identical rendering in every Markdown host or ChatGPT client."
+}

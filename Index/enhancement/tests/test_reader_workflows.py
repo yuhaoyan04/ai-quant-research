@@ -33,3 +33,33 @@ def test_svg_keeps_native_data_and_uses_no_raster_objects():
         assert embedded.find('diagram').get('name') == page['title']
         assert not preview.findall('.//{http://www.w3.org/2000/svg}image')
         assert preview.findall('.//{http://www.w3.org/2000/svg}text')
+
+
+def test_overview_explicitly_passes_baseline_into_optimizer():
+    page=specifications()[0]
+    pairs={(e['source'],e['target']) for e in page['edges']}
+    assert ('index-target','optimizer') in pairs
+    assert ('alpha','optimizer') in pairs and ('risk','optimizer') in pairs
+    assert ('index-target','index-execution') in pairs
+    assert ('model-target','model-execution') in pairs
+    assert ('index-execution','evaluation') in pairs and ('model-execution','evaluation') in pairs
+
+
+def test_overview_connectors_do_not_cross_unrelated_cards():
+    from build_editable_research_workflows import routed
+    page=specifications()[0];nodes={n['id']:n for n in page['nodes']}
+    for e in page['edges']:
+        start,end,ports=routed(e,nodes)
+        if e['points']:points=[start,*e['points'],end]
+        elif ports[1] in (0,1) and ports[3] in (0,1):
+            mid=(start[1]+end[1])/2;points=[start,(start[0],mid),(end[0],mid),end]
+        else:
+            mid=(start[0]+end[0])/2;points=[start,(mid,start[1]),(mid,end[1]),end]
+        for a,b in zip(points,points[1:]):
+            assert a[0]==b[0] or a[1]==b[1]
+            for name,n in nodes.items():
+                if name in (e['source'],e['target']):continue
+                x,y,w,h=n['x'],n['y'],n['width'],n['height']
+                if a[0]==b[0]:cross=x<a[0]<x+w and max(min(a[1],b[1]),y)<min(max(a[1],b[1]),y+h)
+                else:cross=y<a[1]<y+h and max(min(a[0],b[0]),x)<min(max(a[0],b[0]),x+w)
+                assert not cross,(e['source'],e['target'],name)

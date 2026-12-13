@@ -10,7 +10,11 @@ from check_research_v2 import INDEX, current_release, public_path, sha
 
 ALLOWED_SUPERSEDED = {'PROJECT.md', 'README.md', 'verify_public.py',
                       'enhancement/scripts/check_research_v2.py',
-                      'enhancement/scripts/check_reader_report.py'}
+                      'enhancement/scripts/check_reader_report.py',
+                      'enhancement/scripts/check_reader_math.py',
+                      'enhancement/scripts/build_editable_research_workflows.py',
+                      'enhancement/tests/test_reader_workflows.py',
+                      'enhancement/tests/test_check_reader_math.py'}
 
 
 def verify_parent(index, release):
@@ -57,6 +61,9 @@ def main():
         assert len(diagrams) == 4 and all(x['editable_nodes'] >= 10 for x in diagrams)
         _, formulas, inspection = inspect_document(INDEX/'PROJECT.md')
         assert not inspection['policy_errors'] and len(formulas) == release['latex_formulas']
+        if release.get('math_profile') == 'independent_equations':
+            assert r'\begin{' not in report and r'\end{' not in report
+            assert '.drawio.svg)' not in report and 'https://app.diagrams.net/' in report
         check_output(INDEX/'PROJECT.md', public_path(release['math_validation_package']))
     evidence = INDEX/'enhancement/analysis/csi1000-reader-strategy-evidence-20261212-v1'
     metrics = pd.read_csv(evidence/'metrics.csv', float_precision='round_trip')

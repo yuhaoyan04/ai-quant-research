@@ -6,9 +6,9 @@
 
 报告比较两种持仓做法：**按指数权重组合**的目标直接来自中证1000重建权重；**模型微调组合**在相同基准附近，根据股票打分、风险和成本重新分配权重。两者都经过资金约束、成交限制和扣费，前者不是无成本的官方指数点位。
 
-[![研究流程：可编辑原生图](diagrams/research-workflow-20261212/overview.drawio.svg)](diagrams/research-workflow-20261212/index_research.drawio)
+**流程图A：研究总览与处理步骤。** [在draw.io中打开并编辑](https://app.diagrams.net/?lang=zh&splash=0#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fyuhaoyan04%2Fai-quant-research%2Fmain%2FIndex%2Fdiagrams%2Fresearch-workflow-20261213%2Findex_research.drawio) ｜ [下载原生.drawio文件](diagrams/research-workflow-20261213/index_research.drawio)。
 
-*流程图A｜从来源数据到两个组合的净值比较。下载[原生draw.io文件](diagrams/research-workflow-20261212/index_research.drawio)，用draw.io桌面版或diagrams.net打开，可拖动每个节点、修改文字、重新连接箭头。文件包含“研究总览、数据处理、打分与风险优化、每日交易记账”四页；预览SVG也内嵌可编辑图数据。*
+总览按“共享数据 → 指数基线与增强目标 → 相同成交规则 → 结果比较”排列。基准权重同时用于指数持仓与增强优化；只有增强分支加入股票评分和风险估计。四个页面分别呈现总览、数据处理、打分与风险优化、每日交易记账，框、文字和箭头均为可编辑对象。在线编辑生成个人副本，保存时下载.drawio文件；离线可用draw.io桌面版打开源文件。
 
 ## 2. 数据处理：从原始记录到连续价格
 
@@ -100,7 +100,7 @@ GitHub归档固定版本有137期中证1000月末快照，本项目主要用它�
 
 ### 2.3 从记录到连续价格
 
-处理顺序也可在[数据处理流程图](diagrams/research-workflow-20261212/data.drawio.svg)中编辑查看。
+处理顺序也可在[数据处理流程图](diagrams/research-workflow-20261213/data.drawio)中编辑查看。
 
 ### 第1步：统一证券身份，按当时时点连接
 
@@ -125,11 +125,15 @@ $$
 以参考价连接每日收益，再按同一比例调整开高低收：
 
 $$
-\begin{aligned}
-r_t&=\frac{C_t}{P_t^{ref}}-1,\\
-A_t&=A_{t-1}\frac{C_{t-1}}{P_t^{ref}},\\
-(\widetilde O_t,\widetilde H_t,\widetilde L_t,\widetilde C_t)&=A_t(O_t,H_t,L_t,C_t).
-\end{aligned}
+r_t=\frac{C_t}{P_t^{ref}}-1
+$$
+
+$$
+A_t=A_{t-1}\frac{C_{t-1}}{P_t^{ref}}
+$$
+
+$$
+(\widetilde O_t,\widetilde H_t,\widetilde L_t,\widetilde C_t)=A_t(O_t,H_t,L_t,C_t).
 $$
 
 由此，复权开盘相对前一复权收盘的变化仍为 $O_t/P_t^{ref}-1$，真实隔夜涨跌得以保留。成交额始终使用人民币金额，不能把比例复权价格与原始股数随意相乘生成滚动成交量指标。
@@ -215,7 +219,7 @@ $$
 
 ## 4. 指数增强：从个股信息到主动持仓
 
-主策略在基准附近进行小幅超配与低配，依次解决五个问题：**用什么信息预测、怎样训练、怎样生成分数、怎样估计风险、怎样分配权重**。[打分与风险优化的可编辑流程图](diagrams/research-workflow-20261212/alpha-risk.drawio.svg)将数据、分数、协方差和权重连接起来。
+主策略在基准附近进行小幅超配与低配，依次解决五个问题：**用什么信息预测、怎样训练、怎样生成分数、怎样估计风险、怎样分配权重**。[打分与风险优化的可编辑流程图](diagrams/research-workflow-20261213/alpha-risk.drawio)将数据、分数、协方差和权重连接起来。
 
 ### 第1步：构造决策前特征与五日标签
 
@@ -234,10 +238,11 @@ $$
 设下一交易日开盘为入场时点 $t$，训练标签为五个会话后的开盘收益：
 
 $$
-\begin{aligned}
-y_{i,t}^{raw}&=\frac{\widetilde O_{i,t+5}}{\widetilde O_{i,t}}-1,\\
-y_{i,t}&=\mathrm{clip}_{1\%,99\%}(y_{i,t}^{raw})-\overline{\mathrm{clip}(y_{\cdot,t}^{raw})}.
-\end{aligned}
+y_{i,t}^{raw}=\frac{\widetilde O_{i,t+5}}{\widetilde O_{i,t}}-1
+$$
+
+$$
+y_{i,t}=\mathrm{clip}_{1\%,99\%}(y_{i,t}^{raw})-\overline{\mathrm{clip}(y_{\cdot,t}^{raw})}.
 $$
 
 按日期截尾并去均值，模型关注股票相对强弱；每个训练日期总权重相同，避免上市股票较多的日期占据更大损失权重。标签按接口在退出后的下一交易会话才视为可用。五日是预测期限，不表示锁仓或节假日期间的实际持仓一定恰好五天。
@@ -259,12 +264,19 @@ $$
 先构造容易解释的价量先验 $g$：中期动量、五日反转和负60日波动率分别在当期篮内居中排名，再取均值。令 $s$ 为信号收盘日：
 
 $$
-\begin{aligned}
-m_i&=C_{i,s-20}/C_{i,s-120}-1,\\
-v_i&=-\mathrm{sd}_{60}(r_i),\\
-u_i&=-(C_{i,s}/C_{i,s-5}-1),\\
-g_i&=\frac13[\rho(m_i)+\rho(v_i)+\rho(u_i)].
-\end{aligned}
+m_i=C_{i,s-20}/C_{i,s-120}-1
+$$
+
+$$
+v_i=-\mathrm{sd}_{60}(r_i)
+$$
+
+$$
+u_i=-(C_{i,s}/C_{i,s-5}-1)
+$$
+
+$$
+g_i=\frac13[\rho(m_i)+\rho(v_i)+\rho(u_i)].
 $$
 
 这里 $\rho(x)=2[\mathrm{rank}_{pct}(x)-\overline{\mathrm{rank}_{pct}(x)}]$；先验分数的篮内排名与18个X的全市场排名作用不同。
@@ -277,12 +289,19 @@ $$
 定义尺度算子 $\mathcal N(x)=\mathrm{sd}(g)(x-\bar x)/\mathrm{sd}(x)$。以已处理缺失的幅度序列 $c$、排名序列 $q$ 表示：
 
 $$
-\begin{aligned}
-\alpha^A&=0.0025\,\mathcal N(c),\\
-h&=\mathcal N\!\left(\frac12\mathcal N(q)+\frac12g\right),\\
-\alpha^B&=0.0025\,\mathcal N(h^3),\\
-\alpha&=\frac12(\alpha^A+\alpha^B).
-\end{aligned}
+\alpha^A=0.0025\,\mathcal N(c)
+$$
+
+$$
+h=\mathcal N\!\left(\frac12\mathcal N(q)+\frac12g\right)
+$$
+
+$$
+\alpha^B=0.0025\,\mathcal N(h^3)
+$$
+
+$$
+\alpha=\frac12(\alpha^A+\alpha^B).
 $$
 
 幅度序列先在合格股票内与排名标准差对齐；X不合格的股票先填入 $g$ 再参与全篮变换，当期覆盖不足80%时整体使用先验输入。两个头最终均值不再重新放大。**0.0025是效用分数的强度参数，不是已经校准的五日收益预测**；等权融合也不意味着两个模型相互独立。
@@ -320,11 +339,15 @@ $$
 20日半衰期表示约一个交易月前的观测权重减半；分子的修正处理有限权重下的方差估计。每个信号取慢、快较大值，再将两源较大值用于共同协方差：
 
 $$
-\begin{aligned}
-\kappa_j&=\max(\kappa_j^{slow},\kappa_j^{fast}),\quad j\in\{A,B\},\\
-\kappa&=\max(\kappa_A,\kappa_B),\\
-\Sigma^{used}&=\kappa\Sigma_{daily}.
-\end{aligned}
+\kappa_j=\max(\kappa_j^{slow},\kappa_j^{fast}),\quad j\in\{A,B\}
+$$
+
+$$
+\kappa=\max(\kappa_A,\kappa_B)
+$$
+
+$$
+\Sigma^{used}=\kappa\Sigma_{daily}.
 $$
 
 慢窗口不足13个时取1，快标签不足60个时沿用慢估计；标签结束日须早于风险日，可用日须早于决策日。倍率只乘一次，改变风险水平，不改变因子相关结构，也不乘入交易冲击使用的报价波动率。
@@ -357,7 +380,7 @@ $$
 
 ## 5. 回测交易系统：持仓如何变成净值
 
-[每日交易记账流程图](diagrams/research-workflow-20261212/execution.drawio.svg)按时间展示旧仓隔夜、开盘成交、日内损益和费用，节点及连接均可编辑。
+[每日交易记账流程图](diagrams/research-workflow-20261213/execution.drawio)按时间展示旧仓隔夜、开盘成交、日内损益和费用，节点及连接均可编辑。
 
 ### 5.1 前收决策，开盘成交，收盘估值
 
@@ -368,11 +391,13 @@ $$
 $$
 \mathrm{PnL}^{ON}_t=\sum_iH_{i,t-1}\left(\frac{\widetilde O_{i,t}}{\widetilde C_{i,t-1}}-1\right),
 $$
+
 $$
-\begin{aligned}
-\mathrm{PnL}^{ID}_t&=\sum_iH^{post}_{i,t,O}\left(\frac{\widetilde C_{i,t}}{\widetilde O_{i,t}}-1\right),\\
-R_t&=\frac{\mathrm{PnL}^{ON}_t+\mathrm{PnL}^{ID}_t-\mathrm{fees}_t}{V_{t-1}}.
-\end{aligned}
+\mathrm{PnL}^{ID}_t=\sum_iH^{post}_{i,t,O}\left(\frac{\widetilde C_{i,t}}{\widetilde O_{i,t}}-1\right)
+$$
+
+$$
+R_t=\frac{\mathrm{PnL}^{ON}_t+\mathrm{PnL}^{ID}_t-\mathrm{fees}_t}{V_{t-1}}.
 $$
 
 因此，今日目标权重不会提前享有昨收至今开的收益。买入须有现金，卖出须有可成交持仓；停牌、涨跌停、ST状态与容量限制可能导致部分成交，未卖出的旧仓继续留在账户。
@@ -431,11 +456,13 @@ $$
 主动指标计算的是“模型微调”相对“按指数权重”的收益增量。下式 $R^s$ 代表模型微调组合的扣费日收益，$R^b$ 代表按指数权重组合的扣费日收益；官方价格/全收益点位仅用于第3节的指数复现对比：
 
 $$
-\begin{aligned}
-TE&=\sqrt{252}\,\mathrm{sd}(R^s-R^b),\\
-IR&=\sqrt{252}\frac{\overline{R^s-R^b}}{\mathrm{sd}(R^s-R^b)}.
-\end{aligned}
+TE=\sqrt{252}\,\mathrm{sd}(R^s-R^b)
 $$
+
+$$
+IR=\sqrt{252}\frac{\overline{R^s-R^b}}{\mathrm{sd}(R^s-R^b)}.
+$$
+
 $$
 g_{rel}=\exp\!\left(252\,\overline{\log(1+R^s)-\log(1+R^b)}\right)-1.
 $$

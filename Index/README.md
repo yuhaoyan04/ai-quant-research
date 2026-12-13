@@ -11,7 +11,7 @@
 | 阅读入口 | 内容 |
 | --- | --- |
 | [PROJECT.md](PROJECT.md) | 面向读者的完整方法、来源、真实字段样本、公式及结果 |
-| [可编辑流程图](diagrams/research-workflow-20261212/index_research.drawio) | draw.io原生四页图，节点、连线和文字可独立编辑 |
+| [可编辑流程图](diagrams/research-workflow-20261213/index_research.drawio) | draw.io原生四页图，节点、连线和文字可独立编辑 |
 | [交互看板](https://yuhaoyan04.github.io/ai-quant-research/) | 指数、账户、风险与实验对照的交互展示 |
 | [技术设计](TECHNICAL_DESIGN.md) | 系统接口与技术方案 |
 | [模型与成交设置](FINAL_EVALUATION.md) | 主策略参数、历史检验明细及统计 |

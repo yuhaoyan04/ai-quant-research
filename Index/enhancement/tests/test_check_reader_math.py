@@ -22,6 +22,16 @@ class ReaderMath(unittest.TestCase):
         source=r'Inline $\mathrm{sd}(r)$.'+'\n$$\n'+r'\begin{aligned}a&=\frac{1}{2}\\b&=\sqrt{252}\end{aligned}'+'\n$$\n'
         self.assertEqual(policy_errors(source,extract_formulas(source)),[])
 
+    def test_unmatched_alignment_environment_is_rejected(self):
+        for latex in [r'\end{aligned}',r'\begin{aligned}x&=1',r'\begin{aligned}x&=1\end{other}']:
+            source='$$\n'+latex+'\n$$\n'
+            self.assertTrue(any('environment' in e for e in policy_errors(source,extract_formulas(source))))
+
+    def test_alignment_tokens_outside_environment_are_rejected(self):
+        for latex in [r'x&=1',r'x=1\\y=2']:
+            source='$$\n'+latex+'\n$$\n'
+            self.assertIn('alignment token outside',';'.join(policy_errors(source,extract_formulas(source))))
+
     def test_unclosed_and_multiline_inline_rejected(self):
         for source in ['unclosed $x','inline $x\ny$']:
             with self.assertRaises(ValueError):extract_formulas(source)
