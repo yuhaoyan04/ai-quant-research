@@ -6,7 +6,11 @@
 
 报告比较两种持仓做法：**按指数权重组合**的目标直接来自中证1000重建权重；**模型微调组合**在相同基准附近，根据股票打分、风险和成本重新分配权重。两者都经过资金约束、成交限制和扣费，前者不是无成本的官方指数点位。
 
-**流程图A：研究总览与处理步骤。** [在draw.io中打开并编辑](https://app.diagrams.net/?lang=zh&splash=0#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fyuhaoyan04%2Fai-quant-research%2Fmain%2FIndex%2Fdiagrams%2Fresearch-workflow-20261213%2Findex_research.drawio) ｜ [下载原生.drawio文件](diagrams/research-workflow-20261213/index_research.drawio)。
+![流程图A：研究总览与处理步骤](diagrams/research-workflow-20261213/overview.drawio.svg)
+
+*流程图A｜共享数据生成指数基线与增强目标；基准权重、股票评分和风险共同进入优化器。两组持仓使用相同成交规则，再比较净值与净超额。*
+
+[在draw.io中打开并编辑](https://app.diagrams.net/?lang=zh&splash=0#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fyuhaoyan04%2Fai-quant-research%2Fmain%2FIndex%2Fdiagrams%2Fresearch-workflow-20261213%2Findex_research.drawio) ｜ [下载原生.drawio文件](diagrams/research-workflow-20261213/index_research.drawio)。
 
 总览按“共享数据 → 指数基线与增强目标 → 相同成交规则 → 结果比较”排列。基准权重同时用于指数持仓与增强优化；只有增强分支加入股票评分和风险估计。四个页面分别呈现总览、数据处理、打分与风险优化、每日交易记账，框、文字和箭头均为可编辑对象。在线编辑生成个人副本，保存时下载.drawio文件；离线可用draw.io桌面版打开源文件。
 

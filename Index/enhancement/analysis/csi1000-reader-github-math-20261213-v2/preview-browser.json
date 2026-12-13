@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "natural_width": 1320,
+  "natural_height": 1120,
+  "display_width": {
+    "desktop": 1099.984375,
+    "mobile": 325.984375
+  },
+  "source": "Actual GitHub API HTML, image sourced from archived live GitHub SVG response",
+  "source_html_sha256": "04d3ea91eb380b96c459a72e739c3ca546e11387880a14deb74a9c7e1a1fbba6",
+  "svg_sha256": "c92f1310bf0ff3383c79730202a388dd31ec4fbb51a38f88fa20ee55cdc824c7"
+}

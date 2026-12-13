@@ -1,0 +1,10 @@
+const fs=require('fs'),root=process.env.MATHJAX_MODULE||require('path').dirname(require.resolve('mathjax-full/package.json'));
+const {mathjax}=require(root+'/js/mathjax.js'),{TeX}=require(root+'/js/input/tex.js'),{SVG}=require(root+'/js/output/svg.js');
+const {liteAdaptor}=require(root+'/js/adaptors/liteAdaptor.js'),{RegisterHTMLHandler}=require(root+'/js/handlers/html.js'),{AllPackages}=require(root+'/js/input/tex/AllPackages.js');
+const adaptor=liteAdaptor();RegisterHTMLHandler(adaptor);
+const doc=mathjax.document('',{InputJax:new TeX({packages:AllPackages}),OutputJax:new SVG({fontCache:'none'})});
+const rows=JSON.parse(fs.readFileSync(require('path').join(__dirname,'formulas.json'),'utf8'));
+const result=rows.map((f,i)=>{try{const node=doc.convert(f.latex,{display:f.display});const svg=adaptor.outerHTML(node);return {...f,ordinal:i,passed:!(/data-mjx-error|data-mml-node="merror"/.test(svg)),svg}}catch(e){return {...f,ordinal:i,passed:false,error:e.message}}});
+fs.writeFileSync(require('path').join(__dirname,'mathjax-results.json'),JSON.stringify(result,null,2));
+console.log(JSON.stringify({engine:'MathJax '+require(root+'/package.json').version,formulas:result.length,errors:result.filter(x=>!x.passed).map(x=>({line:x.line,latex:x.latex,error:x.error||'merror'}))}));
+if(result.some(x=>!x.passed))process.exit(1);

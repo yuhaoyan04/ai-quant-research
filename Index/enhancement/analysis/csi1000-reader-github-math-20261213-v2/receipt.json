@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "report_sha256": "d789f5c18e079f0eb31a0c913981cb4e5fadaaeb3663d9c668f75ecc9cb19c16",
+  "github_markdown_api": "POST /markdown; mode=gfm; context=yuhaoyan04/ai-quant-research",
+  "github_math_nodes": 74,
+  "expected_formulas": 74,
+  "changed_formula_tokens": 0,
+  "unrecognized_formulas": 0,
+  "engine": "MathJax 3.2.2",
+  "mathjax_errors": 0,
+  "models_fitted": 0,
+  "strategy_replays": 0,
+  "note": "Actual GitHub Markdown parser output plus local MathJax compatibility rendering. The exact GitHub-deployed MathJax version is not asserted.",
+  "inline_workflow_preview": true
+}

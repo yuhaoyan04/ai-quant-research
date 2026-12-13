@@ -63,7 +63,9 @@ def main():
         assert not inspection['policy_errors'] and len(formulas) == release['latex_formulas']
         if release.get('math_profile') == 'independent_equations':
             assert r'\begin{' not in report and r'\end{' not in report
-            assert '.drawio.svg)' not in report and 'https://app.diagrams.net/' in report
+            assert 'https://app.diagrams.net/' in report
+        if release.get('workflow_preview'):
+            assert release['workflow_preview'] in images and '*流程图A｜' in report
         check_output(INDEX/'PROJECT.md', public_path(release['math_validation_package']))
     evidence = INDEX/'enhancement/analysis/csi1000-reader-strategy-evidence-20261212-v1'
     metrics = pd.read_csv(evidence/'metrics.csv', float_precision='round_trip')

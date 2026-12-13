@@ -1,0 +1,372 @@
+[
+  {
+    "latex": "P_t^{ref}",
+    "display": false,
+    "line": 119
+  },
+  {
+    "latex": "P_t^{ref}\\approx\\frac{C_{t-1}-D_t}{1+s_t},",
+    "display": true,
+    "line": 121
+  },
+  {
+    "latex": "D_t",
+    "display": false,
+    "line": 125
+  },
+  {
+    "latex": "s_t",
+    "display": false,
+    "line": 125
+  },
+  {
+    "latex": "r_t=\\frac{C_t}{P_t^{ref}}-1",
+    "display": true,
+    "line": 131
+  },
+  {
+    "latex": "A_t=A_{t-1}\\frac{C_{t-1}}{P_t^{ref}}",
+    "display": true,
+    "line": 135
+  },
+  {
+    "latex": "(\\widetilde O_t,\\widetilde H_t,\\widetilde L_t,\\widetilde C_t)=A_t(O_t,H_t,L_t,C_t).",
+    "display": true,
+    "line": 139
+  },
+  {
+    "latex": "O_t/P_t^{ref}-1",
+    "display": false,
+    "line": 143
+  },
+  {
+    "latex": "Q_i",
+    "display": false,
+    "line": 176
+  },
+  {
+    "latex": "b_i=\\frac{P_iQ_i}{\\sum_jP_jQ_j}.",
+    "display": true,
+    "line": 178
+  },
+  {
+    "latex": "R_t^b=\\sum_i b_{i,t-1}r_{i,t},\\qquad\nb_{i,t}=\\frac{b_{i,t-1}(1+r_{i,t})}{1+R_t^b}.",
+    "display": true,
+    "line": 194
+  },
+  {
+    "latex": "\\sqrt{252}",
+    "display": false,
+    "line": 203
+  },
+  {
+    "latex": "[-1,1]",
+    "display": false,
+    "line": 230
+  },
+  {
+    "latex": "t",
+    "display": false,
+    "line": 242
+  },
+  {
+    "latex": "y_{i,t}^{raw}=\\frac{\\widetilde O_{i,t+5}}{\\widetilde O_{i,t}}-1",
+    "display": true,
+    "line": 244
+  },
+  {
+    "latex": "y_{i,t}=\\mathrm{clip}(y_{i,t}^{raw})-\\overline{\\mathrm{clip}(y_{\\cdot,t}^{raw})}.",
+    "display": true,
+    "line": 248
+  },
+  {
+    "latex": "\\widehat y_i=\\sum_{m=1}^{M}\\eta T_m(X_i).",
+    "display": true,
+    "line": 258
+  },
+  {
+    "latex": "g",
+    "display": false,
+    "line": 268
+  },
+  {
+    "latex": "s",
+    "display": false,
+    "line": 268
+  },
+  {
+    "latex": "m_i=C_{i,s-20}/C_{i,s-120}-1",
+    "display": true,
+    "line": 270
+  },
+  {
+    "latex": "v_i=-\\mathrm{sd}(r_i;60)",
+    "display": true,
+    "line": 274
+  },
+  {
+    "latex": "u_i=-(C_{i,s}/C_{i,s-5}-1)",
+    "display": true,
+    "line": 278
+  },
+  {
+    "latex": "g_i=\\frac13[\\rho(m_i)+\\rho(v_i)+\\rho(u_i)].",
+    "display": true,
+    "line": 282
+  },
+  {
+    "latex": "\\rho(x)=2[\\mathrm{rank}(x)-\\overline{\\mathrm{rank}(x)}]",
+    "display": false,
+    "line": 286
+  },
+  {
+    "latex": "\\mathcal N(x)=\\mathrm{sd}(g)(x-\\bar x)/\\mathrm{sd}(x)",
+    "display": false,
+    "line": 293
+  },
+  {
+    "latex": "c",
+    "display": false,
+    "line": 293
+  },
+  {
+    "latex": "q",
+    "display": false,
+    "line": 293
+  },
+  {
+    "latex": "\\alpha^A=0.0025 \\mathcal N(c)",
+    "display": true,
+    "line": 295
+  },
+  {
+    "latex": "h=\\mathcal N \\left(\\frac12\\mathcal N(q)+\\frac12g\\right)",
+    "display": true,
+    "line": 299
+  },
+  {
+    "latex": "\\alpha^B=0.0025 \\mathcal N(h^3)",
+    "display": true,
+    "line": 303
+  },
+  {
+    "latex": "\\alpha=\\frac12(\\alpha^A+\\alpha^B).",
+    "display": true,
+    "line": 307
+  },
+  {
+    "latex": "g",
+    "display": false,
+    "line": 311
+  },
+  {
+    "latex": "r=Bf+\\epsilon,\\qquad \\Sigma_{daily}=BFB^\\top+D.",
+    "display": true,
+    "line": 317
+  },
+  {
+    "latex": "f",
+    "display": false,
+    "line": 321
+  },
+  {
+    "latex": "\\epsilon",
+    "display": false,
+    "line": 321
+  },
+  {
+    "latex": "n/(n+60)",
+    "display": false,
+    "line": 328
+  },
+  {
+    "latex": "a^\\top\\Sigma a=(La)^\\top(La)+\\sum_iD_i a_i^2.",
+    "display": true,
+    "line": 331
+  },
+  {
+    "latex": "\\kappa^{slow}=\\frac{26+n(\\sum V^{real}/\\sum V^{pred})}{26+n}.",
+    "display": true,
+    "line": 337
+  },
+  {
+    "latex": "z_d",
+    "display": false,
+    "line": 341
+  },
+  {
+    "latex": "v_d",
+    "display": false,
+    "line": 341
+  },
+  {
+    "latex": "\\omega_d\\propto2^{-age_d/20}",
+    "display": false,
+    "line": 341
+  },
+  {
+    "latex": "\\kappa^{fast}=\\frac{\\sum_d\\omega_d(z_d-\\bar z_\\omega)^2/(1-\\sum_d\\omega_d^2)}{\\sum_d\\omega_dv_d}.",
+    "display": true,
+    "line": 343
+  },
+  {
+    "latex": "\\kappa_j=\\max(\\kappa_j^{slow},\\kappa_j^{fast}),\\quad j=A,B",
+    "display": true,
+    "line": 349
+  },
+  {
+    "latex": "\\kappa=\\max(\\kappa_A,\\kappa_B)",
+    "display": true,
+    "line": 353
+  },
+  {
+    "latex": "\\Sigma^{used}=\\kappa\\Sigma_{daily}.",
+    "display": true,
+    "line": 357
+  },
+  {
+    "latex": "b",
+    "display": false,
+    "line": 365
+  },
+  {
+    "latex": "w",
+    "display": false,
+    "line": 365
+  },
+  {
+    "latex": "a=w-b",
+    "display": false,
+    "line": 365
+  },
+  {
+    "latex": "\\min_w 25a^\\top\\Sigma^{used}a-\\alpha^\\top a+C(w-w_{prev}).",
+    "display": true,
+    "line": 367
+  },
+  {
+    "latex": "c",
+    "display": false,
+    "line": 385
+  },
+  {
+    "latex": "\\frac{\\sum_i\\mathrm{abs}(w_i-b_i)+c}{2}\\le0.04.",
+    "display": true,
+    "line": 387
+  },
+  {
+    "latex": "|\\Delta w|^{3/2}",
+    "display": false,
+    "line": 391
+  },
+  {
+    "latex": "G_t^{ON}",
+    "display": false,
+    "line": 403
+  },
+  {
+    "latex": "G_t^{ID}",
+    "display": false,
+    "line": 403
+  },
+  {
+    "latex": "K_t",
+    "display": false,
+    "line": 403
+  },
+  {
+    "latex": "H_{i,t-1}",
+    "display": false,
+    "line": 403
+  },
+  {
+    "latex": "H_{i,t,O}^{post}",
+    "display": false,
+    "line": 403
+  },
+  {
+    "latex": "G_t^{ON}=\\sum_iH_{i,t-1}\\left(\\frac{\\widetilde O_{i,t}}{\\widetilde C_{i,t-1}}-1\\right),",
+    "display": true,
+    "line": 405
+  },
+  {
+    "latex": "G_t^{ID}=\\sum_iH_{i,t,O}^{post}\\left(\\frac{\\widetilde C_{i,t}}{\\widetilde O_{i,t}}-1\\right)",
+    "display": true,
+    "line": 409
+  },
+  {
+    "latex": "R_t=\\frac{G_t^{ON}+G_t^{ID}-K_t}{V_{t-1}}.",
+    "display": true,
+    "line": 413
+  },
+  {
+    "latex": "Q",
+    "display": false,
+    "line": 421
+  },
+  {
+    "latex": "|Q| f_{side,t}/10^4",
+    "display": false,
+    "line": 421
+  },
+  {
+    "latex": "C_{impact,i}=|Q_i| \\eta\\sigma_i\\sqrt{|Q_i|/ADV_i},\\qquad \\eta=0.5.",
+    "display": true,
+    "line": 441
+  },
+  {
+    "latex": "ADV_i",
+    "display": false,
+    "line": 445
+  },
+  {
+    "latex": "\\sigma_i",
+    "display": false,
+    "line": 445
+  },
+  {
+    "latex": "|Q_i|\\le\\min(0.05 ADV_i, 0.05 V^{shares}_{i,t}O_i).",
+    "display": true,
+    "line": 453
+  },
+  {
+    "latex": "V^{shares}_{i,t}",
+    "display": false,
+    "line": 457
+  },
+  {
+    "latex": "O_i",
+    "display": false,
+    "line": 457
+  },
+  {
+    "latex": "R^s",
+    "display": false,
+    "line": 470
+  },
+  {
+    "latex": "R^b",
+    "display": false,
+    "line": 470
+  },
+  {
+    "latex": "TE=\\sqrt{252} \\mathrm{sd}(R^s-R^b)",
+    "display": true,
+    "line": 472
+  },
+  {
+    "latex": "IR=\\sqrt{252}\\frac{\\overline{R^s-R^b}}{\\mathrm{sd}(R^s-R^b)}.",
+    "display": true,
+    "line": 476
+  },
+  {
+    "latex": "g_{rel}=\\exp \\left(252 \\overline{\\log(1+R^s)-\\log(1+R^b)}\\right)-1.",
+    "display": true,
+    "line": 480
+  },
+  {
+    "latex": "1.12/1.10-1\\approx0.0182",
+    "display": false,
+    "line": 509
+  }
+]
