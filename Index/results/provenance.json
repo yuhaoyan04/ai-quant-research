@@ -1,0 +1,179 @@
+{
+  "archive_commit": "2536a1c8ad3e95d88b719c5a6dc3d398fa46b00a",
+  "archive_url": "https://github.com/yuhaoyan04/ai-quant-research/tree/2536a1c8ad3e95d88b719c5a6dc3d398fa46b00a/Index",
+  "main_strategy": "hgb_mean_fast20",
+  "economic_runs_started_by_cleanup": 0,
+  "model_fits_started_by_cleanup": 0,
+  "heldout_result_changed": false,
+  "experiment_selection_history_in_archive": true,
+  "source_files": {
+    "docs/data/schema.json": {
+      "source": "enhancement/analysis/csi1000-reader-schema-20261212-v1/schema.json",
+      "sha256": "e01c99481bb00bad9238ac5b4c72735914c1fbb79f631a89004e1d93e344a0b1",
+      "treatment": "byte-identical"
+    },
+    "docs/data/examples.json": {
+      "source": "enhancement/analysis/csi1000-reader-schema-20261212-v1/examples.json",
+      "sha256": "466a755f28c5dc6a9c52d049fde4c0cc18689766204877d2b11f2d8ba3b75313",
+      "treatment": "byte-identical"
+    },
+    "results/data/fee_schedule.csv": {
+      "source": "enhancement/analysis/csi1000-reader-data-cost-figures-20261212-v1/fee_schedule.csv",
+      "sha256": "ee2ef914774d0b1be5de8b85963297ca2a3d9117455a0a26212457cba380a28c",
+      "treatment": "byte-identical"
+    },
+    "results/data/action_cases.csv": {
+      "source": "enhancement/analysis/csi1000-reader-data-cost-figures-20261212-v1/action_cases.csv",
+      "sha256": "c4c5c2fb6ed2e4f6872306248498bb287d675e63bcd4e5f1933f154fb3db459d",
+      "treatment": "byte-identical"
+    },
+    "results/data/quote_windows.csv": {
+      "source": "enhancement/analysis/csi1000-reader-data-cost-figures-20261212-v1/quote_windows.csv",
+      "sha256": "b15aad2d6001bb1e5c895bd262200361fc197cc4088b7966caaf295456557345",
+      "treatment": "byte-identical"
+    },
+    "results/data/impact_example.csv": {
+      "source": "enhancement/analysis/csi1000-reader-data-cost-figures-20261212-v1/impact_example.csv",
+      "sha256": "2c86cf93ca4e33140fa6ca6d47236ed7994a51a150c43ffffe7c93ead5cf5d9c",
+      "treatment": "byte-identical"
+    },
+    "docs/figures/corporate_actions.png": {
+      "source": "enhancement/analysis/csi1000-reader-data-cost-figures-20261212-v1/corporate_actions.png",
+      "sha256": "c2ca166c8dca86d91846146e7a499410d10f245bc3c851c3c4100e3ec20010f7",
+      "treatment": "byte-identical"
+    },
+    "docs/figures/historical_costs.png": {
+      "source": "enhancement/analysis/csi1000-reader-data-cost-figures-20261212-v1/historical_costs.png",
+      "sha256": "94f64b91f14d5674caffc444eafee2bbea3660c5e1c96ba5395f94344f31f5d6",
+      "treatment": "byte-identical"
+    },
+    "docs/figures/square_root_impact.png": {
+      "source": "enhancement/analysis/csi1000-reader-data-cost-figures-20261212-v1/square_root_impact.png",
+      "sha256": "61a08f42584e2608744beba98f8c8f94489e8c92c9ce329e068ee713c8935ccc",
+      "treatment": "byte-identical"
+    },
+    "docs/figures/index_comparison_cn.png": {
+      "source": "enhancement/analysis/csi1000-reader-clarified-figures-20261212-v1/index_comparison_cn.png",
+      "sha256": "d5d16524e3e959a7e946f466bf597f26ac6b8b935b512d2719390e225aec827a",
+      "treatment": "byte-identical"
+    },
+    "docs/figures/main_strategy_nav.png": {
+      "source": "enhancement/analysis/csi1000-reader-clarified-figures-20261212-v1/main_strategy_nav.png",
+      "sha256": "e62214a589512ed8788fc6629ba50a2b5a08b25cbc1ac8d3139d0643e1b7b601",
+      "treatment": "byte-identical"
+    },
+    "results/replication/comparison.csv": {
+      "source": "enhancement/analysis/csi1000-reader-clarified-figures-20261212-v1/index_plotted_data.csv",
+      "sha256": "50a5410d0dde876bef5162a41e0c1d201f6e7da9bcda0312030081c5f0f98590",
+      "treatment": "byte-identical"
+    },
+    "results/strategy/nav.csv": {
+      "source": "enhancement/analysis/csi1000-reader-clarified-figures-20261212-v1/main_strategy_nav.csv",
+      "sha256": "db3b8f2d74511ff6834dce9973299e98bc0b61d304ae390e5573baa5f6ef55e1",
+      "treatment": "byte-identical"
+    },
+    "results/strategy/metrics.csv": {
+      "source": "enhancement/analysis/csi1000-reader-strategy-evidence-20261212-v1/metrics.csv",
+      "sha256": "5de06465e4fd2cc10238bf173248bdf738616ee6d71b0c4e909b9a72d8484036",
+      "treatment": "byte-identical"
+    },
+    "results/strategy/inference.csv": {
+      "source": "enhancement/analysis/csi1000-final-evaluation-20261211-v1/inference.csv",
+      "sha256": "67a12826d71068afffd0457ae3d7f35c4c216fd69b9c2ec54aa1ec0ed624de7f",
+      "treatment": "byte-identical"
+    },
+    "results/strategy/seal.json": {
+      "source": "enhancement/analysis/csi1000-final-evaluation-20261211-v1/seal.json",
+      "sha256": "a05fc9e386f5bc3606110759fb5608d2c42ed7794d28670eea60968fda5fc197",
+      "treatment": "byte-identical"
+    },
+    "results/strategy/audit.json": {
+      "source": "enhancement/analysis/csi1000-final-reserved-independent-audit-20261211-v1/receipt.json",
+      "sha256": "1de7eba97281c1cec71e19d3ff79ca035320125c373e62abc30566699d9e2c90",
+      "treatment": "byte-identical"
+    },
+    "results/replication/evaluation.csv": {
+      "source": "enhancement/analysis/csi1000-final-gross-reference-diagnostic-20261211-v1/daily.csv",
+      "sha256": "b90be6793480cee0555633f7c7ddac0be28a8b445948f723b76538aabc15d387",
+      "treatment": "byte-identical"
+    },
+    "results/replication/official_sources.json": {
+      "source": "enhancement/analysis/csi1000-reader-index-figures-20261212-v1/official_sources.json",
+      "sha256": "e34496775fbd2009b329acbe5420a11a7f41b18662e2f5684c33247bf0f998fa",
+      "treatment": "byte-identical"
+    },
+    "results/replication/evaluation_metrics.csv": {
+      "source": "enhancement/analysis/csi1000-reader-index-figures-20261212-v1/published_full_period_metrics.csv",
+      "sha256": "47076a6c7c54bff5b135d78c74788d14c213c2c6b1e6f41cf0d79e39fd26502f",
+      "treatment": "byte-identical"
+    },
+    "diagrams/index_research.drawio": {
+      "source": "diagrams/research-workflow-20261213/index_research.drawio",
+      "sha256": "2768ea866b29b8dc2976980f4d754b4cdb5a39d97af166748940aca2d44db6e6",
+      "treatment": "byte-identical"
+    },
+    "diagrams/data.drawio": {
+      "source": "diagrams/research-workflow-20261213/data.drawio",
+      "sha256": "3b061b40576e5d1c2d84347573634a17addcb06e26c8f39e53268b9a3b0a0bac",
+      "treatment": "byte-identical"
+    },
+    "diagrams/alpha-risk.drawio": {
+      "source": "diagrams/research-workflow-20261213/alpha-risk.drawio",
+      "sha256": "b4d986e95fe4a4dbfc45cbe94882bde3737222e435994bf674456de0efb1f8d8",
+      "treatment": "byte-identical"
+    },
+    "diagrams/execution.drawio": {
+      "source": "diagrams/research-workflow-20261213/execution.drawio",
+      "sha256": "6a9670731fcd60103f16f3d4e159405618765c5f0d191f1268ab1e242f3fb437",
+      "treatment": "byte-identical"
+    },
+    "diagrams/overview.drawio": {
+      "source": "diagrams/research-workflow-20261213/overview.drawio",
+      "sha256": "7660f497653a42a7d459b6f4e0ca672bd6b4d7477878841f4d893c2d4346a4e7",
+      "treatment": "byte-identical"
+    },
+    "diagrams/overview.drawio.svg": {
+      "source": "diagrams/research-workflow-20261213/overview.drawio.svg",
+      "sha256": "c92f1310bf0ff3383c79730202a388dd31ec4fbb51a38f88fa20ee55cdc824c7",
+      "treatment": "byte-identical"
+    },
+    "results/strategy/daily.csv": {
+      "sources": [
+        {
+          "source": "enhancement/analysis/csi1000-consensus-portfolios-20261211-v1/daily.csv",
+          "sha256": "a91fd2d2c66f5217f9d69b432174d27c2bb7a4253600b3f59088bdfa5499e8da"
+        },
+        {
+          "source": "enhancement/analysis/csi1000-final-reserved-20261211-v1/daily.csv",
+          "sha256": "43d4a70a5872d2423f3bcb69bc96ff40c285cc49ba1623ce28ceeb0ab9418105"
+        }
+      ],
+      "treatment": "select the two final accounts, concatenate disjoint dates; preserve every selected field"
+    },
+    "results/replication/development_daily.csv": {
+      "source": "enhancement/analysis/csi1000-adjusted-baseline-20261210-v7/daily.csv",
+      "sha256": "b37afff87be4a8a914a83c254f6d04b0d0fd7ed224fc5ed572e1355c226f206a",
+      "treatment": "retain final primary index and enhancement-proxy basis only"
+    },
+    "results/replication/development_metrics.csv": {
+      "source": "enhancement/analysis/csi1000-adjusted-baseline-20261210-v7/metrics.csv",
+      "sha256": "d933040f4338233e52f110b354d3b365630c45f7b82af338e7d87d2b205baf84",
+      "treatment": "retain final primary index and enhancement-proxy basis only"
+    },
+    "results/replication/development_same_period_overlap.csv": {
+      "source": "enhancement/analysis/csi1000-adjusted-baseline-20261210-v7/same_period_overlap.csv",
+      "sha256": "ab4f954c570c22680c200203dc892bdefededa6af6ab4d39b2ab9552e2c42227",
+      "treatment": "retain final primary index and enhancement-proxy basis only"
+    },
+    "results/replication/development_official_event_checks.csv": {
+      "source": "enhancement/analysis/csi1000-adjusted-baseline-20261210-v7/official_event_checks.csv",
+      "sha256": "8fff5fec9e4d84964a78ddcc9fccb09f0c591c57a7072c21f1850895f56bfd38",
+      "treatment": "retain final primary index and enhancement-proxy basis only"
+    },
+    "results/replication/development_rolling_te_summary.csv": {
+      "source": "enhancement/analysis/csi1000-adjusted-baseline-20261210-v7/rolling_te_summary.csv",
+      "sha256": "959d89407319eed1ddf9335187da3248bb7c2d8c93b79d2877e459798e9e8dae",
+      "treatment": "retain final primary index and enhancement-proxy basis only"
+    }
+  }
+}

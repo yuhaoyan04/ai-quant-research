@@ -4,36 +4,18 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "index-research"
-version = "0.1.0"
-description = "A-share index replication and enhancement research"
+version = "1.0.0"
+description = "CSI1000 reconstruction, factor risk and cost-aware weekly enhancement"
 requires-python = ">=3.12,<3.13"
-dependencies = [
-    "clarabel>=0.11",
-    "matplotlib>=3.10",
-    "numpy>=2.2",
-    "openpyxl>=3.1",
-    "pandas>=2.2",
-    "pyarrow>=20",
-    "pytdx==1.72",
-    "PyYAML>=6.0",
-    "scipy>=1.15",
-    "scikit-learn>=1.9,<2",
-    "xlrd>=2.0",
-]
+dependencies = ["numpy>=2.2", "pandas>=2.2", "pyarrow>=20", "scipy>=1.15", "scikit-learn>=1.9,<2", "clarabel==0.11.1", "threadpoolctl>=3.6"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8.4"]
 
-[project.scripts]
-index-replicate = "index_build.cli:main"
-index-style = "index_build.style_cli:main"
-index-audit = "index_build.governance:main"
-index-reserve-evaluation = "index_build.governance:reserve_main"
-index-paper-orders = "index_build.order_plan:main"
-
 [tool.setuptools.packages.find]
-where = ["replication/src"]
+where = ["src"]
 
 [tool.pytest.ini_options]
-testpaths = ["replication/tests"]
+testpaths = ["tests"]
+pythonpath = ["src"]
 addopts = "-p no:cacheprovider"

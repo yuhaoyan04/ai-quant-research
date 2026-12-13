@@ -1,0 +1,3 @@
+results/** linguist-generated=true
+docs/figures/** linguist-generated=true
+diagrams/*.svg linguist-generated=true

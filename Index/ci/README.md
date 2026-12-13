@@ -1,5 +1,5 @@
-# 公开验证 CI 模板
+# Index独立验证模板
 
-`index-public.yml` 安装锁定环境，运行 Index 的 测试套件、公开证据复核与测试封存检查，再保存摘要清单。它不需要私有行情，也不会运行测试期策略。
+当前发布凭据只有repo权限，缺workflow权限，因此不改动共享.github/workflows，也不借用A-Share的CI状态作为Index状态。需要启用时，将index-public.yml复制到仓库.github/workflows/index-public.yml。
 
-模板尚未启用：当前 OAuth 凭据不能写入 `.github/workflows`，缺少 `workflow` 权限。具备相应仓库权限后可将模板放入该目录。现有本地及干净副本验证已通过；不能将此模板称为已运行的远端 Index CI。
+模板仅安装Index、运行合成测试和公开结果复核，不下载行情、不训练或回放历史账户。

@@ -12,7 +12,7 @@
 | 项目 | 研究问题 | 阅读入口 |
 |---|---|---|
 | **A 股横截面选股** | 历史点时数据、因子研究、风险与成本优化、分钟成交与权益记账 | [项目概览](A-Share/README.md) · [完整报告](A-Share/PROJECT.md) |
-| **指数复现与增强** | 公开篮子复现、周频增强、因子风险与约束优化 | [项目概览](Index/README.md) · [完整报告](Index/PROJECT.md) · [交互看板](https://yuhaoyan04.github.io/ai-quant-research/) |
+| **指数复现与增强** | 历史篮子复现、18特征HGB、因子风险、10亿元含成本组合 | [项目概览](Index/README.md) · [完整报告](Index/PROJECT.md) · [最终数据](Index/results/README.md) · [交互看板](https://yuhaoyan04.github.io/ai-quant-research/) |
 
 ## A 股项目速览
 
@@ -27,11 +27,24 @@
 
 [策略原理与数据处理](A-Share/PROJECT.md) · [最终配置](A-Share/config/strategy.yaml) · [净值与成本数据](A-Share/docs/results/factor_group_metrics.csv) · [代码导航](A-Share/README.md#阅读与代码导航)
 
+## 指数项目速览
+
+以中证1000为基线，用价量模型评分、因子风险与凸优化生成周频主动权重，并按开盘成交、历史费率及容量限制记账。
+
+| 区间 | 几何年化净超额 | 主动IR | 年化TE |
+|---|---:|---:|---:|
+| 开发：2020—2024 | +1.4125% | 2.1666 | 0.6129% |
+| 历史检验：2025—2026-11-25 | +0.6245% | 0.7798 | 0.6651% |
+
+增强相对相同成交与费用的指数权重组合。历史检验的净超额区间跨零，且含事后披露篮子及执行代理，属于条件历史模拟。
+
+[最终算法](Index/src/index_research/) · [数据与复核](Index/docs/REPRODUCIBILITY.md) · [可编辑流程图](Index/diagrams/index_research.drawio)
+
 ## 开发与复核
 
 各项目在自己的目录中维护环境和研究入口：
 
 - A 股：按 [开发说明](A-Share/README.md#快速开始)安装；`python research.py check` 复核文档、依赖与公开净值，`python research.py test` 运行算法和账本测试。
-- 指数：按 [开发说明](Index/README.md)与[验证合同](Index/VALIDATION.md)复核。
+- 指数：按 [开发说明](Index/README.md)安装；`python verify_public.py --output /tmp/index-verification` 复核最终数据与指标，`python -m pytest -q` 运行时点、风险、优化及执行测试。
 
 仓库保留当前实现、最终报告及相应汇总结果。大体量行情与训练产物在本地管理，旧版本由 Git 历史保存。根目录 `pyproject.toml` 为现有 A 股 CI 提供安装兼容入口。

@@ -1,16 +1,11 @@
 name: Index public verification
-
 on:
   push:
-    branches: [main]
-    paths: ['Index/**', 'A-Share/src/**', '.github/workflows/index-public.yml']
+    paths: ['Index/**', '.github/workflows/index-public.yml']
   pull_request:
-    paths: ['Index/**', 'A-Share/src/**', '.github/workflows/index-public.yml']
-  workflow_dispatch:
-
+    paths: ['Index/**', '.github/workflows/index-public.yml']
 permissions:
   contents: read
-
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -21,17 +16,7 @@ jobs:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: Index/requirements.lock
-      - name: Install locked Index environment
-        run: |
-          python -m pip install -r Index/requirements.lock
-          SETUPTOOLS_USE_DISTUTILS=local python -m pip install --no-build-isolation --no-deps -e Index
-      - name: Verify public evidence and sealed-test state
-        working-directory: Index
-        run: python verify_public.py --output "$RUNNER_TEMP/index-public-verification"
-      - name: Verify v2 development evidence without private data
-        working-directory: Index
-        run: python verify_public.py --research-v2-only --output "$RUNNER_TEMP/index-v2-verification"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: index-public-verification
-          path: ${{ runner.temp }}/index-public-verification/verification.json
+      - run: python -m pip install -r Index/requirements.lock
+      - run: SETUPTOOLS_USE_DISTUTILS=local python -m pip install --no-build-isolation --no-deps -e Index
+      - run: python -m pytest -q Index/tests
+      - run: python Index/verify_public.py --output "$RUNNER_TEMP/index-verification"

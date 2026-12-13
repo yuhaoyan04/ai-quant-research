@@ -6,11 +6,11 @@
 
 报告比较两种持仓做法：**按指数权重组合**的目标直接来自中证1000重建权重；**模型微调组合**在相同基准附近，根据股票打分、风险和成本重新分配权重。两者都经过资金约束、成交限制和扣费，前者不是无成本的官方指数点位。
 
-![流程图A：研究总览与处理步骤](diagrams/research-workflow-20261213/overview.drawio.svg)
+![流程图A：研究总览与处理步骤](diagrams/overview.drawio.svg)
 
 *流程图A｜共享数据生成指数基线与增强目标；基准权重、股票评分和风险共同进入优化器。两组持仓使用相同成交规则，再比较净值与净超额。*
 
-[在draw.io中打开并编辑](https://app.diagrams.net/?lang=zh&splash=0#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fyuhaoyan04%2Fai-quant-research%2Fmain%2FIndex%2Fdiagrams%2Fresearch-workflow-20261213%2Findex_research.drawio) ｜ [下载原生.drawio文件](diagrams/research-workflow-20261213/index_research.drawio)。
+[在draw.io中打开并编辑](https://app.diagrams.net/?lang=zh&splash=0#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fyuhaoyan04%2Fai-quant-research%2Fmain%2FIndex%2Fdiagrams%2Findex_research.drawio) ｜ [下载原生.drawio文件](diagrams/index_research.drawio)。
 
 总览按“共享数据 → 指数基线与增强目标 → 相同成交规则 → 结果比较”排列。基准权重同时用于指数持仓与增强优化；只有增强分支加入股票评分和风险估计。四个页面分别呈现总览、数据处理、打分与风险优化、每日交易记账，框、文字和箭头均为可编辑对象。在线编辑生成个人副本，保存时下载.drawio文件；离线可用draw.io桌面版打开源文件。
 
@@ -30,11 +30,11 @@
 | 官方指数收盘点位 | 中证指数公司的`index-perf`接口，分别请求000852价格指数和H00852全收益指数 | 官方发布序列用于事后对照；实际归档取得日与指数日期分开保存 |
 | 行业、规模及复权派生量 | 带日期的供应商行业与历史股本估计；本地生成收益、复权尺度和因子暴露 | 属于有假设的研究输入：行业缺完整原始修订版本，规模估计不等于官方历史自由流通股本 |
 
-GitHub归档固定版本有137期中证1000月末快照，本项目主要用它核对重叠期、补入早期7个缺失月末，并非所有月份都来自该仓库。例如下述2024-11-29快照选中的来源是DoltHub。完整路径、接口、原文件摘要及可信边界见[来源说明](enhancement/analysis/csi1000-reader-schema-20261212-v1/SOURCE_NOTES.md)。
+GitHub归档固定版本有137期中证1000月末快照，本项目主要用它核对重叠期、补入早期7个缺失月末，并非所有月份都来自该仓库。例如下述2024-11-29快照选中的来源是DoltHub。完整路径、接口、原文件摘要及可信边界见[来源说明](docs/DATA.md)。
 
 ### 2.2 一条记录包含什么
 
-以下均为真实记录的**字段投影**，没有编造行情；日期按`YYYY-MM-DD`展示，缺失元数据用JSON的`null`表示。完整实际列名、存储类型和单位见[字段字典](enhancement/analysis/csi1000-reader-schema-20261212-v1/schema.json)。
+以下均为真实记录的**字段投影**，没有编造行情；日期按`YYYY-MM-DD`展示，缺失元数据用JSON的`null`表示。完整实际列名、存储类型和单位见[字段字典](docs/data/schema.json)。
 
 **行情例：四川路桥2019-07-18的处理后日线。** 原始入库层该行来源标签为`baostock_history`；下列复权与状态字段由本地核验或计算得到。
 
@@ -100,11 +100,11 @@ GitHub归档固定版本有137期中证1000月末快照，本项目主要用它�
 }
 ```
 
-`weight_as_of`是权重参考日，`trade_date`是本地采用该参考权重的交易日；`benchmark_weight`使用小数，0.00117约为0.117%。`source_status=reconstructed`与`publication_before_execution_verified=false`明确这是一条事后重建记录，不冒充已取得历史盘前交付证据。[全部样本与逐层对账](enhancement/analysis/csi1000-reader-schema-20261212-v1/examples.json)
+`weight_as_of`是权重参考日，`trade_date`是本地采用该参考权重的交易日；`benchmark_weight`使用小数，0.00117约为0.117%。`source_status=reconstructed`与`publication_before_execution_verified=false`明确这是一条事后重建记录，不冒充已取得历史盘前交付证据。[全部样本与逐层对账](docs/data/examples.json)
 
 ### 2.3 从记录到连续价格
 
-处理顺序也可在[数据处理流程图](diagrams/research-workflow-20261213/data.drawio)中编辑查看。
+处理顺序也可在[数据处理流程图](diagrams/data.drawio)中编辑查看。
 
 ### 第1步：统一证券身份，按当时时点连接
 
@@ -149,9 +149,9 @@ $$
 | 四川路桥 / 2019-07-18 | 每股派0.05元 | 3.58 | 3.53 | 3.52 | −1.676% | −0.283% |
 | 盛通股份 / 2019-08-02 | 每10股转增7股 | 8.91 | 5.27 | 5.21 | −41.526% | −1.139% |
 
-![真实公司行动前后的股价序列](enhancement/analysis/csi1000-reader-data-cost-figures-20261212-v1/corporate_actions.png)
+![真实公司行动前后的股价序列](docs/figures/corporate_actions.png)
 
-*图1｜派息与送转事件前后各4个交易日。原始与复权收盘在登记日对齐；复权消除权益引起的机械价位变化，保留事件日市场下跌。盛通股份因回购股份不参与分配，参考价采用0.689907的折算比例。来源和逐日值见[案例表](enhancement/analysis/csi1000-reader-data-cost-figures-20261212-v1/action_cases.csv)。*
+*图1｜派息与送转事件前后各4个交易日。原始与复权收盘在登记日对齐；复权消除权益引起的机械价位变化，保留事件日市场下跌。盛通股份因回购股份不参与分配，参考价采用0.689907的折算比例。来源和逐日值见[案例表](results/data/action_cases.csv)。*
 
 上述序列是按参考价连接的连续价格收益代理；它没有重复加股息，也不等同于逐户记录股息到账、配股缴款和股份交付的实股账本。
 
@@ -207,7 +207,7 @@ $$
 | 2014-10-31—2024-12-31 | 0.1353% | 0.3631% | 123期平均999.79/1000，最低995 |
 | 2025-01-02—2026-11-25 | 0.1191% | 0.2091% | 25期平均999.2/1000，最低994 |
 
-![官方指数与复现指数的中文对照](enhancement/analysis/csi1000-reader-clarified-figures-20261212-v1/index_comparison_cn.png)
+![官方指数与复现指数的中文对照](docs/figures/index_comparison_cn.png)
 
 *图2｜黑色粗线是**不含现金分红再投资的官方指数**，蓝色虚线是含分红再投资的官方指数，橙色是本地复现，均以2024-12-31=100。中图为累计涨幅差（百分点），下图为63日滚动年化跟踪误差；不足63日留空。*
 
@@ -219,11 +219,11 @@ $$
 
 本项目使用除权息参考价连续收益，因此主要对照含分红再投资的全收益指数。不过参考价比例连接仍不完全等同于真实股息到账与再投资账本；例如除息日同时有市场涨跌时，两种收益算法也可能略有差别。
 
-2025—2026区间，复现与官方全收益净值的期末差为−0.2143个百分点；对官方价格指数的年化TE为0.1618%。剩余差异主要涉及参考价复权与股息再投资口径、权重精度及部分成员事件证据；早期两处退出按规则推断，不能理解为所有历史事件均已取得官方原件。[逐日误差](enhancement/analysis/csi1000-final-gross-reference-diagnostic-20261211-v1/daily.csv)
+2025—2026区间，复现与官方全收益净值的期末差为−0.2143个百分点；对官方价格指数的年化TE为0.1618%。剩余差异主要涉及参考价复权与股息再投资口径、权重精度及部分成员事件证据；早期两处退出按规则推断，不能理解为所有历史事件均已取得官方原件。[逐日误差](results/replication/evaluation.csv)
 
 ## 4. 指数增强：从个股信息到主动持仓
 
-主策略在基准附近进行小幅超配与低配，依次解决五个问题：**用什么信息预测、怎样训练、怎样生成分数、怎样估计风险、怎样分配权重**。[打分与风险优化的可编辑流程图](diagrams/research-workflow-20261213/alpha-risk.drawio)将数据、分数、协方差和权重连接起来。
+主策略在基准附近进行小幅超配与低配，依次解决五个问题：**用什么信息预测、怎样训练、怎样生成分数、怎样估计风险、怎样分配权重**。[打分与风险优化的可编辑流程图](diagrams/alpha-risk.drawio)将数据、分数、协方差和权重连接起来。
 
 ### 第1步：构造决策前特征与五日标签
 
@@ -394,7 +394,7 @@ $$
 
 ## 5. 回测交易系统：持仓如何变成净值
 
-[每日交易记账流程图](diagrams/research-workflow-20261213/execution.drawio)按时间展示旧仓隔夜、开盘成交、日内损益和费用，节点及连接均可编辑。
+[每日交易记账流程图](diagrams/execution.drawio)按时间展示旧仓隔夜、开盘成交、日内损益和费用，节点及连接均可编辑。
 
 ### 5.1 前收决策，开盘成交，收盘估值
 
@@ -428,9 +428,9 @@ $$
 | 2022-04-29—2023-08-27 | 3.000 | 0.487 | 0.200 | 0.100 | 10.000 | 3.787 | 13.787 |
 | 2023-08-28—2026-11-25 | 3.000 | 0.341 | 0.200 | 0.100 | 5.000 | 3.641 | 8.641 |
 
-经手费调整依据见[上交所公告](https://www.sse.com.cn/services/tradingservice/charge/ssecharge/c/c_20230818_5725343.shtml)，印花税调整见[财政部、税务总局公告](https://shanghai.chinatax.gov.cn/zcfw/zcfgk/yhs/202308/t468451.html)。完整模型费率函数见[execution_costs.py](replication/src/index_build/execution_costs.py)。
+经手费调整依据见[上交所公告](https://www.sse.com.cn/services/tradingservice/charge/ssecharge/c/c_20230818_5725343.shtml)，印花税调整见[财政部、税务总局公告](https://shanghai.chinatax.gov.cn/zcfw/zcfgk/yhs/202308/t468451.html)。完整模型费率函数见[execution_costs.py](src/index_research/execution.py)。
 
-![历史费率与买卖成本曲线](enhancement/analysis/csi1000-reader-data-cost-figures-20261212-v1/historical_costs.png)
+![历史费率与买卖成本曲线](docs/figures/historical_costs.png)
 
 *图3｜上方为买入/卖出单边成本分段曲线，下方列出各费用分项。曲线在表8费税之外还加了3bp价差假设，故当前模型的买/卖合计为6.641/11.641bp；均未包含市场冲击，不是往返一笔交易的总成本。*
 
@@ -444,7 +444,7 @@ $$
 
 $ADV_i$ 为前20日日均成交额， $\sigma_i$ 为前60日个股收益的样本波动率；成交相对流动性越大、股票越波动，冲击越高。0.5与3bp是研究假设，没有用真实订单回报校准；冲击通过现金费用体现，不额外再改一次成交价。
 
-![平方根市场冲击的直观例子](enhancement/analysis/csi1000-reader-data-cost-figures-20261212-v1/square_root_impact.png)
+![平方根市场冲击的直观例子](docs/figures/square_root_impact.png)
 
 *图4｜假设日波动率2%、ADV为1亿元。当成交占ADV的1%时，冲击为10bp；占5%时为22.36bp。非线性冲击会使大额集中调仓比小额交易更昂贵；图为公式示例，不是实际订单拟合结果。*
 
@@ -502,7 +502,7 @@ IR衡量主动收益与跟踪风险；账户总Sharpe另外用总收益计算。
 开发/历史检验区间的年化单边成交换手分别为54.36%/41.80%，年化模型费用占前日净值分别为0.1978%/0.1252%；这些是实际成交统计，区别于每期15%的计划预算。低TE只说明相对基准的偏离较小，并不意味着账户总风险很低。
 
 
-![增强与被动账户的完整净值](enhancement/analysis/csi1000-reader-clarified-figures-20261212-v1/main_strategy_nav.png)
+![增强与被动账户的完整净值](docs/figures/main_strategy_nav.png)
 
 *图5｜两组合都从2020年10亿元开始：黑线按指数权重设置目标，青线按模型评分微调指数权重；两者均扣交易成本。下图为“模型微调组合净值／按指数权重组合净值−1”，展示主动调整累积增加的收益。阴影为2025—2026年11月25日的历史检验段，延续原持仓与现金。*
 
@@ -512,7 +512,7 @@ IR衡量主动收益与跟踪风险；账户总Sharpe另外用总收益计算。
 
 账户采用参考价权益和比例份额估值，个别缺失报价旧仓保留估值延续；尚未完整模拟逐户权益现金流、整数股/T+1批次、竞价容量和券商回报。历史篮子也包含后来披露或重建记录。因此，结果适用于这组明确假设下的方法评价，尚不是实盘业绩。
 
-数据处理、模型和回放代码均保留版本、来源与检查记录。读者可从[代码与复核入口](README.md)、[完整指标与统计](FINAL_EVALUATION.md)、[实验对照档案](RESEARCH_V2.md)进一步查看；本报告集中说明主策略的实现及结果。
+数据处理、模型和回放代码均保留版本、来源与检查记录。读者可从[代码与复核入口](README.md)、[完整指标](results/strategy/metrics.csv)、[复核与数据边界](docs/REPRODUCIBILITY.md)进一步查看；本报告集中说明主策略的实现及结果。
 
 
 ## 7. 结论

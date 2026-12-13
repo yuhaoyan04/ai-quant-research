@@ -1,0 +1,391 @@
+{
+  "archive_commit": "2536a1c8ad3e95d88b719c5a6dc3d398fa46b00a",
+  "functions": [
+    {
+      "module": "reference.py",
+      "symbol": "reference_gross",
+      "source": "enhancement/scripts/read_research_quotes.py",
+      "source_sha256": "75868d0c6a58c489927bfc5dd127e2b3ff0f31a44cb002228afa521d3980310f",
+      "ast_sha256": "d380a2e25510b013b82a4e8939a5e2513a684713926d4dce75a6cf600dcef9ae"
+    },
+    {
+      "module": "prices.py",
+      "symbol": "adjust_year",
+      "source": "enhancement/scripts/build_causal_adjusted_quotes.py",
+      "source_sha256": "86494078fb733c5f98bdbbcfecc8754fb24a33db93396c6e3610f5fae31ba65c",
+      "ast_sha256": "56cacecd832446360f61ccbd95f5f03b681f45494e1444f9fee2c221cc8c7ae3"
+    },
+    {
+      "module": "features.py",
+      "symbol": "clock",
+      "source": "enhancement/scripts/build_final_quote_supervised_features.py",
+      "source_sha256": "0e15d39ecc5fc0dbe0a124b88a76adb0bcb6099fc38b75579e1f749752e12a6e",
+      "ast_sha256": "7ebab68da837acab6d1e65e1fa00645cfa80a7afe3bfcead5bb7a56dfde0c121"
+    },
+    {
+      "module": "features.py",
+      "symbol": "calculate",
+      "source": "enhancement/scripts/build_final_quote_supervised_features.py",
+      "source_sha256": "0e15d39ecc5fc0dbe0a124b88a76adb0bcb6099fc38b75579e1f749752e12a6e",
+      "ast_sha256": "35c3ceaff1f4ac06577a71f547fcbe0830a03ee65a0e33111eae85b59c41c950"
+    },
+    {
+      "module": "features.py",
+      "symbol": "rank_and_label",
+      "source": "enhancement/scripts/build_final_quote_supervised_features.py",
+      "source_sha256": "0e15d39ecc5fc0dbe0a124b88a76adb0bcb6099fc38b75579e1f749752e12a6e",
+      "ast_sha256": "8c823c40bf2dd6292ade221149e504c180a1492362ce449651c339559663c87d"
+    },
+    {
+      "module": "model.py",
+      "symbol": "training_mask",
+      "source": "enhancement/scripts/build_final_quote_models.py",
+      "source_sha256": "e46fb32bae4973b8094e08d5d26e81b09e3c8fa8df6f56d21a6d98e892c0d27e",
+      "ast_sha256": "3764a7c6ae46a0af9c3c3d7995e9eb7836bd615a228fce44717bcacc050967d5"
+    },
+    {
+      "module": "model.py",
+      "symbol": "date_weights",
+      "source": "enhancement/scripts/build_final_quote_models.py",
+      "source_sha256": "e46fb32bae4973b8094e08d5d26e81b09e3c8fa8df6f56d21a6d98e892c0d27e",
+      "ast_sha256": "9fb0b68d861d8a9572e7f685ddcf44d945d018daa8fb50eebc2ef000662bfc8f"
+    },
+    {
+      "module": "model.py",
+      "symbol": "centered_rank",
+      "source": "enhancement/scripts/build_final_quote_models.py",
+      "source_sha256": "e46fb32bae4973b8094e08d5d26e81b09e3c8fa8df6f56d21a6d98e892c0d27e",
+      "ast_sha256": "be476567f14c9f2f8765e728c0de613ac792a99245764046e7a31454998235cb"
+    },
+    {
+      "module": "model.py",
+      "symbol": "center_scale",
+      "source": "enhancement/scripts/build_final_quote_models.py",
+      "source_sha256": "e46fb32bae4973b8094e08d5d26e81b09e3c8fa8df6f56d21a6d98e892c0d27e",
+      "ast_sha256": "ef6122ddecba7ac3d71d378dc75e81ed90626377e1e1a496b2e839229dddcab9"
+    },
+    {
+      "module": "model.py",
+      "symbol": "transform_predictions",
+      "source": "enhancement/scripts/build_final_quote_models.py",
+      "source_sha256": "e46fb32bae4973b8094e08d5d26e81b09e3c8fa8df6f56d21a6d98e892c0d27e",
+      "ast_sha256": "a8b846d870cf00e1330738171077a55bb015e4720db4cb223ef992e5b2e4f35d"
+    },
+    {
+      "module": "signals.py",
+      "symbol": "centered_rank",
+      "source": "enhancement/scripts/build_alpha_shapes.py",
+      "source_sha256": "7e6e4a682e862602f9418d2bbed7298dfdcc94be82c7cee89b74d61c51c3ff73",
+      "ast_sha256": "9bb6a1dee36c39be9e70df790bf7c2f816ffee8f6002674a63b136fd3c932a47"
+    },
+    {
+      "module": "signals.py",
+      "symbol": "full_scale",
+      "source": "enhancement/scripts/build_alpha_shapes.py",
+      "source_sha256": "7e6e4a682e862602f9418d2bbed7298dfdcc94be82c7cee89b74d61c51c3ff73",
+      "ast_sha256": "8541d8bebddad30774a8c6da363cd21a7ca485310354191d56643b61cbcedad9"
+    },
+    {
+      "module": "signals.py",
+      "symbol": "cardinal_map",
+      "source": "enhancement/scripts/build_alpha_shapes.py",
+      "source_sha256": "7e6e4a682e862602f9418d2bbed7298dfdcc94be82c7cee89b74d61c51c3ff73",
+      "ast_sha256": "efad051e446773c3bf6a74b51367723c97b1df0548c5d79e4e211458de860283"
+    },
+    {
+      "module": "signals.py",
+      "symbol": "cardinal_book",
+      "source": "enhancement/scripts/build_alpha_shapes.py",
+      "source_sha256": "7e6e4a682e862602f9418d2bbed7298dfdcc94be82c7cee89b74d61c51c3ff73",
+      "ast_sha256": "7939a3fd64ed03333e365a50741fb5fc78d0c1535907e8857c1e23961a8695bb"
+    },
+    {
+      "module": "signals.py",
+      "symbol": "rank_book",
+      "source": "enhancement/scripts/build_alpha_shapes.py",
+      "source_sha256": "7e6e4a682e862602f9418d2bbed7298dfdcc94be82c7cee89b74d61c51c3ff73",
+      "ast_sha256": "5ceb652b5934183e6830cd52e6b9e7a1b055419f6fff5ae4d3cd9a2467fee600"
+    },
+    {
+      "module": "signals.py",
+      "symbol": "cubic_book",
+      "source": "enhancement/scripts/build_alpha_shapes.py",
+      "source_sha256": "7e6e4a682e862602f9418d2bbed7298dfdcc94be82c7cee89b74d61c51c3ff73",
+      "ast_sha256": "1fed8bd9d597131c6f12add2c2ec288012fc34ec4978abe73f0b2985b1223664"
+    },
+    {
+      "module": "signals.py",
+      "symbol": "correlation",
+      "source": "enhancement/scripts/build_alpha_shapes.py",
+      "source_sha256": "7e6e4a682e862602f9418d2bbed7298dfdcc94be82c7cee89b74d61c51c3ff73",
+      "ast_sha256": "d46a0c72793d9381203c4bd569a36a2d2174926b6db0f670c09d6714c69dcfb6"
+    },
+    {
+      "module": "risk.py",
+      "symbol": "fit_cross_section",
+      "source": "enhancement/scripts/build_factor_risk.py",
+      "source_sha256": "00dddcacf4387e3632bce7af7149bf9f5bc70d6b22cad604008153f95eecd139",
+      "ast_sha256": "2c7cd94f2a75d2063647e8ad283ed2abe97840dd894fe48ca0852026a9733ed1"
+    },
+    {
+      "module": "risk.py",
+      "symbol": "shrink_factor",
+      "source": "enhancement/scripts/build_price_only_adjusted_risk.py",
+      "source_sha256": "9536ee4c6cb08a7fe5b5860c86cf60af8ace85df183abc798af4e576068ab461",
+      "ast_sha256": "fed9ae6aa8d47accf2c9d31187da2684a873af48dd732234f7e1e7111c0a5035"
+    },
+    {
+      "module": "risk.py",
+      "symbol": "specific_shrink",
+      "source": "enhancement/scripts/build_price_only_adjusted_risk.py",
+      "source_sha256": "9536ee4c6cb08a7fe5b5860c86cf60af8ace85df183abc798af4e576068ab461",
+      "ast_sha256": "47f38942e94d2d4e922cf0775ce8652c513ae305555ddd4de65f862b638f34d6"
+    },
+    {
+      "module": "risk.py",
+      "symbol": "raw_beta",
+      "source": "enhancement/scripts/build_price_only_adjusted_risk.py",
+      "source_sha256": "9536ee4c6cb08a7fe5b5860c86cf60af8ace85df183abc798af4e576068ab461",
+      "ast_sha256": "d1a2036a6b6c5d34e2313308520f93c4a7ec27103d0b6efacfe01357654e79d1"
+    },
+    {
+      "module": "risk.py",
+      "symbol": "price_beta_style",
+      "source": "enhancement/scripts/build_price_only_adjusted_risk.py",
+      "source_sha256": "9536ee4c6cb08a7fe5b5860c86cf60af8ace85df183abc798af4e576068ab461",
+      "ast_sha256": "6e1beeeb04d87fcae1a8b80f7e44c09663d5f9a79b0cbd3c0039a88c1d47d079"
+    },
+    {
+      "module": "risk.py",
+      "symbol": "identity_buffer",
+      "source": "enhancement/scripts/build_price_only_adjusted_risk.py",
+      "source_sha256": "9536ee4c6cb08a7fe5b5860c86cf60af8ace85df183abc798af4e576068ab461",
+      "ast_sha256": "012d9bcad137c3c5f5a1f5a094eb91de1838d06f9a0e1cbdecf07b52d371a2e7"
+    },
+    {
+      "module": "feedback.py",
+      "symbol": "mature_scale",
+      "source": "enhancement/scripts/build_shape_risk_scales.py",
+      "source_sha256": "d3a2562b5b4fdcf7e94c1fef73ead1855fd6d61dac59643f69bad14a9a903935",
+      "ast_sha256": "b66ea07fb92b35d295cf9c2ad612952b61dada412fec617e680dc9e8df3bbd32"
+    },
+    {
+      "module": "feedback.py",
+      "symbol": "scale_arrays",
+      "source": "enhancement/scripts/build_shape_risk_scales.py",
+      "source_sha256": "d3a2562b5b4fdcf7e94c1fef73ead1855fd6d61dac59643f69bad14a9a903935",
+      "ast_sha256": "0f12810ed7f0d0a907ceba7169878ce94b8188fbb1a4f274e1b9f4a099ac1e36"
+    },
+    {
+      "module": "feedback.py",
+      "symbol": "estimate_fast",
+      "source": "enhancement/scripts/build_fast_shape_risk.py",
+      "source_sha256": "5ebf4173b771a6c2398b655b328b2943367d9429b7b68c9a242a0266b650e232",
+      "ast_sha256": "273d5cba1635c6061dd29991b076c0d6bf4c8400291282b5c5cab19102563118"
+    },
+    {
+      "module": "feedback.py",
+      "symbol": "ReferenceBook",
+      "source": "enhancement/scripts/final_reserved_clock.py",
+      "source_sha256": "e214b66207b9ee36a9985129cb5a2de8643e9ef52ee93d5f13336213c46b9e53",
+      "ast_sha256": "f73825e26ce673daa1eabe05d1c31116bc9be264f37f0a2f05adabf7efab43d4"
+    },
+    {
+      "module": "feedback.py",
+      "symbol": "observe",
+      "source": "enhancement/scripts/final_reserved_clock.py",
+      "source_sha256": "e214b66207b9ee36a9985129cb5a2de8643e9ef52ee93d5f13336213c46b9e53",
+      "ast_sha256": "b0dba19f41bba1280a39dcc8cc4bee08b84d54d3e32430f76b0a0f5ad2532711"
+    },
+    {
+      "module": "feedback.py",
+      "symbol": "Feedback",
+      "source": "enhancement/scripts/final_reserved_clock.py",
+      "source_sha256": "e214b66207b9ee36a9985129cb5a2de8643e9ef52ee93d5f13336213c46b9e53",
+      "ast_sha256": "6940012c6efd78468f650c038e5703391522ca0ac866f595e3cf3ff14db5f840"
+    },
+    {
+      "module": "optimizer.py",
+      "symbol": "solve_consensus",
+      "source": "enhancement/scripts/consensus_impact_optimizer.py",
+      "source_sha256": "4f36c42af2aa0e3e899c9180de7325b8c2e7a7abdae39e68f89d290bd7a338b3",
+      "ast_sha256": "a09686e383ca269255f4a9df3928c7b7aff55af934eaf39abadb8f32b7b68442"
+    },
+    {
+      "module": "constraints.py",
+      "symbol": "solve_guarded",
+      "source": "enhancement/scripts/guarded_impact_optimizer.py",
+      "source_sha256": "09cedadf7f8d8d3b07a37d834f52ac9532ac3f7cb23232e2664aa8a0c7f02520",
+      "ast_sha256": "d23e15c8a0f5565dcd0fc16aacdaf2c973d77f91d6a16ff2139a7bfd3f955384"
+    },
+    {
+      "module": "execution.py",
+      "symbol": "public_rates",
+      "source": "replication/src/index_build/execution_costs.py",
+      "source_sha256": "8a9448902258dd92fa9d5fb1dfc43745e150e91f36d523cb4ea07b07ded6cc7d",
+      "ast_sha256": "147a226376f16859043828bf9190afcf20e1c87a09d3ee03b155e8ee5cb57af1"
+    },
+    {
+      "module": "execution.py",
+      "symbol": "CostModel",
+      "source": "replication/src/index_build/execution_costs.py",
+      "source_sha256": "8a9448902258dd92fa9d5fb1dfc43745e150e91f36d523cb4ea07b07ded6cc7d",
+      "ast_sha256": "3e3e503a6404a5cdfa9e12057136bd0cfd00643f288552ab45a0215f30def741"
+    },
+    {
+      "module": "execution.py",
+      "symbol": "impact_terms",
+      "source": "replication/src/index_build/execution_costs.py",
+      "source_sha256": "8a9448902258dd92fa9d5fb1dfc43745e150e91f36d523cb4ea07b07ded6cc7d",
+      "ast_sha256": "0f5d01a0b7346b66bbe2836a5c048617714876a4d1cc48ae206ebcf952b69680"
+    },
+    {
+      "module": "execution.py",
+      "symbol": "affordable_scale",
+      "source": "replication/src/index_build/execution_costs.py",
+      "source_sha256": "8a9448902258dd92fa9d5fb1dfc43745e150e91f36d523cb4ea07b07ded6cc7d",
+      "ast_sha256": "0f34f29de348c57a7f8a8ed4842eeb1a6592718644249ba709a0d235507218a8"
+    },
+    {
+      "module": "execution.py",
+      "symbol": "cost_aware_scale",
+      "source": "replication/src/index_build/execution_costs.py",
+      "source_sha256": "8a9448902258dd92fa9d5fb1dfc43745e150e91f36d523cb4ea07b07ded6cc7d",
+      "ast_sha256": "0aa6a083cba2da616449ade95b6ea19b18f86c81b0fa7177edd369dc379b10f8"
+    },
+    {
+      "module": "execution.py",
+      "symbol": "execute_funded",
+      "source": "replication/src/index_build/execution_costs.py",
+      "source_sha256": "8a9448902258dd92fa9d5fb1dfc43745e150e91f36d523cb4ea07b07ded6cc7d",
+      "ast_sha256": "0c378e2419cfcc73d03a54a6330d3f793f45cee209aee1307755d6240ffb3e0a"
+    },
+    {
+      "module": "market.py",
+      "symbol": "price_limit_fraction",
+      "source": "enhancement/scripts/research_csi1000_optimizer.py",
+      "source_sha256": "b2fd875fa8ad65a01163bb78598c8cef65f56ff8ed405f3b2da70ba2fed18d3f",
+      "ast_sha256": "2f2ef27956ef5f46bf0ca5771f4c27cd616cf62d81885eccfb11ecc28d918b20"
+    },
+    {
+      "module": "market.py",
+      "symbol": "daily_market",
+      "source": "enhancement/scripts/study_adjusted_weekly.py",
+      "source_sha256": "348ecd775dce52d4d0a3c59033b3d3d7e0337200b3b1869063ac1de3f978ca5f",
+      "ast_sha256": "bb67593e5afe0815562037480ddb8e925017f4625934b87569bd1fc63e933b57"
+    },
+    {
+      "module": "market.py",
+      "symbol": "Market",
+      "source": "enhancement/scripts/final_reserved_inputs.py",
+      "source_sha256": "c1948fc7313b7a40a2635974452b231572b0e14ccd0d01f97aa0623bbc9a9c40",
+      "ast_sha256": "6144d6152c8475c9a07d21daa8bab65527ab39f0b6730911722a20137747e061"
+    },
+    {
+      "module": "account.py",
+      "symbol": "Account",
+      "source": "enhancement/scripts/final_reserved_account.py",
+      "source_sha256": "6df1b03d7317061909ae912945c479420a35499282b9aedf8d09579c097b042f",
+      "ast_sha256": "797c124e8caa664058d2bffc3142443c74292d06e134ae4f2f62de2b033d14c7"
+    },
+    {
+      "module": "account.py",
+      "symbol": "scaled",
+      "source": "enhancement/scripts/final_reserved_account.py",
+      "source_sha256": "6df1b03d7317061909ae912945c479420a35499282b9aedf8d09579c097b042f",
+      "ast_sha256": "75a0f6e6b3d43ab5a811a44fd5397c71a157af02f3fc4689f11fb3544ccaf4d9"
+    },
+    {
+      "module": "account.py",
+      "symbol": "target",
+      "source": "enhancement/scripts/final_reserved_account.py",
+      "source_sha256": "6df1b03d7317061909ae912945c479420a35499282b9aedf8d09579c097b042f",
+      "ast_sha256": "c9a41f2dceb4f4c57ceefacde181085ca98d071a8e9beacf32d5ae6a8c4033d3"
+    },
+    {
+      "module": "account.py",
+      "symbol": "step",
+      "source": "enhancement/scripts/final_reserved_account.py",
+      "source_sha256": "6df1b03d7317061909ae912945c479420a35499282b9aedf8d09579c097b042f",
+      "ast_sha256": "a5ea99936caf690343d65d02453bac0d20297c82eb28abc87b02dbc60996066a"
+    },
+    {
+      "module": "statistics.py",
+      "symbol": "drawdown",
+      "source": "enhancement/scripts/summarize_final_reserved.py",
+      "source_sha256": "5ba65465d800416f1898687e84e6af71d1572bf3bb04d480a7d1a03ac83193b1",
+      "ast_sha256": "7800d14de71aa789f93b13b2d0a66de76dd8fadbd5f88cb621f088ac0d0c76cb"
+    },
+    {
+      "module": "statistics.py",
+      "symbol": "metrics",
+      "source": "enhancement/scripts/summarize_final_reserved.py",
+      "source_sha256": "5ba65465d800416f1898687e84e6af71d1572bf3bb04d480a7d1a03ac83193b1",
+      "ast_sha256": "021bac7587de4b6087b6b2933fbdbd63cc925439cebbcb99030afe8d2695c8ad"
+    },
+    {
+      "module": "statistics.py",
+      "symbol": "bootstrap",
+      "source": "enhancement/scripts/summarize_final_reserved.py",
+      "source_sha256": "5ba65465d800416f1898687e84e6af71d1572bf3bb04d480a7d1a03ac83193b1",
+      "ast_sha256": "3a9015ee1324b1988f5b4846eca2c15c290775d4c2888c65b2c4a8fc20f9bb0d"
+    },
+    {
+      "module": "statistics.py",
+      "symbol": "holm",
+      "source": "enhancement/scripts/summarize_final_reserved.py",
+      "source_sha256": "5ba65465d800416f1898687e84e6af71d1572bf3bb04d480a7d1a03ac83193b1",
+      "ast_sha256": "e4eb3c39ce9b349c01a64c2be196851470d7f603c88dcf7733931ea85b72c2c9"
+    },
+    {
+      "module": "signals.py",
+      "symbol": "ranked",
+      "source": "enhancement/scripts/research_csi1000_optimizer.py",
+      "source_sha256": "b2fd875fa8ad65a01163bb78598c8cef65f56ff8ed405f3b2da70ba2fed18d3f",
+      "ast_sha256": "744df34ab94bcbb39bd12406fe81308966417c3d08aac4af5bdc3a3bd4a519f8"
+    },
+    {
+      "module": "signals.py",
+      "symbol": "features",
+      "source": "enhancement/scripts/study_adjusted_weekly.py",
+      "source_sha256": "348ecd775dce52d4d0a3c59033b3d3d7e0337200b3b1869063ac1de3f978ca5f",
+      "ast_sha256": "cd8c9e9bea10694325caf0101cc451126e54c97fa5d75b5d3d4da854aab698e5"
+    },
+    {
+      "module": "signals.py",
+      "symbol": "score_vectors",
+      "source": "enhancement/scripts/study_adjusted_weekly.py",
+      "source_sha256": "348ecd775dce52d4d0a3c59033b3d3d7e0337200b3b1869063ac1de3f978ca5f",
+      "ast_sha256": "353180bd837fd0280b8001c6a4b9e48c94623404fab10e63113e82d42549358c"
+    },
+    {
+      "module": "events.py",
+      "symbol": "Update",
+      "source": "replication/src/index_build/csi1000_history.py",
+      "source_sha256": "5f70644c8fcd759785ca70422cc9587eda856bdedc14205d724a936ec42e1da8",
+      "ast_sha256": "b1e7bb0cc37846d3f9faf647a988abed5f357b7485fae5a4c31b22b1aa4a7804"
+    },
+    {
+      "module": "events.py",
+      "symbol": "schedule",
+      "source": "replication/src/index_build/csi1000_history.py",
+      "source_sha256": "5f70644c8fcd759785ca70422cc9587eda856bdedc14205d724a936ec42e1da8",
+      "ast_sha256": "e2af6766b5f0be98a8673c015df81ca9eaf1cdbef0d01add2c947b3cf046fd45"
+    },
+    {
+      "module": "events.py",
+      "symbol": "open_target",
+      "source": "replication/src/index_build/csi1000_history.py",
+      "source_sha256": "5f70644c8fcd759785ca70422cc9587eda856bdedc14205d724a936ec42e1da8",
+      "ast_sha256": "4cacd16cde73030beb6b5790d0798e845a8f2052a33d8f9347d178ff26a746b2"
+    },
+    {
+      "module": "events.py",
+      "symbol": "delisting_loss",
+      "source": "replication/src/index_build/csi1000_history.py",
+      "source_sha256": "5f70644c8fcd759785ca70422cc9587eda856bdedc14205d724a936ec42e1da8",
+      "ast_sha256": "51fbbd97b58e817b216496ae36083a60dffcf241a853cde5d8abc6853e0ceae8"
+    }
+  ],
+  "ast_python": "3.12"
+}
