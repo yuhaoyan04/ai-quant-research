@@ -1,24 +1,37 @@
 # ai-quant-research
 
-量化研究工作区，包含 A 股截面选股、宽基指数复现和指数增强。各项目保留独立的研究报告、开发入口和可公开的实验对照。
+**从金融数据到可执行组合的量化研究。**
 
-[![tests](https://github.com/yuhaoyan04/ai-quant-research/actions/workflows/tests.yml/badge.svg)](https://github.com/yuhaoyan04/ai-quant-research/actions/workflows/tests.yml)
-[![Python 3.12](https://img.shields.io/badge/Python-3.12-306998)](Index/README.md#开发环境)
-[![指数看板](https://img.shields.io/badge/指数研究-交互看板-096652)](https://yuhaoyan04.github.io/ai-quant-research/)
+[![Tests](https://github.com/yuhaoyan04/ai-quant-research/actions/workflows/tests.yml/badge.svg)](https://github.com/yuhaoyan04/ai-quant-research/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![Research](https://img.shields.io/badge/Research-Data%20%C2%B7%20Signals%20%C2%B7%20Execution-245C89)
+[![Dashboard](https://img.shields.io/badge/Index-Interactive%20dashboard-237A57)](https://yuhaoyan04.github.io/ai-quant-research/)
 
-| 项目 | 研究文档 | 开发与复现 |
+## 研究项目
+
+| 项目 | 研究问题 | 阅读入口 |
 |---|---|---|
-| A 股截面选股 | [研究报告](A-Share/PROJECT.md) | [开发入口](A-Share/README.md) |
-| 指数复现与周频增强 | [研究报告](Index/PROJECT.md) · [成交与成本对照](Index/PROJECT.md#4-从目标到成交) · [技术选型](Index/TECHNICAL_DESIGN.md) | [开发入口](Index/README.md) · [验证合同](Index/VALIDATION.md) · [交互看板](https://yuhaoyan04.github.io/ai-quant-research/) |
+| **A 股横截面选股** | 历史点时数据、因子研究、风险与成本优化、分钟成交与权益记账 | [项目概览](A-Share/README.md) · [完整报告](A-Share/PROJECT.md) |
+| **指数复现与增强** | 公开篮子复现、周频增强、因子风险与约束优化 | [项目概览](Index/README.md) · [完整报告](Index/PROJECT.md) · [交互看板](https://yuhaoyan04.github.io/ai-quant-research/) |
 
-仓库只分发代码、配置、文档与报告展示图表，不包含本地行情、训练数据、模型权重、预测或逐股账户账本（提供可审计的日频账户汇总）。自动化测试使用临时与合成样本，可以在没有历史数据的克隆中运行；完整历史研究需要先采集和构建相应本地数据。
+## A 股项目速览
 
-A 股截面选股已更新为279因子库、严格滞后标签、1亿元只多五袖持仓、分钟成交与实际权益账本。2025-01-02至2026-11-25已经用于查看和选型，明确标记为开发评估期；当前可行候选close/open净Sharpe为1.083/1.073，尚未达到1.5目标，也未确认稳定alpha。完整过程见[A股研究报告](A-Share/PROJECT.md)及[公式与图表阅读版](A-Share/docs/PROJECT.html)。
+1 亿元只多组合，279 列候选因子，最终采用四因子价格风险评分、五袖滚动与交易成本优化。
 
-指数项目依次介绍历史数据与公司行动处理、中证1000公开篮子复现、HGB双头打分、因子风险、凸优化及10亿元账户回放。主策略2025–2026历史检验净超额+0.6245%、主动IR0.7798、TE0.6651%。[读者报告与中文图表](Index/PROJECT.md) · [完整指标](Index/FINAL_EVALUATION.md) · [实验档案](Index/RESEARCH_V2.md)。
+| 执行方式 | 净 Sharpe | CAGR | 最大回撤 |
+|---|---:|---:|---:|
+| 尾盘 close5d | 1.083 | 11.96% | 9.99% |
+| 开盘 open5d | 1.073 | 11.88% | 9.90% |
 
-旧的根目录单项目布局已迁移到 `A-Share/`，历史版本保留在 Git 历史中。
+2025-01-02 至 2026-11-25 为已观察开发评估期；收益包含模拟手续费、价差、冲击及实际容量约束。该结果不代表独立样本验证或已确认的稳定 alpha。
 
-根目录 `pyproject.toml` 保留现有 CI 的安装与测试兼容入口；A股项目常规开发按 `A-Share/README.md` 在子目录安装，推荐 Python 3.12。指数项目使用独立依赖锁和 Python 3.12，运行入口见其开发说明。
+[策略原理与数据处理](A-Share/PROJECT.md) · [最终配置](A-Share/config/strategy.yaml) · [净值与成本数据](A-Share/docs/results/factor_group_metrics.csv) · [代码导航](A-Share/README.md#阅读与代码导航)
 
-现有 GitHub CI 使用 Python 3.11 和根目录兼容入口；测试采用合成样本，不下载行情、不执行历史训练或回测。1145项本地及无数据独立代码包测试已通过；完整历史研究仍需要匹配版本的本地数据与封存清单。
+## 开发与复核
+
+各项目在自己的目录中维护环境和研究入口：
+
+- A 股：按 [开发说明](A-Share/README.md#快速开始)安装；`python research.py check` 复核文档、依赖与公开净值，`python research.py test` 运行算法和账本测试。
+- 指数：按 [开发说明](Index/README.md)与[验证合同](Index/VALIDATION.md)复核。
+
+仓库保留当前实现、最终报告及相应汇总结果。大体量行情与训练产物在本地管理，旧版本由 Git 历史保存。根目录 `pyproject.toml` 为现有 A 股 CI 提供安装兼容入口。

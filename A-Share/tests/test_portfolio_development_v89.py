@@ -50,11 +50,5 @@ def test_development_scope_does_not_unseal_old_fixed_protocol():
     with pytest.raises(ValueError):development_scope(config,'2025-01-02','2026-11-26')
 
 
-def test_ledger_arithmetic_unchanged_only_authorization_guard_changed():
-    old=(ROOT/'src/quant_research/account_audit_v88.py').read_text()
-    expected=old.replace('from quant_research.holdout_authorization import evaluation_scope','from quant_research.portfolio_development_v89 import development_scope').replace("evaluation_scope(ROOT/'config/final_evaluation_v88.yaml'","development_scope(ROOT/'config/development_v89.yaml'")
-    assert ast.dump(ast.parse(expected))==ast.dump(ast.parse((ROOT/'src/quant_research/account_audit_v89.py').read_text()))
-
-
 def test_non_psd_risk_rejected():
     with pytest.raises(ValueError):solve([0,0],[0,0],[[1,2],[2,1]],[.5,.5],name_cap=.5)

@@ -1,0 +1,56 @@
+name: defensive_price_risk
+status: observed_development
+capital_cny: 100000000
+period: {start: '2025-01-02', end: '2026-11-25'}
+training_history: {start: '2010-01-01', end_exclusive: '2025-01-01'}
+pristine_independent_test: false
+signal:
+  model: deterministic_rank_score
+  factors: [volatility_60d, downside_volatility_60d, market_residual_vol_60d, market_beta_60d]
+  x: cross_sectional_average_tie_rank_minus1_to1
+  risk_weight: -0.25
+  beta_weight: -0.30
+  alpha_scale: 0.002
+  factor_missing: same_day_finite_median_then_zero
+  source_infinity: preserve_order_encode_finitely_for_estimators
+labels:
+  clocks: [close5d, open5d]
+  entry_session_offset: 1
+  exit_session_offset: 6
+  mature_session_offset: 7
+  train_requires: mature_date_strictly_before_cutoff
+portfolio:
+  direction: long
+  gross_target: 0.99
+  sleeves: 5
+  candidates_per_sleeve: 200
+  retain_rank: 400
+  resize_band: 0.10
+  adv20_floor_cny: 50000000
+  exclude: [known_st, known_star_st, suspended, delisted, listed_under_30_calendar_days]
+  allocation: minvar_actual_inventory_dated_cost
+  risk_penalty: 50
+  stock_cap_per_sleeve: 0.03
+  beta_cap_per_sleeve: 0.65
+  infeasible_beta_policy: minimum_feasible_beta_plus_1e-5_with_explicit_diagnostic
+  cost_reference: actual_net_inventory_after_other_sleeve_targets
+  power_impact_enabled: true
+  extra_l1_smoothing: 0.0005
+execution:
+  fees: config/final_evaluation_fees_v88.yaml
+  participation_cap: 0.05
+  impact_coefficient: 0.5
+  close_decision_time: '14:45'
+  close_window: ['14:50', '14:55']
+  close_basis: actual_window_vwap_plus_adverse_spread_and_impact
+  open_basis: official_open_plus_adverse_spread_and_impact
+  open_volume_proxy: first_five_minute_volume_not_observed_auction_book
+  constraints: [t_plus_1, trading_lots, price_limits, suspension, partial_fills]
+  residual_orders: carry_under_current_targets_until_filled_or_cancelled
+  accounting: raw_shares_cash_and_dated_entitlements_once
+  marking: official_daily_close
+  dividend_tax: pre_investor_tax
+results:
+  metrics: docs/results/factor_group_metrics.csv
+  nav: docs/results/factor_group_nav.csv
+  main_strategy_group: 0

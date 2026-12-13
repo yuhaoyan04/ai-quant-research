@@ -1,16 +1,14 @@
-version: costed_groups_v111
-status: RESEARCH_GOAL_NOT_YET_VALIDATED
-active_research_entry: scripts/verify_costed_groups_v111.py
-active_execution_entry: null
-active_research_protocol: config/development_v89.yaml
+version: defensive_price_risk
+status: observed_development
+strategy_config: config/strategy.yaml
+report: PROJECT.md
+report_reading_copy: docs/PROJECT.html
 daily: data/processed/a_share_research_v82/daily
 prepared: data/processed/a_share_research_v82/inputs
 five_minute_view: quant_research.strict_minute_view.StrictMinuteView
 five_minute_data_root: data/processed/a_share_research_v81
 factor_columns: config/final_factor_columns_v82.yaml
 factor_count: 279
-models:
-- catboost
 labels:
 - close5d
 - open5d
@@ -20,93 +18,6 @@ horizon: 5
 entry: signal_plus_1
 label_exit: signal_plus_6
 label_known: signal_plus_7
-selected_strategy:
-  name: full_catboost
-  model: CatBoostRegressor
-  parameters:
-    iterations: 240
-    learning_rate: 0.04
-    depth: 6
-    l2_leaf_reg: 100
-    loss_function: RMSE
-    thread_count: 4
-    random_seed: 42
-    verbose: false
-    allow_writing_files: false
-    bootstrap_type: Bernoulli
-    subsample: 0.75
-  factor_count: 279
-  x: rank
-  target: median
-  training_start: '2010-01-01'
-  training_cutoff_exclusive: '2025-01-01'
-  training_policy: static
-  primary_label: close5d
-  secondary_label: open5d
-  signal: Full signal-day model rank, .2m+.25quality-.25risk-.30beta; no style residualization.
-  portfolio:
-    allocation: minvar_turnover
-    five_sleeves: true
-    names_total: 200
-    retain_multiple: 2
-    resize_band: 0.1
-    resize_basis: old_target
-    cost_reference: old_target
-    turnover_cost: 0.0015
-    beta_cap: 0.65
-    stock_cap: 0.03
-    gross_target: 0.99
-    adv_floor_cny: 50000000
-  execution:
-    participation: 0.05
-    impact_coefficient: 0.5
-    opening_basis: official
-    fees: Same historical-date schedule and contract assumptions; explicit bounded
-      extension to evaluation endpoint.
-    inventory: Raw shares, raw marks, cash, dated entitlements exactly once; T+1,
-      price limits, suspension, partial fills.
-    opening_volume: First five-minute volume as approved auction-capacity proxy, not
-      observed auction book.
-  economic_gate_passed: false
-  production_approved: false
-source_data_release: data/processed/a_share_research_v81/data_acceptance.json
-release: data/processed/a_share_research_v82/factor_acceptance.json
-logical_data_release: data/processed/a_share_research_v82/daily_acceptance.json
 delivery_release: data/processed/a_share_costed_groups_v111/delivery_release.json
-benchmark_research: data/processed/a_share_benchmark_repair_v80/benchmark_indices.parquet
-holdout:
-  start_inclusive: '2025-01-01'
-  current_matrix_accessed: true
-  outcome_evaluation_enabled: true
-  model_fitting_enabled: false
-  model_selection_enabled: true
-  previously_observed: true
-  pristine_independent_validation: false
-  evaluation_completed: true
-  final_first: '2025-01-02'
-  final_last: '2026-11-25'
-  new_evaluation_requires_new_protocol: true
-  historical_evaluation_previously_completed: true
-  authorized_on: '2026-12-11'
-  classification: observed_development
-  authorization: config/development_v89.yaml
-active_evaluation_entry: scripts/verify_costed_groups_v111.py
-active_evaluation_protocol: config/development_v89.yaml
-report: PROJECT.md
-report_evidence: data/processed/a_share_costed_groups_v111
-report_publisher: scripts/publish_costed_groups_v111.py
-report_renderer: scripts/render_reader_report_v111.js
-report_reading_copy: docs/PROJECT.html
 production_approved: false
-protocol_resolution: config/development_v89.yaml
-candidate_factor_count: 279
-benchmark_total_return: data/processed/a_share_research_v82/benchmark_total_return/csi300_total_return.parquet
-clock_research_candidates:
-  close5d: reference_full
-  open5d: reference_full
-final_evaluation_daily: data/processed/a_share_final_evaluation_v88/daily
-final_evaluation_inputs: data/processed/a_share_final_evaluation_v88/inputs
-best_observed_candidate_group: dated_costs_v100::price_volume_rule::actualnet_power_plus5bp
-observed_candidate_recipe: data/processed/a_share_strategy_development_v101/candidate_recipe.json
-reference_strategy_preserved: true
-strategy_promoted: false
+pristine_independent_validation: false

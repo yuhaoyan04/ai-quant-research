@@ -1,0 +1,12 @@
+{
+  "name": "a-share-research-report",
+  "private": true,
+  "scripts": {
+    "report": "node scripts/build_report.js"
+  },
+  "devDependencies": {
+    "katex": "0.18.2",
+    "markdown-it": "14.3.3",
+    "markdown-it-texmath": "1.0.0"
+  }
+}

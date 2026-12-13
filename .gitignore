@@ -25,3 +25,9 @@ __pycache__/
 *.zip
 *.tar
 *.tar.gz
+
+node_modules/
+.coverage
+htmlcov/
+dist/
+build/
