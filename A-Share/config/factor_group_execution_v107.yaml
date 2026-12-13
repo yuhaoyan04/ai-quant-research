@@ -1,0 +1,38 @@
+protocol: costed_long_only_factor_groups_v107
+authorization: User requested that Figure3 strategy evaluation use the actual execution-cost framework.
+classification: observed_development
+start: '2025-01-02'
+end: '2026-11-25'
+factor_membership: data/processed/a_share_research_v82/factor_decile_membership.csv
+membership_training_end_exclusive: '2020-01-01'
+group_count: 10
+labels: [close5d, open5d]
+accounts: 22
+direction: long
+capital_cny: 100000000
+gross_target: 0.99
+sleeves: 5
+names_per_sleeve: 200
+retain_rank: 400
+resize_band: 0.1
+adv20_floor_cny: 50000000
+name_cap_per_sleeve: 0.03
+beta_cap: 0.65
+risk_penalty: 50
+cost_policy: actualnet_power_plus5bp
+extra_smoothing: 0.0005
+participation: 0.05
+impact_coefficient: 0.5
+opening_basis: official_open_with_first_5min_volume_capacity_proxy
+fees: config/final_evaluation_fees_v88.yaml
+corporate_actions: actual_raw_share_cash_and_claim_ledger
+prediction: signed_equal_factor_rank_within_each_frozen_group
+predictions_must_not_read: [evaluation_returns, evaluation_labels, future_listing_state]
+reference: data/processed/a_share_strategy_development_v101/candidate_recipe.json
+comparison_changes_only: signal_scores
+selection_or_promotion_enabled: false
+report_all_accounts: true
+minimum_mean_realized_gross: 0.90
+minimum_mean_realized_gross_role: feasibility_annotation_not_a_reason_to_hide_curves
+solver_by_clock: {close5d: native, open5d: scaled}
+numerical_retry: Same objective and constraints, alternate registered scaling only; preserve failed attempt.

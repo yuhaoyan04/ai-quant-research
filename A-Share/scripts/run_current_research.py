@@ -33,7 +33,7 @@ def main():
     a = p.parse_args()
     current = yaml.safe_load((ROOT / "config/current_research.yaml").read_text())
     active=current.get('active_research_entry')
-    if active in {'scripts/verify_final_evaluation_v88.py','scripts/verify_strategy_development_v101.py','scripts/verify_publication_v104.py','scripts/verify_reader_report_v105.py','scripts/verify_reader_report_v106.py'}:
+    if active in {'scripts/verify_final_evaluation_v88.py','scripts/verify_strategy_development_v101.py','scripts/verify_publication_v104.py','scripts/verify_reader_report_v105.py','scripts/verify_reader_report_v106.py','scripts/verify_costed_groups_v111.py'}:
         if a.phase not in {'audit','all'}:
             p.error('Final project is read-only; additional testing requires a new explicit protocol')
         subprocess.run([sys.executable,str(ROOT/active)],cwd=ROOT,check=True)

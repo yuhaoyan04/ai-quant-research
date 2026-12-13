@@ -1,6 +1,6 @@
-version: reader_report_v106
+version: costed_groups_v111
 status: RESEARCH_GOAL_NOT_YET_VALIDATED
-active_research_entry: scripts/verify_reader_report_v106.py
+active_research_entry: scripts/verify_costed_groups_v111.py
 active_execution_entry: null
 active_research_protocol: config/development_v89.yaml
 daily: data/processed/a_share_research_v82/daily
@@ -72,7 +72,7 @@ selected_strategy:
 source_data_release: data/processed/a_share_research_v81/data_acceptance.json
 release: data/processed/a_share_research_v82/factor_acceptance.json
 logical_data_release: data/processed/a_share_research_v82/daily_acceptance.json
-delivery_release: data/processed/a_share_reader_report_v106/delivery_release.json
+delivery_release: data/processed/a_share_costed_groups_v111/delivery_release.json
 benchmark_research: data/processed/a_share_benchmark_repair_v80/benchmark_indices.parquet
 holdout:
   start_inclusive: '2025-01-01'
@@ -90,12 +90,12 @@ holdout:
   authorized_on: '2026-12-11'
   classification: observed_development
   authorization: config/development_v89.yaml
-active_evaluation_entry: scripts/verify_reader_report_v106.py
+active_evaluation_entry: scripts/verify_costed_groups_v111.py
 active_evaluation_protocol: config/development_v89.yaml
 report: PROJECT.md
-report_evidence: data/processed/a_share_reader_report_v106
-report_publisher: scripts/publish_reader_report_v106.py
-report_renderer: scripts/render_reader_report_v106.js
+report_evidence: data/processed/a_share_costed_groups_v111
+report_publisher: scripts/publish_costed_groups_v111.py
+report_renderer: scripts/render_reader_report_v111.js
 report_reading_copy: docs/PROJECT.html
 production_approved: false
 protocol_resolution: config/development_v89.yaml
