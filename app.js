@@ -16,12 +16,12 @@ function chart(id,rows,series,percent=false,tooltip=false){
 }
 function render(){
  const mode=document.getElementById('window').value;let rows=DATA.portfolio;
- if(mode==='development')rows=rows.filter(r=>r.trade_date<='2024-12-31');
- if(mode==='evaluation')rows=rows.filter(r=>r.trade_date>='2024-12-31');
- const base=rows[0];const normalized=rows.map(r=>({trade_date:r.trade_date,strategy:r.hgb_mean_fast20/base.hgb_mean_fast20*100,passive:r.passive_weekly/base.passive_weekly*100,relative:((r.hgb_mean_fast20/r.passive_weekly)/(base.hgb_mean_fast20/base.passive_weekly)-1)*100}));
- chart('nav-chart',normalized,[{key:'passive',color:COLORS.passive,width:2.5},{key:'strategy',color:COLORS.strategy}],false,true);
+ if(mode==='early')rows=rows.filter(r=>r.trade_date<='2022-12-31');
+ if(mode==='later')rows=rows.filter(r=>r.trade_date>='2022-12-30');
+ const base=rows[0];const normalized=rows.map(r=>({trade_date:r.trade_date,strategy:r.hgb_mean_fee_only/base.hgb_mean_fee_only*100,passive:r.passive_fee_only/base.passive_fee_only*100,control:r.frozen_targets_fee_only/base.frozen_targets_fee_only*100,relative:((r.hgb_mean_fee_only/r.passive_fee_only)/(base.hgb_mean_fee_only/base.passive_fee_only)-1)*100}));
+ chart('nav-chart',normalized,[{key:'passive',color:COLORS.passive,width:2.5},{key:'strategy',color:COLORS.strategy},{key:'control',color:'#cf8946',dash:true}],false,true);
  chart('relative-chart',normalized,[{key:'relative',color:COLORS.strategy}],true);
- document.getElementById('window-summary').textContent=mode==='development'?'开发区间：净超额 +1.4125%/年，主动IR 2.1666，年化TE 0.6129%。该区间经过多轮开发选择。':mode==='evaluation'?'历史检验：净超额 +0.6245%/年，主动IR 0.7798，年化TE 0.6651%。此区间不用于再次选型。':'全程展示连续持仓和现金的累计路径；开发与历史检验分别披露统计，不能用全程结果掩盖检验期回落。';
+ document.getElementById('window-summary').textContent=mode==='early'?'2020—2022开发前段：净超额 +2.0523%/年，主动IR 2.6114，实际TE 0.7605%。':mode==='later'?'2023—2024开发后段：净超额 +1.5795%/年，主动IR 1.8610，实际TE 0.7926%。':'全开发期：净超额 +1.8633%/年，主动IR 2.3043，实际TE 0.7733%。这是费用简化模拟，非独立样本外表现；不含滑点、冲击或可成交性限制。';
  chart('index-chart',DATA.replication,[{key:'official_price_nav',color:COLORS.passive,width:2.8},{key:'official_total_nav',color:COLORS.official,dash:true},{key:'proxy_nav',color:COLORS.strategy}]);
 }
 fetch('data.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(data=>{DATA=data;render();document.getElementById('window').addEventListener('change',render);window.addEventListener('resize',render);document.documentElement.dataset.ready='true';}).catch(()=>{document.getElementById('load-error').hidden=false;});
