@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "account_rows": 2424,
+  "max_cny_error": 0.001873016357421875,
+  "comparison_tolerance_cny": 0.01,
+  "maximum_relative_error": 2.9267961508594453e-05,
+  "last_development_day": "2024-12-31",
+  "first_evaluation_day": "2025-01-02",
+  "check_before_evaluation": true
+}

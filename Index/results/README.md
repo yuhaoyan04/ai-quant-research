@@ -22,3 +22,9 @@
 research_v3/保留：dataset_manifest.json（固定价格分区摘要）、snapshot_coverage*（周频快照匹配）、daily_coverage*与no_quote_days.csv（每日生命周期与停牌解释）、data_quality.json、identity_and_lifecycle.json和adjustment_cases.json。代码集合、真实K线、估值行及特殊假设分别计数，不能把“无未解释缺口”改写成“所有原始报价绝对正确”。
 
 model_spec.json在训练前固定三个候选；training_receipt.json记录10次年度拟合、成熟时钟与输入摘要。model_daily.csv仅含3个新方案×1,212日，旧基准与指数权重账户复用research_v2/；model_metrics.csv含12个窗口，model_rank_ic_daily.csv使平均RankIC可公开重算，model_comparison.json记录配对块比较和主策略保留结论。全属开发研究，原冻结历史检验未重跑。
+
+## 固定HGB的2025—2026历史验证
+
+research_evaluation/独立保留本次费用简化账户的测试结果：daily.csv为两账户×459日；metrics.csv含全期、2025及2026部分年度；decisions.csv为98次主策略求解证书；inference.json为20/60日配对块描述区间。protocol.json与attempt.json在执行前固定候选、输入摘要和验收条件，warmup_check.json证明测试计算前已核对2020—2024的2,424条账户记录。
+
+seal.json保留本次真实结论：年化净超额为正、IR低于2，区间检查未全部通过；旧口径暴露仍存在。pre_evaluation_technical_abort.json记录首次预热检查因0.001873元数值差异停止，零个测试交易日被计算；修正为一分钱的预热对账容差后才开始唯一一次测试回放，未更改经济参数。audit.json覆盖完整预热和测试，test结果单独计数。原strategy/、research_v2/和research_v3/结果未改写。

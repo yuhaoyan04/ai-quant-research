@@ -1,0 +1,26 @@
+{
+  "candidate": "hgb_mean_fee_only",
+  "evaluation": [
+    "2025-01-02",
+    "2026-11-25"
+  ],
+  "evaluation_sessions": 459,
+  "economic_attempts": 1,
+  "gates": {
+    "geometric_net_active_positive": true,
+    "active_ir_at_least_2": false,
+    "realized_annual_te_at_most_1pct": true,
+    "both_calendar_segments_positive": true,
+    "block20_and60_net_active_ci_lower_positive": false
+  },
+  "all_numeric_gates_passed": false,
+  "maximum_complete252_te": 0.009110645111622106,
+  "legacy_test_exposure": true,
+  "pristine_independent_holdout": false,
+  "test_based_reselection_or_tuning": false,
+  "formal_trading_admission": false,
+  "conclusion": "Archive this fixed historical evaluation; do not retune on the revealed period.",
+  "protocol_sha256": "5a595d34a8901bf36ce4487e9cc32f167cf9977452f741eb3e4fb69db0c5d837",
+  "attempt_sha256": "2413e3f84707628ca58dde8fbf5e31961f489f904d7cc37505797f7d42479ad6",
+  "daily_sha256": "c5793b2868dddbe5fe4323ea15b9c1832ae416c75f0d2a0e2ac9f4cd29e80d37"
+}

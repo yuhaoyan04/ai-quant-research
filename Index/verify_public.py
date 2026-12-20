@@ -19,6 +19,13 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
     result = validate(ROOT)
+    from index_research.evaluation_validation import validate as validate_evaluation
+    result.update(validate_evaluation(ROOT))
+    if result["evaluation_rows"]:
+        import pandas as pd
+        fits = pd.read_csv(ROOT / "results/research_evaluation/annual_fit_clock.csv")
+        assert fits.label_known_max.lt(fits.fit_date).all()
+        assert fits.fit_date.tolist() == ["2025-01-01", "2026-01-01"]
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "verification.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result, indent=2))

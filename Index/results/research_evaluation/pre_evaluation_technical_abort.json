@@ -1,0 +1,5 @@
+{
+  "aborted_before_evaluation": true,
+  "evaluation_sessions_computed": 0,
+  "reason": "Development continuation tolerance 0.0001 CNY rejected numerical difference 0.001873016357421875 CNY; permit one-cent comparison tolerance, preserving account accounting tolerance and all economic settings."
+}

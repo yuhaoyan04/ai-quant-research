@@ -182,5 +182,46 @@ def main():
         save(fig, "model_comparison.png")
 
 
+def render_evaluation():
+    folder = ROOT / "results/research_evaluation"
+    if not (folder / "daily.csv").exists():
+        return
+    data = pd.read_csv(folder / "daily.csv", parse_dates=["trade_date"])
+    paths = {}
+    for name, rows in data.groupby("strategy"):
+        rows = rows.sort_values("trade_date")
+        start = float(rows.iloc[0].prior_stock_cny + rows.iloc[0].prior_cash_cny)
+        path = rows.set_index("trade_date").nav / start
+        path.loc[pd.Timestamp("2024-12-31")] = 1.0
+        paths[name] = path.sort_index()
+    fig, axes = plt.subplots(
+        2,
+        1,
+        figsize=(11, 7),
+        sharex=True,
+        layout="constrained",
+        gridspec_kw={"height_ratios": [2, 1]},
+    )
+    for name, label, color, width in [
+        ("passive_fee_only", "按中证1000权重持有（同费用基准）", "#263746", 2.7),
+        ("hgb_mean_fee_only", "HGB评分调整权重（增强组合）", "#087f8c", 1.9),
+    ]:
+        path = paths[name]
+        axes[0].plot(path.index, path, label=label, color=color, lw=width)
+    relative = paths["hgb_mean_fee_only"] / paths["passive_fee_only"] - 1
+    axes[1].plot(relative.index, relative * 100, color="#087f8c", lw=2)
+    axes[1].axhline(0, color="#94a3b8", lw=1)
+    axes[1].fill_between(relative.index, relative * 100, 0, color="#087f8c", alpha=0.10)
+    axes[0].set_title("固定HGB历史验证｜2025-01-02—2026-11-25", loc="left")
+    axes[0].set_ylabel("测试开始前一日 = 1")
+    axes[0].legend(loc="upper left")
+    axes[1].set_ylabel("净相对收益 / %")
+    axes[1].set_xlabel("日期（2026年为截至11月25日）")
+    for ax in axes:
+        ax.grid(axis="y", alpha=0.15)
+    save(fig, "research_evaluation.png")
+
+
 if __name__ == "__main__":
     main()
+    render_evaluation()

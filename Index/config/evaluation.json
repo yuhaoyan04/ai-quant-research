@@ -1,0 +1,21 @@
+{
+  "protocol": "fee_only_frozen_hgb_evaluation_v1",
+  "candidate": "hgb_mean_fee_only",
+  "candidate_count": 1,
+  "evaluation": ["2025-01-02", "2026-11-25"],
+  "warmup": ["2020-01-02", "2024-12-31"],
+  "initialization": "continuous development account; no test-start reallocation or cash reset",
+  "execution_profile": "research_fee_only",
+  "model_updates": "previously frozen annual four-year mature-label HGB fits; no new fitting or test-based tuning",
+  "performance_gates": {
+    "geometric_net_active_positive": true,
+    "active_ir_min": 2.0,
+    "realized_annual_te_max": 0.01,
+    "both_calendar_segments_positive": true,
+    "block20_and60_net_active_ci_lower_positive": true
+  },
+  "legacy_test_exposure": true,
+  "pristine_independent_holdout": false,
+  "test_based_reselection_or_tuning_allowed": false,
+  "results": "../results/research_evaluation/"
+}

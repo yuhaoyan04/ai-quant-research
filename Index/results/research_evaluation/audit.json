@@ -1,0 +1,64 @@
+{
+  "days": 1671,
+  "weekly_or_event_decisions": 355,
+  "solver_calls": 355,
+  "delisting_liquidations": 0,
+  "approximate_state_annotated_ideal_trade_notionals": {
+    "passive_fee_only": {
+      "suspended_cny": 18140457.651825078,
+      "unknown_state_cny": 0.0,
+      "carried_mark_cny": 0.0
+    },
+    "hgb_mean_fee_only": {
+      "suspended_cny": 42542709.54919835,
+      "unknown_state_cny": 0.0,
+      "carried_mark_cny": 0.0
+    }
+  },
+  "max_carried_mark_weight": 0.0,
+  "holdout_opened": true,
+  "pristine_independent_holdout": false,
+  "inputs": {
+    "scores_sha256": "19601e2450ca23eb9c9eb422d782f9f643ace7972d39936587c66f5b27f8e931",
+    "risk_sha256": "70a6bd240910c72f89efb911a932225582818ba88f998c2aab077a7cd29535cc",
+    "evaluation_risk_sha256": "9d7805227ddb003992563ebaf85abc3288f57dd4063a1c120a8482aca6e25d7e",
+    "market_partitions": [
+      {
+        "year": 2019,
+        "sha256": "093c26d0c96c1267c77d5a6fe870fbe2e8890cde67362e3f97e3b7d9ba0dbaae"
+      },
+      {
+        "year": 2020,
+        "sha256": "7474c57441b432870996534e33565c80f7f8871d55a85a44dd654862a55b3f15"
+      },
+      {
+        "year": 2021,
+        "sha256": "a3d7dae353a1d6744f087a4f726bf30e88eb38bd33252daf2b403b641d481b34"
+      },
+      {
+        "year": 2022,
+        "sha256": "f4572e6c645bc79b76edb340feac990f9b7bb04f9f17d453d296c81c04e96a9e"
+      },
+      {
+        "year": 2023,
+        "sha256": "e7bf8a3802b1ddd41d5653cfd0d8e9d96ba0d3506c4ae62dc37592a80ca71578"
+      },
+      {
+        "year": 2024,
+        "sha256": "e150a4450732d3e592b5916e731bd71562298f652385a5462e207fbedc2ba906"
+      },
+      {
+        "year": 2025,
+        "sha256": "cb02f73bf7da036b88d67a500ce467a12c6eb9b9f23e72564e7efb273a08d8b3"
+      },
+      {
+        "year": 2026,
+        "sha256": "e007f64ee8a58a78aec273df6a14b659d1e8e0a988e53ee48fa2056eede4970a"
+      }
+    ],
+    "master_sha256": "b3e2c0e09fa0d4d78f38c238e0be80442c05fbad5c2f1e639de3d5e3ed612dd1"
+  },
+  "audit_scope": "Full 2020-2026 continuous replay, including 2020-2024 warmup",
+  "evaluation_sessions": 459,
+  "evaluation_decisions": 98
+}

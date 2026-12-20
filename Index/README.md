@@ -35,6 +35,16 @@
 
 模型新增近期加权HGB、Ridge及两者融合，开发期主动IR分别为2.1740、2.0619、2.1001，均未超过原HGB的2.3043。Ridge的RankIC虽提高，经济结果未改善，继续保留原方案。[完整对照](results/research_v3/model_metrics.csv)
 
+## 固定策略的历史测试
+
+| 区间 | 几何年化净超额 | 主动IR | 年化实际TE |
+| --- | --- | --- | --- |
+| **2025-01-02—2026-11-25** | **+1.3200%** | **1.4227** | **0.8366%** |
+| 2025年 | +1.0132% | 1.2427 | 0.7474% |
+| 2026年截至11月25日 | +1.6663% | 1.5991 | 0.9281% |
+
+**表2｜冻结主策略，连续承接开发期持仓，459个交易日。** 两段超额均正，未达到IR≥2，20日块收益区间略跨零；总账户年化收益为−1.8893%，正超额不代表绝对盈利。该历史区间已有旧口径暴露，不称全新独立留出验证。[测试账本与审计](results/research_evaluation/)
+
 ## 本地使用
 
 ```bash
@@ -54,6 +64,7 @@ Index/
 ├── src/index_research/    数据接口、因子/模型、优化与账户
 ├── config/research.json  当前研究口径与固定候选
 ├── results/research_v2/  当前日账本、指标、数据审计
+├── results/research_evaluation/  固定HGB的2025—2026历史测试
 ├── results/strategy/     原含成交约束账户的冻结结果
 ├── tests/                数据、时点、求解和资金闭合测试
 ├── docs/                 数据说明、复核说明、图表
@@ -62,4 +73,4 @@ Index/
 └── PROJECT.md            主报告
 ```
 
-看板本地运行：`python -m http.server 8765 --directory dashboard`。当前历史价格集截止2026-11-25；最新少量下载样本到12月18日，未宣称全市场已统一更新。2025—2026原检验已被观察，新口径尚未在其上重新选型；[原结论](results/strategy/seal.json)保持不变。[历史归档](https://github.com/yuhaoyan04/ai-quant-research/tree/2536a1c8ad3e95d88b719c5a6dc3d398fa46b00a/Index)保留探索与证据，独立CI配置见[ci/README.md](ci/README.md)。
+看板本地运行：`python -m http.server 8765 --directory dashboard`。当前历史价格集截止2026-11-25；最新少量下载样本到12月18日，未宣称全市场已统一更新。2025—2026原检验已被观察，新口径已固定主策略完成一次历史验证，未据此重新选型；[原结论](results/strategy/seal.json)保持不变。[历史归档](https://github.com/yuhaoyan04/ai-quant-research/tree/2536a1c8ad3e95d88b719c5a6dc3d398fa46b00a/Index)保留探索与证据，独立CI配置见[ci/README.md](ci/README.md)。

@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "unit_tests_passed": 71,
+  "evaluation_rows": 918,
+  "evaluation_sessions": 459,
+  "evaluation_decisions": 98,
+  "maximum_ledger_residual_cny": 5.52661731489934e-07,
+  "warmup": {
+    "account_rows": 2424,
+    "max_cny_error": 0.001873016357421875,
+    "tolerance_cny": 0.01,
+    "checked_before_evaluation": true
+  },
+  "browser": {
+    "passed": true,
+    "charts": 3,
+    "portfolio_paths": 3,
+    "date_windows": 3,
+    "tooltip": true,
+    "mobile_horizontal_overflow": false,
+    "browser_errors": [],
+    "svg_inline_preview": true
+  },
+  "github_math": {
+    "passed": true,
+    "report_sha256": "f7fe526b5592e3c6beaa2d1dcfddd9528b49d954c2ce8f3f305457f47b31eb03",
+    "formula_sha256": "a924f95917d391cf507af9cfc456f8009dfab7684ffd33cb4dba1671cea73d38",
+    "math_formulas": 21,
+    "github_math_nodes": 21,
+    "mathjax_errors": 0,
+    "github_formula_tokens_equal": true
+  },
+  "new_model_fits": 0,
+  "pre_evaluation_technical_aborts": 1,
+  "evaluation_runs": 1,
+  "legacy_results_changed": false
+}

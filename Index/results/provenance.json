@@ -202,5 +202,21 @@
     "old_published_results_changed": false,
     "baseline_replaced": false,
     "data_seal_sha256": "3baae88aee1bdd96b83f74b4b2592454110648ff79cf51c9470073f17f7315fc"
+  },
+  "research_evaluation": {
+    "user_authorized": true,
+    "candidate": "hgb_mean_fee_only",
+    "period": [
+      "2025-01-02",
+      "2026-11-25"
+    ],
+    "evaluation_sessions": 459,
+    "decision_dates": 98,
+    "economic_test_runs": 1,
+    "pre_evaluation_technical_aborts": 1,
+    "test_based_tuning": false,
+    "legacy_test_exposure": true,
+    "pristine_independent_holdout": false,
+    "old_results_unchanged": true
   }
 }
