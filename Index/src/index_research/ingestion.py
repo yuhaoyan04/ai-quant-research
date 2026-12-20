@@ -10,7 +10,7 @@ import json
 import time
 from pathlib import Path
 import pandas as pd
-from .datasets import normalize_supplier_bars, qfq_partition
+from .datasets import normalize_supplier_bars, qfq_partition, listed_history
 
 
 def digest(path):
@@ -82,6 +82,11 @@ def download(master, output, start, end, limit=None):
     root.mkdir(parents=True, exist_ok=True)
     inventory = pd.read_csv(master, dtype={"instrument_id": str})
     ids = inventory.instrument_id.drop_duplicates().tolist()
+    listing_dates = (
+        inventory.drop_duplicates("instrument_id")
+        .set_index("instrument_id")
+        .get("listing_date", pd.Series(dtype=str))
+    )
     if limit is not None:
         ids = ids[:limit]
     session = requests.Session()
@@ -100,6 +105,8 @@ def download(master, output, start, end, limit=None):
                 p = folder / "bars.parquet"
                 if (
                     old.get("success")
+                    and old.get("download_contract") == "listed_provider_ohlc_v2"
+                    and old.get("listing_date") == str(listing_dates.get(code, ""))
                     and old.get("start") == start
                     and old.get("end") == end
                     and p.exists()
@@ -109,6 +116,8 @@ def download(master, output, start, end, limit=None):
                     continue
             record = dict(
                 instrument_id=code,
+                download_contract="listed_provider_ohlc_v2",
+                listing_date=str(listing_dates.get(code, "")),
                 start=start,
                 end=end,
                 retrieved_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -146,14 +155,12 @@ def download(master, output, start, end, limit=None):
                 q = normalize_supplier_bars(
                     raw, adj, instrument_id=code, source=provider
                 )
-                if code.startswith("bj."):
-                    # Some reused BSE codes resolve to an old OTC series. Never
-                    # accept pre-exchange history as exchange-listed A shares.
-                    q = q.loc[q.trade_date.ge("2021-11-15")].copy()
-                    if q.empty:
-                        raise ValueError(
-                            "Only pre-BSE OTC history returned; code/market mapping unresolved"
-                        )
+                q = listed_history(q, code, listing_dates.get(code))
+                q = q.loc[q.trade_date.between(pd.Timestamp(start), pd.Timestamp(end))]
+                if q.empty:
+                    raise ValueError(
+                        "No exchange-listed history in requested interval; listing/code/market mapping unresolved"
+                    )
                 p = folder / "bars.parquet"
                 q.to_parquet(p, index=False)
                 record.update(

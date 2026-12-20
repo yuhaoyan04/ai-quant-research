@@ -110,3 +110,19 @@ def lifecycle_state(instrument_ids, day, out_dates):
     """Use that day's instrument alias, never the stable ID's old ticker end-date."""
     ending = pd.to_datetime(pd.Series(instrument_ids).map(out_dates), errors="coerce")
     return ending.notna() & ending.le(pd.Timestamp(day))
+
+
+def listed_history(frame, code, listing_date=None):
+    """Exclude pre-listing/OTC history without discarding its archived raw response."""
+    start = pd.to_datetime(listing_date, errors="coerce")
+    if code.startswith("bj."):
+        start = (
+            max(start, pd.Timestamp("2021-11-15"))
+            if pd.notna(start)
+            else pd.Timestamp("2021-11-15")
+        )
+    return (
+        frame.loc[frame.trade_date.ge(start)].copy()
+        if pd.notna(start)
+        else frame.copy()
+    )

@@ -42,6 +42,8 @@
 
 ## 指数来源
 
+风险模型的历史行业、规模仍是带日期的供应商代理，缺完整修订历史；规模不等于官方自由流通调整股本。时点门槛是研究使用限制，不代表全部字段的当年交付证据已齐备。
+
 历史篮子来自官网工作簿、DoltHub及固定GitHub聚源归档；官方000852价格指数与H00852全收益指数用于对照。参考日、生效日、披露日分开，事后篮子复现不等于能在当时盘前收到权重。GitHub固定提交0f82423c61ffa37057fc1e8dcc8888d2b0ed0cdb含137期快照，主要用于核对与补早期7期，不能把所有月份称为官网直接下载。
 
 供应商日线为公开采集渠道，不是交易所全库直供。[BaoStock复权说明](https://www.baostock.com/mainContent?file=localdatafactorInfo.md) · [上交所股票](https://www.sse.com.cn/assortment/stock/home/) · [北交所](https://www.bse.cn/)；实际API及请求参数在ingestion.py和inventory.py。完整原行情、修正证据、逐股篮子和模型留在本地，不向GitHub上传受限全库数据或凭据。

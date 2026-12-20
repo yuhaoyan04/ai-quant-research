@@ -6,6 +6,7 @@ from index_research.datasets import (
     valuation_factors,
     normalize_supplier_bars,
     lifecycle_state,
+    listed_history,
 )
 
 
@@ -74,3 +75,11 @@ def test_old_ticker_termination_does_not_liquidate_new_alias():
     assert lifecycle_state(
         ["sz.000043", "sz.001914"], "2020-01-02", ending
     ).tolist() == [True, False]
+
+
+def test_pre_ipo_otc_history_cannot_enter_exchange_listed_dataset():
+    q = pd.DataFrame(
+        {"trade_date": pd.to_datetime(["2020-01-02", "2021-11-15", "2026-12-18"])}
+    )
+    assert len(listed_history(q, "bj.920000")) == 2
+    assert len(listed_history(q, "bj.920097", "2026-12-18")) == 1
