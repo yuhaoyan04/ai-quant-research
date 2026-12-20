@@ -11,6 +11,9 @@
 <div class="chart-card"><h3>研究账户净值</h3><p class="caption">所选区间前一会话归一化为100；截取曲线不重置模拟账户资金。</p><div id="nav-chart" class="chart" role="img" aria-label="三个扣费组合的净值曲线"></div><div id="nav-tooltip" class="tooltip" hidden></div></div>
 <div class="chart-card"><h3>增强组合 / 指数权重组合 − 1</h3><p class="caption">净值比在所选区间起点归一化，包含实际模拟费用；正值表示主动调整增加收益。</p><div id="relative-chart" class="chart short" role="img" aria-label="累计净相对收益"></div></div>
 <p class="note" id="window-summary"></p>
+<div class="section-head"><div><p class="eyebrow">MODEL COMPARISON / 2020—2024</p><h2>排序更准，账户收益也更好吗？</h2></div></div>
+<div class="chart-card"><table class="study-table"><caption>本轮固定模型对照；均为开发期，主动IR不是总Sharpe。</caption><thead><tr><th>评分方案</th><th>平均RankIC</th><th>主动IR</th></tr></thead><tbody><tr><td>原HGB主策略</td><td>0.0575</td><td><strong>2.3043</strong></td></tr><tr><td>近期加权HGB</td><td>0.0576</td><td>2.1740</td></tr><tr><td>Ridge</td><td>0.0673</td><td>2.0619</td></tr><tr><td>HGB与Ridge等权</td><td>0.0670</td><td>2.1001</td></tr></tbody></table><p class="caption">Ridge提高整体排序相关性，但净超额较低；其年化费用也更低，不能把回落归咎于成本。本轮保留原HGB。</p></div>
+<p class="note">数据核验：已知历史快照5,528个代码均匹配；逐日核对的432个无报价证券日有停牌依据。另保留1个特殊交易日的估值假设，不宣称原始真值全库逐条证实。范围2006-01-04—2026-11-25。</p>
 <div class="section-head"><div><p class="eyebrow">02 / REPLICATION</p><h2>指数基线，与官方有多接近？</h2></div><span class="tag muted">2024-12-31 = 100</span></div>
 <div class="legend"><span class="key passive">官方价格指数</span><span class="key official">官方全收益指数</span><span class="key strategy">本地连续收益复现</span></div>
 <div class="chart-card"><div id="index-chart" class="chart" role="img" aria-label="本地复现与官方指数对照"></div></div>
