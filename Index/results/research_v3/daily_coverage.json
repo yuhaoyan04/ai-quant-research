@@ -1,0 +1,13 @@
+{
+  "expected_security_episodes": 5887,
+  "episodes_with_quotes": 5886,
+  "no_quote_episodes": [
+    "bj.832317"
+  ],
+  "unknown_lifetime_episodes": [],
+  "expected_security_days": 16424764,
+  "missing_quote_days": 432,
+  "explained_no_trade_days": 432,
+  "unexplained_days": 0,
+  "caveat": "Conditional on collected historical listings/end dates, not proof of an independently exhaustive all-time exchange registry. No-trade states do not imply observed or executable prices."
+}

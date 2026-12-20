@@ -116,6 +116,7 @@ def validate(root):
             )
             index_windows += 1
     research_rows = validate_research(root)
+    model_rows = validate_model_study(root)
     seal = json.loads((root / "results/strategy/seal.json").read_text())
     assert seal["research_conclusion_sealed"] and seal["economic_attempts"] == 1
     assert (
@@ -163,6 +164,7 @@ def validate(root):
         maximum_ledger_residual_cny=float(max(residuals)),
         math_formulas=len(formulas),
         research_account_rows=research_rows,
+        model_study_account_rows=model_rows,
         private_inputs_opened=0,
         economic_runs_started=0,
     )
@@ -234,4 +236,110 @@ def validate_research(root):
     prices = json.loads((folder / "prices_manifest.json").read_text())
     assert prices["rows"] == 16424251 and prices["max_return_identity_error"] < 1e-9
     assert sum(p["rows"] for p in prices["partitions"]) == prices["rows"]
+    return len(daily)
+
+
+def validate_model_study(root):
+    folder = Path(root) / "results/research_v3"
+    daily = pd.read_csv(folder / "model_daily.csv", float_precision="round_trip")
+    old = pd.read_csv(
+        Path(root) / "results/research_v2/daily.csv", float_precision="round_trip"
+    )
+    base = old.loc[old.strategy.eq("hgb_mean_fee_only")].reset_index(drop=True)
+    passive = old.loc[old.strategy.eq("passive_fee_only")].reset_index(drop=True)
+    assert (
+        len(daily) == 3636
+        and daily.trade_date.max() < "2025"
+        and not daily.duplicated(["strategy", "trade_date"]).any()
+    )
+    sources = {"frozen_hgb_baseline": base}
+    for name, part in daily.groupby("strategy"):
+        q = part.sort_values("trade_date").reset_index(drop=True)
+        sources[name] = q
+        prior = q.prior_stock_cny + q.prior_cash_cny
+        np.testing.assert_allclose(prior.iloc[1:], q.nav.iloc[:-1], atol=1e-5, rtol=0)
+        np.testing.assert_allclose(
+            q.nav,
+            prior + q.overnight_pnl_cny + q.intraday_pnl_cny - q.fees_cny,
+            atol=1e-5,
+            rtol=0,
+        )
+        np.testing.assert_allclose(
+            q.nav, q.close_stock_cny + q.post_trade_cash_cny, atol=1e-5, rtol=0
+        )
+        np.testing.assert_allclose(
+            q.net_return, q.nav / prior - 1, atol=1e-14, rtol=1e-12
+        )
+        np.testing.assert_allclose(
+            q.post_trade_cash_cny,
+            q.prior_cash_cny + q.sell_cny - q.buy_cny - q.fees_cny,
+            atol=1e-5,
+            rtol=0,
+        )
+        buy = np.where(
+            q.trade_date.lt("2022-04-29"),
+            0.0003887,
+            np.where(q.trade_date.lt("2023-08-28"), 0.0003787, 0.0003641),
+        )
+        sell = buy + np.where(q.trade_date.lt("2023-08-28"), 0.001, 0.0005)
+        np.testing.assert_allclose(
+            q.fees_cny, q.buy_cny * buy + q.sell_cny * sell, atol=1e-5, rtol=1e-12
+        )
+    table = pd.read_csv(folder / "model_metrics.csv", float_precision="round_trip")
+    assert len(table) == 12
+    for row in table.itertuples(index=False):
+        q = sources[row.candidate]
+        take = q.trade_date.between(row.first, row.last)
+        actual = metrics(q.loc[take], passive.loc[take])
+        for key, value in actual.items():
+            reported = getattr(row, key, None)
+            if isinstance(value, (int, float)) and isinstance(reported, (int, float)):
+                assert np.isclose(value, reported, rtol=1e-10, atol=1e-10), (
+                    row.candidate,
+                    row.window,
+                    key,
+                )
+    ic = pd.read_csv(folder / "model_rank_ic.csv")
+    observed = pd.read_csv(folder / "model_rank_ic_daily.csv")
+    for row in ic.itertuples(index=False):
+        lo, hi = {
+            "development": ("2020", "2025"),
+            "early_development": ("2020", "2023"),
+            "later_development": ("2023", "2025"),
+        }[row.window]
+        q = observed.loc[
+            observed.candidate.eq(row.candidate)
+            & observed.trade_date.ge(lo)
+            & observed.trade_date.lt(hi)
+        ]
+        assert len(q) == row.dates and np.isclose(
+            q.rank_ic.mean(), row.mean_rank_ic, atol=1e-14
+        )
+    receipt = json.loads((folder / "training_receipt.json").read_text())
+    assert receipt["models_fitted"] == 10 and receipt["holdout_opened"] is False
+    assert all(x["last_label_known"] < x["fit_date"] for x in receipt["folds"])
+    comparison = json.loads((folder / "model_comparison.json").read_text())
+    assert comparison["baseline_retained"] and not comparison["holdout_opened"]
+    for item in comparison["comparisons"]:
+        assert item["replace_baseline"] is False
+        actual = metrics(sources[item["candidate"]], base)["geometric_net_active"]
+        assert np.isclose(actual, item["incremental_net_annual"], atol=1e-13)
+    cover = json.loads((folder / "snapshot_coverage.json").read_text())
+    assert cover["snapshot_row_coverage"] == 1 and cover["missing_codes"] == []
+    lifetime = json.loads((folder / "daily_coverage.json").read_text())
+    assert (
+        lifetime["unexplained_days"] == 0
+        and lifetime["missing_quote_days"] == lifetime["explained_no_trade_days"] == 432
+    )
+    quality = json.loads((folder / "data_quality.json").read_text())
+    assert quality["observed_bad_ohlc"] == 0 and quality["duplicate_security_days"] == 0
+    assert (
+        quality["independent_every_bar_truth_verified"] is False
+        and quality["special_valuation_assumptions"] == 1
+    )
+    seal = json.loads((folder / "research_seal.json").read_text())
+    assert (
+        seal["manifest_sha256"] == digest(folder / "dataset_manifest.json")
+        and seal["research_data_sealed"]
+    )
     return len(daily)

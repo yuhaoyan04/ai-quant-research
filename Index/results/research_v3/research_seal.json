@@ -1,0 +1,12 @@
+{
+  "research_data_sealed": true,
+  "manifest_sha256": "fb43f9cb943f47f61141b29859ccc8fb6814dadb4050d3c92655582054497466",
+  "scope": [
+    "2006-01-04",
+    "2026-11-25"
+  ],
+  "created_at": "2026-12-20T13:31:38Z",
+  "all_raw_truth_independently_proven": false,
+  "special_valuation_assumptions": 1,
+  "new_holdout_strategy_returns_opened": false
+}

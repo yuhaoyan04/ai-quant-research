@@ -1,0 +1,16 @@
+{
+  "duplicate_security_days": 0,
+  "observed_bad_ohlc": 0,
+  "max_adjustment_return_identity_error": 1.7763568394002505e-15,
+  "states": {
+    "normal": 15881982,
+    "suspended": 542591,
+    "special_session": 1
+  },
+  "observed_trade_rows": 15881981,
+  "explicit_notice_valuation_rows": 25,
+  "unknown_status": [],
+  "all_investigated_gaps_classified": true,
+  "special_valuation_assumptions": 1,
+  "independent_every_bar_truth_verified": false
+}

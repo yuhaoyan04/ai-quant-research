@@ -143,7 +143,7 @@ def build(cache, coverage, output):
         return "" if pd.isna(result) else result.date().isoformat()
 
     def add(code, name, listing=None, ending=None, active=None, source="", **extra):
-        if not re.fullmatch(r"sh\.6\d{5}|sz\.[03]\d{5}|bj\.\d{6}", code):
+        if not re.fullmatch(r"sh\.6\d{5}|sz\.(?:00|30)\d{4}|bj\.\d{6}", code):
             return
         records.append(
             dict(

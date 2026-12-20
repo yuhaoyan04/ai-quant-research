@@ -16,3 +16,9 @@
 | provenance.json、code-lineage.json、manifest.json | 原结果来源、原函数AST、当前发行版摘要 |
 
 当前主候选hgb_mean_fee_only，详情见[主报告](../PROJECT.md)。指数权重组合passive_fee_only是相同费用的基准，不是无成本官方点位。旧目标对照和先验也保留，避免只发布最优一条曲线。2025—2026原检验仍属旧口径，不与新开发结果拼接。
+
+## 最新数据核验与模型对照
+
+research_v3/保留：dataset_manifest.json（固定价格分区摘要）、snapshot_coverage*（周频快照匹配）、daily_coverage*与no_quote_days.csv（每日生命周期与停牌解释）、data_quality.json、identity_and_lifecycle.json和adjustment_cases.json。代码集合、真实K线、估值行及特殊假设分别计数，不能把“无未解释缺口”改写成“所有原始报价绝对正确”。
+
+model_spec.json在训练前固定三个候选；training_receipt.json记录10次年度拟合、成熟时钟与输入摘要。model_daily.csv仅含3个新方案×1,212日，旧基准与指数权重账户复用research_v2/；model_metrics.csv含12个窗口，model_rank_ic_daily.csv使平均RankIC可公开重算，model_comparison.json记录配对块比较和主策略保留结论。全属开发研究，原冻结历史检验未重跑。

@@ -1,0 +1,20 @@
+{
+  "created_at": "2026-12-20T12:45:17Z",
+  "development": [
+    "2020-01-02",
+    "2024-12-31"
+  ],
+  "candidates": [
+    "hgb_recent_linear",
+    "ridge_meanloss_l2_001",
+    "hgb_ridge_equal"
+  ],
+  "changed_axes": {
+    "hgb_recent_linear": "date-balanced HGB, linear recency 0.5-1; other HGB settings unchanged",
+    "ridge_meanloss_l2_001": "linear Ridge, weighted mean squared loss + 0.01 L2; same mature labels and X",
+    "hgb_ridge_equal": "equal alpha mixture of frozen HGB baseline and Ridge; no extra amplification"
+  },
+  "selection": "Retain baseline unless both development segments improve, full IR improves, TE <=1%, and paired incremental net excess CI lower>0 at block20/60. Development evidence is not independent validation.",
+  "hyperparameter_search": false,
+  "holdout_opened": false
+}

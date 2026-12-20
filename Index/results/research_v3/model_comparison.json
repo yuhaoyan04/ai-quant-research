@@ -1,0 +1,124 @@
+{
+  "baseline_retained": true,
+  "comparisons": [
+    {
+      "candidate": "hgb_recent_linear",
+      "incremental_net_annual": -0.0008687168016518947,
+      "blocks": [
+        {
+          "block": 20,
+          "draws": 2000,
+          "seed": 852,
+          "geometric_net_active_ci95": [
+            -0.002138606305161736,
+            0.0004073009728669977
+          ],
+          "active_ir_ci95": [
+            -1.3575428799268932,
+            0.27339451356786193
+          ],
+          "net_positive_centered_one_sided_p": 0.9115442278860569,
+          "interpretation": "Descriptive circular-block inference after development selection and known legacy test exposure; not pristine holdout significance"
+        },
+        {
+          "block": 60,
+          "draws": 2000,
+          "seed": 852,
+          "geometric_net_active_ci95": [
+            -0.0020802494241257937,
+            0.0004200079331766097
+          ],
+          "active_ir_ci95": [
+            -1.33567582909499,
+            0.2807331703881957
+          ],
+          "net_positive_centered_one_sided_p": 0.9155422288855573,
+          "interpretation": "Descriptive circular-block inference after development selection and known legacy test exposure; not pristine holdout significance"
+        }
+      ],
+      "holm_adjusted_p": 1.0,
+      "incremental_ci_lower_positive_both": false,
+      "replace_baseline": false
+    },
+    {
+      "candidate": "ridge_meanloss_l2_001",
+      "incremental_net_annual": -0.001991953884631035,
+      "blocks": [
+        {
+          "block": 20,
+          "draws": 2000,
+          "seed": 852,
+          "geometric_net_active_ci95": [
+            -0.005848831003225336,
+            0.0017057246453922004
+          ],
+          "active_ir_ci95": [
+            -1.4366941244724025,
+            0.34598472436810607
+          ],
+          "net_positive_centered_one_sided_p": 0.8525737131434283,
+          "interpretation": "Descriptive circular-block inference after development selection and known legacy test exposure; not pristine holdout significance"
+        },
+        {
+          "block": 60,
+          "draws": 2000,
+          "seed": 852,
+          "geometric_net_active_ci95": [
+            -0.005539559388256559,
+            0.0015474685392781794
+          ],
+          "active_ir_ci95": [
+            -1.326343776107169,
+            0.31516048938973185
+          ],
+          "net_positive_centered_one_sided_p": 0.8645677161419291,
+          "interpretation": "Descriptive circular-block inference after development selection and known legacy test exposure; not pristine holdout significance"
+        }
+      ],
+      "holm_adjusted_p": 1.0,
+      "incremental_ci_lower_positive_both": false,
+      "replace_baseline": false
+    },
+    {
+      "candidate": "hgb_ridge_equal",
+      "incremental_net_annual": -0.0013241447635209658,
+      "blocks": [
+        {
+          "block": 20,
+          "draws": 2000,
+          "seed": 852,
+          "geometric_net_active_ci95": [
+            -0.003558739861263531,
+            0.0009489466026755431
+          ],
+          "active_ir_ci95": [
+            -1.3905395538780032,
+            0.28295288866700735
+          ],
+          "net_positive_centered_one_sided_p": 0.8760619690154923,
+          "interpretation": "Descriptive circular-block inference after development selection and known legacy test exposure; not pristine holdout significance"
+        },
+        {
+          "block": 60,
+          "draws": 2000,
+          "seed": 852,
+          "geometric_net_active_ci95": [
+            -0.00367068694419482,
+            0.0010340090977307905
+          ],
+          "active_ir_ci95": [
+            -1.3730327716041169,
+            0.32805977894404037
+          ],
+          "net_positive_centered_one_sided_p": 0.8740629685157422,
+          "interpretation": "Descriptive circular-block inference after development selection and known legacy test exposure; not pristine holdout significance"
+        }
+      ],
+      "holm_adjusted_p": 1.0,
+      "incremental_ci_lower_positive_both": false,
+      "replace_baseline": false
+    }
+  ],
+  "holdout_opened": false,
+  "interpretation": "Descriptive development comparisons after prior selection; not independent validation"
+}

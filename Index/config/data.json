@@ -1,0 +1,23 @@
+{
+  "protocol": "research_qfq_v3",
+  "local_root": "data/research_v3_20261220",
+  "quotes": "qfq_verified",
+  "security_episodes": "securities_verified.csv",
+  "no_trade_intervals": "no_trade_episodes.csv",
+  "scope": [
+    "2006-01-04",
+    "2026-11-25"
+  ],
+  "quote_method": "multiplicative_reference_return_adjustment",
+  "records": 16424574,
+  "price_identities": 5886,
+  "known_pit_identities": 5887,
+  "known_source_snapshot_code_coverage": 1.0,
+  "unexplained_lifetime_quote_gaps": 0,
+  "special_valuation_assumptions": 1,
+  "independent_every_bar_truth_verified": false,
+  "accepted_for_defined_research_scope": true,
+  "execution_profile": "research_fee_only",
+  "manifest_sha256": "fb43f9cb943f47f61141b29859ccc8fb6814dadb4050d3c92655582054497466",
+  "research_seal": "../results/research_v3/research_seal.json"
+}

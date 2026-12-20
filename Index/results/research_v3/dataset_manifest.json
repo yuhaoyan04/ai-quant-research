@@ -1,0 +1,168 @@
+{
+  "protocol": "verified_research_qfq_v3",
+  "rows": 16424574,
+  "securities": 5886,
+  "period": [
+    "2006-01-04",
+    "2026-11-25"
+  ],
+  "parent_manifest_sha256": "bed18389be68ad1495180c66a7333795398c2779d792efb0f64462b1b4191465",
+  "added_rows": 323,
+  "old_port_quote_rows": 170,
+  "old_port_halt_valuation_rows": 20,
+  "glr_halt_valuation_rows": 5,
+  "raw_ohlc_not_fabricated": true,
+  "unchanged_economic_fields_2019_2024": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "corporate_episodes_not_spliced": true,
+  "partitions": [
+    {
+      "year": 2006,
+      "rows": 328822,
+      "sha256": "0edc10d476bd069fb7e34d79ed7fb9d3f70920f48daa1db7f1dc9aa15b4f886b"
+    },
+    {
+      "year": 2007,
+      "rows": 354226,
+      "sha256": "af6bd4bf1aa440a92ac9d5605e7038eee0883c4b75e4935f1a267a59da1c8b78"
+    },
+    {
+      "year": 2008,
+      "rows": 387438,
+      "sha256": "36db31fc1967996144ed0589797691f802fc5e98104fc16303c2ea4b55c5576a"
+    },
+    {
+      "year": 2009,
+      "rows": 395000,
+      "sha256": "57144e9fb4c362b86de4409fd80141f1d8fb29519647fb071e7b374bb251e666"
+    },
+    {
+      "year": 2010,
+      "rows": 452712,
+      "sha256": "befe21ca2e9f2fa310a1fceb0f3487280d978cd2bc5805ee367993780d7c9635"
+    },
+    {
+      "year": 2011,
+      "rows": 536606,
+      "sha256": "55b6eb31d58dab70b6ea59bc46e65803bc7ec6c43d80789bccbafdc1a5e9f9ca"
+    },
+    {
+      "year": 2012,
+      "rows": 586712,
+      "sha256": "dfd12a63a08f77aca3c96c8531544a5a5f9047885ae7eb1b19a703f4ca56d541"
+    },
+    {
+      "year": 2013,
+      "rows": 587580,
+      "sha256": "40124e5a9a8e954a25dd5eca733016b5c0cca0cd82753d3642f8fbd100be088b"
+    },
+    {
+      "year": 2014,
+      "rows": 620068,
+      "sha256": "74797497809c3c749030d6ee79fc77a518fc8db798052d4061d6bf3edfb3b13c"
+    },
+    {
+      "year": 2015,
+      "rows": 665185,
+      "sha256": "a83718bce0836f6c33254104bbe9c166c255b4ec8839fbb229325e2da56708f5"
+    },
+    {
+      "year": 2016,
+      "rows": 704146,
+      "sha256": "b550fa6c737a8555d1c7ba2b3690b51ff14eaf37ddeffbd217c3940b857d8ddb"
+    },
+    {
+      "year": 2017,
+      "rows": 799069,
+      "sha256": "10b0de802488c82aa6c9ae9644fed865d58ce2fe0ff95f36712febe206939a06"
+    },
+    {
+      "year": 2018,
+      "rows": 856805,
+      "sha256": "2240894ada59d19c0c3a8467e1eda0a27de0b2e76a86523fb0c20b2b63d9e097"
+    },
+    {
+      "year": 2019,
+      "rows": 890262,
+      "sha256": "093c26d0c96c1267c77d5a6fe870fbe2e8890cde67362e3f97e3b7d9ba0dbaae"
+    },
+    {
+      "year": 2020,
+      "rows": 952002,
+      "sha256": "7474c57441b432870996534e33565c80f7f8871d55a85a44dd654862a55b3f15"
+    },
+    {
+      "year": 2021,
+      "rows": 1065148,
+      "sha256": "a3d7dae353a1d6744f087a4f726bf30e88eb38bd33252daf2b403b641d481b34"
+    },
+    {
+      "year": 2022,
+      "rows": 1174062,
+      "sha256": "f4572e6c645bc79b76edb340feac990f9b7bb04f9f17d453d296c81c04e96a9e"
+    },
+    {
+      "year": 2023,
+      "rows": 1261029,
+      "sha256": "e7bf8a3802b1ddd41d5653cfd0d8e9d96ba0d3506c4ae62dc37592a80ca71578"
+    },
+    {
+      "year": 2024,
+      "rows": 1296795,
+      "sha256": "e150a4450732d3e592b5916e731bd71562298f652385a5462e207fbedc2ba906"
+    },
+    {
+      "year": 2025,
+      "rows": 1317322,
+      "sha256": "cb02f73bf7da036b88d67a500ce467a12c6eb9b9f23e72564e7efb273a08d8b3"
+    },
+    {
+      "year": 2026,
+      "rows": 1193585,
+      "sha256": "e007f64ee8a58a78aec273df6a14b659d1e8e0a988e53ee48fa2056eede4970a"
+    }
+  ],
+  "special_valuation": {
+    "security_id": "sz.000616",
+    "trade_date": "2007-11-09",
+    "provider_trade_status": 1,
+    "provider_close": 20.41,
+    "research_mark": 20.31,
+    "source_sha256": "b36de389a8ed2593cff38babfef172110e819904e9430a9362ff466ade98c033",
+    "policy": "Planned full-day halt with delayed actual halt: preserve raw isolated quote separately; research retains previously effective close. This is an explicit valuation assumption, not verification of actual close or cancellation. No future return used to select the policy.",
+    "notice": "https://finance.sina.com.cn/stock/t/20071107/08201775595.shtml",
+    "later_trade_notice": "https://business.sohu.com/20071109/n253159719.shtml"
+  },
+  "security_episodes_sha256": "b3e2c0e09fa0d4d78f38c238e0be80442c05fbad5c2f1e639de3d5e3ed612dd1",
+  "no_trade_intervals_sha256": "6a1316f7f5c7ab7de5604e1e8ba3bda9306ab4b3b9c6a77e60d61097400a4a8f",
+  "source_packet_sha256": {
+    "sohu_301192.json": "a05624bf66e68b8e4e1c29c9813d76588cb872187960f2f2994bad0159dc7854",
+    "sz.000616-2007-11-07-3.csv": "b36de389a8ed2593cff38babfef172110e819904e9430a9362ff466ade98c033",
+    "sh.600786-2008-03-10-3.csv": "f0709edc516f60fda9aaaf7a449e0c22b4aa66208bef2fa41fb09528980877cf",
+    "ycheng_sohu.json": "d4da20f037cb76fd66f54cc19d435d024b152ce66b3023f1c1ecfc365fe96e0c",
+    "last_status_receipt.json": "3a5c414243c9774cc0bd88bf95da473ecd5431df09ad7753ae10b334aa9ad1cc",
+    "extra_web_receipts.json": "74acbdb88189dfded34930949b67eb111d57d835a48bb6e5ca2de2a521b4f51a",
+    "sh.600018-2006-01-01-3.csv": "17f0c0dbf6f2e9f7f43a5403e2fef0675469f41f4eca6e19e6adb92fcec7b9bb",
+    "qq_833994.json": "45543b08270fd7d6236b48bde0bae90b806d03c688a14cc5f02f8bd1c92dee87",
+    "old_port_sohu.json": "6b47e2e135f4f2980f730e272845b73a6aea6470defbad887717945ee19423ce",
+    "sohu_301321.json": "e390e4a9b788da5e9890377f0b6db6c65735c400d7ffe367fa7ce233476b0d45",
+    "sh.600387-2024-12-01-3.csv": "379e8490f7048a1ac1c2f24edf92bce51b346db688511f5195f19e8c32404dbe",
+    "glr_em.json": "4ad2ec6015e5c15d0d83ea9a95acb03d35f77f9edbdc6e9807e50ec38b71db94",
+    "sz.000001-2008-10-27-3.csv": "367a98eadb8578a3be14ca735492bfd8e937a408819ded76c65845bfa18fd905",
+    "ycheng_receipt.json": "dd7d322e29f4e9299b6a6467f200d15f4053553c31b67cb38cb9ff6979585ab3",
+    "receipt.json": "e6e6985690ec09b56be87167fbb5f660d43278a58ef0a4852c4f3add4bd1d7cb",
+    "bse_history_receipts.json": "ebb15c880eb079d1b884f46821e4921b4ef6a54c4df829b827e7f38b5bb069d6",
+    "additional_receipt.json": "ebb9bb403f62cb9a2b6e054ef2104678be6738654d283ccae7663a20730853c2",
+    "old_port_em.json": "ca5bd3d7c1402643e20043be694f5aebf57b96388dc3f33405a60df279681648",
+    "SDBBulletin2008079.pdf": "fc37f23bbcfdaf4c6020e52b428f6b2153560bae3c551958eabb95f002e1f5c4",
+    "qq_833874.json": "1f30faad2cb2da25a5f9adc3e9ffe6b087f7e63d1ab544302ffe0d03fbc07da2",
+    "sh.600387-2024-12-01-2.csv": "9cd0784bb5b5f471af7f90a0ef3ba17371dcc40ce812cecbc741e837fe724d5c",
+    "sh.600190-2025-07-21-3.csv": "d80627676434ddfb909e63dbe333b98c95cb1b0e5e4e1edeae71b343333e1b48"
+  }
+}

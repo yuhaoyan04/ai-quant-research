@@ -192,5 +192,15 @@
       "spec.json": true,
       "audit.json": true
     }
+  },
+  "research_v3": {
+    "authorized": "2026-12-20",
+    "scope": "historical universe and price audit; finite model comparison",
+    "models_fitted": 10,
+    "development_replays": 3,
+    "new_holdout_strategy_returns_opened": false,
+    "old_published_results_changed": false,
+    "baseline_replaced": false,
+    "data_seal_sha256": "3baae88aee1bdd96b83f74b4b2592454110648ff79cf51c9470073f17f7315fc"
   }
 }

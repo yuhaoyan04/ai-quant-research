@@ -51,3 +51,30 @@ ResearchAccount以持仓金额和现金记账，先隔夜、开盘理想成交�
 安装`pip install -e '.[viz]'`后，`PYTHONPATH=src python render_research.py`只读公开CSV重画当前三张图。中文字体使用Noto Sans CJK SC；draw.io源文件和正文SVG保持同一口径。看板`python -m http.server 8765 --directory dashboard`。
 
 2020—2024经过多轮历史开发；2025—2026旧检验已被观察，不能作为全新独立留出期。本轮未打开其新策略收益，旧seal.json结论不变。改成研究口径不消除幸存者偏差、未来标签或多次选型风险，因此仍保留历史集合、因果时钟和有限比较。
+
+## 当前覆盖核验与有限模型研究
+
+当前本地固定数据路径在config/data.json；证券阶段、原始报价和停牌区间分别保留。coverage.audit按原代码/日期和已证实身份映射核对周频快照；coverage.audit_lifetimes按上市阶段核对每日记录，停牌公告单独解释无K线，不从未来报价补历史价格。reconcile.reference_patch按来源参考价生成价格链，只对有依据的停牌日沿用估值，原始OHLC保留空值。
+
+```bash
+python -m index_research.coverage --snapshot /local/security_snapshot.parquet \
+  --quotes /local/qfq_verified --output /local/coverage-audit
+
+python -m index_research.study --stage train --features /local/mature-features \
+  --scores /local/frozen-scores.parquet --output /local/new-models
+
+python -m index_research.study --stage replay --inputs /local/legacy-inputs \
+  --quotes /local/development-quotes --master /local/securities.csv \
+  --models /local/new-models --output /local/new-experiments
+
+python -m index_research.study --stage evaluate --features /local/mature-features \
+  --scores /local/frozen-scores.parquet --baseline /local/baseline-daily.csv \
+  --experiments /local/new-experiments --models /local/new-models \
+  --output /local/model-comparison
+```
+
+模型阶段只读2016—2024特征、严格成熟的四年窗口，2020—2024回放。新版支持冻结score_override，沿用相同因子风险与费税账户。训练前写三个候选的spec，10次年度拟合；未来标签仅在evaluate阶段评估，不用于当期X资格。source_*等旧评分列保留作原输入溯源，回放消费被候选替换的两个alpha列；模型身份由candidate_id确定。
+
+results/research_v3/保留三候选日账本、各开发窗口、逐日RankIC、配对增量统计及训练输入摘要，原基准复用results/research_v2/而不复制。全部新方案未超过旧HGB，未替换主策略。数据质量的代数一致与跨源抽查不等于原始真值逐条已证实；研究估值假设和完整原始响应只在本地数据包中保留，不能把公开汇总复核说成全市场原始下载重建。
+
+固定私有数据包另行执行`python -m index_research.coverage --dataset-root /local/research_v3_20261220/qfq_verified`：核对21个价格分区、证券阶段、停牌区间及原始证据摘要。公开复核不会隐式启动此命令。

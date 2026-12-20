@@ -1,0 +1,19 @@
+{
+  "scope": "Supplied weekly PIT proxy census; not an independent complete exchange history census",
+  "snapshot_sha256": "35a8e3f3f487fca650678701ca42a64044b8816095cafdabcf73ac997f359dd4",
+  "first_snapshot": "2006-01-06",
+  "last_snapshot": "2026-11-25",
+  "snapshot_codes": 5528,
+  "quote_instrument_codes": 5889,
+  "quote_stable_ids": 5886,
+  "missing_codes": [],
+  "eligible_snapshot_rows": 3406620,
+  "missing_snapshot_rows": 0,
+  "active_missing_rows": 0,
+  "alias_rows": 2323,
+  "non_session_rows": 0,
+  "dated_reused_tickers": [
+    "sh.600018"
+  ],
+  "snapshot_row_coverage": 1.0
+}

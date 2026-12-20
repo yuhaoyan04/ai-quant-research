@@ -1,0 +1,46 @@
+{
+  "provider_anomaly": {
+    "instrument_id": "sz.000001",
+    "trade_date": "2008-10-31",
+    "previous_close": 11.31,
+    "reported_reference": 8.67,
+    "close": 8.37,
+    "local_return": -0.03460207612456756,
+    "provider_adjusted_return": 0.0619409367216809,
+    "issuer_bonus_per_share": 0.3,
+    "issuer_cash_per_share": 0.0335,
+    "issuer_reference_unrounded": 8.67423076923077,
+    "source": "https://resources.pingan.com/app_upload/file/bank/SDBBulletin2008079.pdf"
+  },
+  "convention_difference": {
+    "instrument_id": "bj.920000",
+    "window": [
+      "2023-09-01",
+      "2023-11-30"
+    ],
+    "local_method": "multiplicative",
+    "provider_method": "empirically affine display adjustment",
+    "raw_close": [
+      5.26,
+      6.83
+    ],
+    "provider_qfq_close": [
+      4.79,
+      6.36
+    ],
+    "provider_return": 0.32776617954070986,
+    "local_return": 0.29847908745247165
+  },
+  "special_valuation": {
+    "security_id": "sz.000616",
+    "trade_date": "2007-11-09",
+    "provider_trade_status": 1,
+    "provider_close": 20.41,
+    "research_mark": 20.31,
+    "source_sha256": "b36de389a8ed2593cff38babfef172110e819904e9430a9362ff466ade98c033",
+    "policy": "Planned full-day halt with delayed actual halt: preserve raw isolated quote separately; research retains previously effective close. This is an explicit valuation assumption, not verification of actual close or cancellation. No future return used to select the policy.",
+    "notice": "https://finance.sina.com.cn/stock/t/20071107/08201775595.shtml",
+    "later_trade_notice": "https://business.sohu.com/20071109/n253159719.shtml"
+  },
+  "conclusion": "Consistent multiplicative method with explicit assumptions; algebraic checks and selected issuer cross-checks do not prove every input quote true."
+}

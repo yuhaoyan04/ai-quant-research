@@ -1,0 +1,52 @@
+{
+  "codes": 5933,
+  "identity_episode_rows": 5934,
+  "bse_ever_codes": 365,
+  "source_disagreements_preserved": true,
+  "no_trade_episodes": [
+    {
+      "security_id": "bj.833874",
+      "start": "2021-11-15",
+      "end_exclusive": "2022-07-18",
+      "source": "https://pdf.dfcfw.com/pdf/H2_AN202203281555544433_1.pdf"
+    },
+    {
+      "security_id": "bj.833994",
+      "start": "2021-11-15",
+      "end_exclusive": "2022-07-25",
+      "source": "https://pdf.dfcfw.com/pdf/H2_AN202111101528249038_1.pdf"
+    },
+    {
+      "security_id": "bj.832317",
+      "start": "2021-11-15",
+      "end_exclusive": "2022-04-26",
+      "source": "https://static.sse.com.cn/stock/disclosure/announcement/c/202201/832317_20220120_1E7Y.pdf"
+    }
+  ],
+  "lifecycle_overrides": [
+    {
+      "instrument_id": "sh.600786",
+      "source_date": "2008-03-24",
+      "effective_date": "2008-03-18",
+      "source": "https://paper.cnstock.com/images/2008-03/14/1205431754317973962799239594.pdf"
+    },
+    {
+      "instrument_id": "sh.600190",
+      "source_date": "2025-07-28",
+      "effective_date": "2025-07-25",
+      "source": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2025-07-19/600190_20250719_XDOG.pdf"
+    }
+  ],
+  "old_port_episode": {
+    "security_id": "sh.600018@pre20061020",
+    "end": "2006-10-20",
+    "new_listing": "2006-10-26",
+    "source": "https://vip.stock.finance.sina.com.cn/corp/view/vISSUE_MarketBulletinDetail.php?id=178143&stockid=600018",
+    "halt_sources": [
+      "https://finance.sina.com.cn/stock/shannounce/20060216/0442552603.shtml",
+      "https://finance.sina.com.cn/stock/t/20060606/0000728869.shtml",
+      "https://qccdata.qichacha.com/ReportData/PDF/2c0f9e47cfa67154dd198c456c454cb1.pdf",
+      "https://vip.stock.finance.sina.com.cn/corp/view/vISSUE_RaiseExplanationDetail.php?id=174525&stockid=600018"
+    ]
+  }
+}

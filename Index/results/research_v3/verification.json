@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "unit_tests_passed": 69,
+  "private_dataset_integrity": {
+    "status": "passed",
+    "partitions": 21,
+    "rows": 16424574,
+    "security_and_state_inputs_verified": true,
+    "raw_evidence_verified": true
+  },
+  "public_verification": {
+    "status": "passed",
+    "public_files": 136,
+    "original_function_bodies": 55,
+    "account_rows": 3342,
+    "metric_windows": 9,
+    "index_metric_windows": 6,
+    "maximum_ledger_residual_cny": 4.76837158203125e-07,
+    "math_formulas": 21,
+    "research_account_rows": 4848,
+    "model_study_account_rows": 3636,
+    "private_inputs_opened": 0,
+    "economic_runs_started": 0
+  },
+  "browser": {
+    "passed": true,
+    "charts": 3,
+    "portfolio_paths": 3,
+    "date_windows": 3,
+    "tooltip": true,
+    "mobile_horizontal_overflow": false,
+    "browser_errors": [],
+    "svg_inline_preview": true
+  },
+  "github_math": {
+    "passed": true,
+    "report_sha256": "9b8a655939e5e06e48faeb21b940417059c089a8f611976a459a73a46537833e",
+    "formula_sha256": "a924f95917d391cf507af9cfc456f8009dfab7684ffd33cb4dba1671cea73d38",
+    "math_formulas": 21,
+    "github_math_nodes": 21,
+    "mathjax_errors": 0,
+    "github_formula_tokens_equal": true
+  },
+  "economic_holdout_opened": false,
+  "model_fits": 10,
+  "development_candidate_replays": 3
+}

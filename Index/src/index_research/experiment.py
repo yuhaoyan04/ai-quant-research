@@ -15,6 +15,7 @@ from .datasets import valuation_factors
 from .ingestion import digest
 from .research import ResearchAccount, solve_research, liquidate_ended
 from .statistics import metrics, bootstrap
+from .reconcile import security_end_dates
 
 
 ARMS = [
@@ -25,7 +26,7 @@ ARMS = [
 ]
 
 
-def run(inputs, quotes, master, output):
+def run(inputs, quotes, master, output, score_override=None, candidate_id=None):
     inputs, quotes, output = map(Path, [inputs, quotes, output])
     output.mkdir(parents=True, exist_ok=True)
     if (output / "daily.csv").exists():
@@ -58,6 +59,9 @@ def run(inputs, quotes, master, output):
         selection="finite comparison, development only; no untouched holdout claim",
         legacy_risk_scalar="fixed causal scalar from old book; no new-book feedback fitting",
     )
+    if candidate_id is not None:
+        spec["candidate_id"] = candidate_id
+        spec["score_override"] = str(score_override)
     (output / "spec.json").write_text(
         json.dumps(spec, ensure_ascii=False, indent=2) + "\n"
     )
@@ -84,7 +88,11 @@ def run(inputs, quotes, master, output):
         d: g.set_index("security_id", verify_integrity=True)
         for d, g in plans.groupby("trade_date")
     }
-    scorepath = inputs / "csi1000-alpha-shapes-20261211-v1/scores.parquet"
+    scorepath = (
+        Path(score_override)
+        if score_override
+        else inputs / "csi1000-alpha-shapes-20261211-v1/scores.parquet"
+    )
     riskpath = inputs / "fresh-adjusted-risk-20261210-v5/risk_contexts.pkl"
     scores = pd.read_parquet(scorepath)
     scores.trade_date = scores.trade_date.astype(str)
@@ -126,8 +134,15 @@ def run(inputs, quotes, master, output):
                 days[day] = g
     calendar = sorted(days)
     last_marks = initial.reindex(ids).to_numpy(float)
-    masterframe = pd.read_csv(master).set_index("instrument_id")
-    out_dates = pd.to_datetime(masterframe.delisting_date, errors="coerce")
+    masterframe = pd.read_csv(master)
+    stable_lifecycle = "security_id" in masterframe
+    out_dates = (
+        security_end_dates(masterframe)
+        if stable_lifecycle
+        else pd.to_datetime(
+            masterframe.set_index("instrument_id").delisting_date, errors="coerce"
+        )
+    )
     last_codes = initial_code.reindex(ids)
     accounts = {a: ResearchAccount(a, np.zeros(len(ids)), 1e9) for a in ARMS}
     rows = []
@@ -148,7 +163,11 @@ def run(inputs, quotes, master, output):
         # Stable IDs survive code changes (e.g. 000043 -> 001914). The old
         # ticker's termination is NOT the ongoing company's economic delisting.
         last_codes = aligned.instrument_id.combine_first(last_codes)
-        ending = last_codes.map(out_dates)
+        ending = (
+            pd.Series(ids, index=ids).map(out_dates)
+            if stable_lifecycle
+            else last_codes.map(out_dates)
+        )
         ended = (
             ending.notna().to_numpy()
             & ending.le(pd.Timestamp(day)).fillna(False).to_numpy()
@@ -302,6 +321,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for x in ["inputs", "quotes", "master", "output"]:
         p.add_argument("--" + x, required=True)
+    p.add_argument("--score-override")
+    p.add_argument("--candidate-id")
     run(**vars(p.parse_args()))
 
 

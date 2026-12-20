@@ -1,0 +1,114 @@
+{
+  "models_fitted": 10,
+  "holdout_opened": false,
+  "folds": [
+    {
+      "fit_date": "2020-01-01",
+      "training_rows": 575719,
+      "training_dates": 203,
+      "last_label_known": "2019-12-31",
+      "first_training_day": "2016-01-04",
+      "last_training_day": "2019-12-23",
+      "mean_weight": 0.9999999999999994,
+      "max_weight": 1.1085174538839708,
+      "min_weight": 0.8436066755141214
+    },
+    {
+      "fit_date": "2021-01-01",
+      "training_rows": 630863,
+      "training_dates": 204,
+      "last_label_known": "2020-12-29",
+      "first_training_day": "2017-01-03",
+      "last_training_day": "2020-12-21",
+      "mean_weight": 1.0000000000000002,
+      "max_weight": 1.1768512518593512,
+      "min_weight": 0.8238033325474846
+    },
+    {
+      "fit_date": "2022-01-01",
+      "training_rows": 689941,
+      "training_dates": 205,
+      "last_label_known": "2021-12-28",
+      "first_training_day": "2018-01-02",
+      "last_training_day": "2021-12-20",
+      "mean_weight": 1.0,
+      "max_weight": 1.1624848948222963,
+      "min_weight": 0.8227246606101544
+    },
+    {
+      "fit_date": "2023-01-01",
+      "training_rows": 743857,
+      "training_dates": 204,
+      "last_label_known": "2022-12-27",
+      "first_training_day": "2019-01-02",
+      "last_training_day": "2022-12-19",
+      "mean_weight": 1.0000000000000002,
+      "max_weight": 1.1148656922058309,
+      "min_weight": 0.7265101446082812
+    },
+    {
+      "fit_date": "2024-01-01",
+      "training_rows": 800296,
+      "training_dates": 202,
+      "last_label_known": "2023-12-26",
+      "first_training_day": "2020-01-06",
+      "last_training_day": "2023-12-18",
+      "mean_weight": 0.9999999999999999,
+      "max_weight": 1.0890547363093055,
+      "min_weight": 0.7826544090556764
+    }
+  ],
+  "outputs": {
+    "hgb_recent_linear": {
+      "rows": 257000,
+      "sha256": "ac20b12aa921560cada82395cd126a97607784619dec8e25474cd1ecab87ea12"
+    },
+    "ridge_meanloss_l2_001": {
+      "rows": 257000,
+      "sha256": "eceb7d2416c689d31f2533ec64c96eaf52bfb99cabd4eb74883a8784a135155a"
+    },
+    "hgb_ridge_equal": {
+      "rows": 257000,
+      "sha256": "8bde1e00bfafc268373d598e2a4531500746ecf59e8e10611587d4c3050798b7"
+    }
+  },
+  "feature_partitions": [
+    {
+      "year": 2016,
+      "sha256": "d00f5bcf1f1a885f21feb87381031526394630b2c4e0b2f891d87457340d07db"
+    },
+    {
+      "year": 2017,
+      "sha256": "e01d8fd33582836a893d352fdbe413aeff4b1181c3ce05c2957205cf21934141"
+    },
+    {
+      "year": 2018,
+      "sha256": "709267b0268288204321e9eceaff3d62d5f661a19fc1e803756fe5e51ffbfda7"
+    },
+    {
+      "year": 2019,
+      "sha256": "6a88c175340f86521488b83b5f5308a1ea8bdbfdd6905a77cd7c04e66740b83f"
+    },
+    {
+      "year": 2020,
+      "sha256": "4d594d4efb20fbc256f73a9e2ef53dc64f44e4de195723dbaf193be962970bef"
+    },
+    {
+      "year": 2021,
+      "sha256": "74c1f73400a9660d1345fed253f13666b8b138e02897a36b47c96a0285a922b1"
+    },
+    {
+      "year": 2022,
+      "sha256": "b2d2a84e59ef82ed0364fbaa60bc9c52483f766427e16bb75473725686aaaff7"
+    },
+    {
+      "year": 2023,
+      "sha256": "af9b45cd862fac6e705cb1ccae0205b58e050de745d36e3cf99f3fad0fba29ba"
+    },
+    {
+      "year": 2024,
+      "sha256": "27a71c3d64ca5f867db12b5b2ec90f624882255baa3b820b282dd2b61ba95809"
+    }
+  ],
+  "frozen_scores_sha256": "ee9bfa0d3a62a845e3978e3acaf0b7cd546a48ec75cc167b3d3b30988fb8a0e4"
+}

@@ -41,5 +41,8 @@
   "dataset_end": "2026-11-25",
   "price_anchor": "end_of_each_connected_segment",
   "execution_profile": "research_fee_only",
-  "models_refitted": 0
+  "models_refitted": 0,
+  "data_config": "data.json",
+  "latest_model_study": "../results/research_v3/model_spec.json",
+  "model_study_promoted": false
 }

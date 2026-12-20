@@ -150,6 +150,36 @@ def main():
     for ax in axes:
         ax.grid(axis="y", alpha=0.15)
     save(fig, "research_nav.png")
+    stage = ROOT / "results/research_v3"
+    if (stage / "model_metrics.csv").exists():
+        metrics = pd.read_csv(stage / "model_metrics.csv")
+        ic = pd.read_csv(stage / "model_rank_ic.csv")
+        order = [
+            "frozen_hgb_baseline",
+            "hgb_recent_linear",
+            "ridge_meanloss_l2_001",
+            "hgb_ridge_equal",
+        ]
+        labels = ["原HGB主策略", "近期加权HGB", "Ridge线性", "HGB与Ridge等权"]
+        m = (
+            metrics.loc[metrics.window.eq("development")]
+            .set_index("candidate")
+            .reindex(order)
+        )
+        x = ic.loc[ic.window.eq("development")].set_index("candidate").reindex(order)
+        fig, axes = plt.subplots(2, 1, figsize=(10, 6), layout="constrained")
+        colors = ["#087f8c", "#7d9eb3", "#cf8946", "#9c98b5"]
+        for ax, values, title in [
+            (axes[0], x.mean_rank_ic, "整体排序：平均RankIC"),
+            (axes[1], m.active_ir, "相同账户与风险预算：主动IR"),
+        ]:
+            bars = ax.bar(labels, values, color=colors, width=0.55)
+            ax.bar_label(bars, fmt="%.4f", padding=4, fontsize=10)
+            ax.set_title(title, loc="left")
+            ax.set_ylim(0, values.max() * 1.25)
+            ax.grid(axis="y", alpha=0.15)
+            ax.set_axisbelow(True)
+        save(fig, "model_comparison.png")
 
 
 if __name__ == "__main__":
