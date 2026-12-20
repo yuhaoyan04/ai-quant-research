@@ -1,8 +1,8 @@
 {
-  "report_sha256": "bed47adcafafdc1513ad3659b64bec8992358a3d9af16248c0df54e0407c4841",
-  "formula_sha256": "b392e068fee439977b54650c9a9ea7f9540ef310ebdb324053d8b64f87921c4e",
-  "math_formulas": 74,
-  "github_math_nodes": 74,
+  "report_sha256": "a0f15685bc81e7189e990da8f6aeb7d00285069a7df4674185d1019e2003bbca",
+  "formula_sha256": "a924f95917d391cf507af9cfc456f8009dfab7684ffd33cb4dba1671cea73d38",
+  "math_formulas": 21,
+  "github_math_nodes": 21,
   "mathjax_errors": 0,
-  "formulas_unchanged_from_archive": true
+  "github_formula_tokens_equal": true
 }

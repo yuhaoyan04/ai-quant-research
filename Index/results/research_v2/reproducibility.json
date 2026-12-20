@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "charts": 3,
+  "portfolio_paths": 3,
+  "date_windows": 3,
+  "tooltip": true,
+  "mobile_horizontal_overflow": false,
+  "browser_errors": [],
+  "svg_inline_preview": true,
+  "tests_passed": 61,
+  "github_math_nodes": 21,
+  "mathjax_errors": 0,
+  "original_evaluation_unchanged": true,
+  "source_files": {
+    "src/index_research/experiment.py": "ca1aa18bd3d34766e53653d4029cfcdd669bcff667ccefadad8f8be94dceb8f1",
+    "src/index_research/datasets.py": "0426b355588f4430992ba5c3e473552feff31849a43afd887941e13e3856bf46",
+    "src/index_research/inventory.py": "e8470109d5ec2dc2f1f24509df87d3221cca15468465eadb2a39abe6b39daf41",
+    "src/index_research/ingestion.py": "314c8e652b2b2a9db127afbbb92fc72c28b0a355609ba08df0188423e4d7e0a1",
+    "src/index_research/research.py": "4f34c4165bdba007d7d0c26f49e3528aa942096b1d787d35cf3bf41952e74287"
+  }
+}

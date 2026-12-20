@@ -1,38 +1,35 @@
 # A股指数复现与周频增强
 
-**历史篮子重建 · 价量截面预测 · 因子风险 · 含成本组合优化**
+**历史股票池 · 原始价格与前复权 · 截面评分 · 因子风险 · 费用简化研究账户**
 
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](pyproject.toml)
-[![报告](https://img.shields.io/badge/研究报告-方法与结果-2563EB)](PROJECT.md)
-[![公开复核](https://img.shields.io/badge/复现-公开结果可复核-0F766E)](docs/REPRODUCIBILITY.md)
+[![研究口径](https://img.shields.io/badge/账户-历史费税%20%7C%20理想成交-0F766E)](config/research.json)
+[![报告](https://img.shields.io/badge/研究报告-数据与算法-2563EB)](PROJECT.md)
 [![交互看板](https://img.shields.io/badge/Dashboard-交互展示-6D28D9)](https://yuhaoyan04.github.io/ai-quant-research/)
 
-用公开历史成分和权重、经核验的参考价连续行情维护中证1000基线；以18个价量特征和HGB生成股票评分，在因子风险、持仓及交易成本约束下调整指数权重。10亿元账户按“旧仓隔夜 → 开盘成交 → 新仓日内 → 扣费”逐日记账。
-
-## 先看什么
+以历史成分和权重复现中证1000，再用18个价量特征、HGB评分和F/D因子风险优化小幅调整持仓。保留历史点时集合、退市证券及交易状态；回测开盘理想成交，**只扣历史手续费与印花税**，不建模滑点、冲击、容量及可成交性。
 
 | 入口 | 内容 |
 | --- | --- |
-| **[完整研究报告](PROJECT.md)** | 数据来源与真实样本、指数复现、策略原理、公式、费用及结果 |
-| [交互看板](https://yuhaoyan04.github.io/ai-quant-research/) | 最终两组合净值、相对收益和指数对照 |
-| [核心算法](src/index_research/) | 数据处理、特征、模型、风险、优化与账户 |
-| [最终结果](results/README.md) | 可下载的日收益、指标、统计和图表底稿 |
-| [数据说明](docs/DATA.md) · [复核说明](docs/REPRODUCIBILITY.md) | 字段、来源、环境、运行方法和研究边界 |
+| **[研究报告](PROJECT.md)** | 数据来源与样例、前复权、指数基线、评分与优化、费税和结果 |
+| [数据处理](docs/DATA.md) | 5,932代码下载清单、1,642万行缓存、公开接口与缺口 |
+| [当前设置](config/research.json) · [核心代码](src/index_research/) | 费用简化账户、优化器、数据流水线与对照实验 |
+| [结果与底稿](results/README.md) · [交互看板](https://yuhaoyan04.github.io/ai-quant-research/) | 净值、IR/TE、换手和数据回执 |
+| [复核和运行](docs/REPRODUCIBILITY.md) | 无私有数据复核、采集、归一化与本地研究重跑 |
 
-## 结果概览
+## 当前开发结果
 
-| 区间 | 几何年化净超额 | 主动IR | 年化TE |
+| 持仓生成方式，2020—2024 | 几何年化净超额 | 主动IR | 年化实际TE |
 | --- | --- | --- | --- |
-| 开发：2020—2024 | +1.4125% | 2.1666 | 0.6129% |
-| 历史检验：2025—2026-11-25 | +0.6245% | 0.7798 | 0.6651% |
+| 沿用旧目标，费用简化执行 | +1.3674% | 2.0562 | 0.6229% |
+| **HGB评分，费用简化优化** | **+1.8633%** | **2.3043** | **0.7733%** |
+| 价量先验，费用简化优化 | +1.2813% | 1.6135 | 0.7349% |
 
-**表1｜增强组合相对相同成交规则、相同费用的指数权重组合。** 2026截至11月25日；主动IR区别于账户总Sharpe。历史检验的净超额区间跨零，且篮子包含事后披露记录，结果属于条件历史模拟，尚不能证明稳定实盘增强能力。
+**表1｜三个主动方案均相对相同费用的指数权重组合。** 这是既有开发期比较，未证明样本外有效；HGB后半段2023—2024的IR为1.8610。总收益Sharpe为0.2933，与主动IR不同；不据此宣称10亿元实盘容量。
 
-![最终策略与指数权重组合净值](docs/figures/main_strategy_nav.png)
+![费用简化账户的净值和净相对收益](docs/figures/research_nav.png)
 
-*图1｜两组合从2020年10亿元起步并连续记账；下图为两者净值比减1。阴影为2025—2026年11月25日历史检验区间。*
-
-<a id="开发环境"></a>
+*图1｜2020—2024三个连续记账账户；下图为主动组合除以指数权重组合减1。开盘理想成交，历史费税已扣。*
 
 ## 本地使用
 
@@ -46,23 +43,19 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREA
 .venv/bin/python verify_public.py --output /tmp/index-verification
 ```
 
-公开复核只读取保留的汇总结果，不下载行情、不训练模型、不重跑历史检验。股票级训练和回放需要本地授权数据，输入与API见[复核说明](docs/REPRODUCIBILITY.md)。
-
-## 项目布局
+公开复核只读取已发布结果，不下载行情、不训练或打开历史策略保留期。额外下载依赖用`pip install -e '.[data]'`安装；绘图用`pip install -e '.[viz]'`。股票级研究需要授权本地输入，[命令与契约](docs/REPRODUCIBILITY.md)已区分采集、数据处理、开发回测。
 
 ```text
 Index/
-├── src/index_research/    最终算法与计算接口
-├── tests/                时点、风险、优化及记账测试
-├── config/               最终策略设置
-├── results/              最终日频汇总、指标与来源摘要
-├── docs/                 数据说明、复核方法与报告图表
-├── diagrams/             draw.io源文件与正文矢量预览
-├── dashboard/            交互展示，无构建工具依赖
-├── data/README.md        私有输入约定，行情和模型不上传
-└── PROJECT.md            唯一主研究报告
+├── src/index_research/    数据接口、因子/模型、优化与账户
+├── config/research.json  当前研究口径与固定候选
+├── results/research_v2/  当前日账本、指标、数据审计
+├── results/strategy/     原含成交约束账户的冻结结果
+├── tests/                数据、时点、求解和资金闭合测试
+├── docs/                 数据说明、复核说明、图表
+├── diagrams/             可编辑draw.io源文件与矢量预览
+├── dashboard/            当前研究账户交互展示
+└── PROJECT.md            主报告
 ```
 
-看板本地启动：`.venv/bin/python -m http.server 8765 --directory dashboard`。
-
-代码采用原冻结实现的函数级迁移，来源可核对[代码谱系](results/code-lineage.json)。旧实验、失败对照与原始封存记录保留在[历史归档](https://github.com/yuhaoyan04/ai-quant-research/tree/2536a1c8ad3e95d88b719c5a6dc3d398fa46b00a/Index)，不再作为当前运行入口。Index独立CI模板见[ci/README.md](ci/README.md)；仓库已有的CI徽章属于独立A-Share项目。
+看板本地运行：`python -m http.server 8765 --directory dashboard`。当前历史价格集截止2026-11-25；最新少量下载样本到12月18日，未宣称全市场已统一更新。2025—2026原检验已被观察，新口径尚未在其上重新选型；[原结论](results/strategy/seal.json)保持不变。[历史归档](https://github.com/yuhaoyan04/ai-quant-research/tree/2536a1c8ad3e95d88b719c5a6dc3d398fa46b00a/Index)保留探索与证据，独立CI配置见[ci/README.md](ci/README.md)。

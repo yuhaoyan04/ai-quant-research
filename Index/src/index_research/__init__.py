@@ -1,3 +1,3 @@
-"""CSI1000 reconstruction and cost-aware weekly enhancement."""
+"""CSI1000 reconstruction and fee-only weekly research accounts."""
 
-__version__ = "1.0.0"
+__version__ = "2.0.0"

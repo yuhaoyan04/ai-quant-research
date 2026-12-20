@@ -1,0 +1,50 @@
+[
+  {
+    "strategy": "frozen_targets_fee_only",
+    "block": 20,
+    "draws": 2000,
+    "seed": 852,
+    "geometric_net_active_ci95": [
+      0.0069346234526187125,
+      0.019695510788003273
+    ],
+    "active_ir_ci95": [
+      0.9621554313611725,
+      3.062090057953026
+    ],
+    "net_positive_centered_one_sided_p": 0.0004997501249375312,
+    "interpretation": "Descriptive circular-block inference after development selection and known legacy test exposure; not pristine holdout significance"
+  },
+  {
+    "strategy": "hgb_mean_fee_only",
+    "block": 20,
+    "draws": 2000,
+    "seed": 852,
+    "geometric_net_active_ci95": [
+      0.011218422502801874,
+      0.02557732515685837
+    ],
+    "active_ir_ci95": [
+      1.2742179326919543,
+      3.2974385518294436
+    ],
+    "net_positive_centered_one_sided_p": 0.0004997501249375312,
+    "interpretation": "Descriptive circular-block inference after development selection and known legacy test exposure; not pristine holdout significance"
+  },
+  {
+    "strategy": "prior_fee_only",
+    "block": 20,
+    "draws": 2000,
+    "seed": 852,
+    "geometric_net_active_ci95": [
+      0.005008925260508289,
+      0.020626243417551933
+    ],
+    "active_ir_ci95": [
+      0.5516001474424594,
+      2.673118465572479
+    ],
+    "net_positive_centered_one_sided_p": 0.0014992503748125937,
+    "interpretation": "Descriptive circular-block inference after development selection and known legacy test exposure; not pristine holdout significance"
+  }
+]

@@ -1,45 +1,53 @@
-# 复核与计算接口
+# 复核与运行
 
 ## 公开复核
 
-按README安装后运行：
+按README安装后运行`python -m pytest -q`和`python verify_public.py --output /tmp/index-verification`。只读取公开CSV/JSON，核对发布摘要、原55个函数/类AST来源、原冻结结论、新旧账户资金闭合、统计及报告公式。不下载行情，不训练，不重放策略。
+
+当前算法新增在datasets.py、inventory.py、ingestion.py、research.py、experiment.py；原函数不改写，config/strategy.json与results/strategy/继续用于原结果复核。新入口为config/research.json。开发比较采用有限的三个预声明候选，不按2025—2026结果选型。
+
+## 数据流水线
+
+额外安装`pip install -e '.[data]'`。以下目录均为本地参数，不含仓库内置原始数据：
 
 ```bash
-python -m pytest -q
-python verify_public.py --output /tmp/index-verification
+# 收集/缓存交易所及供应商列表；网络失败保留回执，不宣称分页完整
+python -m index_research.inventory --refresh --cache /local/raw-lists \
+  --coverage /local/instrument_coverage.parquet --output /local/inventory
+
+# 每个代码保存原价/前复权响应、Parquet及下载回执，成功分区按摘要跳过
+python -m index_research.ingestion download --master /local/inventory/securities.csv \
+  --start 2006-01-01 --end 2026-12-18 --output /local/provider-bars
+
+# 复用已有完整缓存，逐年两遍归一化，保留分段与原价
+python -m index_research.ingestion normalize --source /local/cached-quotes \
+  --output /local/research-qfq
 ```
 
-测试使用临时或合成数据，覆盖未来行情扰动不改变当前X、标签成熟、真实权益跳空、因子收缩、成熟风险反馈、优化证书及约束、现金不足、历史费用、收益统计和重复执行保护。结果复核检查文件摘要、代码函数谱系、两账户日记账、开发/检验衔接、9个统计窗口及报告链接。
+`--limit`只用于下载冒烟检查。未更新到末日、空区间、错误市场映射、缺配对都在回执中保留；收到少量行情不代表完成该股全部历史验证。更新数据需先检查跨源区间和因子锚点，不能把新旧前复权价格直接拼接。不要高并发请求公开服务。BaoStock使用匿名接口，无需个人账户密钥。
 
-这能复核已发布的结果，不替代从私有原始输入重跑股票级研究。未在本次整理中训练、选型或重跑任何经济账户。
+## 开发回测
 
-## 计算接口与输入
+`experiment.run(inputs,quotes,master,output)`只读取2019预热、2020—2024行情与同区间的冻结评分/风险，输出四账户账本、三候选指标、514次求解证书及审计。output必须是新的版本目录；先写spec，再计算收益，不覆盖旧结果。
 
-| 阶段 | 接口 | 输入 / 输出 |
-| --- | --- | --- |
-| 篮子事件 | events.schedule、open_target、delisting_loss | 历史收盘快照、定期与临时生效名单、当时股本代理 → 生效篮子与退出估值调整；不将生效日收盘权重回填开盘 |
-| 连续行情 | prices.adjust_year | 已核对参考价、状态和上一年尾状态 → 复权OHLC、收益、连续段 |
-| 特征与标签 | features.calculate、rank_and_label | 全市场分批证券行情、会话日历、决策日期 → 18列X、资格、open5d及成熟日期 |
-| 模型 | model.fit_model | 当前拟合日前四年、已成熟周频训练锚 → 固定参数HGB；日期等权 |
-| 评分 | signals.features、score_vectors、score_components | 前收连续行情生成三腿先验；模型预测、当前资格、先验 → 两个头及等权alpha |
-| 风险 | risk.fit_cross_section、shrink_factor、specific_shrink | 历史行业/规模/动量暴露与收益 → 因子收益、残差、F与D |
-| 反馈 | feedback.Feedback | 严格更早的未缩放目标簿、已成熟收益 → 慢/快方差倍率 |
-| 组合 | account.target、optimizer.solve_consensus | 基准、当前实际持仓、评分、风险、流动性与锁仓 → 目标与求解证书 |
-| 执行 | market.Market、account.step | 开盘可成交状态、容量、实际现金 → 日损益与更新持仓 |
-| 统计 | statistics.metrics、bootstrap | 同日历策略与被动收益 → 净超额、IR、TE、回撤及区间 |
+```bash
+python -m index_research.experiment --inputs /local/legacy-inputs \
+  --quotes /local/cached-quotes --master /local/securities.csv \
+  --output /local/research-v2-experiment
+```
 
-这些接口保留冻结实现的函数/类；函数AST指纹见results/code-lineage.json。整理仅删除文件式实验入口并统一包导入；最终参数见config/strategy.json。调用时使用带日期、稳定ID及完整列的本地数据，不以示例少量行情替代真实研究。
+输入子目录及列选择在experiment.py中明确：csi1000-consensus-portfolios-20261211-v1、csi1000-alpha-shapes-20261211-v1、fresh-adjusted-risk-20261210-v5。风险Pickle仅允许使用受信任本地文件，不加载下载的任意Pickle。逐股原数据不在公开仓库，公开复核与完整股票级重跑是两种能力，不能混称。
 
-完整股票级执行仍需历史成分/权重事件、证券映射、逐日参考价/状态/可用日期、复权行情、成熟训练样本、F/D上下文、两个参考簿及真实起始持仓现金。数据读取应按证券分批，避免将全市场全历史同时展开为稠密矩阵。数据格式和单位见DATA.md与字段字典。
+冻结模型仍依原算法：features生成18个X及成熟标签，model.fit_model按此前四年滚动训练，signals生成两个头，risk估计F/D，feedback提供历史风险倍率。新账户没有重新拟合模型；风险倍率沿用先前当时可得参考簿，不以本次未来收益再标定。
 
-## 保持研究边界
+## 账户与约束
 
-2020—2024曾做多轮开发；2025—2026历史检验已经完成，且部分旧实验曾查看该时段，不能称全新独立留出期。原始单次经济尝试、统计、失败对照和输入锁仍可在归档核查。results/strategy/seal.json保留原封存结论：目标IR≥2未通过，结果整理不改变它，也不把其他开发赢家替换为主策略。
+ResearchAccount以持仓金额和现金记账，先隔夜、开盘理想成交、再日内，精确求解扣费后资产。solve_research只包含分数、因子风险、线性费税及持仓/换手约束；接口没有ADV、成交容量、停牌锁仓、价差或冲击参数。费用表仅用于2020年起的沪深A股，不能直接用于更早时期或北交所账户。
 
-新代码没有自动解封、重试或在2025—2026选优的命令；governance提供开发日期门槛与原子执行标记。原始本地输入及研究证据保持不变。正式实盘还缺盘前篮子证据、逐户权益现金流、整数股/T+1、竞价量与券商回报。
+缺失收益沿用最后已知估值并记录标记；禁止无已知正估值的新建仓。退市退出按当天instrument_id连接终止日期，代码变更不会错误清仓。研究假设允许停牌估值成交，不保证实盘可实现。
 
-## 归档与环境
+## 图表和阅读
 
-原发布树固定在[2536a1c](https://github.com/yuhaoyan04/ai-quant-research/tree/2536a1c8ad3e95d88b719c5a6dc3d398fa46b00a/Index)，包含完整探索记录与封存链；本地另存压缩归档。本发行版只保留最终算法、必要数据与一份主报告。
+安装`pip install -e '.[viz]'`后，`PYTHONPATH=src python render_research.py`只读公开CSV重画当前三张图。中文字体使用Noto Sans CJK SC；draw.io源文件和正文SVG保持同一口径。看板`python -m http.server 8765 --directory dashboard`。
 
-requirements.lock保留生成结果时的锁定科学计算环境。Index独立CI模板在ci/，当前发布凭据缺workflow权限，未宣称Index已启用远端CI。仓库已有A-Share测试独立运行，本次不改动它。
+2020—2024经过多轮历史开发；2025—2026旧检验已被观察，不能作为全新独立留出期。本轮未打开其新策略收益，旧seal.json结论不变。改成研究口径不消除幸存者偏差、未来标签或多次选型风险，因此仍保留历史集合、因果时钟和有限比较。

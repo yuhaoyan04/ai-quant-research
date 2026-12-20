@@ -1,0 +1,264 @@
+{
+  "protocol": "fee_only_research_v2",
+  "adjustment_method": "cached_reference_factor_end_normalized",
+  "rows": 16424251,
+  "securities": 5884,
+  "segments": 5885,
+  "max_return_identity_error": 1.7763568394002505e-15,
+  "limitation": "End anchoring is ex-post display scaling, not cash-dividend entitlement or proof of supplier QFQ equivalence",
+  "partitions": [
+    {
+      "year": "year=2006",
+      "rows": 328632,
+      "first": "2006-01-04",
+      "last": "2006-12-29",
+      "source_sha256": "506b9d60823fff753326019c402b5f102b62f3f4d3ff8386081181e990755582",
+      "sha256": "ff907958e0df779e460dd738e2b24b8872e4fd1e34f00096e025ef21454fe6ab",
+      "states": {
+        "normal": 287870,
+        "suspended": 40762
+      }
+    },
+    {
+      "year": "year=2007",
+      "rows": 354226,
+      "first": "2007-01-04",
+      "last": "2007-12-28",
+      "source_sha256": "bd335e601fba0722a357bd551d9e776cfaee56f28e8cefb2fd54ed09df6a1ab8",
+      "sha256": "70ee5062fad7c256bddfffdfe0f76747e17d1eb2000d7bba714574bcb589320e",
+      "states": {
+        "normal": 323370,
+        "suspended": 30855,
+        "unknown": 1
+      }
+    },
+    {
+      "year": "year=2008",
+      "rows": 387438,
+      "first": "2008-01-02",
+      "last": "2008-12-31",
+      "source_sha256": "552791021fe02d58839181b19e0eac81c04e9112403d81f7c4ab8929d9743977",
+      "sha256": "36db31fc1967996144ed0589797691f802fc5e98104fc16303c2ea4b55c5576a",
+      "states": {
+        "normal": 360328,
+        "suspended": 27110
+      }
+    },
+    {
+      "year": "year=2009",
+      "rows": 395000,
+      "first": "2009-01-05",
+      "last": "2009-12-31",
+      "source_sha256": "cefc96edf89c8e184bf7ebf2875bffa9bbf1adaebec9aa83242f14e36d5ec613",
+      "sha256": "57144e9fb4c362b86de4409fd80141f1d8fb29519647fb071e7b374bb251e666",
+      "states": {
+        "normal": 375308,
+        "suspended": 19692
+      }
+    },
+    {
+      "year": "year=2010",
+      "rows": 452712,
+      "first": "2010-01-04",
+      "last": "2010-12-31",
+      "source_sha256": "ef6d829b38c8b7c574d1a0ccaa781b478d7990972383a85fb0dbc400b80d7ad8",
+      "sha256": "befe21ca2e9f2fa310a1fceb0f3487280d978cd2bc5805ee367993780d7c9635",
+      "states": {
+        "normal": 431567,
+        "suspended": 21145
+      }
+    },
+    {
+      "year": "year=2011",
+      "rows": 536606,
+      "first": "2011-01-04",
+      "last": "2011-12-30",
+      "source_sha256": "a095266e27e482e96fc55fd624cc0263496b6eb6482d17724ba349e2b2b1f1ae",
+      "sha256": "55b6eb31d58dab70b6ea59bc46e65803bc7ec6c43d80789bccbafdc1a5e9f9ca",
+      "states": {
+        "normal": 511455,
+        "suspended": 25151
+      }
+    },
+    {
+      "year": "year=2012",
+      "rows": 586712,
+      "first": "2012-01-04",
+      "last": "2012-12-31",
+      "source_sha256": "12b11a22df1b75fcb07c83ebc600379ed8d4083a9f373591acf2b716895be167",
+      "sha256": "dfd12a63a08f77aca3c96c8531544a5a5f9047885ae7eb1b19a703f4ca56d541",
+      "states": {
+        "normal": 565675,
+        "suspended": 21037
+      }
+    },
+    {
+      "year": "year=2013",
+      "rows": 587580,
+      "first": "2013-01-04",
+      "last": "2013-12-31",
+      "source_sha256": "d6f43f24497ebfb81b79af8072356d24b3e2d1d1d5108383e5eb678d07913991",
+      "sha256": "40124e5a9a8e954a25dd5eca733016b5c0cca0cd82753d3642f8fbd100be088b",
+      "states": {
+        "normal": 564168,
+        "suspended": 23412
+      }
+    },
+    {
+      "year": "year=2014",
+      "rows": 620068,
+      "first": "2014-01-02",
+      "last": "2014-12-31",
+      "source_sha256": "a9adcd209a2e91ecc2aae948077cd19dec273d67cc19b8a7ac757a6a67e12888",
+      "sha256": "74797497809c3c749030d6ee79fc77a518fc8db798052d4061d6bf3edfb3b13c",
+      "states": {
+        "normal": 569948,
+        "suspended": 50120
+      }
+    },
+    {
+      "year": "year=2015",
+      "rows": 665185,
+      "first": "2015-01-05",
+      "last": "2015-12-31",
+      "source_sha256": "40554d6afcadce213b7bb646dd0ac2df1c4082017f1641a7b20036ee0e6b6164",
+      "sha256": "a83718bce0836f6c33254104bbe9c166c255b4ec8839fbb229325e2da56708f5",
+      "states": {
+        "normal": 569698,
+        "suspended": 95487
+      }
+    },
+    {
+      "year": "year=2016",
+      "rows": 704146,
+      "first": "2016-01-04",
+      "last": "2016-12-30",
+      "source_sha256": "64cdc780c59c40c06e747abb33eabba982c8428c5b854d3575d829d907c6e56d",
+      "sha256": "b550fa6c737a8555d1c7ba2b3690b51ff14eaf37ddeffbd217c3940b857d8ddb",
+      "states": {
+        "normal": 641547,
+        "suspended": 62599
+      }
+    },
+    {
+      "year": "year=2017",
+      "rows": 799069,
+      "first": "2017-01-03",
+      "last": "2017-12-29",
+      "source_sha256": "79fd29fbd1ad5365c82fa907bb920ca1c6dc0aa665af1becf363cd01e6ff3758",
+      "sha256": "10b0de802488c82aa6c9ae9644fed865d58ce2fe0ff95f36712febe206939a06",
+      "states": {
+        "normal": 743239,
+        "suspended": 55830
+      }
+    },
+    {
+      "year": "year=2018",
+      "rows": 856805,
+      "first": "2018-01-02",
+      "last": "2018-12-28",
+      "source_sha256": "de37e85a32aa3067ed29f7dded4c637bbb3132a73c844539fc37df43cdb8ab9c",
+      "sha256": "2240894ada59d19c0c3a8467e1eda0a27de0b2e76a86523fb0c20b2b63d9e097",
+      "states": {
+        "normal": 816988,
+        "suspended": 39817
+      }
+    },
+    {
+      "year": "year=2019",
+      "rows": 890262,
+      "first": "2019-01-02",
+      "last": "2019-12-31",
+      "source_sha256": "3096453c1ee354c3bbfc6338ce3a14ecce043d612ebc9a7f82278b6495116f43",
+      "sha256": "093c26d0c96c1267c77d5a6fe870fbe2e8890cde67362e3f97e3b7d9ba0dbaae",
+      "states": {
+        "normal": 884867,
+        "suspended": 5395
+      }
+    },
+    {
+      "year": "year=2020",
+      "rows": 952002,
+      "first": "2020-01-02",
+      "last": "2020-12-31",
+      "source_sha256": "986236c6198ea30f2fcc630a7b80b15d15bdb48510fd1f981c63b1e11462b27b",
+      "sha256": "7474c57441b432870996534e33565c80f7f8871d55a85a44dd654862a55b3f15",
+      "states": {
+        "normal": 945962,
+        "suspended": 6040
+      }
+    },
+    {
+      "year": "year=2021",
+      "rows": 1065148,
+      "first": "2021-01-04",
+      "last": "2021-12-31",
+      "source_sha256": "fd46341757abaaa6a448359fce8b30acfdd544d5afd9b64442d0e706dc33171d",
+      "sha256": "a3d7dae353a1d6744f087a4f726bf30e88eb38bd33252daf2b403b641d481b34",
+      "states": {
+        "normal": 1061606,
+        "suspended": 3542
+      }
+    },
+    {
+      "year": "year=2022",
+      "rows": 1174062,
+      "first": "2022-01-04",
+      "last": "2022-12-30",
+      "source_sha256": "939c9f58e410e2c500bd061b82cddd26c827632a6b157ce7540ff9b8fec5ad20",
+      "sha256": "7654ce0a4bbcd4f7a3d30bc8ba44126b8e244b7389c57c726ce66ad08fe823cb",
+      "states": {
+        "normal": 1171038,
+        "suspended": 3024
+      }
+    },
+    {
+      "year": "year=2023",
+      "rows": 1261029,
+      "first": "2023-01-03",
+      "last": "2023-12-29",
+      "source_sha256": "8c43639355440132676d77fd813482d5008965c04583ad168c2250b3d1b02974",
+      "sha256": "a4712d65310d6baef5c27ac53c4d5e90275a9e0ee140fe91b90c6d0cc35d7baa",
+      "states": {
+        "normal": 1258502,
+        "suspended": 2527
+      }
+    },
+    {
+      "year": "year=2024",
+      "rows": 1296795,
+      "first": "2024-01-02",
+      "last": "2024-12-31",
+      "source_sha256": "e4ba1b9891fabcf78c679463cc26ee54613a6d191bbb9060544a891c9540540f",
+      "sha256": "dfdc0c8095f9a0421bd6124d817075412bc86a80ccb8757d993004abf9121069",
+      "states": {
+        "normal": 1293651,
+        "suspended": 3144
+      }
+    },
+    {
+      "year": "year=2025",
+      "rows": 1317196,
+      "first": "2025-01-02",
+      "last": "2025-12-31",
+      "source_sha256": "b4ebb5c78a462191d72e6d476ad11598ee7f0698080a9143280786cc3ad68ed7",
+      "sha256": "4b8248ea567c7e1776982c03cdc8287a9c94cdfe9f52852fb438e74d42b19707",
+      "states": {
+        "normal": 1313780,
+        "suspended": 3416
+      }
+    },
+    {
+      "year": "year=2026",
+      "rows": 1193578,
+      "first": "2026-01-05",
+      "last": "2026-11-25",
+      "source_sha256": "6e58ae8a651328deed5a14a83c55f4bff243c0f95a6f7a1d5651000e7c07a7a9",
+      "sha256": "690665fdf69fb100b0ff8b20784d8b524adcc0ebe003b816f53bda95ef2082d4",
+      "states": {
+        "normal": 1191150,
+        "suspended": 2428
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "securities": 5932,
+  "by_exchange": {
+    "bj": 364,
+    "sh": 2469,
+    "sz": 3099
+  },
+  "current_listed_by_exchange": {
+    "bj": 360,
+    "sh": 2318,
+    "sz": 2905
+  },
+  "source_status": {
+    "sse_main": {
+      "rows": 1700,
+      "declared_total": 1700
+    },
+    "sse_star": {
+      "rows": 618,
+      "declared_total": 618
+    },
+    "sse_delisted": {
+      "rows": 163,
+      "declared_total": 163
+    },
+    "bse_current": {
+      "rows": 360,
+      "expected": 360,
+      "complete": true
+    },
+    "szse_current": {
+      "parsed_rows": 2360,
+      "expected": 2905,
+      "cached_pages": 118,
+      "complete": false
+    },
+    "szse_delisted": {
+      "parsed_rows": 0,
+      "expected": null,
+      "cached_pages": 0,
+      "complete": false
+    }
+  },
+  "created_at": "2026-12-20T11:50:10Z",
+  "universe_rule": "Download inventory only. Keep historical PIT memberships and dated security_id/instrument_id aliases separately.",
+  "lifecycle_rule": "An old code out-date does not imply company failure. No last-bar-derived delisting dates."
+}

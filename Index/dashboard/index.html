@@ -4,18 +4,18 @@
 <body>
 <header><a class="brand" href="#">INDEX<span>RESEARCH</span></a><nav><a href="https://github.com/yuhaoyan04/ai-quant-research/blob/main/Index/PROJECT.md">研究报告 ↗</a><a href="https://github.com/yuhaoyan04/ai-quant-research/tree/main/Index">代码与数据 ↗</a></nav></header>
 <main>
-<section class="hero"><p class="eyebrow">A-SHARE · SYSTEMATIC RESEARCH</p><h1>从历史指数基线，<br>到含成本的周频增强。</h1><p class="intro">公开篮子复现 × 价量截面预测 × 因子风险 × 约束组合优化。<br>以10亿元账户连续记账，区分选股收益、市场风险与执行成本。</p><span class="tag">最终主策略 hgb_mean_fast20</span><span class="tag muted">条件历史模拟 · 截至2026-11-25</span></section>
-<section class="cards" aria-label="历史检验主要指标"><article><p>几何年化净超额</p><strong>+0.6245<span>%</span></strong><small>模型微调相对按指数权重组合</small></article><article><p>主动 IR</p><strong>0.7798</strong><small>收益风险比，与账户总Sharpe不同</small></article><article><p>年化实际 TE</p><strong>0.6651<span>%</span></strong><small>相同成交规则与费用的日收益差</small></article></section>
-<div class="section-head"><div><p class="eyebrow">01 / PORTFOLIO</p><h2>持仓调整，最终增加了多少收益？</h2></div><label>评估区间<select id="window"><option value="all">2020—2026全程</option><option value="development">2020—2024开发</option><option value="evaluation">2025—2026历史检验</option></select></label></div>
-<div class="legend"><span class="key strategy">按模型评分微调权重（扣费）</span><span class="key passive">按中证1000权重买入（扣费）</span></div>
-<div class="chart-card"><h3>两组合净值</h3><p class="caption">所选区间前一会话归一化为100；截取曲线不重置模拟账户资金。</p><div id="nav-chart" class="chart" role="img" aria-label="两个组合的净值曲线"></div><div id="nav-tooltip" class="tooltip" hidden></div></div>
+<section class="hero"><p class="eyebrow">A-SHARE · SYSTEMATIC RESEARCH</p><h1>保留历史股票池，<br>用研究账户比较主动策略。</h1><p class="intro">公开篮子复现 × 价量截面预测 × 因子风险 × 约束组合优化。<br>开盘理想成交，只扣历史手续费与印花税。<br>停牌退市状态保留，不设置成交可行性门槛。</p><span class="tag">当前候选 hgb_mean_fee_only</span><span class="tag muted">研究开发 · 2020—2024</span></section>
+<section class="cards" aria-label="全开发期主要指标"><article><p>几何年化净超额</p><strong>+1.8633<span>%</span></strong><small>模型微调相对按指数权重组合</small></article><article><p>主动 IR</p><strong>2.3043</strong><small>收益风险比，与账户总Sharpe不同</small></article><article><p>年化实际 TE</p><strong>0.7733<span>%</span></strong><small>理想成交、相同费税的日收益差</small></article></section>
+<div class="section-head"><div><p class="eyebrow">01 / PORTFOLIO</p><h2>持仓调整，最终增加了多少收益？</h2></div><label>评估区间<select id="window"><option value="all">2020—2024开发全程</option><option value="early">2020—2022开发前段</option><option value="later">2023—2024开发后段</option></select></label></div>
+<div class="legend"><span class="key strategy">按模型评分微调权重（扣费）</span><span class="key passive">按中证1000权重买入（扣费）</span><span class="key control">沿用旧目标（同费用执行）</span></div>
+<div class="chart-card"><h3>研究账户净值</h3><p class="caption">所选区间前一会话归一化为100；截取曲线不重置模拟账户资金。</p><div id="nav-chart" class="chart" role="img" aria-label="三个扣费组合的净值曲线"></div><div id="nav-tooltip" class="tooltip" hidden></div></div>
 <div class="chart-card"><h3>增强组合 / 指数权重组合 − 1</h3><p class="caption">净值比在所选区间起点归一化，包含实际模拟费用；正值表示主动调整增加收益。</p><div id="relative-chart" class="chart short" role="img" aria-label="累计净相对收益"></div></div>
 <p class="note" id="window-summary"></p>
 <div class="section-head"><div><p class="eyebrow">02 / REPLICATION</p><h2>指数基线，与官方有多接近？</h2></div><span class="tag muted">2024-12-31 = 100</span></div>
 <div class="legend"><span class="key passive">官方价格指数</span><span class="key official">官方全收益指数</span><span class="key strategy">本地连续收益复现</span></div>
 <div class="chart-card"><div id="index-chart" class="chart" role="img" aria-label="本地复现与官方指数对照"></div></div>
 <p class="caption">价格指数不计现金分红再投资，全收益指数计入。复现主要与全收益比较；2025—2026年11月25日年化TE为0.1191%。本地参考价比例连接仍不等于逐户股息到账与再投资。</p>
-<section class="boundary"><p class="eyebrow">INTERPRETATION</p><h2>正净超额，不等于已经验证稳定Alpha。</h2><p>历史检验净超额区间跨零，主动IR低于开发期；账户绝对最大回撤为37.00%。部分历史篮子事后披露，权益和容量使用研究代理，结果不等于实盘可交易业绩。</p><p>2020—2024经过多轮开发，2025—2026已有历史查看与一次冻结检验。本页面只展示最终结论，不据此继续选型。</p></section>
+<section class="boundary"><p class="eyebrow">INTERPRETATION</p><h2>信号改善，与交易假设分开看。</h2><p>HGB重新优化比沿用旧目标多约0.50个百分点年化净超额，但换手和实际TE也增加。全开发期总收益Sharpe为0.2933，最大回撤43.18%；主动IR不代表账户总Sharpe。</p><p>数据保留历史点时集合，前复权不重建逐笔股息现金流。当前模拟允许理想成交，不计滑点、冲击、容量或停牌限制，10亿元只是记账单位。2025—2026原含成交约束检验未被改写，本轮没有用它重新挑选策略。</p></section>
 <footer><a href="https://github.com/yuhaoyan04/ai-quant-research/blob/main/Index/docs/REPRODUCIBILITY.md">复核方法与数据边界</a><span>CSV底稿、最终算法和可编辑流程图均在仓库中。</span></footer>
 <p id="load-error" role="alert" hidden>数据加载失败。请通过HTTP服务打开此页面，或查看仓库中的静态研究报告。</p>
 </main><script src="app.js"></script>

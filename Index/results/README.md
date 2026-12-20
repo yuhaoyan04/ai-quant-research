@@ -1,15 +1,18 @@
-# 最终结果
+# 研究结果与复核底稿
 
-| 目录 / 文件 | 内容 |
+| 目录 / 文件 | 口径与内容 |
 | --- | --- |
-| strategy/daily.csv | 最终增强与同执行指数账户，2020—2026连续日汇总，共3342行 |
-| strategy/metrics.csv | 9个窗口的最终指标 |
-| strategy/inference.csv | 已完成的配对循环块统计 |
-| strategy/seal.json、audit.json | 原封存结论与股票级独立审计回执；不把本次整理当成新回测 |
-| replication/ | 官方对照、主要复现口径、重合度和事件核验汇总 |
-| data/ | 费用与权益示例底稿 |
-| provenance.json | 旧归档提交、源文件摘要、筛选/合并处理记录 |
-| code-lineage.json | 原冻结函数到当前模块的AST指纹 |
-| manifest.json | 当前发行版文件摘要 |
+| **research_v2/daily.csv** | 当前费用简化研究账户，2020—2024；4账户×1,212日，完整资金账本 |
+| research_v2/metrics.csv | 3个候选×全开发/前段/后段，共9个窗口 |
+| research_v2/spec.json、audit.json | 预声明候选、执行假设、输入摘要、状态与估值沿用统计 |
+| research_v2/decisions.csv | HGB和先验的514次优化证书与预测TE |
+| research_v2/inference.json | 已开发样本的配对块区间，不是全新留出显著性 |
+| research_v2/prices_manifest.json | 1,642万行前复权层的年度摘要与收益恒等校验 |
+| research_v2/universe_summary.json、data_audit.json | 名单、官网分页缺口、正常/退市采集回执及原数据检查 |
+| research_v2/qfq_example.csv、fee_schedule.csv | 当前真实价格样例与费率阶梯，图表可重画 |
+| strategy/ | 原含成交限制账户的冻结结果、seal及审计；没有被新研究覆盖 |
+| replication/ | 已归档的官方对照、成分重合和指数误差，新归一化不改变同段收益 |
+| data/ | 原权益和成本示例，保留作旧口径溯源，非新账户全部使用 |
+| provenance.json、code-lineage.json、manifest.json | 原结果来源、原函数AST、当前发行版摘要 |
 
-仅保留主策略hgb_mean_fast20及passive_weekly。日频数据从原汇总选择对应账户并拼接不重叠区间，没有重新计算交易或选择其他策略。原始统计结论与参考价估值假设保持不变。
+当前主候选hgb_mean_fee_only，详情见[主报告](../PROJECT.md)。指数权重组合passive_fee_only是相同费用的基准，不是无成本官方点位。旧目标对照和先验也保留，避免只发布最优一条曲线。2025—2026原检验仍属旧口径，不与新开发结果拼接。

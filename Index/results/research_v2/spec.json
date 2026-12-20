@@ -1,0 +1,39 @@
+{
+  "protocol": "fee_only_research_v2",
+  "arms": [
+    "passive_fee_only",
+    "frozen_targets_fee_only",
+    "hgb_mean_fee_only",
+    "prior_fee_only"
+  ],
+  "development": [
+    "2020-01-02",
+    "2024-12-31"
+  ],
+  "compare_windows": [
+    "2020-2022",
+    "2023-2024"
+  ],
+  "capital": 1000000000.0,
+  "commission_bp": 3.0,
+  "costs": "dated exchange fees and sell stamp duty only",
+  "ideal_fills": true,
+  "price_policy": "cached end-normalized reference factor; unknown returns explicitly carry last known mark",
+  "delisting_policy": "liquidate at first session on/after documented out-date using last valid mark; historical simulation assumption",
+  "forbidden_execution_inputs": [
+    "ADV",
+    "volume capacity",
+    "price limit",
+    "halt gate",
+    "spread",
+    "impact"
+  ],
+  "risk_cap": 0.0064,
+  "active_share": 0.04,
+  "name_active": 0.004,
+  "industry_active": 0.016,
+  "beta_active": 0.04,
+  "one_way_turnover_limit": 0.15,
+  "selection": "finite comparison, development only; no untouched holdout claim",
+  "legacy_risk_scalar": "fixed causal scalar from old book; no new-book feedback fitting"
+}

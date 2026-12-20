@@ -59,6 +59,40 @@ def evaluate(data, calendar, entries):
     )
 
 
+def test_end_anchor_rescaling_preserves_all_eighteen_raw_features_and_label():
+    dates = pd.bdate_range("2022-01-01", periods=275)
+    entries = dates[[260, 266]]
+    original = fixture(dates)
+    changed = original.copy()
+    scale = changed.security_id.map({"sh.A": 0.3, "sz.B": 7.0, "bj.C": 1.7})
+    for key in [
+        "adjusted_mark_close",
+        "adjusted_open",
+        "adjusted_close",
+        "adjusted_high",
+        "adjusted_low",
+    ]:
+        changed[key] *= scale
+
+    def calculate(data):
+        return m.calculate(
+            pa.Table.from_pandas(data, preserve_index=False),
+            dates,
+            pd.Index(["bj.C", "sh.A", "sz.B"]),
+            entries,
+            set(entries),
+            set(entries),
+        )
+
+    before, after = calculate(original), calculate(changed)
+    np.testing.assert_allclose(
+        before[m.COLS], after[m.COLS], atol=1e-12, rtol=1e-12, equal_nan=True
+    )
+    np.testing.assert_allclose(
+        before.open5d, after.open5d, atol=1e-12, rtol=1e-12, equal_nan=True
+    )
+
+
 def test_future_mutation_changes_labels_without_changing_current_X():
     dates = pd.bdate_range("2022-01-01", periods=275)
     entries = dates[[260, 266]]

@@ -115,6 +115,7 @@ def validate(root):
                 a.std(ddof=1) * np.sqrt(252), row.annual_tracking_error, atol=1e-13
             )
             index_windows += 1
+    research_rows = validate_research(root)
     seal = json.loads((root / "results/strategy/seal.json").read_text())
     assert seal["research_conclusion_sealed"] and seal["economic_attempts"] == 1
     assert (
@@ -146,12 +147,12 @@ def validate(root):
     )
     proof = json.loads((root / "results/report-validation.json").read_text())
     assert (
-        len(formulas) == 74
+        len(formulas) == proof["math_formulas"] > 0
         and hashlib.sha256(formula_payload.encode()).hexdigest()
         == proof["formula_sha256"]
     )
     assert digest(root / "PROJECT.md") == proof["report_sha256"]
-    assert proof["github_math_nodes"] == 74 and proof["mathjax_errors"] == 0
+    assert proof["github_math_nodes"] == len(formulas) and proof["mathjax_errors"] == 0
     return dict(
         status="passed",
         public_files=len(manifest["files_sha256"]),
@@ -161,6 +162,76 @@ def validate(root):
         index_metric_windows=index_windows,
         maximum_ledger_residual_cny=float(max(residuals)),
         math_formulas=len(formulas),
+        research_account_rows=research_rows,
         private_inputs_opened=0,
         economic_runs_started=0,
     )
+
+
+def validate_research(root):
+    """Independently reconcile the published fee-only accounts and every window."""
+    folder = Path(root) / "results/research_v2"
+    daily = pd.read_csv(folder / "daily.csv", float_precision="round_trip")
+    assert len(daily) == 4848 and not daily.duplicated(["trade_date", "strategy"]).any()
+    spec = json.loads((folder / "spec.json").read_text())
+    assert set(daily.strategy) == set(spec["arms"]) and daily.trade_date.max() < "2025"
+    buy = pd.Series(0.0003887, index=daily.index)
+    buy.loc[daily.trade_date.ge("2022-04-29")] = 0.0003787
+    buy.loc[daily.trade_date.ge("2023-08-28")] = 0.0003641
+    sell = buy + np.where(daily.trade_date.lt("2023-08-28"), 0.001, 0.0005)
+    np.testing.assert_allclose(
+        daily.fees_cny,
+        daily.buy_cny * buy + daily.sell_cny * sell,
+        atol=1e-5,
+        rtol=1e-12,
+    )
+    residuals = []
+    for _, q in daily.groupby("strategy"):
+        q = q.sort_values("trade_date")
+        prior = q.prior_stock_cny + q.prior_cash_cny
+        residuals.extend(abs(q.nav - q.close_stock_cny - q.post_trade_cash_cny))
+        residuals.extend(
+            abs(
+                q.post_trade_cash_cny
+                - (q.prior_cash_cny + q.sell_cny - q.buy_cny - q.fees_cny)
+            )
+        )
+        residuals.extend(
+            abs(q.post_trade_stock_cny - (q.opening_stock_cny + q.buy_cny - q.sell_cny))
+        )
+        residuals.extend(
+            abs(q.nav - prior - q.overnight_pnl_cny - q.intraday_pnl_cny + q.fees_cny)
+        )
+        np.testing.assert_allclose(prior.iloc[1:], q.nav.iloc[:-1], atol=1e-5, rtol=0)
+        np.testing.assert_allclose(
+            q.net_return, q.nav / prior - 1, atol=1e-14, rtol=1e-12
+        )
+    assert max(residuals) < 1e-5
+    for _, row in pd.read_csv(
+        folder / "metrics.csv", float_precision="round_trip"
+    ).iterrows():
+        q = daily.loc[daily.trade_date.between(row["first"], row["last"])]
+        actual = metrics(
+            q.loc[q.strategy.eq(row.strategy)], q.loc[q.strategy.eq("passive_fee_only")]
+        )
+        for name, value in actual.items():
+            if name in row and isinstance(value, (int, float)) and pd.notna(row[name]):
+                assert np.isclose(value, row[name], rtol=1e-10, atol=1e-10), (
+                    row.strategy,
+                    row.window,
+                    name,
+                )
+    decisions = pd.read_csv(folder / "decisions.csv")
+    assert (
+        len(decisions) == 514 and decisions.execution_model.eq("ideal_fee_only").all()
+    )
+    assert (decisions.forecast_te <= 0.0064 + 1e-6).all()
+    assert (
+        decisions.risk_date.lt(decisions.trade_date).all()
+        and decisions.signal_date.lt(decisions.trade_date).all()
+    )
+    assert max(decisions.primal_residual.max(), decisions.dual_residual.max()) <= 1e-7
+    prices = json.loads((folder / "prices_manifest.json").read_text())
+    assert prices["rows"] == 16424251 and prices["max_return_identity_error"] < 1e-9
+    assert sum(p["rows"] for p in prices["partitions"]) == prices["rows"]
+    return len(daily)

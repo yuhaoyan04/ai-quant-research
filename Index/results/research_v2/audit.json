@@ -1,0 +1,61 @@
+{
+  "days": 1212,
+  "weekly_or_event_decisions": 257,
+  "solver_calls": 514,
+  "delisting_liquidations": 10,
+  "approximate_state_annotated_ideal_trade_notionals": {
+    "passive_fee_only": {
+      "suspended_cny": 11392576.379637904,
+      "unknown_state_cny": 0.0,
+      "carried_mark_cny": 0.0
+    },
+    "frozen_targets_fee_only": {
+      "suspended_cny": 7833592.324217191,
+      "unknown_state_cny": 162111.83087250925,
+      "carried_mark_cny": 162111.83087250925
+    },
+    "hgb_mean_fee_only": {
+      "suspended_cny": 21778117.94944492,
+      "unknown_state_cny": 0.0,
+      "carried_mark_cny": 0.0
+    },
+    "prior_fee_only": {
+      "suspended_cny": 18020329.20041931,
+      "unknown_state_cny": 0.0,
+      "carried_mark_cny": 0.0
+    }
+  },
+  "max_carried_mark_weight": 8.490025389550591e-05,
+  "holdout_opened": false,
+  "inputs": {
+    "scores_sha256": "ee9bfa0d3a62a845e3978e3acaf0b7cd546a48ec75cc167b3d3b30988fb8a0e4",
+    "risk_sha256": "70a6bd240910c72f89efb911a932225582818ba88f998c2aab077a7cd29535cc",
+    "market_partitions": [
+      {
+        "year": 2019,
+        "sha256": "3096453c1ee354c3bbfc6338ce3a14ecce043d612ebc9a7f82278b6495116f43"
+      },
+      {
+        "year": 2020,
+        "sha256": "986236c6198ea30f2fcc630a7b80b15d15bdb48510fd1f981c63b1e11462b27b"
+      },
+      {
+        "year": 2021,
+        "sha256": "fd46341757abaaa6a448359fce8b30acfdd544d5afd9b64442d0e706dc33171d"
+      },
+      {
+        "year": 2022,
+        "sha256": "939c9f58e410e2c500bd061b82cddd26c827632a6b157ce7540ff9b8fec5ad20"
+      },
+      {
+        "year": 2023,
+        "sha256": "8c43639355440132676d77fd813482d5008965c04583ad168c2250b3d1b02974"
+      },
+      {
+        "year": 2024,
+        "sha256": "e4ba1b9891fabcf78c679463cc26ee54613a6d191bbb9060544a891c9540540f"
+      }
+    ],
+    "master_sha256": "7781890ded2bac76a0f23cc6cd16d78dc6b8aafd0de5fe7003eaf850783a4284"
+  }
+}

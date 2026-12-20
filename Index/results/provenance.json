@@ -175,5 +175,22 @@
       "sha256": "959d89407319eed1ddf9335187da3248bb7c2d8c93b79d2877e459798e9e8dae",
       "treatment": "retain final primary index and enhancement-proxy basis only"
     }
+  },
+  "research_v2": {
+    "authorized": "2026-12-20",
+    "profile": "fee_only_research",
+    "development_economic_replays": 3,
+    "models_refitted": 0,
+    "old_results_unchanged": true,
+    "new_holdout_returns_opened": false,
+    "correction": "Control target is zeroed on all post-termination rebalance dates, including after prior liquidation; no alpha/parameter changes. Initial mechanical replay remains locally archived.",
+    "final_reproduction_byte_identical": {
+      "daily.csv": true,
+      "metrics.csv": true,
+      "decisions.csv": true,
+      "inference.json": true,
+      "spec.json": true,
+      "audit.json": true
+    }
   }
 }
